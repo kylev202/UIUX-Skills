@@ -16,7 +16,7 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 2. **Pick one primary skill** using the routing table below. Resist loading five
    overlapping skills — they will contradict each other. Pick the best fit.
 3. **Read that skill's full `SKILL.md`** before acting. Some are long
-   (`unslop` ships 11 reference docs and 9 role files, `impeccable` ships 27 reference docs) —
+   (`unslop` ships 11 reference docs, 9 role files, a component library and a craft library, `impeccable` ships 27 reference docs) —
    read the whole thing; the value is in the specifics, not the summary.
 4. **Follow the skill's own workflow and constraints.** These skills carry hard rules
    (banned fonts, required audit steps, output formats). Honor them over your defaults.
@@ -26,7 +26,7 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 
 | The task is… | Load |
 |---|---|
-| Any UI build, redesign or "this looks AI-made" fix (default driver) | `core-design/unslop`: a design studio (creative director + 9 specialist subagents, brief, divergent directions, system, build, render-and-critique loop, design log) with libraries for color, type, layout, patterns and 60+ aesthetics |
+| Any UI build, redesign or "this looks AI-made" fix (default driver) | `core-design/unslop`: a design studio (creative director + 9 specialist subagents, brief, divergent directions, system, build, render-and-critique loop, design log) with libraries for color, type, layout, patterns, 60+ aesthetics, components (React Bits catalog, vanilla effects, shaders, 3D) and craft details |
 | Build a new frontend/landing/app UI from scratch | `core-design/unslop` (default) or `core-design/frontend-design` (lighter, single pass) |
 | A full design pass: design **and** critique/polish/harden/animate | `core-design/impeccable` (flagship, lifecycle) |
 | Output keeps looking generic/"AI-slop" | `core-design/unslop` (review-only mode for a critique, or redesign mode) |

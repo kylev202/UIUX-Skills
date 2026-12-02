@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Run frontend web design as a structured studio of senior designers so the result never looks AI-generated. Use this skill whenever the user asks to design, build, redesign, restyle, polish or review a website, landing page, web app, dashboard, component or any UI, or says output looks generic, templated, "AI-made" or like slop, even if they do not name a skill. It gives Claude an ordered process (brief, divergent directions, design system, build, render-and-critique loop, learning log), nine specialist roles as Claude Code subagents, a research-based rubric and AI-slop atlas, libraries for color, typography, layout, UI patterns and 60+ aesthetics, and scripts for random direction seeds, contrast checks, linting, screenshots and cross-project memory.
+description: Run frontend web design as a structured studio of senior designers so the result never looks AI-generated. Use this skill whenever the user asks to design, build, redesign, restyle, polish or review a website, landing page, web app, dashboard, component or any UI, or says output looks generic, templated, "AI-made" or like slop, even if they do not name a skill. It gives Claude an ordered process (brief, divergent directions, design system, build, render-and-critique loop, learning log), nine specialist roles as Claude Code subagents, a research-based rubric and AI-slop atlas, libraries for color, typography, layout, UI patterns, 60+ aesthetics, ready-made components (React Bits catalog, vanilla effects, shader gradients, 3D, liquid glass) and craft details, and scripts for random direction seeds, contrast checks, linting, screenshots and cross-project memory.
 ---
 
 # unslop: a design studio in a skill
@@ -79,11 +79,18 @@ How to run each role (subagent or solo) is in "Running the specialists" below.
 
 ### Phase 4: Build
 - **Who:** frontend-engineer.
+- **First, check the component library** (`references/library/components/README.md`) for every
+  interactive component, animated background, text effect or 3D element in the layout plan.
+  Install or copy a proven one (React Bits for React projects, `effects/` for any stack,
+  ShaderGradient, R3F, the vendored liquid-glass and liquid-logo) and restyle it to the
+  tokens, instead of writing it from scratch. Respect each source's licence and slop-risk
+  rating, and list what you used in `build-notes.md`.
 - **Writes:** the code (in the project's stack, or a self-contained `index.html` plus
   `tokens.css` if there is none) and `.unslop/build-notes.md`.
 - **Gate 4:** components use tokens only, real assets or labeled slots (no div-built fake UI),
-  every state from the brief exists, lint is clean or justified, and the engineer has looked at
-  its own screenshots.
+  every state from the brief exists, library components are restyled (no demo colours or
+  default props) and within the page budget, `references/library/craft.md` is applied, lint
+  is clean or justified, and the engineer has looked at its own screenshots.
 
 ### Phase 5: Motion (when the contract's motion stance is not "none")
 - **Who:** motion-designer.
@@ -206,6 +213,9 @@ Read only what the current phase needs. Each role file names its own reading lis
 | `references/library/typography.md` | Type method, classification, font catalog by voice, pairing, fluid scale, details | typographer | Phase 3 |
 | `references/library/layout.md` | Grids, spacing, composition, hero, story, proof, pricing, CTA, nav, footer and app layout patterns | layout-designer | Phase 3 |
 | `references/library/patterns.md` | Components, states, forms, navigation, data display, flows | ux-strategist, layout-designer, engineer | Phases 1, 3, 4 |
+| `references/library/components/` | Component library: React Bits catalog (222, with role, slop risk, weight, install), our vanilla `effects/`, ShaderGradient, R3F, vendored liquid-glass and liquid-logo, licence rules | engineer, motion-designer, art-director, critic | Phases 2, 4, 5, 6 |
+| `references/library/craft.md` | Finishing details as checkable rules: radii, shadows, motion, type, colour, a11y, layout, copy | engineer, motion-designer, critic | Phases 4 to 6 |
+| `references/library/craft/jakub-krehel/` | Jakub Krehel's MIT interface skills (better-ui/-motion/-typography/-colors/-layout/-writing/-accessibility, interface reviews, variants, state rendering); its README maps folders to roles | each role, its own folder | when exact values or a review procedure is needed |
 
 Library entries are **sampling pools, not defaults**. Entries marked `Saturation: high` are
 what generators already over-use. They are allowed only when the brief gives a reason.

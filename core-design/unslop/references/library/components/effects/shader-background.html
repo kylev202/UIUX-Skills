@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  shader-background: a minimal, safe WebGL fragment-shader runner plus two original shaders.
+    data-shader="silk"   slow satin folds, lit from the pointer side (calm, premium)
+    data-shader="rays"   soft light shafts from the top edge that lean toward the pointer (cinematic, sits well behind a headline)
+  Original implementation for the unslop library (MIT). Write new looks by adding a fragment string to SHADERS.
+  Use: one hero background per page, when the brief calls for atmosphere. Prefer grain-and-gradients.html when it doesn't.
+  Uniforms available to every shader: u_time (s), u_res (px), u_mouse (0..1, eased), u_c1, u_c2, u_c3 (colours from data-colors).
+  Perf: DPR capped at 1.5; pauses when off-screen or the tab is hidden; reduced motion renders one still frame.
+  Fallback: the canvas sits over the element's CSS background, so set a matching gradient there for no-WebGL cases.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shader-background</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  .hero { position: relative; height: 100vh; display: grid; place-items: center; overflow: hidden; color: #f3efe8; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero h1 { position: relative; font: 500 clamp(2.2rem, 6vw, 4.8rem)/1.02 Georgia, serif; letter-spacing: -0.02em; max-width: 12ch; text-align: center; margin: 0; }
+  .silk { background: linear-gradient(160deg, #1a1420, #3b2a3a); }
+  .rays { background: radial-gradient(80% 60% at 50% 0%, #2a3b4d, #0b0f14); }
+</style>
+</head>
+<body>
+<section class="hero silk"><canvas data-shader="silk" data-colors="#1a1420,#6b3f5c,#f0c9a8" aria-hidden="true"></canvas><h1>Made slowly, on purpose.</h1></section>
+<section class="hero rays"><canvas data-shader="rays" data-colors="#0b0f14,#3d5a78,#e8f1ff" aria-hidden="true"></canvas><h1>Light where you need it.</h1></section>
+<script>
+const SHADERS = {
+silk: `
+  // layered sine folds; brightness from a fake surface normal lit by the pointer
+  float h(vec2 p, float t){ return sin(p.x*1.7 + sin(p.y*1.3 + t*.35)*1.6 + t*.25) * .5 + sin(p.y*2.3 - t*.2 + p.x*.6) * .25; }
+  void main(){
+    vec2 uv = gl_FragCoord.xy / u_res; vec2 p = (gl_FragCoord.xy - .5*u_res) / u_res.y * 2.2;
+    float t = u_time;
+    float e = .01; float c = h(p,t);
+    vec3 n = normalize(vec3(h(p+vec2(e,0.),t)-c, h(p+vec2(0.,e),t)-c, e*1.6));
+    vec3 L = normalize(vec3((u_mouse-.5)*1.5, .9));
+    float diff = clamp(dot(n,L), 0., 1.);
+    float spec = pow(diff, 24.);
+    vec3 col = mix(u_c1, u_c2, smoothstep(.1, .9, diff)) + u_c3 * spec * .55;
+    col *= .85 + .15*uv.y;
+    gl_FragColor = vec4(col, 1.);
+  }`,
+rays: `
+  float hash(float n){ return fract(sin(n)*43758.5453); }
+  float noise(float x){ float i=floor(x), f=fract(x); return mix(hash(i), hash(i+1.), f*f*(3.-2.*f)); }
+  void main(){
+    vec2 uv = gl_FragCoord.xy / u_res; float aspect = u_res.x/u_res.y;
+    vec2 src = vec2(.5 + (u_mouse.x-.5)*.35, 1.15);           // light source above the top edge
+    vec2 d = (uv - src) * vec2(aspect, 1.);
+    float ang = atan(d.x, -d.y);
+    float r = length(d);
+    float beams = noise(ang*9. + u_time*.15)*.6 + noise(ang*23. - u_time*.1)*.4;
+    beams = pow(beams, 2.2);
+    float fall = smoothstep(1.6, .0, r) ;
+    float glow = exp(-r*2.2)*.6;
+    float a = clamp(beams*fall + glow, 0., 1.);
+    vec3 col = mix(u_c1, u_c2, a) + u_c3 * pow(a, 3.) * .5;
+    gl_FragColor = vec4(col, 1.);
+  }`
+};
+
+function hex(c){ const n = parseInt(c.replace('#',''), 16); return [(n>>16&255)/255, (n>>8&255)/255, (n&255)/255]; }
+
+function shaderBackground(canvas) {
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl) { canvas.remove(); return; }                       // CSS background shows instead
+  const frag = 'precision mediump float; uniform float u_time; uniform vec2 u_res; uniform vec2 u_mouse; uniform vec3 u_c1,u_c2,u_c3;\n' + SHADERS[canvas.dataset.shader];
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }'));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);   // one big triangle
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(prog, n);
+  const uT = U('u_time'), uR = U('u_res'), uM = U('u_mouse');
+  const cols = (canvas.dataset.colors || '#111111,#555555,#ffffff').split(',').map(hex);
+  ['u_c1','u_c2','u_c3'].forEach((n, i) => gl.uniform3fv(U(n), cols[i]));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = true, raf = 0, t0 = performance.now(), mouse = [.5,.5], target = [.5,.5];
+  const resize = () => { const dpr = Math.min(devicePixelRatio || 1, 1.5); const r = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, r.width*dpr|0); canvas.height = Math.max(1, r.height*dpr|0); gl.viewport(0, 0, canvas.width, canvas.height); frame(performance.now()); };
+  function frame(now) {
+    raf = 0;
+    mouse[0] += (target[0]-mouse[0]) * .04; mouse[1] += (target[1]-mouse[1]) * .04;
+    gl.uniform1f(uT, reduce ? 12. : (now - t0) / 1000); gl.uniform2f(uR, canvas.width, canvas.height); gl.uniform2f(uM, mouse[0], mouse[1]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!reduce && visible && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  const host = canvas.parentElement;
+  host.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); target = [(e.clientX-r.left)/r.width, 1-(e.clientY-r.top)/r.height]; });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(canvas);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(frame); });
+  new ResizeObserver(resize).observe(canvas);
+}
+document.querySelectorAll('canvas[data-shader]').forEach(c => { try { shaderBackground(c); } catch (err) { console.error(err); c.remove(); } });
+</script>
+</body>
+</html>

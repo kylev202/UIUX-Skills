@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  marquee: seamless infinite loop for logos or short phrases, pure CSS animation, JS only clones items.
+  Original implementation for the unslop library (MIT).
+  Use: social proof logo rows, ticker phrases. One per page; slow (30–60 s per loop).
+  Knobs: --speed (seconds per loop), --gap, data-direction="reverse", edge fade via --fade.
+  A11y: clones are aria-hidden; pauses on hover and focus; reduced motion stops it and lets the row wrap.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>marquee</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; align-content: center; gap: 40px; background: #f6f5f1; color: #222; font: 600 22px/1 system-ui, sans-serif; }
+
+  .marquee { --speed: 40s; --gap: 56px; --fade: 80px; overflow: hidden;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+            mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+  .marquee__track { display: flex; gap: var(--gap); width: max-content; animation: marquee var(--speed) linear infinite; }
+  .marquee[data-direction="reverse"] .marquee__track { animation-direction: reverse; }
+  .marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+  .marquee__track > * { flex: none; opacity: .7; }
+  /* the track holds two identical halves, so moving by -50% (plus half a gap) loops seamlessly */
+  @keyframes marquee { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask: none; mask: none; }
+    .marquee__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+    .marquee__track [aria-hidden="true"] { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="marquee" data-marquee>
+  <div class="marquee__track">
+    <span>Northwind</span><span>Halcyon Labs</span><span>Parcel &amp; Co</span><span>Fieldnote</span><span>Orbital</span><span>Kiln</span>
+  </div>
+</div>
+<div class="marquee" data-marquee data-direction="reverse" style="--speed:55s">
+  <div class="marquee__track">
+    <span>Ships Fridays</span><span>·</span><span>Works offline</span><span>·</span><span>Exports to Markdown</span><span>·</span>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-marquee]').forEach(m => {
+  const track = m.querySelector('.marquee__track');
+  const items = [...track.children];
+  // repeat the set until one half is at least as wide as the container, then duplicate that half
+  let guard = 0;
+  while (track.scrollWidth < m.clientWidth && guard++ < 10) items.forEach(i => track.append(i.cloneNode(true)));
+  [...track.children].forEach(i => { const c = i.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.append(c); });
+});
+</script>
+</body>
+</html>

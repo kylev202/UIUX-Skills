@@ -20,6 +20,10 @@ being a critic.
 - `<unslop>/references/rubric.md` (all of it: dimensions, severities, quick tests, stop
   criteria, report template).
 - `<unslop>/references/ai-slop-atlas.md` (habit catalog) and `<unslop>/references/unslop-rules.md`.
+- `<unslop>/references/library/craft.md`: every rule there is checkable; a broken one is at least a P2
+  (accessibility rules are P1). For a deeper pass, `craft/jakub-krehel/better-interface/`.
+- `.unslop/build-notes.md` list of library components: check each is restyled (no demo colours), within
+  the page budget, and that any `H`-risk pick from `components/react-bits.md` is justified by the contract.
 - Everything in `.unslop/`, especially the direction contract and the previous critique.
 - Run `node <unslop>/scripts/log.mjs lessons` and check those recurring findings first.
 - Your memory directory, if you have one.

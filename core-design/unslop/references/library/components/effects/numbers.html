@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  numbers: (1) count-up on first view, (2) odometer that rolls each digit to a new value.
+  Original implementation for the unslop library (MIT).
+  Use: (1) one stats band, once; (2) live values: pricing toggles, dashboards, counters.
+  Knobs: data-count-to, data-count-dur, data-locale, data-format='{"style":"currency","currency":"AUD"}'.
+  A11y: tabular numbers so width never jumps; final value in aria-label; reduced motion jumps straight to the value.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>numbers</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; gap: 48px; background: #fbfaf7; color: #161616; font-family: system-ui, sans-serif; }
+  .stat { font-size: 64px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .odo { display: inline-flex; font-size: 56px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+  .odo__d { display: inline-block; height: 1em; overflow: hidden; }
+  .odo__col { display: flex; flex-direction: column; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+  .odo__col span { height: 1em; }
+  @media (prefers-reduced-motion: reduce) { .odo__col { transition: none; } }
+  button { font: 600 15px system-ui; padding: 10px 16px; border-radius: 10px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="stat" data-count-to="48210" data-count-dur="1600">0</div>
+<div><span class="odo" data-odometer data-format='{"style":"currency","currency":"AUD","maximumFractionDigits":0}'></span></div>
+<button id="bump">Change price</button>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = el => new Intl.NumberFormat(el.dataset.locale || undefined, el.dataset.format ? JSON.parse(el.dataset.format) : {});
+
+// (1) count-up
+document.querySelectorAll('[data-count-to]').forEach(el => {
+  const to = +el.dataset.countTo, dur = +(el.dataset.countDur || 1400), f = fmt(el);
+  el.setAttribute('aria-label', f.format(to));
+  if (reduce) { el.textContent = f.format(to); return; }
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    const t0 = performance.now();
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = f.format(Math.round(to * eased));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, { threshold: .4 });
+  io.observe(el);
+});
+
+// (2) odometer
+function setOdometer(el, value) {
+  const str = fmt(el).format(value);
+  el.setAttribute('aria-label', str);
+  const cells = [...el.children];
+  // rebuild only when the character layout changes
+  if (cells.length !== str.length || [...str].some((c, i) => /\d/.test(c) !== cells[i].classList.contains('odo__d'))) {
+    el.innerHTML = [...str].map(c => /\d/.test(c)
+      ? `<span class="odo__d" aria-hidden="true"><span class="odo__col">${[...'0123456789'].map(n => `<span>${n}</span>`).join('')}</span></span>`
+      : `<span aria-hidden="true">${c}</span>`).join('');
+  }
+  [...str].forEach((c, i) => { if (/\d/.test(c)) el.children[i].firstChild.style.transform = `translateY(${-c}em)`; });
+}
+const odo = document.querySelector('[data-odometer]');
+setOdometer(odo, 1290);
+document.getElementById('bump').onclick = () => setOdometer(odo, Math.round(800 + Math.random() * 9000));
+</script>
+</body>
+</html>

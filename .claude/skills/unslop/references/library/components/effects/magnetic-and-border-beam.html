@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  magnetic-and-border-beam: two CTA treatments.
+    [data-magnet]  button eases toward the pointer and springs back (label moves a little further for depth)
+    .beam          a short light travels around the button outline (CSS @property + conic gradient)
+  Original implementation for the unslop library (MIT).
+  Use: the single primary CTA on a page. Never both on the same button, never on every button.
+  Knobs: data-magnet="0.35" (strength), data-magnet-radius="90" (px around the element); --beam-color, --beam-speed.
+  A11y: purely decorative; focus styles untouched; reduced motion disables both.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>magnetic + border beam</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; gap: 64px; align-items: center; justify-content: center; background: #0e0f12; font: 600 16px/1 system-ui, sans-serif; }
+  .btn { position: relative; border: 0; border-radius: 999px; padding: 18px 30px; font: inherit; cursor: pointer; color: #0e0f12; background: #f2efe8; }
+  .btn:focus-visible { outline: 2px solid #f2efe8; outline-offset: 4px; }
+  .btn .label { display: inline-block; }
+
+  [data-magnet], [data-magnet] .label { transition: transform .6s cubic-bezier(.2,.9,.25,1.3); }
+  [data-magnet].is-near, [data-magnet].is-near .label { transition-duration: .15s; transition-timing-function: ease-out; }
+
+  @property --beam-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  .beam { --beam-color: #9fd3ff; --beam-speed: 3.2s; color: #f2efe8; background: #17191e; isolation: isolate; }
+  .beam::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; z-index: -1;
+    background: conic-gradient(from var(--beam-angle), transparent 0 78%, var(--beam-color) 88%, transparent 96%), #ffffff1f;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: beam var(--beam-speed) linear infinite; }
+  @keyframes beam { to { --beam-angle: 360deg; } }
+
+  @media (prefers-reduced-motion: reduce) { .beam::before { animation: none; } [data-magnet], [data-magnet] .label { transform: none !important; } }
+</style>
+</head>
+<body>
+<button class="btn" data-magnet="0.35"><span class="label">Start free trial</span></button>
+<button class="btn beam"><span class="label">Book a demo</span></button>
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {
+  const mags = [...document.querySelectorAll('[data-magnet]')];
+  let raf = 0, mx = 0, my = 0;
+  const tick = () => {
+    raf = 0;
+    for (const el of mags) {
+      const k = parseFloat(el.dataset.magnet || .3), pad = parseFloat(el.dataset.magnetRadius || 90);
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dx = mx - cx, dy = my - cy;
+      const near = Math.abs(dx) < r.width / 2 + pad && Math.abs(dy) < r.height / 2 + pad;
+      el.classList.toggle('is-near', near);
+      el.style.transform = near ? `translate(${dx * k}px, ${dy * k}px)` : '';
+      el.querySelector('.label').style.transform = near ? `translate(${dx * k * .4}px, ${dy * k * .4}px)` : '';
+    }
+  };
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; raf ||= requestAnimationFrame(tick); }, { passive: true });
+}
+</script>
+</body>
+</html>

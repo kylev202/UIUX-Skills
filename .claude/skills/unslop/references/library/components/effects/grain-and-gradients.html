@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  grain-and-gradients: (1) film-grain overlay from an inline SVG turbulence filter (no image files),
+  (2) a slow grainy mesh gradient built from drifting radial gradients (no WebGL),
+  (3) progressive edge blur for scroll areas and sticky headers.
+  Original implementation for the unslop library (MIT).
+  Use: (1) on any flat gradient or large colour field, it removes the "AI gradient" plastic look;
+       (2) a calm hero backdrop when a shader is too heavy; (3) under a sticky header or at the ends of a scroll strip.
+  Knobs: --grain-opacity; --c1..--c4 and --drift for the mesh; --blur-size for edge blur.
+  A11y: decorative; reduced motion freezes the drift.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grain + gradients</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1d1b18; }
+
+  /* (2) mesh gradient */
+  .mesh { --c1: #f3c7a0; --c2: #e9806e; --c3: #8fb6d9; --c4: #f6efe4; --drift: 26s;
+    position: relative; min-height: 100vh; overflow: hidden; background: var(--c4); isolation: isolate; display: grid; place-items: center; }
+  .mesh::before { content: ""; position: absolute; inset: -20%; z-index: -2; filter: blur(60px);
+    background:
+      radial-gradient(40% 50% at 20% 30%, var(--c1), transparent 70%),
+      radial-gradient(35% 45% at 80% 20%, var(--c2), transparent 70%),
+      radial-gradient(45% 55% at 60% 80%, var(--c3), transparent 70%);
+    animation: drift var(--drift) ease-in-out infinite alternate; }
+  @keyframes drift { 50% { transform: translate(4%, -3%) rotate(8deg) scale(1.05); } 100% { transform: translate(-3%, 4%) rotate(-6deg) scale(1); } }
+  .mesh h1 { font: 500 clamp(2.4rem, 6vw, 4.6rem)/1.05 Georgia, serif; letter-spacing: -0.02em; max-width: 13ch; text-align: center; margin: 0; }
+
+  /* (1) grain: works on any element, put it last inside a positioned parent */
+  .grain { --grain-opacity: .16; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--grain-opacity); mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .dark .grain { mix-blend-mode: screen; }
+
+  /* (3) progressive edge blur: stacked backdrop blurs with stepped masks */
+  .scroller { position: relative; height: 60vh; overflow: auto; padding: 0 8vw; background: #f6f3ee; }
+  .scroller p { max-width: 60ch; }
+  .edge-blur { --blur-size: 96px; position: sticky; bottom: 0; height: var(--blur-size); margin-top: calc(var(--blur-size) * -1); pointer-events: none; }
+  .edge-blur > i { position: absolute; inset: 0; }
+  .edge-blur > i:nth-child(1) { backdrop-filter: blur(1px);  mask: linear-gradient(transparent 0%, #000 25%, #000 50%, transparent 75%); }
+  .edge-blur > i:nth-child(2) { backdrop-filter: blur(3px);  mask: linear-gradient(transparent 25%, #000 50%, #000 75%, transparent 100%); }
+  .edge-blur > i:nth-child(3) { backdrop-filter: blur(8px);  mask: linear-gradient(transparent 50%, #000 75%); }
+  .edge-blur::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, #f6f3ee); }
+
+  @media (prefers-reduced-motion: reduce) { .mesh::before { animation: none; } }
+</style>
+</head>
+<body>
+<section class="mesh"><h1>Quiet tools for loud weeks.</h1><div class="grain"></div></section>
+<div class="scroller">
+  <p>Scroll this panel. The bottom edge blurs progressively instead of cutting off hard.</p>
+  <p>Lorem ipsum stands in here only to fill the scroll area for the demo. Replace with real content.</p>
+  <p>Lorem ipsum stands in here only to fill the scroll area for the demo. Replace with real content.</p>
+  <p>Lorem ipsum stands in here only to fill the scroll area for the demo. Replace with real content.</p>
+  <p>Lorem ipsum stands in here only to fill the scroll area for the demo. Replace with real content.</p>
+  <p>Lorem ipsum stands in here only to fill the scroll area for the demo. Replace with real content.</p>
+  <p>Lorem ipsum stands in here only to fill the scroll area for the demo. Replace with real content.</p>
+  <p>Lorem ipsum stands in here only to fill the scroll area for the demo. Replace with real content.</p>
+  <div class="edge-blur" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+</body>
+</html>

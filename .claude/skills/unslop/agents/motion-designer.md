@@ -20,6 +20,10 @@ resources are optional; skip them if the path does not exist).
 - `.unslop/direction.md` (motion stance), `.unslop/layout.md`, the built code.
 - `<unslop>/references/canon.md`: "Interaction, feedback and motion".
 - `<unslop>/references/unslop-rules.md`: rule 20.
+- `<unslop>/references/library/craft.md`: "Motion", and `<unslop>/references/library/craft/jakub-krehel/better-motion/`
+  for durations, easing, enters/exits and icon swaps.
+- `<unslop>/references/library/components/` (`react-bits.md` roles `reveal`, `text-hero`, `hover`;
+  `effects/`) before hand-writing an animation that already exists.
 - Optional depth: `<repo>/motion/emil-design-eng/SKILL.md` (whether and how to animate),
   `<repo>/motion/gsap-core/SKILL.md` and siblings (only if CSS is not enough),
   `<repo>/motion/review-animations/SKILL.md` (review bar).

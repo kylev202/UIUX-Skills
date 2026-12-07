@@ -29,7 +29,7 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 | Any UI build, redesign or "this looks AI-made" fix (default driver) | `core-design/unslop`: a design studio (creative director + 9 specialist subagents, brief, divergent directions, system, build, render-and-critique loop, design log) with libraries for color, type, layout, patterns, 60+ aesthetics, components (React Bits catalog, vanilla effects, shaders, 3D) and craft details |
 | Build a new frontend/landing/app UI from scratch | `core-design/unslop` (default) or `core-design/frontend-design` (lighter, single pass) |
 | A full design pass: design **and** critique/polish/harden/animate | `core-design/impeccable` (flagship, lifecycle) |
-| Output keeps looking generic/"AI-slop" | `core-design/unslop` (review-only mode for a critique, or redesign mode) |
+| Output keeps looking generic/"AI-slop" | `core-design/unslop` (review-only mode for a critique, polish mode for a light redline pass, or redesign mode) |
 | Redesign/upgrade an existing site without breaking it | `core-design/unslop` (redesign mode: baseline critique, keeps brand, IA and URLs) |
 | Review/audit UI code (no building) | `core-design/web-design-guidelines` or `core-design/critique` |
 | Look up styles, palettes, font pairings, UX rules | `core-design/ui-ux-pro-max` (reference DB, not a workflow) |
@@ -73,6 +73,7 @@ than improvising a weak substitute.
 ## Installed tools
 
 - `unslop` is installed for Claude Code at `.claude/skills/unslop` (copied from
-  `core-design/unslop` at commit `c2243d8`, without `evals/`). The `frontend-web-design`
+  `core-design/unslop` on 2026-12-07, after vendoring heydamir/unslop @ `8091f22`, without
+  `evals/`). Re-copy it whenever `core-design/unslop` changes. The `frontend-web-design`
   skill uses this copy; scripts are run from `core-design/unslop/scripts/` because they
   resolve repo-relative data paths.

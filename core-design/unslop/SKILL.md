@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Run frontend web design as a structured studio of senior designers so the result never looks AI-generated. Use this skill whenever the user asks to design, build, redesign, restyle, polish or review a website, landing page, web app, dashboard, component or any UI, or says output looks generic, templated, "AI-made" or like slop, even if they do not name a skill. It gives Claude an ordered process (brief, divergent directions, design system, build, render-and-critique loop, learning log), nine specialist roles as Claude Code subagents, a research-based rubric and AI-slop atlas, libraries for color, typography, layout, UI patterns, 60+ aesthetics, ready-made components (React Bits catalog, vanilla effects, shader gradients, 3D, liquid glass) and craft details, and scripts for random direction seeds, contrast checks, linting, screenshots and cross-project memory.
+description: Run frontend web design as a structured studio of senior designers so the result never looks AI-generated. Use this skill whenever the user asks to design, build, redesign, restyle, polish or review a website, landing page, web app, dashboard, component or any UI, or says output looks generic, templated, "AI-made" or like slop, even if they do not name a skill. It gives Claude an ordered process (brief, divergent directions, design system, build, render-and-critique loop, learning log), nine specialist roles as Claude Code subagents, a research-based rubric and AI-slop atlas, libraries for color, typography, layout, UI patterns, 60+ aesthetics, ready-made components (React Bits catalog, vanilla effects, shader gradients, 3D, liquid glass) and craft details, heydamir's redline polish pass with RTL and CJK rules, and scripts for random direction seeds, contrast checks, linting, screenshots, live-site snapshots, before/after story videos and cross-project memory.
 ---
 
 # unslop: a design studio in a skill
@@ -23,9 +23,14 @@ All project artifacts go in a `.unslop/` folder at the project root.
 
 ## Step 0: Intake (every task)
 
-1. **Mode.** New build, redesign, component, or review-only.
+1. **Mode.** New build, redesign, polish, component, or review-only.
 2. **Read the project.** Framework, styling, components, existing tokens, brand assets,
    screenshots. Whatever brand the project already has wins over anything in this skill.
+   Only a live URL and no code? Capture it with
+   `node <unslop>/references/heydamir/scripts/snapshot.mjs <url> .unslop/original.html` and
+   work on a copy. Arabic, Persian, Urdu or Hebrew screens: read
+   `references/heydamir/references/rtl.md` first. Korean, Japanese or Chinese:
+   `references/heydamir/references/cjk.md` first. Their rules win where they differ.
 3. **Size the team.**
 
    | Size | Typical request | Team | Process |
@@ -159,7 +164,13 @@ the experimental agent-teams mode.
 - **Redesign:** before Phase 1 the critic writes `critique-0.md` on the existing UI as a
   baseline. The brief records what must survive: brand tokens, information architecture, URLs,
   copy voice, form fields and analytics hooks. The art director's three directions span from
-  "evolve" to "overhaul". The rubric and `references/ai-slop-atlas.md` are the audit checklist.
+  "evolve" to "overhaul". The rubric, `references/ai-slop-atlas.md` and
+  `references/heydamir/references/signs.md` are the audit checklist.
+- **Polish:** an existing screen that is mostly fine and only needs its slop removed, with no
+  new direction. Size S: follow heydamir's redline pass in `references/heydamir/SKILL.md`
+  (audit against `signs.md`, five-line direction, nine ordered passes, its checklist), then
+  shoot, lint and a quick rubric pass. Heavy slop or a weak brief means a redesign instead. A
+  before/after story video is made only when the user asks (its "Story video" section).
 - **Component:** size S. Respect the host design system first and the rules second.
 - **Review-only:** only the critic runs: render, lint, contrast, rubric, atlas. Deliver the
   critique with owners and fixes. Change code only if the user asks.
@@ -216,6 +227,7 @@ Read only what the current phase needs. Each role file names its own reading lis
 | `references/library/components/` | Component library: React Bits catalog (222, with role, slop risk, weight, install), our vanilla `effects/`, ShaderGradient, R3F, vendored liquid-glass and liquid-logo, licence rules | engineer, motion-designer, art-director, critic | Phases 2, 4, 5, 6 |
 | `references/library/craft.md` | Finishing details as checkable rules: radii, shadows, motion, type, colour, a11y, layout, copy | engineer, motion-designer, critic | Phases 4 to 6 |
 | `references/library/craft/jakub-krehel/` | Jakub Krehel's MIT interface skills (better-ui/-motion/-typography/-colors/-layout/-writing/-accessibility, interface reviews, variants, state rendering); its README maps folders to roles | each role, its own folder | when exact values or a review procedure is needed |
+| `references/heydamir/` | Damir Sokolovsky's CC BY 4.0 unslop: the redline pass for Polish mode, a signs-of-slop audit list, per-pass tokens, RTL and CJK rules, hero visual and image-prompt guide, glyph effects, live-site snapshot and story video scripts; its README maps files to roles | you, critic, art-director, engineer | Step 0, Polish mode, Phases 2, 4 and 6 |
 
 Library entries are **sampling pools, not defaults**. Entries marked `Saturation: high` are
 what generators already over-use. They are allowed only when the brief gives a reason.
@@ -231,8 +243,11 @@ what generators already over-use. They are allowed only when the brief gives a r
 | `scripts/lint.mjs <files or dir>` | Static checks for mechanical slop (gradient text, filler badges, buzzwords, em dashes, eyebrows, 100vh, missing reduced motion and others) | engineer, critic |
 | `scripts/install-agents.sh [--user]` | Installs the nine roles as `unslop-*` Claude Code subagents | user's choice |
 | `scripts/hooks/*.mjs` | Optional hooks: lint on every UI edit, and a stop gate that requires a critique verdict | user's choice |
+| `references/heydamir/scripts/snapshot.mjs <url> <out.html> [--dark\|--light]` | Saves a live page as one static HTML file plus a screenshot, scrolling first so lazy content loads | you, at intake |
+| `references/heydamir/scripts/story.mjs <story.html> <out.mp4> [--wide]` | Renders a before/after story video (needs ffmpeg) | you, only on request |
 
-Scripts need Node 18 or newer. `shoot.mjs` also needs Playwright with Chromium.
+Scripts need Node 18 or newer. `shoot.mjs`, `snapshot.mjs` and `story.mjs` also need Playwright
+with Chromium.
 
 ---
 

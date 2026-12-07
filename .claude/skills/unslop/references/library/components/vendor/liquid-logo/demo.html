@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>liquid-logo embed demo</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07080a}canvas{width:min(70vmin,560px);aspect-ratio:1}</style></head>
+<body>
+<canvas id="logo" width="1024" height="1024" role="img" aria-label="Sample mark"></canvas>
+<script src="liquid-logo.embed.js"></script>
+<script>liquidLogo(document.getElementById('logo'), { src: 'sample-mark.png', preset: new URLSearchParams(location.search).get('preset') || 'Chrome' });</script>
+</body>
+</html>

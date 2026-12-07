@@ -24,6 +24,8 @@ resources are optional; skip them if the path does not exist).
   seeds name.
 - `<unslop>/references/ai-slop-atlas.md`: "Second-order slop".
 - For the named reference or a seed's study system: `<repo>/design-systems/brand-systems/<name>/DESIGN.md`.
+- When a direction leans on a signature effect (a shader hero, a liquid logo, a 3D object), check
+  `<unslop>/references/library/components/README.md` that a proven option exists and note its slop risk.
 - Your memory directory, if you have one: past directions and what the critic said about them.
 
 ## Method

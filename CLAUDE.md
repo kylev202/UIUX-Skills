@@ -69,3 +69,10 @@ than improvising a weak substitute.
   recovery. Never load a skill from there; the live copy is in a group directory.
 - Don't invent design rules that contradict a loaded skill's constraints.
 - Don't load a skill's summary and skip its reference docs/scripts when it points to them.
+
+## Installed tools
+
+- `unslop` is installed for Claude Code at `.claude/skills/unslop` (copied from
+  `core-design/unslop` at commit `c2243d8`, without `evals/`). The `frontend-web-design`
+  skill uses this copy; scripts are run from `core-design/unslop/scripts/` because they
+  resolve repo-relative data paths.

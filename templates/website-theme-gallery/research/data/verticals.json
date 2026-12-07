@@ -1,0 +1,1541 @@
+[
+  {
+    "id": "saas",
+    "name": "SaaS / software product",
+    "subtypes": ["developer tool or API", "self-serve team app", "vertical B2B software"],
+    "platforms": ["Stripe Billing or Paddle (checkout, tax)", "Calendly or Chili Piper (demo booking)", "Statuspage or Instatus (status)", "Mintlify, Docusaurus or ReadMe (docs)"],
+    "visitorJobs": [
+      "Work out in one screen what the product does, for whom, and whether it fits their stack or workflow",
+      "Find the price, plan limits and what happens when a trial ends",
+      "See the real product (screens, docs, a demo workspace) and proof that teams like theirs use it"
+    ],
+    "conversion": {
+      "primary": "Start free (sign up or trial)",
+      "secondary": ["Book a demo (sales-led tiers)", "Read the docs or API reference", "Join the waitlist when not yet self-serve"]
+    },
+    "sections": [
+      "Header: Product, Pricing, Docs, Customers, Changelog, Sign in, primary CTA",
+      "Hero: specific headline (job plus audience), one primary CTA, a real product screenshot or live embed",
+      "Proof strip: customer logos used with permission, or one named quote",
+      "Core workflow: three to five real screens in the order a user meets them",
+      "Integrations and platform fit (what each integration actually does)",
+      "Customer stories with named people and outcomes they approved for publication",
+      "Pricing summary or full pricing page: plans, limits, overages, trial terms",
+      "Security and compliance summary linking to a trust page",
+      "FAQ on billing, data, migration",
+      "Final CTA; footer with status, changelog, docs, terms, privacy, DPA, subprocessors"
+    ],
+    "components": [
+      "Pricing table with limits in tabular figures; monthly/annual toggle that shows the real annual total",
+      "Usage or seat calculator when price scales",
+      "Real screenshots, screen recordings or a sandbox workspace (never a div-built fake dashboard)",
+      "Code sample with copy button and language tabs (developer tools only; mono is honest here)",
+      "Dated changelog",
+      "Factual, dated comparison table versus alternatives",
+      "Integration directory with search",
+      "Demo booking with real calendar slots",
+      "Trust page: security practices, certifications with report dates, subprocessors, status link"
+    ],
+    "trustSignals": [
+      "Customer logos and named quotes used with written permission",
+      "Certifications only if current (SOC 2 Type II report period, ISO 27001 certificate)",
+      "Public status page with real uptime history instead of a typed 99.99%",
+      "Changelog cadence and documentation quality",
+      "Linked third-party review profiles (G2, Capterra) rather than cropped star screenshots",
+      "Public repository or roadmap where they exist"
+    ],
+    "contentInventory": [
+      "Positioning sentence: job, audience, differentiator",
+      "Product screenshots or recordings at 2x, light and dark if supported",
+      "Plan names, prices, limits, overage rules, trial length, refund policy",
+      "Three to five customer stories with names, roles and figures the customer approved",
+      "Integration list with one line each",
+      "Security facts: certifications, data regions, encryption, SSO/SCIM availability",
+      "Docs URL, changelog entries, status page URL",
+      "Terms, privacy policy, DPA, subprocessor list, cookie policy"
+    ],
+    "states": [
+      "Sign-up: submitting, field errors, email already registered, domain requires SSO",
+      "Pricing: currency switch, annual vs monthly, enterprise tier with a starting price",
+      "Demo booking: no slots this week (offer next available or a recorded demo), confirmed, time zone shown",
+      "Waitlist: joined, expected date, already on the list",
+      "Incident in progress banner from the status page",
+      "Docs search with no results and suggestions"
+    ],
+    "legal": [
+      "Auto-renewal: clear terms before purchase, affirmative consent and an easy online cancellation path; the FTC click-to-cancel rule was vacated by the Eighth Circuit on 8 July 2025, but ROSCA and state laws such as California's automatic renewal law still apply",
+      "GDPR/UK GDPR: lawful basis, DPA, subprocessor list, consent before non-essential cookies; CCPA/CPRA rights links where applicable",
+      "Security and compliance claims must be true and current; no badges for certifications not held",
+      "Testimonials and reviews fall under the FTC Consumer Reviews and Testimonials Rule (in force 21 Oct 2024)",
+      "Accessibility: WCAG 2.1/2.2 AA; enterprise and public-sector buyers ask for a VPAT/ACR; the European Accessibility Act has covered many consumer-facing digital services sold in the EU since 28 June 2025",
+      "If the product includes an AI chat or generates content, check EU AI Act transparency duties for the markets served"
+    ],
+    "commonMistakes": [
+      "A headline that could sit on any competitor's page ('The platform for modern teams')",
+      "Fake dashboards built from styled divs instead of real screenshots",
+      "Prices hidden behind 'Contact sales'; NN/g ranks price as the top information need and finds hidden prices read as evasive",
+      "Three identical icon cards, a logo wall of companies that never agreed, invented metrics ('10x faster')",
+      "Annual-only price shown as a monthly number with the commitment in fine print",
+      "Two primary CTAs with the same intent ('Get started' and 'Start free trial')"
+    ],
+    "categoryDefaultLook": "White or near-black page with a purple-to-blue gradient glow, a centered 'X for modern teams' headline, a floating fake dashboard in a glass frame, a grayscale logo wall, three icon cards, a testimonial carousel and a three-tier pricing table with a 'Most popular' pill. The repo's ui-ux-pro-max product search returns exactly this: 'Glassmorphism + Flat Design' with 'trust blue'.",
+    "references": [
+      {"name": "Linear", "url": "https://linear.app", "doesWell": "Real product UI carries the page; tight, specific copy; public changelog and method pages show how the team works.", "checked": null},
+      {"name": "Stripe pricing", "url": "https://stripe.com/pricing", "doesWell": "Per-transaction rates stated as plain numbers up front, with custom volume pricing separated from standard pricing.", "checked": null},
+      {"name": "Plausible Analytics", "url": "https://plausible.io", "doesWell": "A live public demo dashboard instead of mockups; price scales on one clear unit (monthly pageviews).", "checked": null},
+      {"name": "Basecamp", "url": "https://basecamp.com", "doesWell": "Opinionated, plain-language long-form page with a short pricing story; says who the product is not for.", "checked": null},
+      {"name": "Cal.com", "url": "https://cal.com", "doesWell": "Open-source proof (public repo) and a clear self-host versus cloud choice, with screenshots in context.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "saas-devtool", "name": "API-first developer tool", "positioning": "An email, payments or data API sold to engineers; docs-forward, code in the hero, usage-based pricing.", "primaryConversion": "Get an API key", "signatureComponent": "Live request/response code sample with language tabs, plus a usage pricing calculator", "departsFromDefault": "Dense, document-like layout; mono used only for code; no gradients; changelog and status as first-class navigation."},
+      {"id": "saas-selfserve", "name": "Self-serve team app with a free plan", "positioning": "A planning, notes or scheduling app small teams adopt without talking to sales.", "primaryConversion": "Start free", "signatureComponent": "Workflow walkthrough of real screens in order of use, with an honest free-plan limits table", "departsFromDefault": "Warm editorial tone and one brand accent; large annotated screenshots instead of floating mockups."},
+      {"id": "saas-vertical", "name": "Vertical B2B software for one trade", "positioning": "Operations software for one industry (fleet maintenance, dental labs, wineries) bought by an owner-operator.", "primaryConversion": "Book a demo", "signatureComponent": "Industry workflow story in the customer's vocabulary, a starting price, an implementation timeline and one named case study", "departsFromDefault": "Looks like the industry, not Silicon Valley: photography from real workplaces, practical type, prices on the page."}
+    ]
+  },
+  {
+    "id": "restaurant",
+    "name": "Restaurant",
+    "subtypes": ["tasting-menu fine dining", "neighborhood restaurant", "counter service", "multi-location group"],
+    "platforms": ["OpenTable", "Resy", "SevenRooms", "Tock (prepaid tickets and deposits)", "Toast or Square Online (ordering)", "BentoBox or Squarespace (site builders)", "Goldbelly (nationwide shipping)"],
+    "visitorJobs": [
+      "Check whether it is open now or tonight, where it is, and how to get a table (book, walk in, or wait)",
+      "Read the current menu with prices and dietary information on a phone",
+      "Judge fit for the occasion: price level, feel, dress code, groups and private dining"
+    ],
+    "conversion": {
+      "primary": "Reserve a table (or join the waitlist where walk-ins rule)",
+      "secondary": ["Order pickup or delivery", "Private dining or events inquiry", "Buy a gift card", "Call"]
+    },
+    "sections": [
+      "Header: Menu, Reserve, Hours and location, Private dining, Gift cards",
+      "Hero: one real photo of the room or a signature dish, today's status ('Open until 23:00') and the reservation CTA",
+      "How to get a table: booking window, walk-ins, bar seating, large parties",
+      "Menu as dated HTML with prices and dietary tags; drinks and wine list",
+      "Hours and location: map, transit, parking, step-free access",
+      "About: chef, sourcing, story in a few lines",
+      "Private dining and events: rooms, capacity, minimum spend",
+      "Press and awards with dates",
+      "Gift cards, shop, newsletter",
+      "Footer: address, phone, hours, accessibility statement, careers"
+    ],
+    "components": [
+      "HTML menu with sections, prices in tabular figures, dietary/allergen tags (V, VG, GF) with a legend",
+      "Live open/closed status computed from hours, with holiday overrides",
+      "Reservation embed or deep link (OpenTable, Resy, SevenRooms) carrying party size and date",
+      "Walk-in waitlist link or current-wait note for no-reservation places",
+      "Hours table with holiday exceptions and kitchen close times",
+      "Map with a directions link",
+      "Private dining inquiry form (date, guests, budget, room)",
+      "Prepaid ticket or deposit flow for tasting menus (Tock-style)",
+      "Gift card purchase"
+    ],
+    "trustSignals": [
+      "Press quotes with publication and date",
+      "Awards actually received (Michelin, James Beard, World's 50 Best) with year",
+      "Google, Yelp or Tripadvisor rating linked to the source, not pasted stars",
+      "Named chef and team; named farms and suppliers",
+      "Health inspection grade where the city publishes one (NYC letter grades, UK FSA ratings)"
+    ],
+    "contentInventory": [
+      "Current menus as text (food, drinks, wine, dessert, kids) with prices, dietary and allergen notes and the date updated",
+      "Opening hours, kitchen close times, holiday closures",
+      "Reservation policy: booking window, deposit or card hold, cancellation fee, party size limits, walk-in policy",
+      "Photos: the room at service, plates as actually served, staff, the exterior for wayfinding",
+      "Chef and team bios, sourcing story",
+      "Private dining: seated/standing capacity, minimum spend, floor plan, sample menus",
+      "Accessibility facts: step-free entry, restroom, seating options",
+      "Press and awards with dates, gift card and ordering links"
+    ],
+    "states": [
+      "Closed today, closed for a holiday, kitchen closed but bar open",
+      "Fully booked tonight: next available dates, waitlist or notify option, walk-in note",
+      "Walk-ins only: current wait or 'arrive before 18:00'",
+      "Item sold out (86'd) on the ordering menu",
+      "Online ordering paused because the kitchen is busy, or address outside the delivery radius",
+      "Daily menu: 'Menu for Saturday 16 November' with last-updated time",
+      "Closed to the public for a private buyout on a date"
+    ],
+    "legal": [
+      "Allergens: US packaged-food law (FALCPA plus the FASTER Act) names nine major allergens including sesame; restaurant menus are not federally required to label them, but some states and cities require allergen notices, and EU/UK law requires information on the 14 regulated allergens for non-prepacked food",
+      "US chains with 20 or more locations must post calories on menus (FDA menu labeling)",
+      "Service charges and surcharges belong wherever prices appear; California's SB 478 all-in pricing law exempts restaurant mandatory fees only if they are clearly and conspicuously disclosed, with their purpose, on menus and ads (SB 1524)",
+      "State deposits, card holds and no-show fees before the guest books",
+      "Raw or undercooked food consumer advisory where the local food code requires it",
+      "Accessibility: menus as real text (not images or PDFs only), WCAG 2.1 AA; ADA Title III website claims are common in hospitality"
+    ],
+    "commonMistakes": [
+      "Menus as images or PDFs: Via Carota's menu was two JPG images on 16 Nov 2026 (a plain-text version was linked separately)",
+      "Conflicting hours on one page: Via Carota's footer gave different weekend opening times from its main hours block",
+      "Template defaults left live: booking forms on Lilia and Gramercy Tavern offered times from 7:00 AM to 11:00 PM regardless of service hours",
+      "Walk-in policy never stated (Dishoom, Lilia), so guests cannot tell whether to queue",
+      "No hours on the homepage (Dishoom); allergen information pushed to a third-party app",
+      "Autoplay photo carousels (Eleven Madison Park's homepage rotated 19 photos) instead of one strong image and today's status"
+    ],
+    "categoryDefaultLook": "Full-bleed autoplay slideshow or video of plated food, a script or thin serif logo, gold or black accents, a 'Reserve' button that leaves for OpenTable, PDF menus, an Instagram grid and hours buried in the footer. The repo's product search suggests 'Vibrant & Block-based' in warm orange, red and brown, which reads as a fast-casual chain.",
+    "references": [
+      {"name": "Gramercy Tavern", "url": "https://www.gramercytavern.com", "doesWell": "One site serves two formats (Tavern and Dining Room) with separate HTML menus and hours pages; skip link present; at-home orders and gift cards routed clearly.", "checked": "2026-11-16"},
+      {"name": "Dishoom", "url": "https://www.dishoom.com", "doesWell": "Every menu type listed in the header (all day, breakfast, vegan, children's, group feasts); strong place-specific storytelling; seasonal offers easy to find.", "checked": "2026-11-16"},
+      {"name": "St. JOHN", "url": "https://stjohnrestaurant.com", "doesWell": "Calm, text-led voice that matches the food; the reservation modal starts with a venue picker; bakery and wine shop sit beside the restaurants without clutter.", "checked": "2026-11-16"},
+      {"name": "Via Carota", "url": "https://www.viacarota.com", "doesWell": "States 'Walk-ins always welcome' plainly in a Visit block with address and hours (cautionary for image menus and conflicting hours).", "checked": "2026-11-16"},
+      {"name": "Eleven Madison Park", "url": "https://www.elevenmadisonpark.com", "doesWell": "One clear 'Book on Resy' action; the farm sourcing story gives the tasting menu context; accessibility statement in the footer.", "checked": "2026-11-16"},
+      {"name": "Xi'an Famous Foods", "url": "https://www.xianfoods.com", "doesWell": "Dish cards with photo, menu code and Chinese and English names make counter ordering easy; pickup, catering and shop kept separate.", "checked": "2026-11-16"}
+    ],
+    "optionConcepts": [
+      {"id": "restaurant-tasting", "name": "Tasting-menu dining room", "positioning": "A 24-seat chef's counter serving one seasonal menu, prepaid.", "primaryConversion": "Buy a prepaid reservation for a date and seating", "signatureComponent": "Release calendar (which dates open when), seats left per seating, menu price including service, dietary-accommodation form", "departsFromDefault": "Text-led and quiet: no slideshow, one photograph per season, the menu itself set as the hero typography."},
+      {"id": "restaurant-trattoria", "name": "Neighborhood trattoria", "positioning": "A walk-in-friendly local place with a daily pasta menu and online bookings.", "primaryConversion": "Book a table", "signatureComponent": "Today's menu as dated HTML with prices and dietary tags, plus a 'how to get a table' block (bookings, bar, walk-ins)", "departsFromDefault": "Printed-menu warmth: menu-card typography and a photo of the specials board; no gold, no script logo."},
+      {"id": "restaurant-noodle", "name": "Late-night noodle counter", "positioning": "A walk-in-only counter open until 2am with pickup ordering.", "primaryConversion": "Order pickup (or walk in)", "signatureComponent": "Live open-until and kitchen-close status, numbered dish cards with spice level and allergens, sold-out flags", "departsFromDefault": "Signage-driven and high contrast: big dish numbers, a dense menu-board grid, night photography, no reservation widget at all."}
+    ]
+  },
+  {
+    "id": "rental",
+    "name": "Rentals (homes, vehicles, equipment)",
+    "subtypes": ["vacation home or cabin (direct booking)", "car, camper or van rental", "equipment, camera or party rental"],
+    "platforms": ["Airbnb and Vrbo (channels)", "Hostaway, Guesty, Lodgify (direct-booking sites, channel managers)", "Turo, Outdoorsy (peer vehicle rental)", "Booqable, Goodshuffle (rental inventory, quotes, delivery)"],
+    "visitorJobs": [
+      "Check availability for their dates and see the total price with fees and deposit",
+      "Judge fit: photos of every space or the actual item, capacity or specs, rules, location",
+      "Understand the terms: cancellation, deposit or damage waiver, pick-up or delivery, age and license rules"
+    ],
+    "conversion": {
+      "primary": "Book dates (instant book or request to book)",
+      "secondary": ["Request a quote (event rentals)", "Ask a question before booking", "Set a date alert for sold-out periods"]
+    },
+    "sections": [
+      "Header: Stays/Fleet/Catalog, How it works, FAQ, Contact, Book",
+      "Date-first hero: dates and guests, pick-up location, or event date",
+      "Listings, fleet or catalog with filters and the total for the chosen dates",
+      "Detail page: gallery, key facts (sleeps, bedrooms, seats, transmission, dimensions), availability calendar, price breakdown, rules, map",
+      "How it works: booking, check-in or pick-up, return, deposit release",
+      "Policies: cancellation, damage, deposits, age, pets, smoking",
+      "Reviews from the booking platform with counts",
+      "Area guide or route ideas",
+      "FAQ and contact; footer with permit or registration numbers where required"
+    ],
+    "components": [
+      "Date-range picker with minimum-stay rules, explained blocked dates and typed entry",
+      "Price breakdown: rate, cleaning or delivery fees, taxes, deposit, total (mandatory fees inside the headline price)",
+      "Availability calendar with check-in and check-out days",
+      "Filters (dates, guests, pets, hot tub, sleeps, transmission, category) with result counts",
+      "Protection or damage-waiver selector that says what each option covers and excludes",
+      "Quote cart for event rentals: event date, quantity available on that date, delivery window, setup options",
+      "Pick-up and drop-off selector with the one-way fee shown",
+      "House manual or return checklist",
+      "Map with approximate location until booked"
+    ],
+    "trustSignals": [
+      "Platform reviews with count and source (Airbnb, Vrbo, Google, Trustpilot)",
+      "Owner or company identity: real names, phone, address, response time",
+      "Short-term rental permit or registration number where required",
+      "Insurance and protection explained by the insurer's name",
+      "Specific curation claims ('personally inspected by our team') instead of vague 'luxury'"
+    ],
+    "contentInventory": [
+      "Photos of every room and outdoor space, or each vehicle or item from several angles; floor plans; dimensions",
+      "Capacity, beds, bathrooms, accessibility features; vehicle specs (seats, sleeps, transmission, fuel, mileage); item specs",
+      "Rates by season, minimum stays, fees, taxes, deposit amount and refund timing",
+      "Cancellation policy, damage waiver terms, age and license rules, pet and smoking rules",
+      "Check-in or pick-up process, delivery zones and fees, return instructions",
+      "Permit or registration number, insurance details",
+      "Area guide or routes written by the owner"
+    ],
+    "states": [
+      "Dates unavailable: nearest available dates or alternative listings",
+      "Minimum stay not met: state the rule ('3 nights minimum on weekends')",
+      "Season fully booked: date alert sign-up",
+      "Item short for the event date: quantity available or a similar item",
+      "Outside the delivery area, or pick-up location closed that day",
+      "Driver too young for this vehicle or protection plan",
+      "Price loading, and price changed since last viewed",
+      "Request pending owner approval versus instant confirmation"
+    ],
+    "legal": [
+      "FTC Rule on Unfair or Deceptive Fees (16 CFR 464, in force 12 May 2025): any advertised price for short-term lodging, including vacation rentals, must be the total with all mandatory fees, and fee names must say what they are for",
+      "California SB 478 (from 1 July 2024) requires all-in pricing for most goods and services, which covers vehicle and equipment rental quotes",
+      "Many cities require a short-term rental registration number on listings; in the EU, Regulation (EU) 2024/1028 applies from 20 May 2026 and makes platforms collect and display registration numbers where a member state runs a registration scheme",
+      "Occupancy and tourist taxes shown before payment",
+      "Vehicle rental: minimum age, young-driver surcharges, license rules, mileage limits and protection-plan exclusions before payment",
+      "Damage waivers and deposits: what is and is not covered (loss, negligence, cleaning) and when deposits are released"
+    ],
+    "commonMistakes": [
+      "Nightly price in the headline with cleaning and service fees added at checkout (now unlawful for US lodging ads)",
+      "Unexplained 'from' prices on cards (Canopy & Stars shows 'From £149 p/n' without saying what changes it)",
+      "No date or price entry on the homepage; booking hidden behind a 'Rent' card (Indie Campers' homepage on 16 Nov 2026)",
+      "Calendar-only date input that refuses typing and hides why dates are blocked",
+      "Stock lifestyle photography instead of the actual property, vehicle or item",
+      "Cancellation and damage terms only in a PDF linked from checkout"
+    ],
+    "categoryDefaultLook": "An Airbnb clone: landscape hero photo under a pill-shaped search bar, a card grid with heart icons and stars, amenity icon rows, sky-blue or coral accent. The repo's product search maps the vertical to 'Travel/Tourism Agency': Aurora UI with vibrant destination colors.",
+    "references": [
+      {"name": "Plum Guide", "url": "https://www.plumguide.com", "doesWell": "Specific curation claim (top 3% of homes vetted); guest picker separates adults, children, infants and pets with a pet-fee note; concrete promise if a host cancels.", "checked": "2026-11-16"},
+      {"name": "Canopy & Stars", "url": "https://www.canopyandstars.co.uk", "doesWell": "Many entry points (place type, occasion, region) plus flexible-date shortcuts; B Corp and employee-ownership facts as trust; deposit model stated.", "checked": "2026-11-16"},
+      {"name": "Unplugged", "url": "https://unplugged.rest", "doesWell": "Concept-led cabins: fixed 3- or 4-night stays explained by the idea itself, drive time from the city on each card, a clear list of what is included.", "checked": "2026-11-16"},
+      {"name": "Indie Campers", "url": "https://indiecampers.com", "doesWell": "One-way trips across 100+ locations as a headline feature; rating shown with traveler count; cancellation and pay-later terms in plain words.", "checked": "2026-11-16"},
+      {"name": "Lensrentals", "url": "https://www.lensrentals.com", "doesWell": "A four-step Shop, Ship, Shoot, Return explainer; gear arrives on the requested day; damage protection offered as a named service.", "checked": "2026-11-16"},
+      {"name": "Bright Event Rentals", "url": "https://bright.com", "doesWell": "Deep catalog navigation by category and collection, planning tools (space planning calculator, truck sizes) and showroom appointments.", "checked": "2026-11-16"}
+    ],
+    "optionConcepts": [
+      {"id": "rental-cabin", "name": "Single cabin, direct booking", "positioning": "One owner, one A-frame by a lake, booked direct instead of through platforms.", "primaryConversion": "Book your dates", "signatureComponent": "Availability calendar with the total for the selected dates (fees and tax itemized), house manual preview, linked platform review count", "departsFromDefault": "A personal letter from the owner: one long page, real photos of every room, a drawn site map, no search bar over a hero."},
+      {"id": "rental-campervan", "name": "Campervan fleet for road trips", "positioning": "Eight converted vans running one-way trips between two cities.", "primaryConversion": "Book a van", "signatureComponent": "Pick-up and drop-off selector with the one-way fee, protection plans compared in a table, age rules inline, van floor plans", "departsFromDefault": "Spec-sheet utilitarian: vehicle floor plans, route maps, no aspirational sunset gradient."},
+      {"id": "rental-party", "name": "Party and event equipment rental", "positioning": "Tables, chairs, tents and tableware delivered and set up for weddings and parties.", "primaryConversion": "Request a quote", "signatureComponent": "Event-date-first catalog showing quantity available on that date, a quote cart with delivery window, setup and damage-waiver options", "departsFromDefault": "Catalog-dense and practical: items on plain backgrounds, quantities and dimensions in tables, styled tablescapes only as inspiration."}
+    ]
+  },
+  {
+    "id": "fashion",
+    "name": "Fashion label",
+    "subtypes": ["designer label", "streetwear drop brand", "size-inclusive essentials", "multi-brand boutique"],
+    "platforms": ["Shopify (Horizon theme family since the Summer '25 Edition; Dawn before)", "Shop Pay Installments, Klarna, Afterpay", "Loop or Happy Returns (returns and exchanges)", "Review apps with fit subscores (Okendo, Yotpo)"],
+    "visitorJobs": [
+      "Browse new arrivals or a collection and find their size in stock",
+      "Decide on fit and quality: on-model photos, model measurements, fabric, care, size guide",
+      "Check shipping cost, delivery time and returns before committing"
+    ],
+    "conversion": {
+      "primary": "Add to bag and check out",
+      "secondary": ["Back-in-stock alert per size", "Drop alerts", "Book a store or fitting appointment"]
+    },
+    "sections": [
+      "Announcement bar with a real shipping or returns fact (not a discount popup)",
+      "Header: New, category menus, edits, About, Stores, search, account, bag",
+      "Campaign or collection hero linked to its product listing",
+      "New arrivals grid with filters",
+      "Edits, collections and lookbook",
+      "Materials and makers (only if specific and sourced)",
+      "Stores and appointments (if physical retail)",
+      "Footer: shipping, returns, size guide, care, contact, legal"
+    ],
+    "components": [
+      "Product listing with filters (size, color, price, fit), 'hide sold out', applied chips, result count",
+      "Product page: on-model and flat images, size selector showing stock per size, size guide link beside the selector",
+      "Size guide with letter and numeric sizes, cm and inches, how to measure, international conversion, model measurements and size worn (Baymard's ten elements)",
+      "Fit notes and a review fit subscore (runs small, true to size)",
+      "Back-in-stock alert per size",
+      "Free-shipping threshold progress in the bag",
+      "Store locator with appointment booking",
+      "Shoppable lookbook"
+    ],
+    "trustSignals": [
+      "Returns window and cost stated plainly; exchange programs (Universal Standard's one-year Fit Liberty)",
+      "Material and factory facts with checkable certifications (GOTS, Fair Trade, bluesign)",
+      "Reviews with fit details, including critical ones",
+      "Press with dates; stockists",
+      "Customer photos used with permission"
+    ],
+    "contentInventory": [
+      "Product photography: on-model (ideally in two sizes), flat, detail, back; model height and size worn",
+      "Size charts per product type in cm and inches; how-to-measure guide",
+      "Fabric composition, origin, care, fit notes",
+      "Shipping zones, costs and times; returns and exchange policy",
+      "Campaign images cropped per breakpoint (landscape and portrait)",
+      "Brand story and sourcing facts",
+      "Store addresses and hours, if any"
+    ],
+    "states": [
+      "Size sold out: shown greyed with 'Notify me', never hidden; 'Only 2 left' only when true",
+      "Whole product sold out or archived",
+      "Pre-order or made to order with a ship date",
+      "Drop not live yet: release date and time in the visitor's time zone",
+      "Filters return nothing: clear filters, suggest nearby sizes",
+      "Country not shipped to; duties shown for international orders",
+      "Bag item became unavailable"
+    ],
+    "legal": [
+      "Show total cost early: Baymard finds extra costs (shipping, tax, fees) are the top checkout abandonment reason (40% of shoppers who abandoned, excluding browsers)",
+      "US textile labeling: fiber content and country of origin; 'Made in USA' claims must meet the FTC standard",
+      "EU: 14-day right of withdrawal; a price reduction must show the lowest price of the prior 30 days (Omnibus Directive); the European Accessibility Act covers e-commerce from 28 June 2025 (microenterprises providing services are exempt)",
+      "Sustainability claims must be specific and substantiated (FTC Green Guides; the EU's Directive 2024/825 bans generic environmental claims from 27 Sept 2026)",
+      "Reviews: no fake, bought or suppressed reviews (FTC rule, 21 Oct 2024)",
+      "Cookie consent for marketing pixels; CCPA/CPRA rights links"
+    ],
+    "commonMistakes": [
+      "Not enough size information: Baymard found 83% of desktop and 87% of mobile apparel sites fall short",
+      "Size guide far from the size selector, or on a separate page that breaks Back",
+      "Sold-out sizes hidden, so shoppers think the size never existed",
+      "A 10%-off email popup before the shopper has seen a product",
+      "One body type in all photography and no model size stated",
+      "Template errors left live (a raw Liquid 'bad URI' error showed in Aimé Leon Dore's sort menu on 16 Nov 2026)"
+    ],
+    "categoryDefaultLook": "Full-bleed campaign image, a small sans wordmark, all-caps tracked navigation, a four-column grid with hover-swap images, a 10%-off popup and a black 'Shop now' button. Minimal, and interchangeable between brands.",
+    "references": [
+      {"name": "Toteme", "url": "https://toteme.com", "doesWell": "Campaign images art-directed per breakpoint, seasonal edits beside category menus, bag families named in the navigation, support channels with stated hours.", "checked": "2026-11-16"},
+      {"name": "Universal Standard", "url": "https://www.universalstandard.com", "doesWell": "States the 00-40 size range up front, badges one-year Fit Liberty exchanges on products, quick-add sizes on product tiles.", "checked": "2026-11-16"},
+      {"name": "Everlane", "url": "https://www.everlane.com", "doesWell": "Transparency framed as receipts (named materials and factories); free-shipping threshold progress and the returns window shown in the cart.", "checked": "2026-11-16"},
+      {"name": "Aimé Leon Dore", "url": "https://www.aimeleondore.com", "doesWell": "Seasons split into deliveries, partner collections easy to find, filters for 'hide sold out' and saved sizes.", "checked": "2026-11-16"}
+    ],
+    "optionConcepts": [
+      {"id": "fashion-atelier", "name": "Quiet-luxury womenswear atelier", "positioning": "A small-batch label selling tailoring and knitwear online and at one studio by appointment.", "primaryConversion": "Add to bag", "signatureComponent": "Product page with mill and origin, a garment measurements table and a fitting-appointment slot picker", "departsFromDefault": "Specific instead of moody: tight crops of cloth and construction, measurements as the visual interest, sentence-case navigation."},
+      {"id": "fashion-drop", "name": "Streetwear drop label", "positioning": "A graphic-tee and outerwear brand that sells in limited drops.", "primaryConversion": "Buy at drop time (or set a drop alert)", "signatureComponent": "Drop calendar with exact release time in the visitor's time zone, per-size sold-out states, restock alerts", "departsFromDefault": "Archival and loud: numbered products, a past-drop archive that keeps sold-out pieces, flat studio shots, a zine-like grid."},
+      {"id": "fashion-inclusive", "name": "Size-inclusive essentials", "positioning": "Denim and basics in sizes 00-40 with free exchanges.", "primaryConversion": "Add to bag", "signatureComponent": "Each product on three models of different sizes with their measurements, a fit finder, the exchange policy beside the size selector", "departsFromDefault": "Warm and plain-spoken: customers and staff as models, the size range as the headline, practical fit comparisons."}
+    ]
+  },
+  {
+    "id": "salon",
+    "name": "Salon (hair, nails and beauty, barbershop)",
+    "subtypes": ["hair salon (cut and colour)", "nail and beauty studio", "barbershop"],
+    "platforms": ["Fresha", "Vagaro", "Boulevard", "Square Appointments", "Zenoti", "Booker (Mindbody)"],
+    "visitorJobs": [
+      "See services with real prices and durations, and who does them",
+      "Book a time with a specific person (or first available) at the right location",
+      "Check policies before booking: deposit, cancellation, lateness, patch test"
+    ],
+    "conversion": {
+      "primary": "Book an appointment",
+      "secondary": ["Join the walk-in queue (barbers)", "Book a consultation (colour, extensions)", "Buy a gift card or products"]
+    },
+    "sections": [
+      "Header: Services and prices, Team, Locations, Book",
+      "Hero: the team's real work and the booking CTA",
+      "Service menu by category with prices, durations and what changes a 'from' price",
+      "Team with specialties, level and portfolio",
+      "Locations: hours, map, parking, accessibility",
+      "Policies: deposit, cancellation, lateness, patch test, children",
+      "Reviews from the booking platform or Google",
+      "Products and gift cards",
+      "Footer: contact, hours, socials"
+    ],
+    "components": [
+      "Service and price list with durations, price by stylist level where it varies, add-ons",
+      "Stylist or artist picker with 'first available'",
+      "Booking embed or deep link per service and per person",
+      "Portfolio grid per team member, tagged by service",
+      "Patch-test or consultation step for colour and lash services",
+      "Live walk-in queue or wait estimate (barbers)",
+      "Deposit and card-on-file notice before the booking step",
+      "Gift card purchase"
+    ],
+    "trustSignals": [
+      "Platform or Google reviews with counts",
+      "Real portfolio images of the team's own work, credited",
+      "Licensed stylists and barbers, product brands used",
+      "Tool hygiene for nail services (sterilization) stated plainly",
+      "Specific press or awards with year ('Voted the UK's favourite barbershop for 3 years', Ruffians)"
+    ],
+    "contentInventory": [
+      "Full service menu: names, descriptions, durations, prices (by level if tiered), add-ons",
+      "Team bios: specialties, level, years, languages, portfolio images",
+      "Policies: deposit amount, cancellation window and fee, late arrival, patch test, children",
+      "Location details: hours, parking, accessibility, phone",
+      "Photos of real work and the space, no stock models",
+      "Product brands carried, gift card terms"
+    ],
+    "states": [
+      "Fully booked this week: next available or waitlist",
+      "Stylist on leave or not taking new clients",
+      "Patch test required 48 hours before colour",
+      "Walk-in queue full or closed for the day",
+      "Location closed today or on holiday hours",
+      "Deposit required: card step, then confirmation",
+      "Service not offered at this location"
+    ],
+    "legal": [
+      "Disclose deposits, no-show and cancellation fees before booking (Fresha, Vagaro and Boulevard all support deposits or card-on-file holds)",
+      "Patch (skin allergy) tests: colour manufacturers instruct a test 48 hours before tinting; publish the policy",
+      "Cosmetology and barbering are state-licensed; keep services on the site within what the staff are licensed to do",
+      "Before/after images need client consent and no misleading retouching",
+      "Accessibility: WCAG 2.1 AA for the booking path; premises accessibility stated"
+    ],
+    "commonMistakes": [
+      "No service prices on the site: Hershesons, Ruffians and Fellow Barber all sent service details to an external booking tool on 16 Nov 2026",
+      "Stock photos of models instead of the team's work",
+      "Policies revealed only inside the booking widget",
+      "Booking that demands an account before showing times",
+      "Script fonts and pastel gradients that make prices hard to read"
+    ],
+    "categoryDefaultLook": "Blush pink, beige or black-and-gold, a script logo, stock photos of a model with glossy hair, a 'Book now' button to Fresha or Vagaro and no visible prices. The repo's product search (beauty/spa) suggests Soft UI with pink and sage pastels plus cream and gold.",
+    "references": [
+      {"name": "Fellow Barber", "url": "https://www.fellowbarber.com", "doesWell": "Booking (Boulevard) starts with the city; barbers have their own page; retail products are priced on the site.", "checked": "2026-11-16"},
+      {"name": "Ruffians", "url": "https://www.ruffians.co.uk", "doesWell": "Barbershop and product brand in one: a page per shop, location-first booking, a specific award claim with years.", "checked": "2026-11-16"},
+      {"name": "Sundays", "url": "https://www.dearsundays.com", "doesWell": "Six nail studios each listed with hours and phone on the homepage, a booking link per location, product claims stated plainly.", "checked": "2026-11-16"},
+      {"name": "Hershesons", "url": "https://www.hershesons.com", "doesWell": "Salon and product brand with stylist profiles and three locations including a blow-dry bar (cautionary: no service prices on the site).", "checked": "2026-11-16"},
+      {"name": "Drybar", "url": "https://www.drybar.com", "doesWell": "A named, photographed menu of blowout styles turns a service list into an easy visual choice.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "salon-colour", "name": "Colour-specialist hair salon", "positioning": "A mid-size salon known for lived-in colour and precision cuts.", "primaryConversion": "Book a consultation or appointment", "signatureComponent": "Service menu priced by stylist level, a colour consultation step with patch-test notice, portfolios tagged by technique", "departsFromDefault": "Gallery-like: large unretouched daylight photos of real colour work, neutral palette with one accent, no script logo."},
+      {"id": "salon-nails", "name": "Nail art studio", "positioning": "Clients choose from a design menu or bring references; artists have followings.", "primaryConversion": "Book with an artist", "signatureComponent": "Design menu with photos, time and price per design tier, artist portfolios, deposit at booking", "departsFromDefault": "Playful but organized: the design catalog is the navigation, macro photography, color spent on the work, not the chrome."},
+      {"id": "salon-barber", "name": "Neighborhood barbershop", "positioning": "Four chairs, walk-ins welcome, online booking per barber.", "primaryConversion": "Book a barber (or join the walk-in queue)", "signatureComponent": "Live queue estimate, a simple price board, barber picker with next available time", "departsFromDefault": "Shop-signage typography, photos of the actual chairs and regulars (with consent), no faux-vintage badges."}
+    ]
+  },
+  {
+    "id": "cafe-bakery",
+    "name": "Cafe and bakery",
+    "subtypes": ["artisan bakery", "specialty coffee cafe and roaster", "cake studio or patisserie"],
+    "platforms": ["Toast or Square Online (pickup ordering)", "Shopify (beans, merchandise, shipping)", "Goldbelly (nationwide shipping)", "Rewards apps"],
+    "visitorJobs": [
+      "Find the nearest location and whether it is open now",
+      "See what is baked today, prices, and allergen and diet information",
+      "Order ahead: pickup, catering, celebration cakes with lead times"
+    ],
+    "conversion": {
+      "primary": "Order ahead for pickup",
+      "secondary": ["Preorder a cake or holiday items", "Catering inquiry", "Coffee subscription or nationwide shipping", "Get directions"]
+    },
+    "sections": [
+      "Header: Menu, Locations, Order, Cakes and catering, Shop",
+      "Hero: today's bake or the counter at opening, open-now status and the order CTA",
+      "Menu with prices, daily specials and allergens",
+      "Locations and hours with map",
+      "Order ahead and preorder rules with cutoffs",
+      "Cakes and catering: lead times and prices by size",
+      "Story: bakers, flour and coffee sourcing",
+      "Shop: beans, merchandise, gift cards, subscription",
+      "Footer: contact, hours, allergen statement, careers"
+    ],
+    "components": [
+      "Daily bake list with bake times and sold-out flags",
+      "Open-now status per location and a location finder",
+      "Pickup ordering with time slots",
+      "Preorder calendar with cutoffs ('order by 14:00 for tomorrow morning')",
+      "Cake builder: servings, flavor, decoration, date, live price",
+      "Allergen matrix (contains and may contain)",
+      "Subscription selector (beans, grind, frequency)",
+      "Catering inquiry with headcount and date"
+    ],
+    "trustSignals": [
+      "Press and local awards with dates",
+      "Named bakers and roasters; named mills, farms and coffee producers",
+      "Google or Yelp ratings linked to the source",
+      "Food hygiene rating where published (UK FSA scores)"
+    ],
+    "contentInventory": [
+      "Menu with prices, daily rotation and bake times",
+      "Allergen and cross-contact information per item",
+      "Addresses, hours, holiday hours, seating, Wi-Fi, accessibility",
+      "Cake menu: sizes, servings, flavors, lead time, deposit, delivery",
+      "Photos of the actual bakes, counter and people",
+      "Sourcing facts; coffee origins and roast dates",
+      "Ordering and catering links"
+    ],
+    "states": [
+      "Sold out for today, with when the next bake comes out",
+      "Preorder cutoff passed: next available date",
+      "Holiday preorders full",
+      "Closed today or opening late",
+      "Pickup slot full",
+      "Subscription paused or skipped"
+    ],
+    "legal": [
+      "Allergens: US packaged goods must declare nine major allergens including sesame (since 2023); EU/UK require information on 14 allergens; UK Natasha's Law requires full ingredient labels on prepacked-for-direct-sale items",
+      "Cross-contact statements ('made in a kitchen that handles nuts') where relevant",
+      "Cottage food: many US states require home bakeries to label products as made in a home kitchen and limit where they sell",
+      "US chains with 20 or more locations must post calories",
+      "Bean subscriptions: auto-renewal disclosures and online cancellation",
+      "US gift cards cannot expire within five years of issue (federal CARD Act)"
+    ],
+    "commonMistakes": [
+      "No hours or addresses on the homepage (Flour Bakery links to a map instead)",
+      "Cake pages without lead times, sizes or prices, so every order becomes an email thread",
+      "Allergen information pushed to an external guide",
+      "Menus as PDFs or an Instagram link",
+      "Latte-art stock photos instead of their own counter"
+    ],
+    "categoryDefaultLook": "Warm brown and cream with kraft-paper textures, a hand-lettered logo, latte-art and croissant close-ups and rounded buttons. The repo's product search suggests 'Vibrant & Block-based + Soft UI' in warm brown and cream, even claymorphism.",
+    "references": [
+      {"name": "Flour Bakery + Cafe", "url": "https://www.flourbakery.com", "doesWell": "Separate paths for ordering, catering, cakes and holiday preorders with pickup or delivery; a rewards app that skips the line.", "checked": "2026-11-16"},
+      {"name": "Tartine", "url": "https://tartinebakery.com", "doesWell": "Bakery-as-institution storytelling with books and goods sold beside locations.", "checked": null},
+      {"name": "Levain Bakery", "url": "https://levainbakery.com", "doesWell": "A clean split between visiting a bakery and shipping one signature product nationwide.", "checked": null},
+      {"name": "Blue Bottle Coffee", "url": "https://bluebottlecoffee.com", "doesWell": "Cafe locator plus coffee subscriptions explained by taste and frequency.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "bakery-sourdough", "name": "Sourdough bakery with a daily bake list", "positioning": "A wood-fired bakery that sells out by noon.", "primaryConversion": "Preorder for pickup", "signatureComponent": "Today's bake list with bake times and live sold-out flags, next-day preorder with cutoff", "departsFromDefault": "A baker's timetable instead of kraft textures: schedule typography, documentary photos of the bake."},
+      {"id": "cafe-roaster", "name": "Specialty coffee roaster and cafe", "positioning": "Two cafes plus beans shipped nationally.", "primaryConversion": "Subscribe to beans", "signatureComponent": "Bean finder by taste and brew method, roast dates on product cards, cafe hours with open-now status", "departsFromDefault": "Precise and graphic: origin data in tables, tasting notes as typography, one bright accent from the packaging."},
+      {"id": "cake-studio", "name": "Celebration cake studio", "positioning": "Custom cakes by order only, weekend pickup.", "primaryConversion": "Order a cake", "signatureComponent": "Cake builder by servings and flavor with live price, earliest available date, deposit and allergen notes", "departsFromDefault": "Portfolio-led and joyful: cakes as the grid, no pastel default, servings and prices as clear as a menu."}
+    ]
+  },
+  {
+    "id": "fitness",
+    "name": "Fitness studio or gym",
+    "subtypes": ["boutique class studio (pilates, cycling, yoga, HIIT)", "climbing or bouldering gym", "strength gym or coaching"],
+    "platforms": ["Mindbody (schedule and pricing widgets)", "Glofox (booking widget, spot selection)", "Mariana Tek", "ClassPass (marketplace)", "Online waiver tools"],
+    "visitorJobs": [
+      "See the schedule and book a first class or tour",
+      "Understand prices: intro offer, packs, memberships and how to cancel",
+      "Judge fit: what a class is like, levels, instructors, facilities"
+    ],
+    "conversion": {
+      "primary": "Book the intro offer or first class",
+      "secondary": ["Book a tour", "Buy a membership or class pack", "Join the waitlist for a full class"]
+    },
+    "sections": [
+      "Header: Schedule, Pricing, Classes, Instructors, Locations, Book",
+      "Hero: a real class photo, the intro offer with its price, Book CTA",
+      "Your first class: what to expect, what to bring",
+      "Live schedule with filters",
+      "Class types with level and intensity",
+      "Pricing: intro, packs, memberships, freeze and cancel terms",
+      "Instructors or coaches with credentials",
+      "Facilities and location (showers, lockers, parking)",
+      "FAQ, policies and waiver; footer"
+    ],
+    "components": [
+      "Live schedule with filters (class, instructor, time), spots left and waitlist",
+      "Intro offer card with full terms, including what it converts to",
+      "Pricing table with commitment, freeze and cancellation notice",
+      "Instructor profiles with certifications",
+      "Spot or reformer picker (room map)",
+      "Online waiver before the first visit",
+      "Tour booking",
+      "Class detail: level, duration, intensity, what to bring"
+    ],
+    "trustSignals": [
+      "Instructor certifications from named bodies",
+      "Google or ClassPass reviews with counts",
+      "Cancellation terms in plain words",
+      "Photos of the actual room and equipment",
+      "Safety practices (first aid, route-setting standards)"
+    ],
+    "contentInventory": [
+      "Schedule source (booking platform) and class descriptions",
+      "Prices: intro offer, packs, memberships, fees, freeze and cancel policy",
+      "Instructor bios and certifications",
+      "Photos or video of real classes (with consent) and facilities",
+      "Policies: late cancel fee, no-show, waitlist rules, age minimums",
+      "Waiver text and first-visit instructions"
+    ],
+    "states": [
+      "Class full: waitlist with position and the auto-enroll rule",
+      "Inside the late-cancel window: fee warning",
+      "Class cancelled or instructor substituted",
+      "Studio closed for a holiday",
+      "Intro offer already used",
+      "Membership frozen or expired",
+      "Waiver not signed: prompt before booking"
+    ],
+    "legal": [
+      "Auto-renewing memberships: clear terms, affirmative consent and easy cancellation; California's automatic renewal law requires online cancellation for subscriptions bought online, and several states have health club contract laws (cancellation rights, cooling-off periods)",
+      "The FTC click-to-cancel rule was vacated in July 2025; ROSCA and state laws still apply",
+      "Liability waivers in plain language; guardian consent for minors",
+      "Results claims and before/after body photos must be substantiated and typical",
+      "Describe accessible facilities; WCAG 2.1 AA for booking"
+    ],
+    "commonMistakes": [
+      "'Inquire for pricing' memberships",
+      "Schedules as images, or widgets that break on phones",
+      "Intro offers that auto-convert to memberships with the terms in fine print",
+      "Condensed all-caps type over dark photos at low contrast",
+      "Stock models instead of the actual room"
+    ],
+    "categoryDefaultLook": "Black background, neon or orange accent, condensed all-caps headlines, sweaty high-contrast stock photos, 'Join now' and 'Free trial' buttons and countdown promotions. The repo's product search suggests 'Vibrant & Block-based + Dark Mode' with orange #FF6B35 on dark.",
+    "references": [
+      {"name": "Barry's", "url": "https://www.barrys.com", "doesWell": "Schedule and booking by studio, with the class format explained before a first visit.", "checked": null},
+      {"name": "[solidcore]", "url": "https://www.solidcore.co", "doesWell": "Studio finder and a first-class path built for newcomers.", "checked": null},
+      {"name": "Third Space", "url": "https://www.thirdspace.london", "doesWell": "Club pages that pair facilities with timetables and a tour booking path.", "checked": null},
+      {"name": "Y7 Studio", "url": "https://www.y7-studio.com", "doesWell": "A distinct brand voice for one class format, with schedule and intro offer close at hand.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "fitness-pilates", "name": "Reformer pilates studio", "positioning": "A 12-reformer studio with classes from 6am.", "primaryConversion": "Book your first class", "signatureComponent": "Live schedule with spots left and waitlist, intro offer with clear renewal terms, reformer picker", "departsFromDefault": "Calm and exact: light palette, real studio photography, the schedule as the hero instead of a model."},
+      {"id": "fitness-climbing", "name": "Bouldering gym", "positioning": "A climbing gym with day passes, memberships and kids' clubs.", "primaryConversion": "Buy a day pass (and sign the waiver)", "signatureComponent": "Online waiver before arrival, a route-setting calendar (which wall resets when), live occupancy if the system provides it", "departsFromDefault": "A graphic system taken from real hold colors and wall maps; playful but legible."},
+      {"id": "fitness-strength", "name": "Strength and conditioning gym", "positioning": "Coach-led small groups plus open gym.", "primaryConversion": "Book a free intro session", "signatureComponent": "Programs shown as a weekly structure, coach profiles with certifications, a membership table with cancellation terms", "departsFromDefault": "Practical and honest: the programming whiteboard as the motif, real members, no neon."}
+    ]
+  },
+  {
+    "id": "real-estate",
+    "name": "Real estate",
+    "subtypes": ["independent brokerage or agent team", "luxury or architectural homes agency", "rentals and property management"],
+    "platforms": ["MLS with an IDX feed (IDX Broker, Showcase IDX)", "Zillow, Realtor.com, Rightmove", "Matterport (3D tours)", "AppFolio or Buildium (rental applications, payments, maintenance)"],
+    "visitorJobs": [
+      "Search listings by area, price and bedrooms and see photos, price and key facts",
+      "Book a viewing or ask about a property",
+      "Choose an agent: track record, area knowledge, fees (sellers: get a valuation)"
+    ],
+    "conversion": {
+      "primary": "Book a viewing or request details on a listing",
+      "secondary": ["Request a valuation (sellers)", "Save a search", "Apply to rent", "Contact an agent"]
+    },
+    "sections": [
+      "Header: Buy, Sell, Rent, Agents, About, Contact",
+      "Hero: search (area, price, beds) or one featured listing",
+      "New and featured listings",
+      "Selling with us: valuation, marketing approach, fees",
+      "Neighborhood guides",
+      "Agents",
+      "Recent sales from MLS data",
+      "Client reviews with permission",
+      "Footer: brokerage name, license numbers, Equal Housing Opportunity, state-required notices, MLS disclaimers"
+    ],
+    "components": [
+      "Search with map/list toggle, filters (price, beds, baths, type, area), saved searches",
+      "Listing page: gallery, floor plan, price, key-facts table, taxes and HOA, 3D tour, map, viewing request",
+      "Valuation request form",
+      "Agent profiles with license number, areas, listings and sales",
+      "Neighborhood guides with sourced data",
+      "Mortgage calculator labeled as an estimate",
+      "Rental application flow",
+      "IDX attribution and data-freshness notice"
+    ],
+    "trustSignals": [
+      "Brokerage and agent license numbers",
+      "Real sales history from MLS sold data",
+      "Zillow or Google reviews with counts",
+      "Professional memberships stated accurately (REALTOR, RICS)",
+      "Equal Housing Opportunity logo or statement"
+    ],
+    "contentInventory": [
+      "IDX feed or listing details with photos, floor plans and tours",
+      "Agent bios, headshots, license numbers, areas",
+      "Seller fee structure; plain explanation of buyer agreements",
+      "Neighborhood content with sources",
+      "State-required notices and links"
+    ],
+    "states": [
+      "Listing under offer, pending, sold or withdrawn",
+      "Search with no results: widen area or price, save the search",
+      "Open house cancelled",
+      "Viewing slots full",
+      "Rental application received, or unit no longer available",
+      "Listing data age ('updated 2 hours ago')"
+    ],
+    "legal": [
+      "Fair Housing Act: no advertising that indicates a preference based on race, color, religion, sex, disability, familial status or national origin (state laws add more classes); HUD guidance recommends the Equal Housing Opportunity logo or slogan and treats it as evidence of compliance",
+      "NAR settlement practice changes (17 Aug 2024): no offers of buyer-broker compensation on the MLS, and MLS participants need a written buyer agreement before a buyer tours a home; buyer pages should explain this instead of promising 'free' representation",
+      "State license law: brokerage name and license numbers in advertising; Texas requires website links to the Information About Brokerage Services form and the Consumer Protection Notice",
+      "IDX rules: attribute the listing brokerage and show data disclaimers and update times",
+      "Label virtually staged photos",
+      "Mortgage calculators: label as estimates; credit-term 'trigger' phrases need Regulation Z disclosures"
+    ],
+    "commonMistakes": [
+      "Agent-ego homepages (headshot hero, 'top producer' badges) instead of listings",
+      "Listings left as active after they sold",
+      "Neighborhood copy that steers ('perfect for young families')",
+      "Navy-and-gold palettes and stock photos of keys and handshakes",
+      "Valuation forms promising an 'instant accurate value'"
+    ],
+    "categoryDefaultLook": "Navy and gold, a big hero house photo with a search bar, agent headshots with 'top 1%' badges, a featured-listing carousel and signature-script logos. The repo's product search suggests 'Glassmorphism + Minimalism' with trust blue #0077B6 and gold.",
+    "references": [
+      {"name": "The Modern House", "url": "https://www.themodernhouse.com", "doesWell": "Listings presented editorially, led by architecture and design, with writing about each home.", "checked": null},
+      {"name": "Inigo", "url": "https://www.inigo.com", "doesWell": "A sister agency for historic homes where period and provenance organize the listings.", "checked": null},
+      {"name": "Redfin", "url": "https://www.redfin.com", "doesWell": "Map and list search with filters, tour requests from the listing page, sold data.", "checked": null},
+      {"name": "Compass", "url": "https://www.compass.com", "doesWell": "Agent profiles linked to their listings; search with saved alerts.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "realestate-brokerage", "name": "Independent neighborhood brokerage", "positioning": "A 12-agent brokerage selling family homes in one city.", "primaryConversion": "Book a viewing", "signatureComponent": "IDX search with map/list toggle, a listing key-facts table with viewing slots, a recent-sales map", "departsFromDefault": "Local and civic: street-level photography, neighborhood names as navigation, no navy and gold."},
+      {"id": "realestate-architectural", "name": "Architectural homes agency", "positioning": "Sells modernist and design-led homes with editorial listings.", "primaryConversion": "Request a viewing", "signatureComponent": "Long-form listing stories with architect credits, plans and photographer credits", "departsFromDefault": "Magazine layout: large plans and photographs, serif text, prices stated plainly."},
+      {"id": "realestate-rentals", "name": "Apartment rentals and property management", "positioning": "Manages 400 apartments; renters search and apply online.", "primaryConversion": "Apply to rent", "signatureComponent": "Availability with move-in dates, a fee table (application, deposit), online application and maintenance requests", "departsFromDefault": "Practical service UI: floor plans, unit tables, fees in full, fair housing statement in view."}
+    ]
+  },
+  {
+    "id": "hotel",
+    "name": "Hotel",
+    "subtypes": ["city boutique hotel", "remote lodge or resort", "design hostel or social stay"],
+    "platforms": ["Booking engines (SynXis, Cloudbeds, Mews, SiteMinder)", "OTAs (Booking.com, Expedia)", "Google Hotel Ads and free booking links", "Restaurant reservations (OpenTable, SevenRooms)"],
+    "visitorJobs": [
+      "Check availability and the total price for their dates",
+      "Compare room types (size, beds, view, accessibility) and what is included",
+      "Judge location and experience: neighborhood, restaurant, amenities, policies"
+    ],
+    "conversion": {
+      "primary": "Book a room direct",
+      "secondary": ["Book a table at the restaurant", "Events or meetings inquiry", "Gift cards"]
+    },
+    "sections": [
+      "Header: Rooms, Eat and drink, Neighborhood, Events, Offers, Book",
+      "Hero with date picker (check-in, check-out, guests) and Book CTA",
+      "Rooms with size, beds, photos, accessible versions, price from",
+      "Restaurant and bar",
+      "Neighborhood guide with transit",
+      "Amenities and policies (check-in times, pets, parking fees)",
+      "Direct-booking benefits that are real",
+      "Accessibility page",
+      "Footer: contact, address, policies"
+    ],
+    "components": [
+      "Sticky date picker that returns the total price with mandatory fees",
+      "Room-type cards: size, bed configuration, view, accessible features",
+      "Rate plans compared (flexible vs non-refundable)",
+      "Accessible room details: roll-in shower or tub with grab bars, communication features, bed height",
+      "Map and staff-written neighborhood guide",
+      "Restaurant reservation embed",
+      "Events inquiry form",
+      "Gift card shop"
+    ],
+    "trustSignals": [
+      "Google, Tripadvisor or Booking.com reviews with counts",
+      "Awards and press with years",
+      "Verifiable sustainability certifications (Green Key and similar)",
+      "Fees disclosed in the first price shown"
+    ],
+    "contentInventory": [
+      "Room types with sizes, bed configurations, photos and accessible features per room",
+      "Rates, rate plans, mandatory fees, taxes",
+      "Policies: check-in and check-out, cancellation, deposits, pets, children",
+      "Restaurant and bar menus and hours",
+      "Neighborhood guide written by staff",
+      "Accessibility information for the property and each room type"
+    ],
+    "states": [
+      "Sold out for the dates: nearby dates or other rooms",
+      "Minimum length of stay",
+      "Rate unavailable for the party size",
+      "Accessible version of a room type unavailable",
+      "Payment failed",
+      "Restaurant closed for a private event"
+    ],
+    "legal": [
+      "FTC Rule on Unfair or Deceptive Fees (in force 12 May 2025): every displayed price must include mandatory fees (resort, destination, amenity); government taxes may sit outside the total but must be disclosed before payment",
+      "ADA 28 CFR 36.302(e): reservation channels must identify and describe accessible features of the hotel and guest rooms in enough detail for guests to judge, and let guests reserve accessible rooms the same way as others",
+      "European Accessibility Act covers online booking services sold to EU consumers from 28 June 2025",
+      "PCI-compliant payment through the booking engine",
+      "Cancellation policy and deposits stated before payment"
+    ],
+    "commonMistakes": [
+      "Nightly rate with a resort fee added at checkout (no longer allowed in US price displays)",
+      "'Accessible rooms available' with no detail",
+      "Autoplay video hero that pushes the date picker below the fold",
+      "A booking engine with a different look and a broken Back button",
+      "Room photos that do not match the room type booked"
+    ],
+    "categoryDefaultLook": "Full-screen slideshow, a serif logo, gold accent, a sticky 'Book now' bar and glassy overlays. The repo's product search suggests 'Liquid Glass + Minimalism' with warm neutrals and gold #D4AF37.",
+    "references": [
+      {"name": "The Hoxton", "url": "https://thehoxton.com", "doesWell": "Neighborhood-led hotel pages and a direct booking path with clear room categories.", "checked": null},
+      {"name": "Ace Hotel", "url": "https://acehotel.com", "doesWell": "Each property keeps its own character and neighborhood content inside one system.", "checked": null},
+      {"name": "Aman", "url": "https://www.aman.com", "doesWell": "Restraint: large photography, little copy, destination-led navigation.", "checked": null},
+      {"name": "The Standard", "url": "https://www.standardhotels.com", "doesWell": "A distinct voice, with restaurants and nightlife programming integrated with rooms.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "hotel-city", "name": "City boutique hotel", "positioning": "A 60-room hotel above its own restaurant.", "primaryConversion": "Book a room", "signatureComponent": "Date picker returning the total with fees, room cards with size, beds and accessible features, a staff map of the neighborhood", "departsFromDefault": "Neighborhood-first editorial: street photography and the local guide at the center, no slideshow."},
+      {"id": "hotel-lodge", "name": "Remote lodge", "positioning": "A 14-room lodge at the end of a gravel road, open May to October.", "primaryConversion": "Check availability", "signatureComponent": "Season calendar, getting-there guide, all-inclusive package explained with its total price", "departsFromDefault": "Slow and map-led: topographic map, weather and seasons, a palette taken from the place."},
+      {"id": "hotel-hostel", "name": "Design hostel", "positioning": "Dorms and private rooms with a bar and nightly events.", "primaryConversion": "Book a bed", "signatureComponent": "Bed versus room toggle with per-bed totals, events calendar, house rules", "departsFromDefault": "Bright and graphic, events-driven, price as the headline."}
+    ]
+  },
+  {
+    "id": "agency",
+    "name": "Agency or studio",
+    "subtypes": ["brand identity studio", "performance marketing agency", "product design and engineering consultancy"],
+    "platforms": ["Calendly (intro calls)", "Native or Typeform brief forms", "Vimeo (case study video)", "Webflow or Framer (common builders)"],
+    "visitorJobs": [
+      "See relevant work for clients like them and judge its quality",
+      "Understand services, process, team and engagement models (budgets, timelines)",
+      "Start a conversation with a brief or an intro call"
+    ],
+    "conversion": {
+      "primary": "Start a project (brief form or intro call)",
+      "secondary": ["Careers", "Newsletter or writing"]
+    },
+    "sections": [
+      "Header: Work, Services, About, Writing, Contact",
+      "Hero: one case study or a specific statement plus CTA",
+      "Selected work, sized by importance",
+      "Services with deliverables and engagement models",
+      "Process",
+      "Clients and recognition (with permission)",
+      "Team",
+      "Writing",
+      "Contact with brief form; footer with offices"
+    ],
+    "components": [
+      "Case study page: problem, approach, outcome with client-approved numbers, credits",
+      "Filterable work index (industry, service)",
+      "Brief form (budget range, timeline, services)",
+      "Team grid with roles",
+      "Office locations",
+      "Engagement model table (project, retainer) with starting budgets"
+    ],
+    "trustSignals": [
+      "Named clients with permission and real case studies",
+      "Awards with year (D&AD, Webby, Awwwards) only if won",
+      "Attributed client quotes",
+      "Team bios and leadership"
+    ],
+    "contentInventory": [
+      "Six to twelve case studies with images, video, client approval and credits",
+      "Service descriptions, process, engagement models, budget ranges",
+      "Team photos and bios",
+      "Client list with permissions",
+      "Office addresses, contact, careers"
+    ],
+    "states": [
+      "Brief form: sent, error, budget below minimum (with an alternative)",
+      "Not taking new projects until a date",
+      "Work filters with no results",
+      "Video loading and poster fallback"
+    ],
+    "legal": [
+      "Client confidentiality: permission for logos and case studies; respect NDAs",
+      "Testimonials must be real (FTC rule, 21 Oct 2024)",
+      "Results claims must be substantiated; no guarantees of outcomes",
+      "Privacy notice for form data; cookie consent",
+      "Caption case study videos (WCAG 2.1 AA)"
+    ],
+    "commonMistakes": [
+      "Custom cursors, scroll-jacking and preloaders that delay the work",
+      "Vague services ('we craft digital experiences')",
+      "Case studies without outcomes or the agency's role",
+      "Logo walls of clients who never gave permission",
+      "Invented results ('300% ROI')"
+    ],
+    "categoryDefaultLook": "Black background, huge grotesque type, an autoplay showreel, custom cursor, horizontal scroll and a hover-video case grid. The repo's product search suggests 'Brutalism + Motion-Driven' with bold primaries.",
+    "references": [
+      {"name": "Pentagram", "url": "https://www.pentagram.com", "doesWell": "Work-first site that reflects its partner-led structure, with a searchable project archive.", "checked": null},
+      {"name": "Collins", "url": "https://www.wearecollins.com", "doesWell": "Case studies told as stories that include process.", "checked": null},
+      {"name": "Koto", "url": "https://koto.studio", "doesWell": "Identity case studies that break the system down; offices listed.", "checked": null},
+      {"name": "Locomotive", "url": "https://locomotive.ca", "doesWell": "The interaction craft is the proof; case studies show built work.", "checked": null},
+      {"name": "Metalab", "url": "https://www.metalab.com", "doesWell": "Product design case studies tied to shipped products, with a clear engagement path.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "agency-identity", "name": "Brand identity studio", "positioning": "A nine-person studio making identities for cultural and consumer brands.", "primaryConversion": "Start a project", "signatureComponent": "Case studies showing the identity system in use (applications, guidelines) with credits", "departsFromDefault": "Quiet gallery: work at large scale, minimal chrome, no cursor tricks."},
+      {"id": "agency-growth", "name": "Performance marketing agency", "positioning": "Paid search, paid social and conversion work for DTC brands.", "primaryConversion": "Book an audit call", "signatureComponent": "Method explained with labeled sample charts, retainer ranges, case studies with client-approved metrics and periods", "departsFromDefault": "Analyst register: honest charts, tabular numbers, no hype gradients."},
+      {"id": "agency-product", "name": "Product design and engineering consultancy", "positioning": "Designs and builds apps for startups and enterprises.", "primaryConversion": "Start a conversation", "signatureComponent": "Engagement models with timelines and team makeup, case studies with shipped screens and roles", "departsFromDefault": "Document-like: process diagrams, real product screens, a transparent team page."}
+    ]
+  },
+  {
+    "id": "clinic",
+    "name": "Clinic (dental, physiotherapy, dermatology)",
+    "subtypes": ["dental practice", "physiotherapy or sports medicine", "dermatology (medical and cosmetic)"],
+    "platforms": ["Zocdoc (marketplace plus a Book Online button for the practice site)", "Jane (physio and allied health booking, intake, insurance)", "NexHealth or Weave (dental booking and reminders)", "Cliniko"],
+    "visitorJobs": [
+      "Find out whether the clinic treats their problem and takes their insurance",
+      "Book a new-patient appointment online, or call",
+      "Check practical facts: location, hours, costs, what to expect, emergencies"
+    ],
+    "conversion": {
+      "primary": "Book an appointment online",
+      "secondary": ["Call", "Check insurance", "Request a cosmetic consultation", "Complete patient forms"]
+    },
+    "sections": [
+      "Header: Services or conditions, Team, Insurance and costs, Locations, Book",
+      "Hero: what the clinic treats and for whom, booking CTA, phone",
+      "Services or conditions treated",
+      "Insurance accepted and self-pay prices",
+      "Clinicians with credentials",
+      "New patients: what to expect, forms",
+      "Locations, hours, accessibility",
+      "Reviews",
+      "Footer: emergency guidance, privacy practices, nondiscrimination notice, accessibility, Good Faith Estimate notice"
+    ],
+    "components": [
+      "Insurance list with search and an insurance check",
+      "Online booking by appointment type and clinician",
+      "Clinician profiles (credentials, specialties, languages)",
+      "Condition and treatment pages",
+      "Self-pay price list or ranges",
+      "Secure online intake forms",
+      "Consented before/after gallery (cosmetic and dental)",
+      "Urgent care or emergency banner"
+    ],
+    "trustSignals": [
+      "Credentials: DDS or DMD, board certification in dermatology, physiotherapy registration",
+      "Google or Zocdoc reviews with counts",
+      "Hospital affiliations",
+      "Prices and insurance stated plainly"
+    ],
+    "contentInventory": [
+      "Services, conditions, appointment types and durations",
+      "Insurance list and self-pay prices",
+      "Clinician bios, credentials, photos",
+      "New-patient forms and policies (cancellation, late arrival)",
+      "Location, hours, parking, accessibility",
+      "Signed consent for before/after photos and testimonials"
+    ],
+    "states": [
+      "No appointments this week: next available or waitlist",
+      "Insurance not accepted: self-pay option and estimate",
+      "Clinician not taking new patients",
+      "Telehealth limited to certain states",
+      "After hours: emergency number or 911",
+      "Booking confirmed with preparation instructions; form submission error"
+    ],
+    "legal": [
+      "HIPAA: booking and intake forms carry PHI, so vendors need business associate agreements and ad-tracking pixels stay off booking, intake and portal pages; the June 2024 AHA v. Becerra ruling vacated only the part of HHS's tracking guidance about unauthenticated public pages",
+      "No Surprises Act: uninsured and self-pay patients get a Good Faith Estimate, and the notice of that right must be posted on the website",
+      "HHS's Section 504 rule requires WCAG 2.1 AA from recipients of HHS funding; a May 2026 interim final rule moved the deadline for entities with 15 or more employees to 11 May 2027",
+      "State dental boards restrict 'specialist' to recognized specialties; before/after photos need written consent and must be typical",
+      "Patient testimonials need consent; reviews fall under the FTC rule",
+      "No guaranteed outcomes; describe cosmetic devices within their FDA clearance"
+    ],
+    "commonMistakes": [
+      "'Request an appointment' forms that only send an email",
+      "No insurance list ('call to check')",
+      "Stock photos of smiling models",
+      "Marketing pixels on booking pages",
+      "No self-pay prices"
+    ],
+    "categoryDefaultLook": "Medical blue and white, stock smiling families, tooth or heart icons and a 'Request appointment' form. The repo's product search suggests 'Fresh Blue + White' for dental and medical blue #0077B6 for clinics.",
+    "references": [
+      {"name": "Tend", "url": "https://www.hellotend.com", "doesWell": "Booking CTAs per studio, an insurance section naming major PPO plans with an insurance check tool, ratings per location.", "checked": "2026-11-16"},
+      {"name": "One Medical", "url": "https://www.onemedical.com", "doesWell": "Membership and insurance explained plainly, with fast booking as the main promise.", "checked": null},
+      {"name": "Zocdoc", "url": "https://www.zocdoc.com", "doesWell": "Marketplace conventions worth copying: insurance filter, visit reasons, real-time slots.", "checked": null},
+      {"name": "Jane", "url": "https://jane.app", "doesWell": "Booking pages for physio and allied health with intake forms attached to appointment types.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "clinic-dental", "name": "Family dental practice", "positioning": "A three-chair practice taking new patients, insured and self-pay.", "primaryConversion": "Book a new-patient visit", "signatureComponent": "Insurance checker, self-pay price list, real-time slots, first-visit guide, emergency line", "departsFromDefault": "Hospitality register: warm neutrals, photos of the actual rooms and team, no tooth icons."},
+      {"id": "clinic-physio", "name": "Sports physiotherapy clinic", "positioning": "Physio for runners and climbers; self-referral and direct billing.", "primaryConversion": "Book an assessment", "signatureComponent": "Conditions index, clinician profiles by specialty, assessment and follow-up prices, online intake", "departsFromDefault": "Movement-led: anatomical diagrams and photos of real patients in motion (with consent)."},
+      {"id": "clinic-derm", "name": "Dermatology practice (medical and cosmetic)", "positioning": "Board-certified dermatologists for skin checks and cosmetic treatments.", "primaryConversion": "Book a skin check or consultation", "signatureComponent": "Medical versus cosmetic split, consultation fees, a consented before/after gallery with treatment details", "departsFromDefault": "Clinical-editorial: photography across skin tones, plain language, no glow effects."}
+    ]
+  },
+  {
+    "id": "law-finance",
+    "name": "Law, accounting and financial advice",
+    "subtypes": ["law firm (consumer or business)", "accounting, bookkeeping and tax", "financial advisor or planner"],
+    "platforms": ["Clio Grow or Lawmatics (legal intake)", "Calendly (consultations)", "TaxDome or Canopy (accounting portals)", "Wealthbox or Redtail (advisor CRM)"],
+    "visitorJobs": [
+      "Find out whether the firm handles their specific issue in their jurisdiction",
+      "Understand cost: consultation fee, hourly or flat fees, packages, advisory fee",
+      "Book a consultation and know what happens next (confidentiality, documents to bring)"
+    ],
+    "conversion": {
+      "primary": "Book a consultation",
+      "secondary": ["Call", "Client portal sign-in", "Download a guide"]
+    },
+    "sections": [
+      "Header: Practice areas or Services, People, Fees, Insights, Contact",
+      "Hero: who they help with what, plus CTA",
+      "Practice areas or services",
+      "Fees and engagement",
+      "People with credentials",
+      "How the first consultation works",
+      "Articles and guides",
+      "Client reviews or results only where rules allow, with required disclaimers",
+      "Footer: regulatory disclosures (responsible lawyer, Attorney Advertising where required, Form CRS, ADV, BrokerCheck), jurisdictions"
+    ],
+    "components": [
+      "Practice-area pages that say who, what and how",
+      "Fee table (flat fees, hourly ranges, packages)",
+      "Consultation booking with conflict-check fields",
+      "Bios with bar admissions, licenses, CFP or CPA status",
+      "Tax deadline calendar",
+      "Secure client portal link",
+      "Regulatory disclosures block"
+    ],
+    "trustSignals": [
+      "Bar admissions, CPA licenses, CFP certification used per CFP Board rules, CRD numbers",
+      "Published fees",
+      "Peer ratings shown only within advertising rules",
+      "Publications and speaking"
+    ],
+    "contentInventory": [
+      "Practice areas or services, fees, process",
+      "Bios with admissions, credentials, licenses",
+      "Required disclosures for each jurisdiction",
+      "Articles reviewed by a licensed professional",
+      "Intake questions and a confidentiality notice"
+    ],
+    "states": [
+      "Conflict check pending",
+      "Matter type or jurisdiction not handled, with a referral suggestion",
+      "No consultation slots: callback request",
+      "Form submitted: what happens next and when",
+      "Client portal unavailable"
+    ],
+    "legal": [
+      "Lawyers: ABA Model Rule 7.1 bars false or misleading communications and 7.2 requires the name and contact details of at least one responsible lawyer or firm; New York requires 'Attorney Advertising' on a website home page and 'Prior results do not guarantee a similar outcome' alongside past results",
+      "Contact forms do not create an attorney-client relationship; ask people not to send confidential details before a conflict check",
+      "Specialist or certified claims only with certification by an approved body",
+      "Accountants: only licensed CPAs and firms may use 'CPA'; AICPA ethics rules bar false or misleading advertising; tax practitioners fall under Circular 230's advertising rules",
+      "Investment advisers: the SEC Marketing Rule (206(4)-1) allows testimonials and endorsements only with disclosures (client or not, compensated, conflicts) and oversight, and performance must be shown net of fees; Form CRS must be posted prominently on the public website; FINRA members must link to BrokerCheck (Rule 2210(d)(8))",
+      "Financial privacy notice (GLBA, Regulation S-P)"
+    ],
+    "commonMistakes": [
+      "Gavels, scales, columns and handshake stock photography",
+      "Fees never mentioned",
+      "Superlatives ('best lawyer in town') that breach advertising rules",
+      "Case results and testimonials without required disclaimers",
+      "Form CRS and ADV buried or missing"
+    ],
+    "categoryDefaultLook": "Navy and gold, serif headings, gavel and column stock photos, 'aggressive representation' taglines; advisors add sunset-couple stock photos. The repo's product search suggests 'Trust & Authority + Minimalism' with navy #1E3A5F, gold and white.",
+    "references": [
+      {"name": "Facet", "url": "https://facet.com", "doesWell": "Flat-fee model stated up front, CFP planners and fiduciary status explained, ADV Part 2A and Form CRS linked in the footer with plain disclaimers.", "checked": "2026-11-16"},
+      {"name": "Cooley", "url": "https://www.cooley.com", "doesWell": "Practice areas, lawyers and insights cross-link cleanly on a large firm site.", "checked": null},
+      {"name": "Pilot", "url": "https://pilot.com", "doesWell": "Bookkeeping and tax services with published plans.", "checked": null},
+      {"name": "Morgan & Morgan", "url": "https://www.forthepeople.com", "doesWell": "Consumer firm with an always-visible free case evaluation path.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "law-immigration", "name": "Immigration law boutique", "positioning": "Two attorneys handling family and employment visas.", "primaryConversion": "Book a paid consultation", "signatureComponent": "Situation-based navigation ('I am on an H-1B and...'), flat fees per filing, multilingual pages", "departsFromDefault": "Humane and clear: plain-language guides, real team photos, a warm palette, no gavels."},
+      {"id": "finance-accounting", "name": "Small-business accounting firm", "positioning": "Bookkeeping, payroll and tax for local businesses.", "primaryConversion": "Book an intro call", "signatureComponent": "Package price table, tax deadline calendar, client portal", "departsFromDefault": "Ledger precision: tabular numbers and the calendar as the design motif."},
+      {"id": "finance-planner", "name": "Fee-only financial planner", "positioning": "Flat-fee planning for families.", "primaryConversion": "Book a discovery call", "signatureComponent": "Flat fee table, fiduciary statement, Form CRS and ADV links in view", "departsFromDefault": "Calm and documentary: a labeled sample plan instead of sunsets or handshakes."}
+    ]
+  },
+  {
+    "id": "education",
+    "name": "Education (online course, language or music school)",
+    "subtypes": ["online course or cohort program", "music school", "language school"],
+    "platforms": ["Teachable, Thinkific, Kajabi, Podia (self-paced)", "Maven (cohort courses)", "My Music Staff or Opus1 (music school scheduling and billing)", "Zoom"],
+    "visitorJobs": [
+      "Understand what they will learn, at what level, in what format and time commitment",
+      "Judge the teacher and see real samples (a lesson, student work)",
+      "Know the price, schedule and refund policy; enroll or book a trial"
+    ],
+    "conversion": {
+      "primary": "Enroll or book a trial lesson",
+      "secondary": ["Join the waitlist for the next cohort", "Take a placement test", "Download the syllabus"]
+    },
+    "sections": [
+      "Header: Courses or Programs, Teachers, Schedule, Pricing, FAQ",
+      "Hero: the outcome, the format, the next start date, CTA",
+      "Curriculum or syllabus",
+      "Sample lesson",
+      "Teachers",
+      "Schedule, start dates, time zones",
+      "Pricing and refund policy",
+      "Student work and reviews (real)",
+      "FAQ"
+    ],
+    "components": [
+      "Syllabus with modules and durations",
+      "Captioned sample lesson video",
+      "Cohort calendar in the visitor's time zone, seats left",
+      "Placement test (languages)",
+      "Trial lesson booking (music)",
+      "Pricing tiers, payment plans, refund terms",
+      "Teacher profiles (audio samples for music)",
+      "Term calendar and recital dates (music)"
+    ],
+    "trustSignals": [
+      "Teacher credentials and real student work",
+      "Recognized frameworks or exams where relevant (CEFR levels, ABRSM)",
+      "Refund terms stated plainly",
+      "Reviews on independent platforms"
+    ],
+    "contentInventory": [
+      "Syllabus, outcomes, level, prerequisites",
+      "Teacher bios and sample lessons",
+      "Pricing, payment plans, refund policy, terms",
+      "Schedule, term dates, locations",
+      "Student work with permission (guardian consent for minors)"
+    ],
+    "states": [
+      "Cohort full: waitlist",
+      "Enrollment closed until a date",
+      "Trial slots full",
+      "Placement result suggests a different level",
+      "Payment plan installment failed",
+      "Class cancelled or rescheduled"
+    ],
+    "legal": [
+      "Earnings and outcome claims must be substantiated; the FTC sent notices of penalty offenses on earnings claims to many businesses in 2021",
+      "State the refund policy before payment",
+      "Children: COPPA applies when collecting personal data online from under-13s; guardian consent for photos and recordings; publish safeguarding practices",
+      "Captions and transcripts for video lessons (WCAG 2.1 AA)",
+      "Auto-renewing memberships follow automatic renewal laws"
+    ],
+    "commonMistakes": [
+      "Fake scarcity countdown timers",
+      "Income claims ('make six figures')",
+      "No syllabus or sample lesson",
+      "Vague teacher bios",
+      "Unverifiable testimonials"
+    ],
+    "categoryDefaultLook": "Bright claymorphism illustrations, progress bars, star ratings and 'Enroll now' with a countdown timer. The repo's product search suggests 'Claymorphism + Vibrant & Block-based' in playful colors.",
+    "references": [
+      {"name": "CSS for JavaScript Developers", "url": "https://css-for-js.dev", "doesWell": "Josh W. Comeau's course page uses interactive demos as proof, a detailed curriculum and tiered pricing.", "checked": null},
+      {"name": "Maven", "url": "https://maven.com", "doesWell": "Cohort courses with dates, instructor bios and session schedules.", "checked": null},
+      {"name": "School of Rock", "url": "https://www.schoolofrock.com", "doesWell": "Local school finder and a trial lesson path.", "checked": null},
+      {"name": "Lingoda", "url": "https://www.lingoda.com", "doesWell": "Language classes organized by CEFR level with schedules.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "edu-cohort", "name": "Cohort-based online course", "positioning": "A six-week live course for working designers.", "primaryConversion": "Enroll in the next cohort", "signatureComponent": "Week-by-week syllabus, cohort dates in the visitor's time zone, seats left, refund policy", "departsFromDefault": "Syllabus as design: structured and typographic, with a sample lesson embedded."},
+      {"id": "edu-music", "name": "Community music school", "positioning": "Piano, guitar and voice lessons for children and adults.", "primaryConversion": "Book a trial lesson", "signatureComponent": "Instrument and age finder, teacher profiles with audio samples, term calendar with recital dates", "departsFromDefault": "Warm and local: consented photos of real lessons and recitals, notation-inspired details."},
+      {"id": "edu-language", "name": "Language school", "positioning": "Small-group Spanish and Japanese classes, online and in person.", "primaryConversion": "Take the placement test", "signatureComponent": "Placement test, CEFR level ladder, class schedule by level and time zone", "departsFromDefault": "Bilingual typography and photography of place, never flags as decoration."}
+    ]
+  },
+  {
+    "id": "ecommerce-dtc",
+    "name": "E-commerce (direct to consumer)",
+    "subtypes": ["single hero product brand", "consumable subscription", "small-batch maker catalog"],
+    "platforms": ["Shopify (Horizon or Dawn themes)", "Klaviyo (email)", "Recharge or Shopify Subscriptions", "Okendo, Yotpo or Judge.me (reviews)", "Loop Returns"],
+    "visitorJobs": [
+      "Understand what the product is, how it differs and whether it suits them",
+      "Check price, shipping cost and time, returns and warranty",
+      "Buy quickly (guest checkout, wallets) or subscribe"
+    ],
+    "conversion": {
+      "primary": "Add to cart and check out",
+      "secondary": ["Subscribe", "Back-in-stock alert", "Send as a gift"]
+    },
+    "sections": [
+      "Announcement bar with a real shipping or returns fact",
+      "Header: Shop, product names, About, Reviews, Help, cart",
+      "Hero: the product in use, its price and the CTA",
+      "What it is and does, with specs",
+      "Comparison between models or with alternatives",
+      "Reviews",
+      "Materials and how it is made",
+      "Shipping, returns, warranty",
+      "FAQ; footer"
+    ],
+    "components": [
+      "Product page: gallery including in-scale images, price, variants, add to cart, delivery estimate",
+      "Comparison table",
+      "Reviews with filters and verified-buyer marks",
+      "Subscription selector with frequency and visible skip, pause and cancel",
+      "Cart drawer with shipping threshold and the full total",
+      "Guest checkout and wallets",
+      "Back-in-stock alerts",
+      "Warranty registration"
+    ],
+    "trustSignals": [
+      "Verified reviews including critical ones",
+      "Warranty and returns terms",
+      "Checkable certifications (organic, B Corp)",
+      "Press with dates",
+      "Real founder story and contact details"
+    ],
+    "contentInventory": [
+      "Product photography including in-scale and in-use shots",
+      "Specs, materials, dimensions, care",
+      "Prices, shipping zones, costs and times, returns, warranty",
+      "Review source",
+      "Brand story"
+    ],
+    "states": [
+      "Out of stock: back-in-stock alert and expected date",
+      "Low stock, only when true",
+      "Pre-order with ship date",
+      "Subscription: skip, pause, cancel, payment failed",
+      "Discount code invalid or expired",
+      "No shipping to the region",
+      "Empty cart"
+    ],
+    "legal": [
+      "Baymard: average documented cart abandonment is 70.22%; among shoppers who abandoned (excluding browsers), 40% cite extra costs, 20% slow delivery, 19% distrust with card details, 18% forced account creation",
+      "Subscriptions: ROSCA (clear terms, express consent, simple cancellation) and state automatic renewal laws such as California's",
+      "FTC Mail Order Rule: ship within the stated time (or 30 days) and notify of delays",
+      "'Made in USA' standard; California Prop 65 warnings where applicable",
+      "EU: Omnibus price-reduction rule, 14-day withdrawal, European Accessibility Act",
+      "Reviews rule and endorsement disclosures for influencers"
+    ],
+    "commonMistakes": [
+      "Popups and spin-to-win wheels",
+      "Shipping cost revealed only at checkout",
+      "Fake urgency timers",
+      "Review widgets that show only five-star reviews",
+      "Forced account creation"
+    ],
+    "categoryDefaultLook": "A default Shopify theme: lifestyle hero with 'Shop now', product grid with star ratings, a sticky discount bar and an email popup. The repo's product search suggests 'Vibrant & Block-based' with brand primary plus success green.",
+    "references": [
+      {"name": "Aesop", "url": "https://www.aesop.com", "doesWell": "Restrained type and copy, formulation detail and usage guidance, store locator.", "checked": null},
+      {"name": "Bellroy", "url": "https://bellroy.com", "doesWell": "Interactive comparisons (the slim-wallet demo) and a clear warranty.", "checked": null},
+      {"name": "Fellow", "url": "https://fellowproducts.com", "doesWell": "Specs and comparisons for kettles and grinders, with product education.", "checked": null},
+      {"name": "Allbirds", "url": "https://www.allbirds.com", "doesWell": "Material and carbon footprint labels on products.", "checked": null},
+      {"name": "Graza", "url": "https://www.graza.co", "doesWell": "Packaging-led brand with a small range and simple bundles.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "dtc-hero-product", "name": "Single hero product brand", "positioning": "A chef's knife made in one factory, sold direct.", "primaryConversion": "Buy now", "signatureComponent": "Spec table, in-scale photos, comparison with alternatives, warranty and sharpening service", "departsFromDefault": "Technical-drawing look: exploded diagrams and measurement callouts instead of lifestyle filler."},
+      {"id": "dtc-subscription", "name": "Consumable subscription", "positioning": "Loose-leaf tea refills shipped monthly.", "primaryConversion": "Start a subscription", "signatureComponent": "Subscription builder with frequency, price per cup, and skip, pause and cancel explained before purchase", "departsFromDefault": "Honest subscription UX as the brand: a manage-anytime promise and origin data, no countdowns."},
+      {"id": "dtc-maker", "name": "Small-batch maker catalog", "positioning": "Handmade ceramics released in small batches.", "primaryConversion": "Add to cart", "signatureComponent": "Batch releases with exact quantities, notes on handmade variation, restock alerts", "departsFromDefault": "Studio diary: process photos, the kiln schedule, imperfections shown."}
+    ]
+  },
+  {
+    "id": "events-wedding",
+    "name": "Events and weddings (venue, planner, florist)",
+    "subtypes": ["wedding and event venue", "wedding planner", "florist"],
+    "platforms": ["The Knot, WeddingWire, Zola (marketplaces)", "HoneyBook or Dubsado (inquiries, proposals, contracts)", "Tripleseat or Perfect Venue (venue CRM)", "Shopify (florist delivery)"],
+    "visitorJobs": [
+      "Check whether their date is available and roughly what it costs",
+      "See real events: spaces, capacity, style, portfolio",
+      "Send an inquiry or book a tour or consultation"
+    ],
+    "conversion": {
+      "primary": "Check date availability or inquire",
+      "secondary": ["Book a tour or consultation", "Download the pricing guide", "Order flowers (florist)"]
+    },
+    "sections": [
+      "Header: Spaces or Services, Weddings, Events, Gallery, Pricing, Contact",
+      "Hero: a real event photo and the availability CTA",
+      "Spaces with capacity, or services",
+      "Pricing ranges and what is included",
+      "Real weddings and portfolio",
+      "Process and timeline",
+      "Policies and preferred vendors",
+      "Reviews",
+      "Inquiry form; footer"
+    ],
+    "components": [
+      "Date availability check or an inquiry form with date, guest count and budget",
+      "Capacity table (seated, standing, ceremony)",
+      "Price ranges by season and day of week",
+      "Real weddings gallery with vendor credits",
+      "Floor plans",
+      "Tour booking",
+      "Florist delivery date picker with cutoffs and a seasonal flower guide"
+    ],
+    "trustSignals": [
+      "Reviews on The Knot, WeddingWire or Google with counts",
+      "Real weddings with vendor credits",
+      "Awards with year",
+      "Licenses and insurance (liquor license, vendor insurance requirements)"
+    ],
+    "contentInventory": [
+      "Spaces, capacities, floor plans, photos across seasons",
+      "Pricing: minimums, packages, inclusions, deposit and payment schedule",
+      "Policies: cancellation, rain plan, noise curfew, vendor rules",
+      "Real weddings with consent and vendor credits",
+      "Planner service tiers; florist seasonal flowers and delivery zones"
+    ],
+    "states": [
+      "Date taken: nearby dates offered",
+      "Inquiry received: when to expect a reply",
+      "Peak-season minimums apply",
+      "Florist: same-day cutoff passed, outside the delivery zone, flower substitution notice"
+    ],
+    "legal": [
+      "Deposits and retainers: say whether they are refundable, the payment schedule, cancellation and force majeure terms",
+      "Say plainly when a service charge is not a gratuity; some states, for example New York and Massachusetts, regulate how service charges are described",
+      "Alcohol licensing and fire-code capacity limits",
+      "Consent from couples and credit to photographers for gallery images",
+      "No hidden administrative fees in quoted prices"
+    ],
+    "commonMistakes": [
+      "No pricing at all (Cedar Lakes Estate publishes no wedding pricing or capacity)",
+      "Galleries without vendor credits",
+      "Blush-and-script clichés",
+      "Inquiry forms with twenty fields"
+    ],
+    "categoryDefaultLook": "Blush pink, gold, cream and sage with script fonts, soft-focus photos and a 'Check availability' button. The repo's product search suggests 'Soft UI Evolution + Aurora UI' with soft pink #FFD6E0, gold, cream and sage.",
+    "references": [
+      {"name": "Cedar Lakes Estate", "url": "https://www.cedarlakesestate.com", "doesWell": "Exclusive-use framing ('a select number of celebrations'), lodging for the whole group, specific awards (cautionary: no capacity or pricing).", "checked": "2026-11-16"},
+      {"name": "The Knot", "url": "https://www.theknot.com", "doesWell": "Marketplace conventions: guest count, starting prices and reviews per vendor.", "checked": null},
+      {"name": "Mindy Weiss", "url": "https://www.mindyweiss.com", "doesWell": "A planner portfolio organized by event.", "checked": null},
+      {"name": "Bloom & Wild", "url": "https://www.bloomandwild.com", "doesWell": "Florist delivery conventions: date picker, cutoffs, letterbox format.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "events-venue", "name": "Barn and estate venue", "positioning": "One wedding per day for up to 150 guests.", "primaryConversion": "Check your date", "signatureComponent": "Month availability calendar with price ranges by day and season, capacity table, rain plan, tour booking", "departsFromDefault": "Architectural: floor plans and site maps, documentary photos, no script fonts."},
+      {"id": "events-planner", "name": "Wedding planner", "positioning": "Full planning and day-of coordination.", "primaryConversion": "Inquire about your date", "signatureComponent": "Service tiers with starting prices, real weddings with vendor credits, a planning timeline", "departsFromDefault": "Editorial magazine: real stories, clear prices, an ink-dark palette."},
+      {"id": "events-florist", "name": "Florist studio", "positioning": "Weddings plus weekly deliveries of seasonal, local flowers.", "primaryConversion": "Order flowers (weddings: inquire)", "signatureComponent": "Seasonal flower calendar, delivery date picker with cutoffs, wedding inquiry with budget", "departsFromDefault": "Botanical specimen layout: flowers on plain grounds with their names; the season sets the accent."}
+    ]
+  },
+  {
+    "id": "home-services",
+    "name": "Home services (trades, landscaping, cleaning, renovation)",
+    "subtypes": ["trades (plumbing, electrical, HVAC)", "landscaping", "cleaning", "renovation or design-build"],
+    "platforms": ["Jobber, Housecall Pro, ServiceTitan (online booking, quotes, invoices)", "Google Local Services Ads", "Thumbtack and Angi (marketplaces)", "Consumer financing partners"],
+    "visitorJobs": [
+      "Confirm the firm serves their area and handles their problem (now, if it is an emergency)",
+      "Get a price or estimate and see availability",
+      "Trust them in their home: licensed, insured, reviewed, guaranteed"
+    ],
+    "conversion": {
+      "primary": "Book a visit, or call now for emergencies",
+      "secondary": ["Request an estimate", "Get an instant quote (cleaning)", "Check financing"]
+    },
+    "sections": [
+      "Header: Services, Service area, Pricing, Reviews, About, Call and Book",
+      "Hero: what, where, phone and booking",
+      "Services",
+      "Pricing approach: call-out fee, upfront pricing, sample job prices",
+      "Service area map or ZIP checker",
+      "Reviews",
+      "Licenses, insurance, guarantees",
+      "How a job works",
+      "Project gallery (renovation, landscaping)",
+      "FAQ; footer with license numbers"
+    ],
+    "components": [
+      "ZIP or postcode service-area checker",
+      "Online booking with arrival windows",
+      "Instant quote calculator (cleaning: bedrooms, bathrooms, frequency)",
+      "Before/after gallery of the firm's own projects",
+      "Price table or sample job prices",
+      "Tap-to-call emergency bar on phones",
+      "License and insurance block",
+      "Financing information"
+    ],
+    "trustSignals": [
+      "State license numbers, insurance and bonding",
+      "Google reviews with counts",
+      "Guarantees with their terms",
+      "Certifications (EPA Lead-Safe, HVAC and manufacturer certifications)",
+      "Background-checked staff (cleaning)"
+    ],
+    "contentInventory": [
+      "Services, service area, hours, emergency availability",
+      "Pricing: call-out fee, hourly rates, sample jobs, quote process",
+      "License and insurance documents",
+      "Before/after photos of their own projects",
+      "Team photos",
+      "Guarantee and warranty terms"
+    ],
+    "states": [
+      "Outside the service area",
+      "No same-day slots: earliest time, plus the emergency line",
+      "After-hours surcharge disclosed before booking",
+      "Quote needs a site visit",
+      "Booking confirmed with arrival window; technician on the way"
+    ],
+    "legal": [
+      "Many states require the contractor license number in advertising (for example California's CSLB rules)",
+      "EPA RRP rule: firms renovating pre-1978 homes must be Lead-Safe Certified",
+      "Financing ads that use credit 'trigger' terms need Regulation Z disclosures",
+      "State guarantee terms plainly",
+      "No review gating or suppression (FTC rule, 21 Oct 2024)",
+      "All-in pricing in California (SB 478)"
+    ],
+    "commonMistakes": [
+      "Coupons and badge walls (BBB, Angi) crowding the page",
+      "No prices at all",
+      "Stock photos of smiling technicians",
+      "License number missing",
+      "Forms that never check the service area"
+    ],
+    "categoryDefaultLook": "Trust blue and safety orange, truck photos, a huge phone number, coupon blocks and badge walls. The repo's product search suggests 'Flat Design + Trust & Authority' in trust blue and safety orange.",
+    "references": [
+      {"name": "Yardzen", "url": "https://yardzen.com", "doesWell": "Online landscape design sold as packages with a stated process and price tiers.", "checked": null},
+      {"name": "Benjamin Franklin Plumbing", "url": "https://www.benjaminfranklinplumbing.com", "doesWell": "A punctuality guarantee as the core promise.", "checked": null},
+      {"name": "Handy", "url": "https://www.handy.com", "doesWell": "Instant pricing and booking for home cleaning.", "checked": null},
+      {"name": "Block Renovation", "url": "https://www.blockrenovation.com", "doesWell": "Renovation process explained with estimates and vetted contractors.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "home-trades", "name": "Emergency plumber or electrician", "positioning": "A six-van local firm with 24/7 emergency calls.", "primaryConversion": "Call now (or book a visit)", "signatureComponent": "Tap-to-call emergency bar, ZIP checker, upfront call-out fee and sample prices, license numbers", "departsFromDefault": "Utility signage: high contrast, big type, the firm's real vans and staff, no coupons."},
+      {"id": "home-renovation", "name": "Design-build renovation", "positioning": "Kitchens, bathrooms and additions; landscape design-build firms fit the same shape.", "primaryConversion": "Book a consultation", "signatureComponent": "Process timeline, project gallery with budget ranges and durations, before/after comparison", "departsFromDefault": "Architectural portfolio: plans, materials and honest project costs."},
+      {"id": "home-cleaning", "name": "Recurring home cleaning", "positioning": "Bonded, insured cleaners on weekly or biweekly plans.", "primaryConversion": "Get an instant price and book", "signatureComponent": "Instant quote by bedrooms and bathrooms, checklist of what is included, reschedule rules", "departsFromDefault": "Friendly and plain: checklist graphics, the real team, no sparkle effects."}
+    ]
+  },
+  {
+    "id": "portfolio",
+    "name": "Portfolio (photographer, architect, illustrator)",
+    "subtypes": ["photographer", "architecture practice", "illustrator"],
+    "platforms": ["Squarespace, Cargo, Format (portfolio builders)", "Pixieset or Pic-Time (client galleries)", "Behance (discovery)", "Shopify or Big Cartel (print shops)"],
+    "visitorJobs": [
+      "See the work fast, organized the way they hire (by type, client, project)",
+      "Judge fit: style, clients, process, availability",
+      "Commission or inquire, or buy prints or a license"
+    ],
+    "conversion": {
+      "primary": "Inquire or commission",
+      "secondary": ["Buy prints", "Licensing request", "Client gallery sign-in"]
+    },
+    "sections": [
+      "Header: Work, About, Contact (Shop)",
+      "Work index or selected projects",
+      "Project pages",
+      "About, clients and awards",
+      "Services and process",
+      "Contact"
+    ],
+    "components": [
+      "Project index with filters (type, year, status)",
+      "Project page with images, text and credits",
+      "Full-screen viewer with keyboard navigation",
+      "Inquiry form (project type, date, budget)",
+      "Print shop with editions",
+      "Client gallery sign-in"
+    ],
+    "trustSignals": [
+      "Real clients, publications and awards",
+      "Credits for collaborators and photographers",
+      "Registered architect status for architecture practices"
+    ],
+    "contentInventory": [
+      "High-resolution images, project text, credits and years",
+      "Bio, client list, awards",
+      "Services and price ranges (photographers)",
+      "Licensing terms"
+    ],
+    "states": [
+      "Images loading with correctly sized placeholders",
+      "Date already booked (photographers)",
+      "Print edition sold out",
+      "Project under NDA: description only",
+      "Inquiry sent"
+    ],
+    "legal": [
+      "Copyright, licensing and usage terms",
+      "Model and property releases",
+      "Client permission and NDAs",
+      "US state law restricts the title 'architect' to licensed individuals and registered firms",
+      "Credit architectural photographers and collaborators",
+      "Alt text on images (WCAG 2.1 AA), which image-heavy portfolios often skip"
+    ],
+    "commonMistakes": [
+      "Splash intros and heavy WebGL hiding the work",
+      "Tiny thumbnails in endless masonry",
+      "No contact details",
+      "Missing credits",
+      "Images without alt text"
+    ],
+    "categoryDefaultLook": "A white minimal masonry grid with a tiny name top-left, or heavy WebGL motion with a custom cursor. The repo's landing search returns a 'Portfolio Grid' pattern (masonry, neutral background, minimal accent) and the product search 'Motion-Driven + Minimalism'.",
+    "references": [
+      {"name": "Herzog & de Meuron", "url": "https://www.herzogdemeuron.com", "doesWell": "A numbered, complete project index: the archive is the navigation.", "checked": null},
+      {"name": "BIG", "url": "https://big.dk", "doesWell": "A project index browsable by pictogram and typology.", "checked": null},
+      {"name": "Christoph Niemann", "url": "https://www.christophniemann.com", "doesWell": "The illustrator's personality carried by the work, with simple navigation.", "checked": null},
+      {"name": "Malika Favre", "url": "https://www.malikafavre.com", "doesWell": "A clean work grid plus a print shop.", "checked": null},
+      {"name": "Alec Soth", "url": "https://alecsoth.com", "doesWell": "A photographer's work organized by books and projects.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "portfolio-photographer", "name": "Editorial and commercial photographer", "positioning": "Portraits and food for magazines and brands.", "primaryConversion": "Inquire about a shoot", "signatureComponent": "Projects by client and type, full-screen viewer, availability and day-rate range, licensing terms", "departsFromDefault": "Contact-sheet layout: frames shown in sequence with a film-strip index."},
+      {"id": "portfolio-architect", "name": "Small architecture practice", "positioning": "Residential and cultural projects.", "primaryConversion": "Start a project conversation", "signatureComponent": "Project index by typology, status, year and location; drawings and photos with photographer credits", "departsFromDefault": "Drawing-led: plans and sections as the main visuals, technical type."},
+      {"id": "portfolio-illustrator", "name": "Illustrator", "positioning": "Editorial illustration and prints.", "primaryConversion": "Commission or license work", "signatureComponent": "Work grid by client, print shop with editions, commission process and rates", "departsFromDefault": "Sketchbook energy: process sketches, color taken from the work."}
+    ]
+  },
+  {
+    "id": "nonprofit",
+    "name": "Nonprofit",
+    "subtypes": ["local community organization or food bank", "international development charity", "arts or advocacy membership organization"],
+    "platforms": ["Classy (GoFundMe Pro), Donorbox, Givebutter, Every.org", "Blackbaud", "Candid (GuideStar profile)", "Volunteer scheduling tools"],
+    "visitorJobs": [
+      "Understand the mission and the evidence that it works",
+      "Give once or monthly, knowing where the money goes",
+      "Get help, volunteer or take action"
+    ],
+    "conversion": {
+      "primary": "Donate (monthly offered as a clear choice, never pre-selected)",
+      "secondary": ["Volunteer", "Get help", "Sign a petition or join a list", "Become a member"]
+    },
+    "sections": [
+      "Header: About, Our work, Get help, Volunteer, Donate",
+      "Hero: a specific mission line with Donate and Get help",
+      "Evidence of impact",
+      "Where the money goes",
+      "Programs",
+      "Stories told with consent",
+      "Ways to give",
+      "Volunteer",
+      "Financials and governance",
+      "Footer: EIN or charity number, registrations, privacy"
+    ],
+    "components": [
+      "Donation form: amounts tied to what they fund, one-time and monthly choice, optional fee cover, wallets",
+      "Impact reports and financials (Form 990, annual report)",
+      "Get-help finder (locations, hours, eligibility)",
+      "Volunteer shift sign-up",
+      "Events calendar",
+      "Advocacy action form",
+      "Donor portal to manage recurring gifts"
+    ],
+    "trustSignals": [
+      "Registered charity number or EIN and 501(c)(3) status",
+      "Candid transparency seal or Charity Navigator rating, only if held",
+      "Audited financials and Form 990s",
+      "Named board and staff"
+    ],
+    "contentInventory": [
+      "Mission, programs and outcomes with sources",
+      "Financials, Form 990, annual report",
+      "Stories with consent",
+      "Donation amounts mapped to real costs",
+      "Volunteer opportunities",
+      "Get-help information"
+    ],
+    "states": [
+      "Donation processing, card declined, success with receipt",
+      "Recurring gift: update card, pause, cancel",
+      "Volunteer shift full",
+      "Event sold out",
+      "Food bank closed today or short of an item"
+    ],
+    "legal": [
+      "IRS: written acknowledgment for single gifts of $250 or more; a quid pro quo disclosure when a payment over $75 includes goods or services",
+      "Most US states require charitable solicitation registration, and some require specific disclosure statements on solicitation pages",
+      "Recurring gifts need clear consent and an easy way to cancel",
+      "Donor privacy: say whether donor data is shared or sold",
+      "UK: Gift Aid declarations and Fundraising Regulator code",
+      "Accessibility: WCAG 2.1 AA, especially for donation forms"
+    ],
+    "commonMistakes": [
+      "No statement of how donations are used: NN/g's donation usability study found only 4% of nonprofit homepages said so",
+      "Donate buttons lost to banner blindness (overlooked on 17% of sites in the same study)",
+      "Pity imagery of beneficiaries",
+      "Pre-checked monthly giving",
+      "Invented or unsourced impact figures"
+    ],
+    "categoryDefaultLook": "A large emotive photo of a beneficiary, an orange 'Donate now' button, animated stat counters and a green or blue palette. The repo's product search suggests 'Accessible & Ethical + Organic Biophilic' with cause colors plus trust and warm tones.",
+    "references": [
+      {"name": "charity: water", "url": "https://www.charitywater.org", "doesWell": "Public proof of funded projects, and a model where private donors cover operating costs so public gifts fund projects.", "checked": null},
+      {"name": "GiveDirectly", "url": "https://www.givedirectly.org", "doesWell": "Leads with research evidence and recipients' own words.", "checked": null},
+      {"name": "Watsi", "url": "https://watsi.org", "doesWell": "Individual patient profiles with treatment costs; donations go to care.", "checked": null},
+      {"name": "Wikimedia Foundation donate page", "url": "https://donate.wikimedia.org", "doesWell": "A simple amount picker in local currency with a clear recurring option.", "checked": null}
+    ],
+    "optionConcepts": [
+      {"id": "nonprofit-foodbank", "name": "Local food bank", "positioning": "Serves three neighborhoods; needs both donations and volunteers.", "primaryConversion": "Get food, or donate (two equal doors)", "signatureComponent": "Get-help finder with hours and eligibility, volunteer shifts, donation amounts tied to what they buy", "departsFromDefault": "Civic and practical: maps, schedules, large type, multilingual pages."},
+      {"id": "nonprofit-intl", "name": "International development charity", "positioning": "Funds clean water or cash transfers, with evidence.", "primaryConversion": "Give monthly", "signatureComponent": "Where-the-money-goes breakdown, evidence pages with sources, project map", "departsFromDefault": "Evidence-led: honest data visualization and recipients' own words, no pity photos."},
+      {"id": "nonprofit-arts", "name": "Arts membership organization", "positioning": "A community print studio with members, classes and exhibitions.", "primaryConversion": "Become a member", "signatureComponent": "Membership tiers with benefits, events calendar, donation option", "departsFromDefault": "Expressive: members' prints become the visual system."}
+    ]
+  }
+]

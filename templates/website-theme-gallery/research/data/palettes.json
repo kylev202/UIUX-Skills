@@ -1,0 +1,5135 @@
+{
+ "title": "Website theme gallery palette library",
+ "version": 1,
+ "generated": "2026-11-16",
+ "source": "research/03-color.md",
+ "method": "Roles tuned in OKLCH, resolved to sRGB hex by chroma reduction (L and H kept); every ratio measured with core-design/unslop/scripts/contrast.mjs (WCAG 2).",
+ "thresholds": {
+  "fg_bg": 7,
+  "fg2_bg": 4.5,
+  "muted_bg": 4.5,
+  "muted_surface": 4.5,
+  "muted_surface_2": 4.5,
+  "accent_on_accent": 4.5,
+  "accent_bg": "4.5 when accent_text is true, else 3",
+  "border_bg": 3,
+  "focus_bg": 3,
+  "states": "4.5 on bg (text-capable)"
+ },
+ "ground_kinds": {
+  "light": "bg L >= 0.94, C <= 0.016",
+  "tinted": "pale colored ground, L 0.85-0.94",
+  "mid": "mid-tone ground, L 0.60-0.85, C <= 0.08",
+  "vivid": "saturated drench, C > 0.10 (or > 0.08 above L 0.45)",
+  "deep": "dark colored ground, L <= 0.45, C 0.03-0.10",
+  "dark": "tinted near-black, L <= 0.25, C <= 0.03"
+ },
+ "vertical_ids": [
+  "architecture-interiors",
+  "construction-trades",
+  "creative-agency",
+  "ecommerce-retail",
+  "education",
+  "events-weddings",
+  "finance-accounting",
+  "fitness-gym",
+  "hotel-hospitality",
+  "law-firm",
+  "medical-clinic",
+  "nonprofit-civic",
+  "real-estate",
+  "restaurant",
+  "saas-startup",
+  "wellness-spa"
+ ],
+ "vertical_note": "Vertical ids are this file's working list of 16 small-business verticals; reconcile with the R6 vertical playbooks before the catalog is built.",
+ "count": 54,
+ "palettes": [
+  {
+   "id": "ledger-red",
+   "name": "Ledger Red",
+   "mood": "exact, urgent, plain",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Restrained",
+   "accent_family": "red",
+   "accent_text": true,
+   "best_for_verticals": [
+    "law-firm",
+    "finance-accounting",
+    "nonprofit-civic",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "swiss-international",
+    "newspaper",
+    "document-like"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#FDF9F8",
+     "oklch": "oklch(0.985 0.004 34.3)"
+    },
+    "surface": {
+     "hex": "#F6F1F1",
+     "oklch": "oklch(0.962 0.005 17.3)"
+    },
+    "surface_2": {
+     "hex": "#EFEAE9",
+     "oklch": "oklch(0.941 0.006 31.1)"
+    },
+    "fg": {
+     "hex": "#2F2625",
+     "oklch": "oklch(0.278 0.014 25.5)"
+    },
+    "fg_2": {
+     "hex": "#574A48",
+     "oklch": "oklch(0.422 0.018 28.2)"
+    },
+    "muted": {
+     "hex": "#736361",
+     "oklch": "oklch(0.514 0.021 26.3)"
+    },
+    "border": {
+     "hex": "#958684",
+     "oklch": "oklch(0.633 0.018 26.7)"
+    },
+    "accent": {
+     "hex": "#C92324",
+     "oklch": "oklch(0.540 0.200 27.0)"
+    },
+    "accent_hover": {
+     "hex": "#B70012",
+     "oklch": "oklch(0.490 0.200 27.0)"
+    },
+    "accent_on": {
+     "hex": "#FFFFFF",
+     "oklch": "oklch(1.000 0.000 0)"
+    },
+    "focus_ring": {
+     "hex": "#C92324",
+     "oklch": "oklch(0.540 0.200 27.0)"
+    },
+    "success": {
+     "hex": "#0A7E3A",
+     "oklch": "oklch(0.520 0.139 150.1)"
+    },
+    "warning": {
+     "hex": "#956300",
+     "oklch": "oklch(0.540 0.114 74.6)"
+    },
+    "danger": {
+     "hex": "#C33E38",
+     "oklch": "oklch(0.555 0.170 26.8)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.09,
+    "fg2_bg": 8.1,
+    "muted_bg": 5.45,
+    "muted_surface": 5.09,
+    "muted_surface_2": 4.78,
+    "accent_on_accent": 5.6,
+    "accent_on_accent_hover": 6.95,
+    "accent_bg": 5.36,
+    "border_bg": 3.34,
+    "focus_bg": 5.36,
+    "success_bg": 4.95,
+    "warning_bg": 4.94,
+    "danger_bg": 4.94
+   },
+   "notes": "Red marks the primary action and section keys only; no red sale badges. Danger sits near the accent hue: always pair errors with an icon and a sentence."
+  },
+  {
+   "id": "safety-orange",
+   "name": "Safety Orange",
+   "mood": "sturdy, civic, alert",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Committed",
+   "accent_family": "orange",
+   "accent_text": false,
+   "best_for_verticals": [
+    "construction-trades",
+    "fitness-gym",
+    "education",
+    "nonprofit-civic"
+   ],
+   "best_for_aesthetics": [
+    "transit-wayfinding",
+    "industrial",
+    "swiss-international"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#FAF6F3",
+     "oklch": "oklch(0.975 0.006 59.7)"
+    },
+    "surface": {
+     "hex": "#FFFCFA",
+     "oklch": "oklch(0.993 0.004 56.4)"
+    },
+    "surface_2": {
+     "hex": "#F1EBE9",
+     "oklch": "oklch(0.944 0.007 39.5)"
+    },
+    "fg": {
+     "hex": "#2C2520",
+     "oklch": "oklch(0.271 0.014 57.6)"
+    },
+    "fg_2": {
+     "hex": "#544943",
+     "oklch": "oklch(0.415 0.018 50.5)"
+    },
+    "muted": {
+     "hex": "#72655E",
+     "oklch": "oklch(0.517 0.020 50.2)"
+    },
+    "border": {
+     "hex": "#968A83",
+     "oklch": "oklch(0.642 0.018 52.4)"
+    },
+    "accent": {
+     "hex": "#E56C00",
+     "oklch": "oklch(0.665 0.175 50.2)"
+    },
+    "accent_hover": {
+     "hex": "#FC7700",
+     "oklch": "oklch(0.714 0.189 50.0)"
+    },
+    "accent_on": {
+     "hex": "#2C2520",
+     "oklch": "oklch(0.271 0.014 57.6)"
+    },
+    "focus_ring": {
+     "hex": "#E56C00",
+     "oklch": "oklch(0.665 0.175 50.2)"
+    },
+    "success": {
+     "hex": "#11813C",
+     "oklch": "oklch(0.529 0.140 149.9)"
+    },
+    "warning": {
+     "hex": "#986600",
+     "oklch": "oklch(0.550 0.116 75.3)"
+    },
+    "danger": {
+     "hex": "#C6423B",
+     "oklch": "oklch(0.565 0.169 27.0)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.03,
+    "fg2_bg": 8.1,
+    "muted_bg": 5.23,
+    "muted_surface": 5.5,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 4.65,
+    "accent_on_accent_hover": 5.59,
+    "accent_bg": 3.02,
+    "border_bg": 3.12,
+    "focus_bg": 3.02,
+    "success_bg": 4.62,
+    "warning_bg": 4.61,
+    "danger_bg": 4.6
+   },
+   "notes": "Orange carries full-width bands and the primary button with dark labels. Warning sits near the accent hue: give warnings an icon and a label. Accent not for text: use it as a fill with accent_on labels; links use fg with an underline."
+  },
+  {
+   "id": "mustard-seed",
+   "name": "Mustard Seed",
+   "mood": "sunny, frank, mid-century",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Committed",
+   "accent_family": "yellow",
+   "accent_text": false,
+   "best_for_verticals": [
+    "restaurant",
+    "education",
+    "ecommerce-retail",
+    "events-weddings"
+   ],
+   "best_for_aesthetics": [
+    "mid-century-modern",
+    "bauhaus",
+    "playful-kids"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#FBF9F5",
+     "oklch": "oklch(0.983 0.006 84.6)"
+    },
+    "surface": {
+     "hex": "#FFFDFA",
+     "oklch": "oklch(0.995 0.005 78.3)"
+    },
+    "surface_2": {
+     "hex": "#F1EFEA",
+     "oklch": "oklch(0.952 0.007 88.6)"
+    },
+    "fg": {
+     "hex": "#2A2720",
+     "oklch": "oklch(0.274 0.013 87.6)"
+    },
+    "fg_2": {
+     "hex": "#514D42",
+     "oklch": "oklch(0.421 0.018 90.4)"
+    },
+    "muted": {
+     "hex": "#6E695D",
+     "oklch": "oklch(0.522 0.019 88.1)"
+    },
+    "border": {
+     "hex": "#938E82",
+     "oklch": "oklch(0.648 0.018 88.0)"
+    },
+    "accent": {
+     "hex": "#B38B00",
+     "oklch": "oklch(0.656 0.134 88.1)"
+    },
+    "accent_hover": {
+     "hex": "#C49A14",
+     "oklch": "oklch(0.706 0.140 88.4)"
+    },
+    "accent_on": {
+     "hex": "#2A2720",
+     "oklch": "oklch(0.274 0.013 87.6)"
+    },
+    "focus_ring": {
+     "hex": "#B38B00",
+     "oklch": "oklch(0.656 0.134 88.1)"
+    },
+    "success": {
+     "hex": "#13823D",
+     "oklch": "oklch(0.533 0.140 149.9)"
+    },
+    "warning": {
+     "hex": "#9A6700",
+     "oklch": "oklch(0.554 0.117 75.0)"
+    },
+    "danger": {
+     "hex": "#C8433C",
+     "oklch": "oklch(0.570 0.170 26.9)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.17,
+    "fg2_bg": 8.02,
+    "muted_bg": 5.2,
+    "muted_surface": 5.38,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 4.69,
+    "accent_on_accent_hover": 5.66,
+    "accent_bg": 3.02,
+    "border_bg": 3.1,
+    "focus_bg": 3.02,
+    "success_bg": 4.66,
+    "warning_bg": 4.63,
+    "danger_bg": 4.62
+   },
+   "notes": "Keep the ground near-white; on cream this becomes the brass-on-cream default. Warning sits near the accent hue: give warnings an icon and a label. Accent not for text: use it as a fill with accent_on labels; links use fg with an underline."
+  },
+  {
+   "id": "olive-press",
+   "name": "Olive Press",
+   "mood": "dry, grounded, culinary",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Restrained",
+   "accent_family": "lime",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "ecommerce-retail",
+    "architecture-interiors",
+    "hotel-hospitality"
+   ],
+   "best_for_aesthetics": [
+    "craft-heritage",
+    "scandinavian",
+    "food-warm"
+   ],
+   "trend_tie_in": "Adobe Express 2026 palette trend: earthy neutrals with one contrasting accent",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#F9FAF6",
+     "oklch": "oklch(0.983 0.005 117.9)"
+    },
+    "surface": {
+     "hex": "#FDFEFB",
+     "oklch": "oklch(0.995 0.004 121.6)"
+    },
+    "surface_2": {
+     "hex": "#EEF0EB",
+     "oklch": "oklch(0.952 0.007 124.4)"
+    },
+    "fg": {
+     "hex": "#262921",
+     "oklch": "oklch(0.275 0.015 124.1)"
+    },
+    "fg_2": {
+     "hex": "#4B4F44",
+     "oklch": "oklch(0.420 0.019 123.5)"
+    },
+    "muted": {
+     "hex": "#676B5E",
+     "oklch": "oklch(0.520 0.021 121.0)"
+    },
+    "border": {
+     "hex": "#8C9085",
+     "oklch": "oklch(0.647 0.017 123.2)"
+    },
+    "accent": {
+     "hex": "#586D03",
+     "oklch": "oklch(0.500 0.120 122.0)"
+    },
+    "accent_hover": {
+     "hex": "#4B5E00",
+     "oklch": "oklch(0.450 0.109 122.3)"
+    },
+    "accent_on": {
+     "hex": "#FFFFFF",
+     "oklch": "oklch(1.000 0.000 0)"
+    },
+    "focus_ring": {
+     "hex": "#586D03",
+     "oklch": "oklch(0.500 0.120 122.0)"
+    },
+    "success": {
+     "hex": "#15833E",
+     "oklch": "oklch(0.536 0.140 150.0)"
+    },
+    "warning": {
+     "hex": "#9B6700",
+     "oklch": "oklch(0.555 0.117 74.4)"
+    },
+    "danger": {
+     "hex": "#C8433C",
+     "oklch": "oklch(0.570 0.170 26.9)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.09,
+    "fg2_bg": 8.01,
+    "muted_bg": 5.21,
+    "muted_surface": 5.4,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 5.83,
+    "accent_on_accent_hover": 7.24,
+    "accent_bg": 5.56,
+    "border_bg": 3.11,
+    "focus_bg": 5.56,
+    "success_bg": 4.61,
+    "warning_bg": 4.62,
+    "danger_bg": 4.63
+   },
+   "notes": ""
+  },
+  {
+   "id": "dispensary-green",
+   "name": "Dispensary Green",
+   "mood": "clean, careful, reassuring",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Restrained",
+   "accent_family": "green",
+   "accent_text": true,
+   "best_for_verticals": [
+    "medical-clinic",
+    "finance-accounting",
+    "nonprofit-civic",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "civic",
+    "enterprise-systematic",
+    "document-like"
+   ],
+   "trend_tie_in": null,
+   "pair_of": "dispensary-green-night",
+   "roles": {
+    "bg": {
+     "hex": "#F7FBF9",
+     "oklch": "oklch(0.985 0.005 165.0)"
+    },
+    "surface": {
+     "hex": "#EFF4F1",
+     "oklch": "oklch(0.963 0.007 160.1)"
+    },
+    "surface_2": {
+     "hex": "#E7EDE9",
+     "oklch": "oklch(0.940 0.008 157.1)"
+    },
+    "fg": {
+     "hex": "#222A26",
+     "oklch": "oklch(0.276 0.013 163.8)"
+    },
+    "fg_2": {
+     "hex": "#45504A",
+     "oklch": "oklch(0.420 0.017 161.8)"
+    },
+    "muted": {
+     "hex": "#5D6A62",
+     "oklch": "oklch(0.511 0.020 158.6)"
+    },
+    "border": {
+     "hex": "#818D86",
+     "oklch": "oklch(0.631 0.017 160.4)"
+    },
+    "accent": {
+     "hex": "#00764C",
+     "oklch": "oklch(0.499 0.113 160.0)"
+    },
+    "accent_hover": {
+     "hex": "#006641",
+     "oklch": "oklch(0.450 0.102 159.9)"
+    },
+    "accent_on": {
+     "hex": "#FFFFFF",
+     "oklch": "oklch(1.000 0.000 0)"
+    },
+    "focus_ring": {
+     "hex": "#00764C",
+     "oklch": "oklch(0.499 0.113 160.0)"
+    },
+    "success": {
+     "hex": "#0A7E3A",
+     "oklch": "oklch(0.520 0.139 150.1)"
+    },
+    "warning": {
+     "hex": "#956300",
+     "oklch": "oklch(0.540 0.114 74.6)"
+    },
+    "danger": {
+     "hex": "#C33E38",
+     "oklch": "oklch(0.555 0.170 26.8)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.1,
+    "fg2_bg": 8.05,
+    "muted_bg": 5.43,
+    "muted_surface": 5.1,
+    "muted_surface_2": 4.78,
+    "accent_on_accent": 5.68,
+    "accent_on_accent_hover": 7.05,
+    "accent_bg": 5.44,
+    "border_bg": 3.31,
+    "focus_bg": 5.44,
+    "success_bg": 4.96,
+    "warning_bg": 4.95,
+    "danger_bg": 4.95
+   },
+   "notes": "Success sits near the accent hue: give success an icon and a label."
+  },
+  {
+   "id": "transformative-teal",
+   "name": "Transformative Teal",
+   "mood": "calm, resilient, clear",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Restrained",
+   "accent_family": "teal",
+   "accent_text": true,
+   "best_for_verticals": [
+    "nonprofit-civic",
+    "medical-clinic",
+    "architecture-interiors",
+    "finance-accounting"
+   ],
+   "best_for_aesthetics": [
+    "scandinavian",
+    "solarpunk",
+    "documentary-photo-led"
+   ],
+   "trend_tie_in": "WGSN x Coloro Colour of the Year 2026: Transformative Teal (Coloro 092-37-14); the hex is this library's reading of the code, not an official value",
+   "pair_of": "transformative-teal-night",
+   "roles": {
+    "bg": {
+     "hex": "#F4FBFB",
+     "oklch": "oklch(0.983 0.007 197.0)"
+    },
+    "surface": {
+     "hex": "#FAFEFF",
+     "oklch": "oklch(0.994 0.004 214.3)"
+    },
+    "surface_2": {
+     "hex": "#E9F1F1",
+     "oklch": "oklch(0.952 0.009 197.0)"
+    },
+    "fg": {
+     "hex": "#202A2B",
+     "oklch": "oklch(0.276 0.014 203.9)"
+    },
+    "fg_2": {
+     "hex": "#425051",
+     "oklch": "oklch(0.420 0.018 201.8)"
+    },
+    "muted": {
+     "hex": "#5C6C6D",
+     "oklch": "oklch(0.518 0.019 201.2)"
+    },
+    "border": {
+     "hex": "#819192",
+     "oklch": "oklch(0.644 0.018 201.3)"
+    },
+    "accent": {
+     "hex": "#006266",
+     "oklch": "oklch(0.451 0.077 199.7)"
+    },
+    "accent_hover": {
+     "hex": "#005256",
+     "oklch": "oklch(0.399 0.068 200.5)"
+    },
+    "accent_on": {
+     "hex": "#FFFFFF",
+     "oklch": "oklch(1.000 0.000 0)"
+    },
+    "focus_ring": {
+     "hex": "#006266",
+     "oklch": "oklch(0.451 0.077 199.7)"
+    },
+    "success": {
+     "hex": "#16833E",
+     "oklch": "oklch(0.536 0.140 149.9)"
+    },
+    "warning": {
+     "hex": "#9A6700",
+     "oklch": "oklch(0.554 0.117 75.0)"
+    },
+    "danger": {
+     "hex": "#C8433C",
+     "oklch": "oklch(0.570 0.170 26.9)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.04,
+    "fg2_bg": 8.02,
+    "muted_bg": 5.24,
+    "muted_surface": 5.41,
+    "muted_surface_2": 4.79,
+    "accent_on_accent": 7.15,
+    "accent_on_accent_hover": 8.97,
+    "accent_bg": 6.82,
+    "border_bg": 3.13,
+    "focus_bg": 6.82,
+    "success_bg": 4.61,
+    "warning_bg": 4.64,
+    "danger_bg": 4.63
+   },
+   "notes": ""
+  },
+  {
+   "id": "lido",
+   "name": "Lido",
+   "mood": "sunny, cool, leisurely",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Restrained",
+   "accent_family": "cyan",
+   "accent_text": true,
+   "best_for_verticals": [
+    "hotel-hospitality",
+    "fitness-gym",
+    "events-weddings",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "mid-century-modern",
+    "flat",
+    "frutiger-aero"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#F6FBFD",
+     "oklch": "oklch(0.985 0.006 223.5)"
+    },
+    "surface": {
+     "hex": "#EEF4F6",
+     "oklch": "oklch(0.963 0.007 219.6)"
+    },
+    "surface_2": {
+     "hex": "#E6ECEF",
+     "oklch": "oklch(0.939 0.008 228.9)"
+    },
+    "fg": {
+     "hex": "#212A2D",
+     "oklch": "oklch(0.278 0.014 220.0)"
+    },
+    "fg_2": {
+     "hex": "#434F55",
+     "oklch": "oklch(0.419 0.018 229.4)"
+    },
+    "muted": {
+     "hex": "#5B6970",
+     "oklch": "oklch(0.512 0.020 229.3)"
+    },
+    "border": {
+     "hex": "#7F8C92",
+     "oklch": "oklch(0.632 0.018 227.1)"
+    },
+    "accent": {
+     "hex": "#007493",
+     "oklch": "oklch(0.520 0.098 224.7)"
+    },
+    "accent_hover": {
+     "hex": "#006580",
+     "oklch": "oklch(0.471 0.089 224.4)"
+    },
+    "accent_on": {
+     "hex": "#FFFFFF",
+     "oklch": "oklch(1.000 0.000 0)"
+    },
+    "focus_ring": {
+     "hex": "#007493",
+     "oklch": "oklch(0.520 0.098 224.7)"
+    },
+    "success": {
+     "hex": "#0A7E3A",
+     "oklch": "oklch(0.520 0.139 150.1)"
+    },
+    "warning": {
+     "hex": "#956300",
+     "oklch": "oklch(0.540 0.114 74.6)"
+    },
+    "danger": {
+     "hex": "#C33E38",
+     "oklch": "oklch(0.555 0.170 26.8)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.04,
+    "fg2_bg": 8.09,
+    "muted_bg": 5.44,
+    "muted_surface": 5.11,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 5.36,
+    "accent_on_accent_hover": 6.62,
+    "accent_bg": 5.14,
+    "border_bg": 3.32,
+    "focus_bg": 5.14,
+    "success_bg": 4.96,
+    "warning_bg": 4.96,
+    "danger_bg": 4.95
+   },
+   "notes": "Close to generic trust blue: keep it cyan-leaning and let real water photography carry the mood."
+  },
+  {
+   "id": "luminous-blue",
+   "name": "Luminous Blue",
+   "mood": "bright, eccentric, connected",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Committed",
+   "accent_family": "blue",
+   "accent_text": true,
+   "best_for_verticals": [
+    "saas-startup",
+    "education",
+    "creative-agency",
+    "nonprofit-civic"
+   ],
+   "best_for_aesthetics": [
+    "swiss-international",
+    "kinetic-type",
+    "architectural"
+   ],
+   "trend_tie_in": "WGSN x Coloro Colour of the Year 2027: Luminous Blue (Coloro 125-28-38, dark and high-chroma); the hex is this library's reading",
+   "pair_of": "luminous-blue-drench",
+   "roles": {
+    "bg": {
+     "hex": "#F8FAFE",
+     "oklch": "oklch(0.985 0.006 264.5)"
+    },
+    "surface": {
+     "hex": "#F0F3F7",
+     "oklch": "oklch(0.963 0.006 255.5)"
+    },
+    "surface_2": {
+     "hex": "#E8EBF1",
+     "oklch": "oklch(0.940 0.009 264.5)"
+    },
+    "fg": {
+     "hex": "#25282F",
+     "oklch": "oklch(0.277 0.014 267.1)"
+    },
+    "fg_2": {
+     "hex": "#484D57",
+     "oklch": "oklch(0.419 0.018 264.4)"
+    },
+    "muted": {
+     "hex": "#616773",
+     "oklch": "oklch(0.513 0.020 264.4)"
+    },
+    "border": {
+     "hex": "#848A95",
+     "oklch": "oklch(0.632 0.018 262.7)"
+    },
+    "accent": {
+     "hex": "#123EB2",
+     "oklch": "oklch(0.420 0.190 263.9)"
+    },
+    "accent_hover": {
+     "hex": "#062DA1",
+     "oklch": "oklch(0.370 0.189 264.0)"
+    },
+    "accent_on": {
+     "hex": "#FFFFFF",
+     "oklch": "oklch(1.000 0.000 0)"
+    },
+    "focus_ring": {
+     "hex": "#123EB2",
+     "oklch": "oklch(0.420 0.190 263.9)"
+    },
+    "success": {
+     "hex": "#0A7E3A",
+     "oklch": "oklch(0.520 0.139 150.1)"
+    },
+    "warning": {
+     "hex": "#956300",
+     "oklch": "oklch(0.540 0.114 74.6)"
+    },
+    "danger": {
+     "hex": "#C33E38",
+     "oklch": "oklch(0.555 0.170 26.8)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.12,
+    "fg2_bg": 8.12,
+    "muted_bg": 5.44,
+    "muted_surface": 5.11,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 8.91,
+    "accent_on_accent_hover": 11.07,
+    "accent_bg": 8.52,
+    "border_bg": 3.32,
+    "focus_bg": 8.52,
+    "success_bg": 4.95,
+    "warning_bg": 4.95,
+    "danger_bg": 4.94
+   },
+   "notes": "Blue or violet accent: the house slop check flags this family unless the brief asks for it; never as a gradient."
+  },
+  {
+   "id": "electric-fuchsia",
+   "name": "Electric Fuchsia",
+   "mood": "loud, synthetic, rebellious",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Committed",
+   "accent_family": "magenta",
+   "accent_text": true,
+   "best_for_verticals": [
+    "creative-agency",
+    "ecommerce-retail",
+    "events-weddings",
+    "fitness-gym"
+   ],
+   "best_for_aesthetics": [
+    "postmodern-new-wave",
+    "kinetic-type",
+    "y2k"
+   ],
+   "trend_tie_in": "WGSN x Coloro S/S 26 key colour: Electric Fuchsia; the hex is this library's reading",
+   "pair_of": "electric-fuchsia-drench",
+   "roles": {
+    "bg": {
+     "hex": "#FDF9FB",
+     "oklch": "oklch(0.986 0.005 345.3)"
+    },
+    "surface": {
+     "hex": "#F6F1F4",
+     "oklch": "oklch(0.963 0.007 340.4)"
+    },
+    "surface_2": {
+     "hex": "#EFE9ED",
+     "oklch": "oklch(0.940 0.008 337.4)"
+    },
+    "fg": {
+     "hex": "#2E262B",
+     "oklch": "oklch(0.280 0.015 340.2)"
+    },
+    "fg_2": {
+     "hex": "#554A51",
+     "oklch": "oklch(0.423 0.018 339.5)"
+    },
+    "muted": {
+     "hex": "#70636B",
+     "oklch": "oklch(0.515 0.020 340.4)"
+    },
+    "border": {
+     "hex": "#92868D",
+     "oklch": "oklch(0.633 0.018 341.6)"
+    },
+    "accent": {
+     "hex": "#C2009C",
+     "oklch": "oklch(0.550 0.239 339.9)"
+    },
+    "accent_hover": {
+     "hex": "#AB0089",
+     "oklch": "oklch(0.500 0.217 340.0)"
+    },
+    "accent_on": {
+     "hex": "#FFFFFF",
+     "oklch": "oklch(1.000 0.000 0)"
+    },
+    "focus_ring": {
+     "hex": "#C2009C",
+     "oklch": "oklch(0.550 0.239 339.9)"
+    },
+    "success": {
+     "hex": "#0A7E3A",
+     "oklch": "oklch(0.520 0.139 150.1)"
+    },
+    "warning": {
+     "hex": "#956300",
+     "oklch": "oklch(0.540 0.114 74.6)"
+    },
+    "danger": {
+     "hex": "#C33E38",
+     "oklch": "oklch(0.555 0.170 26.8)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.09,
+    "fg2_bg": 8.1,
+    "muted_bg": 5.46,
+    "muted_surface": 5.1,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 5.56,
+    "accent_on_accent_hover": 6.79,
+    "accent_bg": 5.33,
+    "border_bg": 3.34,
+    "focus_bg": 5.33,
+    "success_bg": 4.96,
+    "warning_bg": 4.95,
+    "danger_bg": 4.95
+   },
+   "notes": "One solid fuchsia; never a gradient with violet or cyan."
+  },
+  {
+   "id": "peony",
+   "name": "Peony",
+   "mood": "romantic, crisp, floral",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Restrained",
+   "accent_family": "pink",
+   "accent_text": true,
+   "best_for_verticals": [
+    "events-weddings",
+    "wellness-spa",
+    "ecommerce-retail"
+   ],
+   "best_for_aesthetics": [
+    "botanical",
+    "editorial-magazine",
+    "luxury-fashion"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#FDF9FA",
+     "oklch": "oklch(0.985 0.004 360.0)"
+    },
+    "surface": {
+     "hex": "#F6F1F2",
+     "oklch": "oklch(0.962 0.006 3.3)"
+    },
+    "surface_2": {
+     "hex": "#EFE9EA",
+     "oklch": "oklch(0.939 0.007 5.6)"
+    },
+    "fg": {
+     "hex": "#2F2628",
+     "oklch": "oklch(0.280 0.014 3.0)"
+    },
+    "fg_2": {
+     "hex": "#574A4C",
+     "oklch": "oklch(0.423 0.018 7.4)"
+    },
+    "muted": {
+     "hex": "#716265",
+     "oklch": "oklch(0.511 0.020 4.2)"
+    },
+    "border": {
+     "hex": "#958689",
+     "oklch": "oklch(0.634 0.019 4.0)"
+    },
+    "accent": {
+     "hex": "#B32F5C",
+     "oklch": "oklch(0.521 0.170 4.9)"
+    },
+    "accent_hover": {
+     "hex": "#A11C4E",
+     "oklch": "oklch(0.470 0.169 4.9)"
+    },
+    "accent_on": {
+     "hex": "#FFFFFF",
+     "oklch": "oklch(1.000 0.000 0)"
+    },
+    "focus_ring": {
+     "hex": "#B32F5C",
+     "oklch": "oklch(0.521 0.170 4.9)"
+    },
+    "success": {
+     "hex": "#0A7E3A",
+     "oklch": "oklch(0.520 0.139 150.1)"
+    },
+    "warning": {
+     "hex": "#956300",
+     "oklch": "oklch(0.540 0.114 74.6)"
+    },
+    "danger": {
+     "hex": "#C33E38",
+     "oklch": "oklch(0.555 0.170 26.8)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.07,
+    "fg2_bg": 8.08,
+    "muted_bg": 5.53,
+    "muted_surface": 5.16,
+    "muted_surface_2": 4.82,
+    "accent_on_accent": 6.04,
+    "accent_on_accent_hover": 7.52,
+    "accent_bg": 5.78,
+    "border_bg": 3.32,
+    "focus_bg": 5.78,
+    "success_bg": 4.95,
+    "warning_bg": 4.95,
+    "danger_bg": 4.94
+   },
+   "notes": "Danger sits near the accent hue: always pair errors with an icon and a sentence."
+  },
+  {
+   "id": "cloud-dancer",
+   "name": "Cloud Dancer",
+   "mood": "quiet, simplified, airy",
+   "theme": "light",
+   "ground": "light",
+   "strategy": "Restrained",
+   "accent_family": "neutral",
+   "accent_text": true,
+   "best_for_verticals": [
+    "architecture-interiors",
+    "creative-agency",
+    "hotel-hospitality",
+    "law-firm"
+   ],
+   "best_for_aesthetics": [
+    "japanese-minimal",
+    "monochrome",
+    "quiet-luxury"
+   ],
+   "trend_tie_in": "Pantone Color of the Year 2026: PANTONE 11-4201 TCX Cloud Dancer (bg uses the common screen approximation #F0EEE9; Pantone publishes no official hex)",
+   "pair_of": "cloud-dancer-night",
+   "roles": {
+    "bg": {
+     "hex": "#F0EEE9",
+     "oklch": "oklch(0.949 0.007 88.6)"
+    },
+    "surface": {
+     "hex": "#F5F4F0",
+     "oklch": "oklch(0.967 0.005 95.1)"
+    },
+    "surface_2": {
+     "hex": "#E6E4DE",
+     "oklch": "oklch(0.919 0.008 91.5)"
+    },
+    "fg": {
+     "hex": "#232019",
+     "oklch": "oklch(0.244 0.014 87.6)"
+    },
+    "fg_2": {
+     "hex": "#4B463C",
+     "oklch": "oklch(0.396 0.018 84.6)"
+    },
+    "muted": {
+     "hex": "#676256",
+     "oklch": "oklch(0.497 0.020 88.1)"
+    },
+    "border": {
+     "hex": "#8B867B",
+     "oklch": "oklch(0.621 0.017 86.5)"
+    },
+    "accent": {
+     "hex": "#27241E",
+     "oklch": "oklch(0.261 0.012 84.6)"
+    },
+    "accent_hover": {
+     "hex": "#1B1812",
+     "oklch": "oklch(0.210 0.012 84.5)"
+    },
+    "accent_on": {
+     "hex": "#F0EEE9",
+     "oklch": "oklch(0.949 0.007 88.6)"
+    },
+    "focus_ring": {
+     "hex": "#27241E",
+     "oklch": "oklch(0.261 0.012 84.6)"
+    },
+    "success": {
+     "hex": "#017B36",
+     "oklch": "oklch(0.510 0.141 149.8)"
+    },
+    "warning": {
+     "hex": "#926100",
+     "oklch": "oklch(0.532 0.112 74.6)"
+    },
+    "danger": {
+     "hex": "#C03B35",
+     "oklch": "oklch(0.547 0.171 27.0)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.02,
+    "fg2_bg": 8.08,
+    "muted_bg": 5.24,
+    "muted_surface": 5.52,
+    "muted_surface_2": 4.78,
+    "accent_on_accent": 13.34,
+    "accent_on_accent_hover": 15.27,
+    "accent_bg": 13.34,
+    "border_bg": 3.13,
+    "focus_bg": 13.34,
+    "success_bg": 4.66,
+    "warning_bg": 4.61,
+    "danger_bg": 4.62
+   },
+   "notes": "Monochrome: the accent is warm graphite, so links need underlines and hierarchy comes from value and photography."
+  },
+  {
+   "id": "rosewater-mahogany",
+   "name": "Rosewater Mahogany",
+   "mood": "warm, polished, hospitable",
+   "theme": "light",
+   "ground": "tinted",
+   "strategy": "Restrained",
+   "accent_family": "red",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "hotel-hospitality",
+    "ecommerce-retail",
+    "law-firm"
+   ],
+   "best_for_aesthetics": [
+    "craft-heritage",
+    "food-warm",
+    "art-deco"
+   ],
+   "trend_tie_in": "Glidden 2026 Color of the Year: Warm Mahogany PPG1060-7, as the accent hue (hue only)",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#F6E3E1",
+     "oklch": "oklch(0.931 0.021 24.8)"
+    },
+    "surface": {
+     "hex": "#FCF0EF",
+     "oklch": "oklch(0.964 0.013 23.2)"
+    },
+    "surface_2": {
+     "hex": "#ECD7D5",
+     "oklch": "oklch(0.896 0.024 24.1)"
+    },
+    "fg": {
+     "hex": "#362222",
+     "oklch": "oklch(0.277 0.031 19.2)"
+    },
+    "fg_2": {
+     "hex": "#573B3A",
+     "oklch": "oklch(0.384 0.040 21.4)"
+    },
+    "muted": {
+     "hex": "#775553",
+     "oklch": "oklch(0.485 0.046 22.7)"
+    },
+    "border": {
+     "hex": "#9A7A78",
+     "oklch": "oklch(0.610 0.040 22.5)"
+    },
+    "accent": {
+     "hex": "#7C2524",
+     "oklch": "oklch(0.400 0.121 25.0)"
+    },
+    "accent_hover": {
+     "hex": "#6C1517",
+     "oklch": "oklch(0.350 0.121 25.0)"
+    },
+    "accent_on": {
+     "hex": "#F6E3E1",
+     "oklch": "oklch(0.931 0.021 24.8)"
+    },
+    "focus_ring": {
+     "hex": "#7C2524",
+     "oklch": "oklch(0.400 0.121 25.0)"
+    },
+    "success": {
+     "hex": "#007734",
+     "oklch": "oklch(0.497 0.137 149.9)"
+    },
+    "warning": {
+     "hex": "#8C5D00",
+     "oklch": "oklch(0.516 0.109 74.8)"
+    },
+    "danger": {
+     "hex": "#BB3631",
+     "oklch": "oklch(0.532 0.171 26.9)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 12.06,
+    "fg2_bg": 8.12,
+    "muted_bg": 5.3,
+    "muted_surface": 5.87,
+    "muted_surface_2": 4.75,
+    "accent_on_accent": 7.91,
+    "accent_on_accent_hover": 9.67,
+    "accent_bg": 7.91,
+    "border_bg": 3.13,
+    "focus_bg": 7.91,
+    "success_bg": 4.61,
+    "warning_bg": 4.62,
+    "danger_bg": 4.61
+   },
+   "notes": "Danger sits near the accent hue: always pair errors with an icon and a sentence."
+  },
+  {
+   "id": "matcha",
+   "name": "Matcha",
+   "mood": "fresh, quiet, ceremonial",
+   "theme": "light",
+   "ground": "tinted",
+   "strategy": "Restrained",
+   "accent_family": "lime",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "wellness-spa",
+    "ecommerce-retail"
+   ],
+   "best_for_aesthetics": [
+    "japanese-minimal",
+    "organic-natural",
+    "botanical"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#E0EBCF",
+     "oklch": "oklch(0.924 0.039 124.7)"
+    },
+    "surface": {
+     "hex": "#EEF5E4",
+     "oklch": "oklch(0.960 0.024 125.2)"
+    },
+    "surface_2": {
+     "hex": "#D4E0C1",
+     "oklch": "oklch(0.889 0.043 124.5)"
+    },
+    "fg": {
+     "hex": "#232919",
+     "oklch": "oklch(0.270 0.029 125.0)"
+    },
+    "fg_2": {
+     "hex": "#3D462F",
+     "oklch": "oklch(0.379 0.039 125.6)"
+    },
+    "muted": {
+     "hex": "#566145",
+     "oklch": "oklch(0.475 0.045 125.5)"
+    },
+    "border": {
+     "hex": "#7B856B",
+     "oklch": "oklch(0.601 0.040 124.7)"
+    },
+    "accent": {
+     "hex": "#395014",
+     "oklch": "oklch(0.399 0.089 128.1)"
+    },
+    "accent_hover": {
+     "hex": "#2D4302",
+     "oklch": "oklch(0.351 0.090 127.9)"
+    },
+    "accent_on": {
+     "hex": "#E0EBCF",
+     "oklch": "oklch(0.924 0.039 124.7)"
+    },
+    "focus_ring": {
+     "hex": "#395014",
+     "oklch": "oklch(0.399 0.089 128.1)"
+    },
+    "success": {
+     "hex": "#007634",
+     "oklch": "oklch(0.495 0.136 150.0)"
+    },
+    "warning": {
+     "hex": "#8C5D00",
+     "oklch": "oklch(0.516 0.109 74.8)"
+    },
+    "danger": {
+     "hex": "#BB3631",
+     "oklch": "oklch(0.532 0.171 26.9)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 12.09,
+    "fg2_bg": 8.01,
+    "muted_bg": 5.31,
+    "muted_surface": 5.9,
+    "muted_surface_2": 4.77,
+    "accent_on_accent": 7.27,
+    "accent_on_accent_hover": 8.85,
+    "accent_bg": 7.27,
+    "border_bg": 3.13,
+    "focus_bg": 7.27,
+    "success_bg": 4.66,
+    "warning_bg": 4.61,
+    "danger_bg": 4.6
+   },
+   "notes": ""
+  },
+  {
+   "id": "jelly-mint",
+   "name": "Jelly Mint",
+   "mood": "buoyant, playful, fresh",
+   "theme": "light",
+   "ground": "tinted",
+   "strategy": "Committed",
+   "accent_family": "green",
+   "accent_text": true,
+   "best_for_verticals": [
+    "education",
+    "ecommerce-retail",
+    "medical-clinic",
+    "wellness-spa"
+   ],
+   "best_for_aesthetics": [
+    "playful-kids",
+    "claymorphism",
+    "y2k"
+   ],
+   "trend_tie_in": "WGSN x Coloro S/S 26 key colour: Jelly Mint, used as the ground; the hex is this library's reading",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#D2F3E3",
+     "oklch": "oklch(0.936 0.041 164.7)"
+    },
+    "surface": {
+     "hex": "#E7FBF1",
+     "oklch": "oklch(0.971 0.025 164.5)"
+    },
+    "surface_2": {
+     "hex": "#C4E8D7",
+     "oklch": "oklch(0.900 0.044 165.2)"
+    },
+    "fg": {
+     "hex": "#1B2E26",
+     "oklch": "oklch(0.282 0.029 166.1)"
+    },
+    "fg_2": {
+     "hex": "#2F4B3F",
+     "oklch": "oklch(0.386 0.040 165.7)"
+    },
+    "muted": {
+     "hex": "#456657",
+     "oklch": "oklch(0.480 0.045 164.6)"
+    },
+    "border": {
+     "hex": "#6D8B7D",
+     "oklch": "oklch(0.609 0.040 165.0)"
+    },
+    "accent": {
+     "hex": "#005C3D",
+     "oklch": "oklch(0.420 0.092 161.9)"
+    },
+    "accent_hover": {
+     "hex": "#004D32",
+     "oklch": "oklch(0.371 0.082 161.6)"
+    },
+    "accent_on": {
+     "hex": "#D2F3E3",
+     "oklch": "oklch(0.936 0.041 164.7)"
+    },
+    "focus_ring": {
+     "hex": "#005C3D",
+     "oklch": "oklch(0.420 0.092 161.9)"
+    },
+    "success": {
+     "hex": "#007A36",
+     "oklch": "oklch(0.507 0.139 150.0)"
+    },
+    "warning": {
+     "hex": "#8F5F00",
+     "oklch": "oklch(0.524 0.111 74.7)"
+    },
+    "danger": {
+     "hex": "#BD3933",
+     "oklch": "oklch(0.539 0.170 27.1)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 12.06,
+    "fg2_bg": 8.04,
+    "muted_bg": 5.37,
+    "muted_surface": 5.91,
+    "muted_surface_2": 4.82,
+    "accent_on_accent": 6.8,
+    "accent_on_accent_hover": 8.38,
+    "accent_bg": 6.8,
+    "border_bg": 3.13,
+    "focus_bg": 6.8,
+    "success_bg": 4.61,
+    "warning_bg": 4.64,
+    "danger_bg": 4.65
+   },
+   "notes": "Success sits near the accent hue: give success an icon and a label."
+  },
+  {
+   "id": "sea-glass",
+   "name": "Sea Glass",
+   "mood": "cool, weathered, coastal",
+   "theme": "light",
+   "ground": "tinted",
+   "strategy": "Restrained",
+   "accent_family": "teal",
+   "accent_text": true,
+   "best_for_verticals": [
+    "hotel-hospitality",
+    "real-estate",
+    "architecture-interiors",
+    "wellness-spa"
+   ],
+   "best_for_aesthetics": [
+    "scandinavian",
+    "documentary-photo-led",
+    "organic-natural"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#D4ECEA",
+     "oklch": "oklch(0.925 0.025 190.6)"
+    },
+    "surface": {
+     "hex": "#E7F5F4",
+     "oklch": "oklch(0.959 0.015 191.8)"
+    },
+    "surface_2": {
+     "hex": "#C7E1DF",
+     "oklch": "oklch(0.890 0.028 191.0)"
+    },
+    "fg": {
+     "hex": "#132B2A",
+     "oklch": "oklch(0.269 0.030 192.0)"
+    },
+    "fg_2": {
+     "hex": "#264846",
+     "oklch": "oklch(0.375 0.040 190.7)"
+    },
+    "muted": {
+     "hex": "#3C6461",
+     "oklch": "oklch(0.473 0.046 189.7)"
+    },
+    "border": {
+     "hex": "#658986",
+     "oklch": "oklch(0.602 0.041 189.7)"
+    },
+    "accent": {
+     "hex": "#005957",
+     "oklch": "oklch(0.419 0.072 192.1)"
+    },
+    "accent_hover": {
+     "hex": "#004A48",
+     "oklch": "oklch(0.370 0.064 191.7)"
+    },
+    "accent_on": {
+     "hex": "#D4ECEA",
+     "oklch": "oklch(0.925 0.025 190.6)"
+    },
+    "focus_ring": {
+     "hex": "#005957",
+     "oklch": "oklch(0.419 0.072 192.1)"
+    },
+    "success": {
+     "hex": "#007734",
+     "oklch": "oklch(0.497 0.137 149.9)"
+    },
+    "warning": {
+     "hex": "#8C5D00",
+     "oklch": "oklch(0.516 0.109 74.8)"
+    },
+    "danger": {
+     "hex": "#BB3631",
+     "oklch": "oklch(0.532 0.171 26.9)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 12.08,
+    "fg2_bg": 8.1,
+    "muted_bg": 5.33,
+    "muted_surface": 5.89,
+    "muted_surface_2": 4.79,
+    "accent_on_accent": 6.62,
+    "accent_on_accent_hover": 8.19,
+    "accent_bg": 6.62,
+    "border_bg": 3.1,
+    "focus_bg": 6.62,
+    "success_bg": 4.61,
+    "warning_bg": 4.61,
+    "danger_bg": 4.61
+   },
+   "notes": ""
+  },
+  {
+   "id": "blue-aura",
+   "name": "Blue Aura",
+   "mood": "serene, measured, modern",
+   "theme": "light",
+   "ground": "tinted",
+   "strategy": "Restrained",
+   "accent_family": "cyan",
+   "accent_text": true,
+   "best_for_verticals": [
+    "medical-clinic",
+    "finance-accounting",
+    "law-firm",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "document-like",
+    "academic",
+    "scandinavian"
+   ],
+   "trend_tie_in": "WGSN x Coloro S/S 26 key colour: Blue Aura (greyed pastel blue), used as the ground; the hex is this library's reading",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#D8E9F2",
+     "oklch": "oklch(0.924 0.022 230.6)"
+    },
+    "surface": {
+     "hex": "#E9F4F9",
+     "oklch": "oklch(0.960 0.013 226.6)"
+    },
+    "surface_2": {
+     "hex": "#CBDEE8",
+     "oklch": "oklch(0.889 0.025 230.5)"
+    },
+    "fg": {
+     "hex": "#162932",
+     "oklch": "oklch(0.269 0.030 229.7)"
+    },
+    "fg_2": {
+     "hex": "#2B4653",
+     "oklch": "oklch(0.378 0.040 229.9)"
+    },
+    "muted": {
+     "hex": "#416171",
+     "oklch": "oklch(0.474 0.045 230.6)"
+    },
+    "border": {
+     "hex": "#688594",
+     "oklch": "oklch(0.600 0.040 230.7)"
+    },
+    "accent": {
+     "hex": "#004E6F",
+     "oklch": "oklch(0.400 0.085 235.3)"
+    },
+    "accent_hover": {
+     "hex": "#00405B",
+     "oklch": "oklch(0.350 0.074 234.4)"
+    },
+    "accent_on": {
+     "hex": "#D8E9F2",
+     "oklch": "oklch(0.924 0.022 230.6)"
+    },
+    "focus_ring": {
+     "hex": "#004E6F",
+     "oklch": "oklch(0.400 0.085 235.3)"
+    },
+    "success": {
+     "hex": "#007634",
+     "oklch": "oklch(0.495 0.136 150.0)"
+    },
+    "warning": {
+     "hex": "#8B5D00",
+     "oklch": "oklch(0.515 0.108 75.4)"
+    },
+    "danger": {
+     "hex": "#BA3630",
+     "oklch": "oklch(0.530 0.170 27.2)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 12.06,
+    "fg2_bg": 8.01,
+    "muted_bg": 5.31,
+    "muted_surface": 5.92,
+    "muted_surface_2": 4.78,
+    "accent_on_accent": 7.27,
+    "accent_on_accent_hover": 8.95,
+    "accent_bg": 7.27,
+    "border_bg": 3.14,
+    "focus_bg": 7.27,
+    "success_bg": 4.63,
+    "warning_bg": 4.6,
+    "danger_bg": 4.61
+   },
+   "notes": ""
+  },
+  {
+   "id": "delft",
+   "name": "Delft",
+   "mood": "glazed, crisp, traditional",
+   "theme": "light",
+   "ground": "tinted",
+   "strategy": "Committed",
+   "accent_family": "blue",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "hotel-hospitality",
+    "ecommerce-retail",
+    "architecture-interiors"
+   ],
+   "best_for_aesthetics": [
+    "craft-heritage",
+    "hand-drawn",
+    "collage"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#E2EAF7",
+     "oklch": "oklch(0.935 0.020 260.2)"
+    },
+    "surface": {
+     "hex": "#F1F5FE",
+     "oklch": "oklch(0.970 0.013 266.7)"
+    },
+    "surface_2": {
+     "hex": "#D6DEED",
+     "oklch": "oklch(0.899 0.022 263.2)"
+    },
+    "fg": {
+     "hex": "#212938",
+     "oklch": "oklch(0.280 0.030 262.7)"
+    },
+    "fg_2": {
+     "hex": "#384459",
+     "oklch": "oklch(0.385 0.039 261.5)"
+    },
+    "muted": {
+     "hex": "#515F79",
+     "oklch": "oklch(0.484 0.046 262.6)"
+    },
+    "border": {
+     "hex": "#77849D",
+     "oklch": "oklch(0.612 0.041 263.5)"
+    },
+    "accent": {
+     "hex": "#0F3A90",
+     "oklch": "oklch(0.379 0.150 262.1)"
+    },
+    "accent_hover": {
+     "hex": "#012B80",
+     "oklch": "oklch(0.329 0.150 262.0)"
+    },
+    "accent_on": {
+     "hex": "#E2EAF7",
+     "oklch": "oklch(0.935 0.020 260.2)"
+    },
+    "focus_ring": {
+     "hex": "#0F3A90",
+     "oklch": "oklch(0.379 0.150 262.1)"
+    },
+    "success": {
+     "hex": "#007835",
+     "oklch": "oklch(0.501 0.138 150.0)"
+    },
+    "warning": {
+     "hex": "#8D5E00",
+     "oklch": "oklch(0.520 0.110 75.1)"
+    },
+    "danger": {
+     "hex": "#BC3732",
+     "oklch": "oklch(0.535 0.171 26.8)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 12.05,
+    "fg2_bg": 8.11,
+    "muted_bg": 5.32,
+    "muted_surface": 5.89,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 8.55,
+    "accent_on_accent_hover": 10.46,
+    "accent_bg": 8.55,
+    "border_bg": 3.11,
+    "focus_bg": 8.55,
+    "success_bg": 4.64,
+    "warning_bg": 4.65,
+    "danger_bg": 4.65
+   },
+   "notes": "Blue or violet accent: the house slop check flags this family unless the brief asks for it; never as a gradient."
+  },
+  {
+   "id": "fresh-purple",
+   "name": "Fresh Purple",
+   "mood": "mysterious, gentle, united",
+   "theme": "light",
+   "ground": "tinted",
+   "strategy": "Committed",
+   "accent_family": "violet",
+   "accent_text": true,
+   "best_for_verticals": [
+    "wellness-spa",
+    "events-weddings",
+    "creative-agency",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "art-deco",
+    "editorial-magazine",
+    "maximalist"
+   ],
+   "trend_tie_in": "WGSN x Coloro A/W 26/27 key colour: Fresh Purple (Coloro 136-32-33); the hex is this library's reading",
+   "pair_of": "fresh-purple-night",
+   "roles": {
+    "bg": {
+     "hex": "#E9E3F5",
+     "oklch": "oklch(0.926 0.025 301.1)"
+    },
+    "surface": {
+     "hex": "#F3F0FA",
+     "oklch": "oklch(0.960 0.014 299.8)"
+    },
+    "surface_2": {
+     "hex": "#DED7EA",
+     "oklch": "oklch(0.890 0.027 302.5)"
+    },
+    "fg": {
+     "hex": "#292333",
+     "oklch": "oklch(0.270 0.030 301.6)"
+    },
+    "fg_2": {
+     "hex": "#473E55",
+     "oklch": "oklch(0.382 0.040 302.4)"
+    },
+    "muted": {
+     "hex": "#615772",
+     "oklch": "oklch(0.477 0.044 301.7)"
+    },
+    "border": {
+     "hex": "#867C96",
+     "oklch": "oklch(0.604 0.041 302.7)"
+    },
+    "accent": {
+     "hex": "#5A2A87",
+     "oklch": "oklch(0.400 0.149 304.1)"
+    },
+    "accent_hover": {
+     "hex": "#4D1A78",
+     "oklch": "oklch(0.351 0.150 304.2)"
+    },
+    "accent_on": {
+     "hex": "#E9E3F5",
+     "oklch": "oklch(0.926 0.025 301.1)"
+    },
+    "focus_ring": {
+     "hex": "#5A2A87",
+     "oklch": "oklch(0.400 0.149 304.1)"
+    },
+    "success": {
+     "hex": "#007634",
+     "oklch": "oklch(0.495 0.136 150.0)"
+    },
+    "warning": {
+     "hex": "#8A5C00",
+     "oklch": "oklch(0.512 0.108 75.1)"
+    },
+    "danger": {
+     "hex": "#B93530",
+     "oklch": "oklch(0.528 0.170 26.9)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 12.13,
+    "fg2_bg": 8.03,
+    "muted_bg": 5.38,
+    "muted_surface": 5.99,
+    "muted_surface_2": 4.82,
+    "accent_on_accent": 7.93,
+    "accent_on_accent_hover": 9.67,
+    "accent_bg": 7.93,
+    "border_bg": 3.14,
+    "focus_bg": 7.93,
+    "success_bg": 4.61,
+    "warning_bg": 4.64,
+    "danger_bg": 4.64
+   },
+   "notes": "Blue or violet accent: the house slop check flags this family unless the brief asks for it; never as a gradient."
+  },
+  {
+   "id": "orchid",
+   "name": "Orchid",
+   "mood": "bold, flirtatious, modern",
+   "theme": "light",
+   "ground": "tinted",
+   "strategy": "Restrained",
+   "accent_family": "magenta",
+   "accent_text": true,
+   "best_for_verticals": [
+    "wellness-spa",
+    "ecommerce-retail",
+    "events-weddings",
+    "creative-agency"
+   ],
+   "best_for_aesthetics": [
+    "memphis",
+    "postmodern-new-wave",
+    "luxury-fashion"
+   ],
+   "trend_tie_in": null,
+   "pair_of": "orchid-night",
+   "roles": {
+    "bg": {
+     "hex": "#F4E1F2",
+     "oklch": "oklch(0.930 0.030 329.1)"
+    },
+    "surface": {
+     "hex": "#FBEFF9",
+     "oklch": "oklch(0.964 0.018 331.1)"
+    },
+    "surface_2": {
+     "hex": "#EAD5E7",
+     "oklch": "oklch(0.895 0.033 330.5)"
+    },
+    "fg": {
+     "hex": "#30222F",
+     "oklch": "oklch(0.274 0.031 328.8)"
+    },
+    "fg_2": {
+     "hex": "#503C4E",
+     "oklch": "oklch(0.385 0.040 329.7)"
+    },
+    "muted": {
+     "hex": "#6D556B",
+     "oklch": "oklch(0.482 0.046 329.0)"
+    },
+    "border": {
+     "hex": "#917A8E",
+     "oklch": "oklch(0.608 0.040 330.4)"
+    },
+    "accent": {
+     "hex": "#87227E",
+     "oklch": "oklch(0.450 0.170 331.9)"
+    },
+    "accent_hover": {
+     "hex": "#770D6F",
+     "oklch": "oklch(0.400 0.170 331.9)"
+    },
+    "accent_on": {
+     "hex": "#F4E1F2",
+     "oklch": "oklch(0.930 0.030 329.1)"
+    },
+    "focus_ring": {
+     "hex": "#87227E",
+     "oklch": "oklch(0.450 0.170 331.9)"
+    },
+    "success": {
+     "hex": "#007634",
+     "oklch": "oklch(0.495 0.136 150.0)"
+    },
+    "warning": {
+     "hex": "#8B5D00",
+     "oklch": "oklch(0.515 0.108 75.4)"
+    },
+    "danger": {
+     "hex": "#BA3630",
+     "oklch": "oklch(0.530 0.170 27.2)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 12.11,
+    "fg2_bg": 8.06,
+    "muted_bg": 5.34,
+    "muted_surface": 5.95,
+    "muted_surface_2": 4.8,
+    "accent_on_accent": 6.6,
+    "accent_on_accent_hover": 8.16,
+    "accent_bg": 6.6,
+    "border_bg": 3.14,
+    "focus_bg": 6.6,
+    "success_bg": 4.64,
+    "warning_bg": 4.61,
+    "danger_bg": 4.62
+   },
+   "notes": ""
+  },
+  {
+   "id": "shell-raspberry",
+   "name": "Shell Raspberry",
+   "mood": "sweet, sharp, confident",
+   "theme": "light",
+   "ground": "tinted",
+   "strategy": "Restrained",
+   "accent_family": "pink",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "ecommerce-retail",
+    "events-weddings",
+    "wellness-spa"
+   ],
+   "best_for_aesthetics": [
+    "food-warm",
+    "editorial-magazine",
+    "playful-kids"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#FAE3E6",
+     "oklch": "oklch(0.935 0.026 8.6)"
+    },
+    "surface": {
+     "hex": "#FFF1F3",
+     "oklch": "oklch(0.970 0.015 7.5)"
+    },
+    "surface_2": {
+     "hex": "#F0D7DA",
+     "oklch": "oklch(0.901 0.028 9.4)"
+    },
+    "fg": {
+     "hex": "#372326",
+     "oklch": "oklch(0.282 0.031 9.4)"
+    },
+    "fg_2": {
+     "hex": "#583C40",
+     "oklch": "oklch(0.389 0.040 9.6)"
+    },
+    "muted": {
+     "hex": "#77555A",
+     "oklch": "oklch(0.487 0.046 9.1)"
+    },
+    "border": {
+     "hex": "#9B7B7F",
+     "oklch": "oklch(0.615 0.040 9.9)"
+    },
+    "accent": {
+     "hex": "#981B44",
+     "oklch": "oklch(0.449 0.160 7.9)"
+    },
+    "accent_hover": {
+     "hex": "#870037",
+     "oklch": "oklch(0.399 0.160 7.9)"
+    },
+    "accent_on": {
+     "hex": "#FAE3E6",
+     "oklch": "oklch(0.935 0.026 8.6)"
+    },
+    "focus_ring": {
+     "hex": "#981B44",
+     "oklch": "oklch(0.449 0.160 7.9)"
+    },
+    "success": {
+     "hex": "#007835",
+     "oklch": "oklch(0.501 0.138 150.0)"
+    },
+    "warning": {
+     "hex": "#8D5E00",
+     "oklch": "oklch(0.520 0.110 75.1)"
+    },
+    "danger": {
+     "hex": "#BC3732",
+     "oklch": "oklch(0.535 0.171 26.8)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 12.02,
+    "fg2_bg": 8.05,
+    "muted_bg": 5.32,
+    "muted_surface": 5.92,
+    "muted_surface_2": 4.78,
+    "accent_on_accent": 6.68,
+    "accent_on_accent_hover": 8.25,
+    "accent_bg": 6.68,
+    "border_bg": 3.11,
+    "focus_bg": 6.68,
+    "success_bg": 4.6,
+    "warning_bg": 4.61,
+    "danger_bg": 4.61
+   },
+   "notes": "Danger sits near the accent hue: always pair errors with an icon and a sentence."
+  },
+  {
+   "id": "field-khaki",
+   "name": "Field Khaki",
+   "mood": "practical, outdoorsy, durable",
+   "theme": "light",
+   "ground": "mid",
+   "strategy": "Drenched",
+   "accent_family": "neutral",
+   "accent_text": true,
+   "best_for_verticals": [
+    "construction-trades",
+    "ecommerce-retail",
+    "architecture-interiors",
+    "real-estate"
+   ],
+   "best_for_aesthetics": [
+    "industrial",
+    "documentary-photo-led",
+    "craft-heritage"
+   ],
+   "trend_tie_in": "Sherwin-Williams 2026 Color of the Year: Universal Khaki SW 6150, used as the ground (hue and value only, not the paint's numbers)",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#BDB091",
+     "oklch": "oklch(0.760 0.045 88.0)"
+    },
+    "surface": {
+     "hex": "#CBC0A5",
+     "oklch": "oklch(0.810 0.039 88.5)"
+    },
+    "surface_2": {
+     "hex": "#B1A383",
+     "oklch": "oklch(0.719 0.047 87.2)"
+    },
+    "fg": {
+     "hex": "#221A06",
+     "oklch": "oklch(0.222 0.036 87.9)"
+    },
+    "fg_2": {
+     "hex": "#3B3015",
+     "oklch": "oklch(0.314 0.045 87.6)"
+    },
+    "muted": {
+     "hex": "#423616",
+     "oklch": "oklch(0.338 0.051 88.9)"
+    },
+    "border": {
+     "hex": "#685B3B",
+     "oklch": "oklch(0.475 0.050 88.3)"
+    },
+    "accent": {
+     "hex": "#372C15",
+     "oklch": "oklch(0.299 0.040 84.4)"
+    },
+    "accent_hover": {
+     "hex": "#2A2009",
+     "oklch": "oklch(0.250 0.039 85.6)"
+    },
+    "accent_on": {
+     "hex": "#BDB091",
+     "oklch": "oklch(0.760 0.045 88.0)"
+    },
+    "focus_ring": {
+     "hex": "#372C15",
+     "oklch": "oklch(0.299 0.040 84.4)"
+    },
+    "success": {
+     "hex": "#004E20",
+     "oklch": "oklch(0.371 0.102 150.0)"
+    },
+    "warning": {
+     "hex": "#5D3C00",
+     "oklch": "oklch(0.385 0.082 74.3)"
+    },
+    "danger": {
+     "hex": "#8C000B",
+     "oklch": "oklch(0.403 0.164 27.0)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 8.03,
+    "fg2_bg": 6.04,
+    "muted_bg": 5.52,
+    "muted_surface": 6.56,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 6.38,
+    "accent_on_accent_hover": 7.47,
+    "accent_bg": 6.38,
+    "border_bg": 3.11,
+    "focus_bg": 6.38,
+    "success_bg": 4.64,
+    "warning_bg": 4.63,
+    "danger_bg": 4.61
+   },
+   "notes": "Keep the ground at mid value; lightened toward L 0.9 it becomes the cream-and-brown default."
+  },
+  {
+   "id": "fired-clay",
+   "name": "Fired Clay",
+   "mood": "earthy, sunbaked, handmade",
+   "theme": "light",
+   "ground": "mid",
+   "strategy": "Drenched",
+   "accent_family": "orange",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "hotel-hospitality",
+    "architecture-interiors",
+    "ecommerce-retail"
+   ],
+   "best_for_aesthetics": [
+    "food-warm",
+    "organic-natural",
+    "craft-heritage"
+   ],
+   "trend_tie_in": "WGSN x Coloro S/S 27 key colour: Clay (Coloro 014-60-13), used as the ground; the hex is this library's reading",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#D19D86",
+     "oklch": "oklch(0.739 0.070 44.9)"
+    },
+    "surface": {
+     "hex": "#DCAF9B",
+     "oklch": "oklch(0.789 0.060 45.2)"
+    },
+    "surface_2": {
+     "hex": "#C69078",
+     "oklch": "oklch(0.700 0.074 45.0)"
+    },
+    "fg": {
+     "hex": "#1D0C04",
+     "oklch": "oklch(0.178 0.034 48.8)"
+    },
+    "fg_2": {
+     "hex": "#3F2419",
+     "oklch": "oklch(0.292 0.046 42.8)"
+    },
+    "muted": {
+     "hex": "#47291C",
+     "oklch": "oklch(0.316 0.050 44.0)"
+    },
+    "border": {
+     "hex": "#6F4E3F",
+     "oklch": "oklch(0.456 0.051 45.4)"
+    },
+    "accent": {
+     "hex": "#462314",
+     "oklch": "oklch(0.300 0.059 43.3)"
+    },
+    "accent_hover": {
+     "hex": "#391608",
+     "oklch": "oklch(0.251 0.060 41.4)"
+    },
+    "accent_on": {
+     "hex": "#D19D86",
+     "oklch": "oklch(0.739 0.070 44.9)"
+    },
+    "focus_ring": {
+     "hex": "#462314",
+     "oklch": "oklch(0.300 0.059 43.3)"
+    },
+    "success": {
+     "hex": "#00471C",
+     "oklch": "oklch(0.348 0.096 149.8)"
+    },
+    "warning": {
+     "hex": "#543600",
+     "oklch": "oklch(0.360 0.076 74.7)"
+    },
+    "danger": {
+     "hex": "#800009",
+     "oklch": "oklch(0.377 0.154 27.0)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 8.02,
+    "fg2_bg": 6.01,
+    "muted_bg": 5.54,
+    "muted_surface": 6.65,
+    "muted_surface_2": 4.78,
+    "accent_on_accent": 5.88,
+    "accent_on_accent_hover": 6.87,
+    "accent_bg": 5.88,
+    "border_bg": 3.13,
+    "focus_bg": 5.88,
+    "success_bg": 4.63,
+    "warning_bg": 4.66,
+    "danger_bg": 4.62
+   },
+   "notes": "Clay is the ground here, not a terracotta accent on cream (the documented Claude default). Warning sits near the accent hue: give warnings an icon and a label."
+  },
+  {
+   "id": "moss",
+   "name": "Moss",
+   "mood": "damp, mossy, slow",
+   "theme": "light",
+   "ground": "mid",
+   "strategy": "Drenched",
+   "accent_family": "lime",
+   "accent_text": true,
+   "best_for_verticals": [
+    "hotel-hospitality",
+    "nonprofit-civic",
+    "education",
+    "wellness-spa"
+   ],
+   "best_for_aesthetics": [
+    "organic-natural",
+    "solarpunk",
+    "botanical"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#A7B086",
+     "oklch": "oklch(0.739 0.059 117.7)"
+    },
+    "surface": {
+     "hex": "#B7C09B",
+     "oklch": "oklch(0.791 0.052 118.7)"
+    },
+    "surface_2": {
+     "hex": "#9BA478",
+     "oklch": "oklch(0.700 0.062 117.4)"
+    },
+    "fg": {
+     "hex": "#131604",
+     "oklch": "oklch(0.191 0.034 117.1)"
+    },
+    "fg_2": {
+     "hex": "#2A3014",
+     "oklch": "oklch(0.296 0.046 119.3)"
+    },
+    "muted": {
+     "hex": "#303617",
+     "oklch": "oklch(0.319 0.050 118.4)"
+    },
+    "border": {
+     "hex": "#555B3B",
+     "oklch": "oklch(0.457 0.049 117.0)"
+    },
+    "accent": {
+     "hex": "#262C0E",
+     "oklch": "oklch(0.279 0.049 119.1)"
+    },
+    "accent_hover": {
+     "hex": "#1A2003",
+     "oklch": "oklch(0.230 0.049 120.0)"
+    },
+    "accent_on": {
+     "hex": "#A7B086",
+     "oklch": "oklch(0.739 0.059 117.7)"
+    },
+    "focus_ring": {
+     "hex": "#262C0E",
+     "oklch": "oklch(0.279 0.049 119.1)"
+    },
+    "success": {
+     "hex": "#004A1E",
+     "oklch": "oklch(0.358 0.098 150.0)"
+    },
+    "warning": {
+     "hex": "#573900",
+     "oklch": "oklch(0.370 0.078 75.9)"
+    },
+    "danger": {
+     "hex": "#840009",
+     "oklch": "oklch(0.386 0.157 27.1)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 8.04,
+    "fg2_bg": 6.01,
+    "muted_bg": 5.52,
+    "muted_surface": 6.62,
+    "muted_surface_2": 4.79,
+    "accent_on_accent": 6.35,
+    "accent_on_accent_hover": 7.35,
+    "accent_bg": 6.35,
+    "border_bg": 3.12,
+    "focus_bg": 6.35,
+    "success_bg": 4.6,
+    "warning_bg": 4.62,
+    "danger_bg": 4.63
+   },
+   "notes": ""
+  },
+  {
+   "id": "warm-eucalyptus",
+   "name": "Warm Eucalyptus",
+   "mood": "restorative, soft, grounded",
+   "theme": "light",
+   "ground": "mid",
+   "strategy": "Drenched",
+   "accent_family": "green",
+   "accent_text": true,
+   "best_for_verticals": [
+    "architecture-interiors",
+    "real-estate",
+    "education",
+    "nonprofit-civic"
+   ],
+   "best_for_aesthetics": [
+    "scandinavian",
+    "organic-natural",
+    "botanical"
+   ],
+   "trend_tie_in": "Valspar 2026 Color of the Year: Warm Eucalyptus 8004-28F, used as the ground (hue and value only)",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#9BB6A3",
+     "oklch": "oklch(0.750 0.040 154.7)"
+    },
+    "surface": {
+     "hex": "#ADC5B4",
+     "oklch": "oklch(0.801 0.035 154.7)"
+    },
+    "surface_2": {
+     "hex": "#8EAA96",
+     "oklch": "oklch(0.711 0.042 154.1)"
+    },
+    "fg": {
+     "hex": "#0A1D11",
+     "oklch": "oklch(0.210 0.035 154.4)"
+    },
+    "fg_2": {
+     "hex": "#1B3625",
+     "oklch": "oklch(0.306 0.045 155.0)"
+    },
+    "muted": {
+     "hex": "#1E3C29",
+     "oklch": "oklch(0.326 0.050 154.8)"
+    },
+    "border": {
+     "hex": "#43624D",
+     "oklch": "oklch(0.465 0.050 154.4)"
+    },
+    "accent": {
+     "hex": "#183525",
+     "oklch": "oklch(0.301 0.046 157.9)"
+    },
+    "accent_hover": {
+     "hex": "#0B2819",
+     "oklch": "oklch(0.250 0.045 157.9)"
+    },
+    "accent_on": {
+     "hex": "#9BB6A3",
+     "oklch": "oklch(0.750 0.040 154.7)"
+    },
+    "focus_ring": {
+     "hex": "#183525",
+     "oklch": "oklch(0.301 0.046 157.9)"
+    },
+    "success": {
+     "hex": "#004D1F",
+     "oklch": "oklch(0.367 0.102 149.8)"
+    },
+    "warning": {
+     "hex": "#5B3B00",
+     "oklch": "oklch(0.380 0.080 74.8)"
+    },
+    "danger": {
+     "hex": "#8A000A",
+     "oklch": "oklch(0.398 0.162 27.1)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 8.03,
+    "fg2_bg": 6.0,
+    "muted_bg": 5.55,
+    "muted_surface": 6.59,
+    "muted_surface_2": 4.81,
+    "accent_on_accent": 6.1,
+    "accent_on_accent_hover": 7.22,
+    "accent_bg": 6.1,
+    "border_bg": 3.11,
+    "focus_bg": 6.1,
+    "success_bg": 4.62,
+    "warning_bg": 4.64,
+    "danger_bg": 4.61
+   },
+   "notes": "Sage reads as wellness by reflex (category palette): use it where the brief gives a reason beyond the category. Success sits near the accent hue: give success an icon and a label."
+  },
+  {
+   "id": "celadon",
+   "name": "Celadon",
+   "mood": "glazed, cool, collected",
+   "theme": "light",
+   "ground": "mid",
+   "strategy": "Drenched",
+   "accent_family": "teal",
+   "accent_text": true,
+   "best_for_verticals": [
+    "architecture-interiors",
+    "ecommerce-retail",
+    "hotel-hospitality",
+    "wellness-spa"
+   ],
+   "best_for_aesthetics": [
+    "japanese-minimal",
+    "craft-heritage",
+    "quiet-luxury"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#A0C8BE",
+     "oklch": "oklch(0.801 0.045 178.2)"
+    },
+    "surface": {
+     "hex": "#B4D6CE",
+     "oklch": "oklch(0.849 0.038 179.5)"
+    },
+    "surface_2": {
+     "hex": "#91BBB1",
+     "oklch": "oklch(0.759 0.047 178.8)"
+    },
+    "fg": {
+     "hex": "#122D28",
+     "oklch": "oklch(0.274 0.035 180.0)"
+    },
+    "fg_2": {
+     "hex": "#1D423A",
+     "oklch": "oklch(0.349 0.045 177.6)"
+    },
+    "muted": {
+     "hex": "#1F4940",
+     "oklch": "oklch(0.372 0.050 177.5)"
+    },
+    "border": {
+     "hex": "#446E65",
+     "oklch": "oklch(0.504 0.049 179.1)"
+    },
+    "accent": {
+     "hex": "#053C34",
+     "oklch": "oklch(0.321 0.055 180.0)"
+    },
+    "accent_hover": {
+     "hex": "#002E27",
+     "oklch": "oklch(0.270 0.049 179.5)"
+    },
+    "accent_on": {
+     "hex": "#A0C8BE",
+     "oklch": "oklch(0.801 0.045 178.2)"
+    },
+    "focus_ring": {
+     "hex": "#053C34",
+     "oklch": "oklch(0.321 0.055 180.0)"
+    },
+    "success": {
+     "hex": "#005A26",
+     "oklch": "oklch(0.409 0.112 150.0)"
+    },
+    "warning": {
+     "hex": "#6A4500",
+     "oklch": "oklch(0.422 0.089 74.3)"
+    },
+    "danger": {
+     "hex": "#9B1014",
+     "oklch": "oklch(0.440 0.170 27.1)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 8.03,
+    "fg2_bg": 6.08,
+    "muted_bg": 5.51,
+    "muted_surface": 6.45,
+    "muted_surface_2": 4.77,
+    "accent_on_accent": 6.76,
+    "accent_on_accent_hover": 8.1,
+    "accent_bg": 6.76,
+    "border_bg": 3.14,
+    "focus_bg": 6.76,
+    "success_bg": 4.62,
+    "warning_bg": 4.67,
+    "danger_bg": 4.64
+   },
+   "notes": ""
+  },
+  {
+   "id": "fjord",
+   "name": "Fjord",
+   "mood": "cold, still, northern",
+   "theme": "light",
+   "ground": "mid",
+   "strategy": "Drenched",
+   "accent_family": "cyan",
+   "accent_text": true,
+   "best_for_verticals": [
+    "hotel-hospitality",
+    "real-estate",
+    "finance-accounting",
+    "architecture-interiors"
+   ],
+   "best_for_aesthetics": [
+    "scandinavian",
+    "cinematic",
+    "architectural"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#97B7C5",
+     "oklch": "oklch(0.760 0.040 226.2)"
+    },
+    "surface": {
+     "hex": "#ABC6D2",
+     "oklch": "oklch(0.810 0.034 226.4)"
+    },
+    "surface_2": {
+     "hex": "#8AAABA",
+     "oklch": "oklch(0.720 0.042 229.7)"
+    },
+    "fg": {
+     "hex": "#061E28",
+     "oklch": "oklch(0.222 0.036 228.6)"
+    },
+    "fg_2": {
+     "hex": "#153644",
+     "oklch": "oklch(0.315 0.046 228.6)"
+    },
+    "muted": {
+     "hex": "#173C4C",
+     "oklch": "oklch(0.337 0.050 229.3)"
+    },
+    "border": {
+     "hex": "#3C6172",
+     "oklch": "oklch(0.472 0.050 228.8)"
+    },
+    "accent": {
+     "hex": "#023347",
+     "oklch": "oklch(0.302 0.060 231.9)"
+    },
+    "accent_hover": {
+     "hex": "#002536",
+     "oklch": "oklch(0.249 0.052 233.4)"
+    },
+    "accent_on": {
+     "hex": "#97B7C5",
+     "oklch": "oklch(0.760 0.040 226.2)"
+    },
+    "focus_ring": {
+     "hex": "#023347",
+     "oklch": "oklch(0.302 0.060 231.9)"
+    },
+    "success": {
+     "hex": "#004F21",
+     "oklch": "oklch(0.374 0.102 150.2)"
+    },
+    "warning": {
+     "hex": "#5E3D00",
+     "oklch": "oklch(0.389 0.082 74.7)"
+    },
+    "danger": {
+     "hex": "#8D000B",
+     "oklch": "oklch(0.405 0.165 27.0)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 8.08,
+    "fg2_bg": 6.02,
+    "muted_bg": 5.54,
+    "muted_surface": 6.57,
+    "muted_surface_2": 4.78,
+    "accent_on_accent": 6.31,
+    "accent_on_accent_hover": 7.51,
+    "accent_bg": 6.31,
+    "border_bg": 3.15,
+    "focus_bg": 6.31,
+    "success_bg": 4.62,
+    "warning_bg": 4.62,
+    "danger_bg": 4.63
+   },
+   "notes": ""
+  },
+  {
+   "id": "washed-denim",
+   "name": "Washed Denim",
+   "mood": "casual, worn, honest",
+   "theme": "light",
+   "ground": "mid",
+   "strategy": "Drenched",
+   "accent_family": "blue",
+   "accent_text": true,
+   "best_for_verticals": [
+    "ecommerce-retail",
+    "creative-agency",
+    "events-weddings",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "retro-70s",
+    "documentary-photo-led",
+    "collage"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#94ADCE",
+     "oklch": "oklch(0.740 0.055 255.5)"
+    },
+    "surface": {
+     "hex": "#A7BDD9",
+     "oklch": "oklch(0.791 0.047 254.5)"
+    },
+    "surface_2": {
+     "hex": "#87A1C2",
+     "oklch": "oklch(0.701 0.057 254.6)"
+    },
+    "fg": {
+     "hex": "#091423",
+     "oklch": "oklch(0.190 0.035 256.4)"
+    },
+    "fg_2": {
+     "hex": "#1D2D43",
+     "oklch": "oklch(0.294 0.046 256.5)"
+    },
+    "muted": {
+     "hex": "#21344D",
+     "oklch": "oklch(0.321 0.051 255.7)"
+    },
+    "border": {
+     "hex": "#445973",
+     "oklch": "oklch(0.458 0.050 254.1)"
+    },
+    "accent": {
+     "hex": "#0C2C5A",
+     "oklch": "oklch(0.299 0.091 258.2)"
+    },
+    "accent_hover": {
+     "hex": "#011F4B",
+     "oklch": "oklch(0.249 0.089 258.0)"
+    },
+    "accent_on": {
+     "hex": "#94ADCE",
+     "oklch": "oklch(0.740 0.055 255.5)"
+    },
+    "focus_ring": {
+     "hex": "#0C2C5A",
+     "oklch": "oklch(0.299 0.091 258.2)"
+    },
+    "success": {
+     "hex": "#00491D",
+     "oklch": "oklch(0.354 0.098 149.8)"
+    },
+    "warning": {
+     "hex": "#573800",
+     "oklch": "oklch(0.368 0.078 74.5)"
+    },
+    "danger": {
+     "hex": "#830009",
+     "oklch": "oklch(0.384 0.156 27.1)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 8.04,
+    "fg2_bg": 6.05,
+    "muted_bg": 5.49,
+    "muted_surface": 6.57,
+    "muted_surface_2": 4.75,
+    "accent_on_accent": 5.99,
+    "accent_on_accent_hover": 7.03,
+    "accent_bg": 5.99,
+    "border_bg": 3.12,
+    "focus_bg": 5.99,
+    "success_bg": 4.63,
+    "warning_bg": 4.63,
+    "danger_bg": 4.64
+   },
+   "notes": "Blue or violet accent: the house slop check flags this family unless the brief asks for it; never as a gradient."
+  },
+  {
+   "id": "lavender-stone",
+   "name": "Lavender Stone",
+   "mood": "dusky, calm, introspective",
+   "theme": "light",
+   "ground": "mid",
+   "strategy": "Drenched",
+   "accent_family": "violet",
+   "accent_text": true,
+   "best_for_verticals": [
+    "wellness-spa",
+    "education",
+    "events-weddings",
+    "nonprofit-civic"
+   ],
+   "best_for_aesthetics": [
+    "scandinavian",
+    "editorial-magazine",
+    "academic"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#BAB2CE",
+     "oklch": "oklch(0.779 0.040 298.5)"
+    },
+    "surface": {
+     "hex": "#CAC3DB",
+     "oklch": "oklch(0.830 0.034 299.0)"
+    },
+    "surface_2": {
+     "hex": "#AEA6C2",
+     "oklch": "oklch(0.741 0.041 298.5)"
+    },
+    "fg": {
+     "hex": "#231D30",
+     "oklch": "oklch(0.247 0.036 298.2)"
+    },
+    "fg_2": {
+     "hex": "#39314A",
+     "oklch": "oklch(0.333 0.044 298.7)"
+    },
+    "muted": {
+     "hex": "#403754",
+     "oklch": "oklch(0.359 0.050 298.1)"
+    },
+    "border": {
+     "hex": "#645B7A",
+     "oklch": "oklch(0.492 0.050 297.8)"
+    },
+    "accent": {
+     "hex": "#352053",
+     "oklch": "oklch(0.299 0.090 300.0)"
+    },
+    "accent_hover": {
+     "hex": "#291345",
+     "oklch": "oklch(0.249 0.090 300.1)"
+    },
+    "accent_on": {
+     "hex": "#BAB2CE",
+     "oklch": "oklch(0.779 0.040 298.5)"
+    },
+    "focus_ring": {
+     "hex": "#352053",
+     "oklch": "oklch(0.299 0.090 300.0)"
+    },
+    "success": {
+     "hex": "#005222",
+     "oklch": "oklch(0.383 0.105 150.0)"
+    },
+    "warning": {
+     "hex": "#613F00",
+     "oklch": "oklch(0.397 0.084 74.6)"
+    },
+    "danger": {
+     "hex": "#93000C",
+     "oklch": "oklch(0.417 0.170 27.0)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 8.02,
+    "fg2_bg": 6.04,
+    "muted_bg": 5.47,
+    "muted_surface": 6.52,
+    "muted_surface_2": 4.77,
+    "accent_on_accent": 6.98,
+    "accent_on_accent_hover": 8.13,
+    "accent_bg": 6.98,
+    "border_bg": 3.12,
+    "focus_bg": 6.98,
+    "success_bg": 4.64,
+    "warning_bg": 4.66,
+    "danger_bg": 4.61
+   },
+   "notes": "Blue or violet accent: the house slop check flags this family unless the brief asks for it; never as a gradient."
+  },
+  {
+   "id": "plaster-pink",
+   "name": "Plaster Pink",
+   "mood": "sun-warmed, architectural, soft",
+   "theme": "light",
+   "ground": "mid",
+   "strategy": "Drenched",
+   "accent_family": "pink",
+   "accent_text": true,
+   "best_for_verticals": [
+    "hotel-hospitality",
+    "architecture-interiors",
+    "wellness-spa",
+    "restaurant"
+   ],
+   "best_for_aesthetics": [
+    "architectural",
+    "postmodern-new-wave",
+    "quiet-luxury"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#DBB1B7",
+     "oklch": "oklch(0.799 0.049 8.6)"
+    },
+    "surface": {
+     "hex": "#E8C3C8",
+     "oklch": "oklch(0.850 0.043 8.8)"
+    },
+    "surface_2": {
+     "hex": "#D0A4AB",
+     "oklch": "oklch(0.761 0.053 7.7)"
+    },
+    "fg": {
+     "hex": "#351F23",
+     "oklch": "oklch(0.269 0.035 7.8)"
+    },
+    "fg_2": {
+     "hex": "#4F3136",
+     "oklch": "oklch(0.351 0.044 8.7)"
+    },
+    "muted": {
+     "hex": "#58363C",
+     "oklch": "oklch(0.376 0.049 8.2)"
+    },
+    "border": {
+     "hex": "#7F5A60",
+     "oklch": "oklch(0.508 0.049 8.2)"
+    },
+    "accent": {
+     "hex": "#4D1926",
+     "oklch": "oklch(0.299 0.079 7.9)"
+    },
+    "accent_hover": {
+     "hex": "#3F0B1A",
+     "oklch": "oklch(0.250 0.080 8.1)"
+    },
+    "accent_on": {
+     "hex": "#DBB1B7",
+     "oklch": "oklch(0.799 0.049 8.6)"
+    },
+    "focus_ring": {
+     "hex": "#4D1926",
+     "oklch": "oklch(0.299 0.079 7.9)"
+    },
+    "success": {
+     "hex": "#005624",
+     "oklch": "oklch(0.396 0.109 150.0)"
+    },
+    "warning": {
+     "hex": "#674300",
+     "oklch": "oklch(0.414 0.088 74.4)"
+    },
+    "danger": {
+     "hex": "#970911",
+     "oklch": "oklch(0.429 0.170 26.9)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 8.01,
+    "fg2_bg": 6.02,
+    "muted_bg": 5.47,
+    "muted_surface": 6.51,
+    "muted_surface_2": 4.77,
+    "accent_on_accent": 7.41,
+    "accent_on_accent_hover": 8.62,
+    "accent_bg": 7.41,
+    "border_bg": 3.11,
+    "focus_bg": 7.41,
+    "success_bg": 4.66,
+    "warning_bg": 4.62,
+    "danger_bg": 4.65
+   },
+   "notes": "Danger sits near the accent hue: always pair errors with an icon and a sentence."
+  },
+  {
+   "id": "concrete",
+   "name": "Concrete",
+   "mood": "raw, heavy, honest",
+   "theme": "light",
+   "ground": "mid",
+   "strategy": "Drenched",
+   "accent_family": "neutral",
+   "accent_text": true,
+   "best_for_verticals": [
+    "architecture-interiors",
+    "construction-trades",
+    "creative-agency",
+    "real-estate"
+   ],
+   "best_for_aesthetics": [
+    "brutalist-web",
+    "architectural",
+    "monochrome"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#B4B8BB",
+     "oklch": "oklch(0.780 0.006 239.8)"
+    },
+    "surface": {
+     "hex": "#C5C8CA",
+     "oklch": "oklch(0.831 0.004 236.5)"
+    },
+    "surface_2": {
+     "hex": "#A8ABAF",
+     "oklch": "oklch(0.740 0.007 255.5)"
+    },
+    "fg": {
+     "hex": "#142231",
+     "oklch": "oklch(0.247 0.035 251.0)"
+    },
+    "fg_2": {
+     "hex": "#24384D",
+     "oklch": "oklch(0.334 0.045 250.5)"
+    },
+    "muted": {
+     "hex": "#283E56",
+     "oklch": "oklch(0.357 0.050 251.4)"
+    },
+    "border": {
+     "hex": "#4B637C",
+     "oklch": "oklch(0.491 0.050 249.9)"
+    },
+    "accent": {
+     "hex": "#161B20",
+     "oklch": "oklch(0.219 0.012 248.4)"
+    },
+    "accent_hover": {
+     "hex": "#0B1015",
+     "oklch": "oklch(0.170 0.013 248.6)"
+    },
+    "accent_on": {
+     "hex": "#B4B8BB",
+     "oklch": "oklch(0.780 0.006 239.8)"
+    },
+    "focus_ring": {
+     "hex": "#161B20",
+     "oklch": "oklch(0.219 0.012 248.4)"
+    },
+    "success": {
+     "hex": "#005322",
+     "oklch": "oklch(0.386 0.107 149.8)"
+    },
+    "warning": {
+     "hex": "#634000",
+     "oklch": "oklch(0.402 0.085 74.1)"
+    },
+    "danger": {
+     "hex": "#94020D",
+     "oklch": "oklch(0.420 0.170 27.0)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 8.07,
+    "fg2_bg": 6.02,
+    "muted_bg": 5.49,
+    "muted_surface": 6.53,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 8.68,
+    "accent_on_accent_hover": 9.57,
+    "accent_bg": 8.68,
+    "border_bg": 3.12,
+    "focus_bg": 8.68,
+    "success_bg": 4.65,
+    "warning_bg": 4.64,
+    "danger_bg": 4.62
+   },
+   "notes": "Monochrome: the accent is near-black, so links need underlines."
+  },
+  {
+   "id": "lacquer-red",
+   "name": "Lacquer Red",
+   "mood": "festive, hot, decisive",
+   "theme": "dark",
+   "ground": "vivid",
+   "strategy": "Drenched",
+   "accent_family": "neutral",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "events-weddings",
+    "creative-agency",
+    "ecommerce-retail"
+   ],
+   "best_for_aesthetics": [
+    "constructivism",
+    "kinetic-type",
+    "maximalist"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#A21A1B",
+     "oklch": "oklch(0.460 0.171 27.0)"
+    },
+    "surface": {
+     "hex": "#8E0910",
+     "oklch": "oklch(0.411 0.162 26.9)"
+    },
+    "surface_2": {
+     "hex": "#7D0008",
+     "oklch": "oklch(0.371 0.151 27.1)"
+    },
+    "fg": {
+     "hex": "#FFFBFA",
+     "oklch": "oklch(0.991 0.004 34.3)"
+    },
+    "fg_2": {
+     "hex": "#FEDAD6",
+     "oklch": "oklch(0.917 0.041 25.4)"
+    },
+    "muted": {
+     "hex": "#ECC1BC",
+     "oklch": "oklch(0.847 0.050 25.9)"
+    },
+    "border": {
+     "hex": "#C99892",
+     "oklch": "oklch(0.724 0.060 26.6)"
+    },
+    "accent": {
+     "hex": "#FFE0DB",
+     "oklch": "oklch(0.931 0.035 28.7)"
+    },
+    "accent_hover": {
+     "hex": "#FFF6F5",
+     "oklch": "oklch(0.980 0.010 25.1)"
+    },
+    "accent_on": {
+     "hex": "#A21A1B",
+     "oklch": "oklch(0.460 0.171 27.0)"
+    },
+    "focus_ring": {
+     "hex": "#FFE0DB",
+     "oklch": "oklch(0.931 0.035 28.7)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 7.57,
+    "fg2_bg": 6.01,
+    "muted_bg": 4.79,
+    "muted_surface": 5.88,
+    "muted_surface_2": 6.89,
+    "accent_on_accent": 6.27,
+    "accent_on_accent_hover": 7.32,
+    "accent_bg": 6.27,
+    "border_bg": 3.11,
+    "focus_bg": 6.27
+   },
+   "notes": "Drenched ground: show states (success, warning, danger) on a neutral panel, never on the ground."
+  },
+  {
+   "id": "energy-orange",
+   "name": "Energy Orange",
+   "mood": "energetic, resilient, adaptive",
+   "theme": "light",
+   "ground": "vivid",
+   "strategy": "Drenched",
+   "accent_family": "orange",
+   "accent_text": true,
+   "best_for_verticals": [
+    "fitness-gym",
+    "events-weddings",
+    "creative-agency",
+    "ecommerce-retail"
+   ],
+   "best_for_aesthetics": [
+    "kinetic-type",
+    "sports",
+    "neo-brutalism"
+   ],
+   "trend_tie_in": "WGSN x Coloro S/S 27 key colour: Energy Orange (Coloro 018-57-34); the hex is this library's reading",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#FF8A37",
+     "oklch": "oklch(0.750 0.169 51.8)"
+    },
+    "surface": {
+     "hex": "#FFA268",
+     "oklch": "oklch(0.794 0.133 51.7)"
+    },
+    "surface_2": {
+     "hex": "#FFB88E",
+     "oklch": "oklch(0.839 0.100 51.5)"
+    },
+    "fg": {
+     "hex": "#2D1000",
+     "oklch": "oklch(0.215 0.056 50.9)"
+    },
+    "fg_2": {
+     "hex": "#4A1F00",
+     "oklch": "oklch(0.297 0.077 51.2)"
+    },
+    "muted": {
+     "hex": "#602C02",
+     "oklch": "oklch(0.358 0.090 52.1)"
+    },
+    "border": {
+     "hex": "#7F4824",
+     "oklch": "oklch(0.460 0.090 51.8)"
+    },
+    "accent": {
+     "hex": "#2C1204",
+     "oklch": "oklch(0.218 0.049 48.6)"
+    },
+    "accent_hover": {
+     "hex": "#1F0800",
+     "oklch": "oklch(0.171 0.046 48.5)"
+    },
+    "accent_on": {
+     "hex": "#FF8A37",
+     "oklch": "oklch(0.750 0.169 51.8)"
+    },
+    "focus_ring": {
+     "hex": "#2C1204",
+     "oklch": "oklch(0.218 0.049 48.6)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 7.54,
+    "fg2_bg": 6.01,
+    "muted_bg": 4.81,
+    "muted_surface": 5.71,
+    "muted_surface_2": 6.73,
+    "accent_on_accent": 7.48,
+    "accent_on_accent_hover": 8.18,
+    "accent_bg": 7.48,
+    "border_bg": 3.13,
+    "focus_bg": 7.48
+   },
+   "notes": "Drenched ground: show states (success, warning, danger) on a neutral panel, never on the ground."
+  },
+  {
+   "id": "lemon-drop",
+   "name": "Lemon Drop",
+   "mood": "zesty, cheeky, bright",
+   "theme": "light",
+   "ground": "vivid",
+   "strategy": "Drenched",
+   "accent_family": "neutral",
+   "accent_text": true,
+   "best_for_verticals": [
+    "education",
+    "ecommerce-retail",
+    "events-weddings",
+    "creative-agency"
+   ],
+   "best_for_aesthetics": [
+    "neo-brutalism",
+    "playful-kids",
+    "memphis"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#F1E758",
+     "oklch": "oklch(0.910 0.160 105.3)"
+    },
+    "surface": {
+     "hex": "#FEF584",
+     "oklch": "oklch(0.954 0.135 104.6)"
+    },
+    "surface_2": {
+     "hex": "#FFFDD3",
+     "oklch": "oklch(0.985 0.054 105.1)"
+    },
+    "fg": {
+     "hex": "#48451C",
+     "oklch": "oklch(0.383 0.060 105.0)"
+    },
+    "fg_2": {
+     "hex": "#595417",
+     "oklch": "oklch(0.438 0.080 104.6)"
+    },
+    "muted": {
+     "hex": "#68631C",
+     "oklch": "oklch(0.490 0.090 105.3)"
+    },
+    "border": {
+     "hex": "#86813D",
+     "oklch": "oklch(0.593 0.090 105.0)"
+    },
+    "accent": {
+     "hex": "#1D1B04",
+     "oklch": "oklch(0.218 0.039 104.7)"
+    },
+    "accent_hover": {
+     "hex": "#121000",
+     "oklch": "oklch(0.170 0.036 104.4)"
+    },
+    "accent_on": {
+     "hex": "#F1E758",
+     "oklch": "oklch(0.910 0.160 105.3)"
+    },
+    "focus_ring": {
+     "hex": "#1D1B04",
+     "oklch": "oklch(0.218 0.039 104.7)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 7.61,
+    "fg2_bg": 6.03,
+    "muted_bg": 4.81,
+    "muted_surface": 5.49,
+    "muted_surface_2": 5.97,
+    "accent_on_accent": 13.47,
+    "accent_on_accent_hover": 14.83,
+    "accent_bg": 13.47,
+    "border_bg": 3.12,
+    "focus_bg": 13.47
+   },
+   "notes": "Drenched ground: show states (success, warning, danger) on a neutral panel, never on the ground."
+  },
+  {
+   "id": "green-glow",
+   "name": "Green Glow",
+   "mood": "electric, hypnotic, escapist",
+   "theme": "light",
+   "ground": "vivid",
+   "strategy": "Drenched",
+   "accent_family": "lime",
+   "accent_text": true,
+   "best_for_verticals": [
+    "fitness-gym",
+    "creative-agency",
+    "ecommerce-retail",
+    "events-weddings"
+   ],
+   "best_for_aesthetics": [
+    "neo-brutalism",
+    "kinetic-type",
+    "y2k"
+   ],
+   "trend_tie_in": "WGSN x Coloro A/W 26/27 key colour: Green Glow (Coloro 057-82-32), on a light ground only; the hex is this library's reading",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#BBEC4C",
+     "oklch": "oklch(0.880 0.190 125.0)"
+    },
+    "surface": {
+     "hex": "#CEF97A",
+     "oklch": "oklch(0.926 0.162 124.9)"
+    },
+    "surface_2": {
+     "hex": "#E9FFC6",
+     "oklch": "oklch(0.970 0.077 125.0)"
+    },
+    "fg": {
+     "hex": "#37441F",
+     "oklch": "oklch(0.365 0.060 125.2)"
+    },
+    "fg_2": {
+     "hex": "#435420",
+     "oklch": "oklch(0.419 0.079 124.9)"
+    },
+    "muted": {
+     "hex": "#506427",
+     "oklch": "oklch(0.472 0.090 124.9)"
+    },
+    "border": {
+     "hex": "#6C8144",
+     "oklch": "oklch(0.572 0.089 124.7)"
+    },
+    "accent": {
+     "hex": "#151E03",
+     "oklch": "oklch(0.219 0.049 125.2)"
+    },
+    "accent_hover": {
+     "hex": "#0B1200",
+     "oklch": "oklch(0.169 0.042 124.8)"
+    },
+    "accent_on": {
+     "hex": "#BBEC4C",
+     "oklch": "oklch(0.880 0.190 125.0)"
+    },
+    "focus_ring": {
+     "hex": "#151E03",
+     "oklch": "oklch(0.219 0.049 125.2)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 7.57,
+    "fg2_bg": 6.02,
+    "muted_bg": 4.76,
+    "muted_surface": 5.47,
+    "muted_surface_2": 6.13,
+    "accent_on_accent": 12.48,
+    "accent_on_accent_hover": 13.82,
+    "accent_bg": 12.48,
+    "border_bg": 3.13,
+    "focus_bg": 12.48
+   },
+   "notes": "Never on near-black: that is the documented acid-green-on-black default. Drenched ground: show states (success, warning, danger) on a neutral panel, never on the ground."
+  },
+  {
+   "id": "billiard-green",
+   "name": "Billiard Green",
+   "mood": "deep, clubby, confident",
+   "theme": "dark",
+   "ground": "vivid",
+   "strategy": "Drenched",
+   "accent_family": "green",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "hotel-hospitality",
+    "events-weddings",
+    "ecommerce-retail"
+   ],
+   "best_for_aesthetics": [
+    "art-deco",
+    "cinematic",
+    "sports"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#015D2D",
+     "oklch": "oklch(0.419 0.109 152.2)"
+    },
+    "surface": {
+     "hex": "#004E24",
+     "oklch": "oklch(0.371 0.098 151.9)"
+    },
+    "surface_2": {
+     "hex": "#00411D",
+     "oklch": "oklch(0.329 0.087 151.9)"
+    },
+    "fg": {
+     "hex": "#EDFBF0",
+     "oklch": "oklch(0.975 0.021 152.2)"
+    },
+    "fg_2": {
+     "hex": "#CAE5D0",
+     "oklch": "oklch(0.896 0.040 152.1)"
+    },
+    "muted": {
+     "hex": "#AECFB5",
+     "oklch": "oklch(0.823 0.050 151.5)"
+    },
+    "border": {
+     "hex": "#83AA8C",
+     "oklch": "oklch(0.701 0.061 151.6)"
+    },
+    "accent": {
+     "hex": "#C3EAC9",
+     "oklch": "oklch(0.900 0.060 149.5)"
+    },
+    "accent_hover": {
+     "hex": "#D3FBDA",
+     "oklch": "oklch(0.951 0.060 150.2)"
+    },
+    "accent_on": {
+     "hex": "#015D2D",
+     "oklch": "oklch(0.419 0.109 152.2)"
+    },
+    "focus_ring": {
+     "hex": "#C3EAC9",
+     "oklch": "oklch(0.900 0.060 149.5)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 7.55,
+    "fg2_bg": 6.0,
+    "muted_bg": 4.76,
+    "muted_surface": 5.86,
+    "muted_surface_2": 6.99,
+    "accent_on_accent": 6.12,
+    "accent_on_accent_hover": 7.13,
+    "accent_bg": 6.12,
+    "border_bg": 3.11,
+    "focus_bg": 6.12
+   },
+   "notes": "Drenched ground: show states (success, warning, danger) on a neutral panel, never on the ground."
+  },
+  {
+   "id": "swim-club",
+   "name": "Swim Club",
+   "mood": "splashy, sunny, flat",
+   "theme": "light",
+   "ground": "vivid",
+   "strategy": "Drenched",
+   "accent_family": "teal",
+   "accent_text": true,
+   "best_for_verticals": [
+    "hotel-hospitality",
+    "fitness-gym",
+    "events-weddings",
+    "ecommerce-retail"
+   ],
+   "best_for_aesthetics": [
+    "mid-century-modern",
+    "flat",
+    "frutiger-aero"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#6CD8DB",
+     "oklch": "oklch(0.820 0.100 197.8)"
+    },
+    "surface": {
+     "hex": "#8CE4E7",
+     "oklch": "oklch(0.865 0.085 198.5)"
+    },
+    "surface_2": {
+     "hex": "#AAF0F2",
+     "oklch": "oklch(0.910 0.069 198.2)"
+    },
+    "fg": {
+     "hex": "#00393B",
+     "oklch": "oklch(0.313 0.053 198.6)"
+    },
+    "fg_2": {
+     "hex": "#00494B",
+     "oklch": "oklch(0.368 0.063 197.9)"
+    },
+    "muted": {
+     "hex": "#005A5D",
+     "oklch": "oklch(0.425 0.072 198.7)"
+    },
+    "border": {
+     "hex": "#00797C",
+     "oklch": "oklch(0.523 0.089 197.8)"
+    },
+    "accent": {
+     "hex": "#003032",
+     "oklch": "oklch(0.281 0.048 199.2)"
+    },
+    "accent_hover": {
+     "hex": "#002224",
+     "oklch": "oklch(0.229 0.039 200.5)"
+    },
+    "accent_on": {
+     "hex": "#6CD8DB",
+     "oklch": "oklch(0.820 0.100 197.8)"
+    },
+    "focus_ring": {
+     "hex": "#003032",
+     "oklch": "oklch(0.281 0.048 199.2)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 7.57,
+    "fg2_bg": 6.08,
+    "muted_bg": 4.76,
+    "muted_surface": 5.48,
+    "muted_surface_2": 6.28,
+    "accent_on_accent": 8.5,
+    "accent_on_accent_hover": 9.95,
+    "accent_bg": 8.5,
+    "border_bg": 3.1,
+    "focus_bg": 8.5
+   },
+   "notes": "Drenched ground: show states (success, warning, danger) on a neutral panel, never on the ground."
+  },
+  {
+   "id": "clear-sky",
+   "name": "Clear Sky",
+   "mood": "crisp, kinetic, open",
+   "theme": "light",
+   "ground": "vivid",
+   "strategy": "Drenched",
+   "accent_family": "cyan",
+   "accent_text": true,
+   "best_for_verticals": [
+    "saas-startup",
+    "fitness-gym",
+    "education",
+    "events-weddings"
+   ],
+   "best_for_aesthetics": [
+    "swiss-international",
+    "transit-wayfinding",
+    "flat"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#7AC8F5",
+     "oklch": "oklch(0.799 0.100 235.2)"
+    },
+    "surface": {
+     "hex": "#95D6FC",
+     "oklch": "oklch(0.846 0.085 234.8)"
+    },
+    "surface_2": {
+     "hex": "#B3E2FF",
+     "oklch": "oklch(0.889 0.063 235.5)"
+    },
+    "fg": {
+     "hex": "#023045",
+     "oklch": "oklch(0.292 0.060 234.6)"
+    },
+    "fg_2": {
+     "hex": "#00405B",
+     "oklch": "oklch(0.350 0.074 234.4)"
+    },
+    "muted": {
+     "hex": "#005072",
+     "oklch": "oklch(0.408 0.087 235.6)"
+    },
+    "border": {
+     "hex": "#266D91",
+     "oklch": "oklch(0.507 0.090 234.8)"
+    },
+    "accent": {
+     "hex": "#00273D",
+     "oklch": "oklch(0.260 0.059 239.2)"
+    },
+    "accent_hover": {
+     "hex": "#001B2B",
+     "oklch": "oklch(0.211 0.046 237.6)"
+    },
+    "accent_on": {
+     "hex": "#7AC8F5",
+     "oklch": "oklch(0.799 0.100 235.2)"
+    },
+    "focus_ring": {
+     "hex": "#00273D",
+     "oklch": "oklch(0.260 0.059 239.2)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 7.55,
+    "fg2_bg": 6.05,
+    "muted_bg": 4.77,
+    "muted_surface": 5.56,
+    "muted_surface_2": 6.38,
+    "accent_on_accent": 8.4,
+    "accent_on_accent_hover": 9.57,
+    "accent_bg": 8.4,
+    "border_bg": 3.1,
+    "focus_bg": 8.4
+   },
+   "notes": "Drenched ground: show states (success, warning, danger) on a neutral panel, never on the ground."
+  },
+  {
+   "id": "luminous-blue-drench",
+   "name": "Luminous Blue Drench",
+   "mood": "absolute, electric, artistic",
+   "theme": "dark",
+   "ground": "vivid",
+   "strategy": "Drenched",
+   "accent_family": "neutral",
+   "accent_text": true,
+   "best_for_verticals": [
+    "creative-agency",
+    "events-weddings",
+    "saas-startup",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "kinetic-type",
+    "swiss-international",
+    "maximalist"
+   ],
+   "trend_tie_in": "WGSN x Coloro Colour of the Year 2027: Luminous Blue (Coloro 125-28-38, dark and high-chroma); the hex is this library's reading",
+   "pair_of": "luminous-blue",
+   "roles": {
+    "bg": {
+     "hex": "#0D37AB",
+     "oklch": "oklch(0.399 0.190 264.0)"
+    },
+    "surface": {
+     "hex": "#052996",
+     "oklch": "oklch(0.350 0.180 264.0)"
+    },
+    "surface_2": {
+     "hex": "#011E84",
+     "oklch": "oklch(0.310 0.170 263.9)"
+    },
+    "fg": {
+     "hex": "#DBE2F0",
+     "oklch": "oklch(0.912 0.021 264.5)"
+    },
+    "fg_2": {
+     "hex": "#BECCE6",
+     "oklch": "oklch(0.843 0.039 262.9)"
+    },
+    "muted": {
+     "hex": "#A6B6D7",
+     "oklch": "oklch(0.775 0.051 264.8)"
+    },
+    "border": {
+     "hex": "#7F92B7",
+     "oklch": "oklch(0.659 0.060 263.6)"
+    },
+    "accent": {
+     "hex": "#E8EFFC",
+     "oklch": "oklch(0.951 0.019 263.0)"
+    },
+    "accent_hover": {
+     "hex": "#FFFFFF",
+     "oklch": "oklch(1.000 0.000 0)"
+    },
+    "accent_on": {
+     "hex": "#0D37AB",
+     "oklch": "oklch(0.399 0.190 264.0)"
+    },
+    "focus_ring": {
+     "hex": "#E8EFFC",
+     "oklch": "oklch(0.951 0.019 263.0)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 7.51,
+    "fg2_bg": 6.03,
+    "muted_bg": 4.78,
+    "muted_surface": 5.84,
+    "muted_surface_2": 6.77,
+    "accent_on_accent": 8.45,
+    "accent_on_accent_hover": 9.76,
+    "accent_bg": 8.45,
+    "border_bg": 3.11,
+    "focus_bg": 8.45
+   },
+   "notes": "Drenched ground: show states (success, warning, danger) on a neutral panel, never on the ground."
+  },
+  {
+   "id": "electric-fuchsia-drench",
+   "name": "Electric Fuchsia Drench",
+   "mood": "loud, nocturnal, defiant",
+   "theme": "dark",
+   "ground": "vivid",
+   "strategy": "Drenched",
+   "accent_family": "neutral",
+   "accent_text": true,
+   "best_for_verticals": [
+    "creative-agency",
+    "events-weddings",
+    "ecommerce-retail",
+    "fitness-gym"
+   ],
+   "best_for_aesthetics": [
+    "postmodern-new-wave",
+    "kinetic-type",
+    "maximalist"
+   ],
+   "trend_tie_in": "WGSN x Coloro S/S 26 key colour: Electric Fuchsia; the hex is this library's reading",
+   "pair_of": "electric-fuchsia",
+   "roles": {
+    "bg": {
+     "hex": "#940076",
+     "oklch": "oklch(0.450 0.195 340.1)"
+    },
+    "surface": {
+     "hex": "#7E0064",
+     "oklch": "oklch(0.400 0.174 340.1)"
+    },
+    "surface_2": {
+     "hex": "#6D0056",
+     "oklch": "oklch(0.361 0.157 340.2)"
+    },
+    "fg": {
+     "hex": "#FEEFF9",
+     "oklch": "oklch(0.967 0.021 337.7)"
+    },
+    "fg_2": {
+     "hex": "#F0D3E5",
+     "oklch": "oklch(0.896 0.040 340.2)"
+    },
+    "muted": {
+     "hex": "#DDBAD0",
+     "oklch": "oklch(0.826 0.049 340.2)"
+    },
+    "border": {
+     "hex": "#BB93AD",
+     "oklch": "oklch(0.708 0.059 339.6)"
+    },
+    "accent": {
+     "hex": "#FAE4F2",
+     "oklch": "oklch(0.941 0.030 339.3)"
+    },
+    "accent_hover": {
+     "hex": "#FFFAFD",
+     "oklch": "oklch(0.990 0.007 340.4)"
+    },
+    "accent_on": {
+     "hex": "#940076",
+     "oklch": "oklch(0.450 0.195 340.1)"
+    },
+    "focus_ring": {
+     "hex": "#FAE4F2",
+     "oklch": "oklch(0.941 0.030 339.3)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 7.51,
+    "fg2_bg": 6.01,
+    "muted_bg": 4.76,
+    "muted_surface": 5.8,
+    "muted_surface_2": 6.73,
+    "accent_on_accent": 6.92,
+    "accent_on_accent_hover": 8.07,
+    "accent_bg": 6.92,
+    "border_bg": 3.13,
+    "focus_bg": 6.92
+   },
+   "notes": "Drenched ground: show states (success, warning, danger) on a neutral panel, never on the ground."
+  },
+  {
+   "id": "pop-pink",
+   "name": "Pop Pink",
+   "mood": "playful, analogue, upbeat",
+   "theme": "light",
+   "ground": "vivid",
+   "strategy": "Drenched",
+   "accent_family": "pink",
+   "accent_text": true,
+   "best_for_verticals": [
+    "ecommerce-retail",
+    "events-weddings",
+    "education",
+    "wellness-spa"
+   ],
+   "best_for_aesthetics": [
+    "memphis",
+    "playful-kids",
+    "postmodern-new-wave"
+   ],
+   "trend_tie_in": "WGSN x Coloro S/S 27 key colour: Pop Pink (Coloro 151-73-22); the hex is this library's reading",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#FB9DC2",
+     "oklch": "oklch(0.801 0.120 355.0)"
+    },
+    "surface": {
+     "hex": "#FFB2CF",
+     "oklch": "oklch(0.844 0.096 355.1)"
+    },
+    "surface_2": {
+     "hex": "#FFCADD",
+     "oklch": "oklch(0.891 0.065 355.1)"
+    },
+    "fg": {
+     "hex": "#401C2B",
+     "oklch": "oklch(0.283 0.059 355.3)"
+    },
+    "fg_2": {
+     "hex": "#59263C",
+     "oklch": "oklch(0.348 0.080 355.0)"
+    },
+    "muted": {
+     "hex": "#6E334C",
+     "oklch": "oklch(0.407 0.089 355.1)"
+    },
+    "border": {
+     "hex": "#8D4E68",
+     "oklch": "oklch(0.507 0.090 354.6)"
+    },
+    "accent": {
+     "hex": "#48102B",
+     "oklch": "oklch(0.280 0.089 354.9)"
+    },
+    "accent_hover": {
+     "hex": "#3A021F",
+     "oklch": "oklch(0.230 0.090 355.1)"
+    },
+    "accent_on": {
+     "hex": "#FB9DC2",
+     "oklch": "oklch(0.801 0.120 355.0)"
+    },
+    "focus_ring": {
+     "hex": "#48102B",
+     "oklch": "oklch(0.280 0.089 354.9)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 7.54,
+    "fg2_bg": 6.06,
+    "muted_bg": 4.78,
+    "muted_surface": 5.59,
+    "muted_surface_2": 6.58,
+    "accent_on_accent": 7.73,
+    "accent_on_accent_hover": 8.86,
+    "accent_bg": 7.73,
+    "border_bg": 3.13,
+    "focus_bg": 7.73
+   },
+   "notes": "Drenched ground: show states (success, warning, danger) on a neutral panel, never on the ground."
+  },
+  {
+   "id": "oxblood",
+   "name": "Oxblood",
+   "mood": "rich, dramatic, tailored",
+   "theme": "dark",
+   "ground": "deep",
+   "strategy": "Drenched",
+   "accent_family": "red",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "law-firm",
+    "hotel-hospitality",
+    "ecommerce-retail"
+   ],
+   "best_for_aesthetics": [
+    "luxury-fashion",
+    "cinematic",
+    "art-deco"
+   ],
+   "trend_tie_in": "Fall/Winter 2026 deep reds, burgundy to oxblood (FashionUnited, pre-fall 2026 report)",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#4F1A1B",
+     "oklch": "oklch(0.301 0.080 22.1)"
+    },
+    "surface": {
+     "hex": "#5A2425",
+     "oklch": "oklch(0.339 0.080 21.2)"
+    },
+    "surface_2": {
+     "hex": "#662F2F",
+     "oklch": "oklch(0.379 0.079 21.5)"
+    },
+    "fg": {
+     "hex": "#E3D8D7",
+     "oklch": "oklch(0.891 0.012 23.7)"
+    },
+    "fg_2": {
+     "hex": "#D5BFBE",
+     "oklch": "oklch(0.823 0.025 20.8)"
+    },
+    "muted": {
+     "hex": "#C7A9A7",
+     "oklch": "oklch(0.761 0.035 22.5)"
+    },
+    "border": {
+     "hex": "#987977",
+     "oklch": "oklch(0.605 0.039 22.6)"
+    },
+    "accent": {
+     "hex": "#F6C2C2",
+     "oklch": "oklch(0.860 0.060 18.4)"
+    },
+    "accent_hover": {
+     "hex": "#FFD6D6",
+     "oklch": "oklch(0.911 0.046 18.0)"
+    },
+    "accent_on": {
+     "hex": "#4F1A1B",
+     "oklch": "oklch(0.301 0.080 22.1)"
+    },
+    "focus_ring": {
+     "hex": "#F6C2C2",
+     "oklch": "oklch(0.860 0.060 18.4)"
+    },
+    "success": {
+     "hex": "#66AF77",
+     "oklch": "oklch(0.691 0.110 150.2)"
+    },
+    "warning": {
+     "hex": "#C8964B",
+     "oklch": "oklch(0.706 0.110 75.4)"
+    },
+    "danger": {
+     "hex": "#EF7E73",
+     "oklch": "oklch(0.718 0.141 26.9)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 10.07,
+    "fg2_bg": 8.04,
+    "muted_bg": 6.46,
+    "muted_surface": 5.64,
+    "muted_surface_2": 4.8,
+    "accent_on_accent": 8.97,
+    "accent_on_accent_hover": 10.59,
+    "accent_bg": 8.97,
+    "border_bg": 3.57,
+    "focus_bg": 8.97,
+    "success_bg": 5.32,
+    "warning_bg": 5.29,
+    "danger_bg": 5.28
+   },
+   "notes": "Danger sits near the accent hue: always pair errors with an icon and a sentence."
+  },
+  {
+   "id": "silhouette",
+   "name": "Silhouette",
+   "mood": "tailored, cocooning, quiet",
+   "theme": "dark",
+   "ground": "deep",
+   "strategy": "Drenched",
+   "accent_family": "orange",
+   "accent_text": true,
+   "best_for_verticals": [
+    "architecture-interiors",
+    "hotel-hospitality",
+    "law-firm",
+    "ecommerce-retail"
+   ],
+   "best_for_aesthetics": [
+    "quiet-luxury",
+    "cinematic",
+    "craft-heritage"
+   ],
+   "trend_tie_in": "Benjamin Moore 2026 Color of the Year: Silhouette AF-655 (espresso-charcoal) and WGSN x Coloro A/W 26/27 Cocoa Powder (Coloro 008-35-06): the brown run",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#3C291D",
+     "oklch": "oklch(0.300 0.035 53.2)"
+    },
+    "surface": {
+     "hex": "#463326",
+     "oklch": "oklch(0.339 0.035 55.6)"
+    },
+    "surface_2": {
+     "hex": "#513E31",
+     "oklch": "oklch(0.381 0.034 55.8)"
+    },
+    "fg": {
+     "hex": "#E4DBD6",
+     "oklch": "oklch(0.897 0.012 51.3)"
+    },
+    "fg_2": {
+     "hex": "#D4C3B8",
+     "oklch": "oklch(0.828 0.025 55.2)"
+    },
+    "muted": {
+     "hex": "#C6AE9F",
+     "oklch": "oklch(0.767 0.035 54.0)"
+    },
+    "border": {
+     "hex": "#977D6D",
+     "oklch": "oklch(0.610 0.040 53.4)"
+    },
+    "accent": {
+     "hex": "#F1D0B7",
+     "oklch": "oklch(0.879 0.050 59.2)"
+    },
+    "accent_hover": {
+     "hex": "#FFE2CB",
+     "oklch": "oklch(0.931 0.044 60.6)"
+    },
+    "accent_on": {
+     "hex": "#3C291D",
+     "oklch": "oklch(0.300 0.035 53.2)"
+    },
+    "focus_ring": {
+     "hex": "#F1D0B7",
+     "oklch": "oklch(0.879 0.050 59.2)"
+    },
+    "success": {
+     "hex": "#68B179",
+     "oklch": "oklch(0.698 0.110 150.2)"
+    },
+    "warning": {
+     "hex": "#CA984D",
+     "oklch": "oklch(0.712 0.110 75.4)"
+    },
+    "danger": {
+     "hex": "#F18175",
+     "oklch": "oklch(0.725 0.139 27.4)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 10.09,
+    "fg2_bg": 8.05,
+    "muted_bg": 6.52,
+    "muted_surface": 5.65,
+    "muted_surface_2": 4.78,
+    "accent_on_accent": 9.46,
+    "accent_on_accent_hover": 11.13,
+    "accent_bg": 9.46,
+    "border_bg": 3.58,
+    "focus_bg": 9.46,
+    "success_bg": 5.34,
+    "warning_bg": 5.31,
+    "danger_bg": 5.33
+   },
+   "notes": "Pale apricot accent; adding gold turns it into the black-and-gold luxury default. Warning sits near the accent hue: give warnings an icon and a label."
+  },
+  {
+   "id": "hidden-gem",
+   "name": "Hidden Gem",
+   "mood": "smoky, jewelled, composed",
+   "theme": "dark",
+   "ground": "deep",
+   "strategy": "Drenched",
+   "accent_family": "teal",
+   "accent_text": true,
+   "best_for_verticals": [
+    "hotel-hospitality",
+    "restaurant",
+    "real-estate",
+    "wellness-spa"
+   ],
+   "best_for_aesthetics": [
+    "quiet-luxury",
+    "art-deco",
+    "cinematic"
+   ],
+   "trend_tie_in": "Behr 2026 Color of the Year: Hidden Gem N430-6A, a smoky jade, used as the ground (hue and value only)",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#184640",
+     "oklch": "oklch(0.361 0.051 183.5)"
+    },
+    "surface": {
+     "hex": "#24514B",
+     "oklch": "oklch(0.401 0.051 184.0)"
+    },
+    "surface_2": {
+     "hex": "#305C56",
+     "oklch": "oklch(0.441 0.050 184.3)"
+    },
+    "fg": {
+     "hex": "#F1FCFA",
+     "oklch": "oklch(0.982 0.012 184.1)"
+    },
+    "fg_2": {
+     "hex": "#CEE5E2",
+     "oklch": "oklch(0.904 0.025 187.3)"
+    },
+    "muted": {
+     "hex": "#B4D4CF",
+     "oklch": "oklch(0.845 0.035 185.1)"
+    },
+    "border": {
+     "hex": "#7CA09B",
+     "oklch": "oklch(0.678 0.040 185.8)"
+    },
+    "accent": {
+     "hex": "#ACE5DA",
+     "oklch": "oklch(0.880 0.060 181.7)"
+    },
+    "accent_hover": {
+     "hex": "#BCF6EB",
+     "oklch": "oklch(0.931 0.060 182.0)"
+    },
+    "accent_on": {
+     "hex": "#184640",
+     "oklch": "oklch(0.361 0.051 183.5)"
+    },
+    "focus_ring": {
+     "hex": "#ACE5DA",
+     "oklch": "oklch(0.880 0.060 181.7)"
+    },
+    "success": {
+     "hex": "#81CB91",
+     "oklch": "oklch(0.778 0.111 150.1)"
+    },
+    "warning": {
+     "hex": "#E6B268",
+     "oklch": "oklch(0.796 0.110 74.8)"
+    },
+    "danger": {
+     "hex": "#FFA297",
+     "oklch": "oklch(0.803 0.113 27.2)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 10.08,
+    "fg2_bg": 8.01,
+    "muted_bg": 6.67,
+    "muted_surface": 5.63,
+    "muted_surface_2": 4.75,
+    "accent_on_accent": 7.53,
+    "accent_on_accent_hover": 8.81,
+    "accent_bg": 7.53,
+    "border_bg": 3.7,
+    "focus_bg": 7.53,
+    "success_bg": 5.47,
+    "warning_bg": 5.5,
+    "danger_bg": 5.46
+   },
+   "notes": ""
+  },
+  {
+   "id": "phthalo-forest",
+   "name": "Phthalo Forest",
+   "mood": "shaded, dense, deep",
+   "theme": "dark",
+   "ground": "deep",
+   "strategy": "Drenched",
+   "accent_family": "green",
+   "accent_text": true,
+   "best_for_verticals": [
+    "nonprofit-civic",
+    "hotel-hospitality",
+    "architecture-interiors",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "organic-natural",
+    "documentary-photo-led",
+    "botanical"
+   ],
+   "trend_tie_in": "Phthalo Green, the vivid black-green Adobe reports Threads users chose as their own 2026 colour",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#103627",
+     "oklch": "oklch(0.301 0.051 164.1)"
+    },
+    "surface": {
+     "hex": "#1C4031",
+     "oklch": "oklch(0.340 0.050 164.3)"
+    },
+    "surface_2": {
+     "hex": "#274B3C",
+     "oklch": "oklch(0.381 0.049 165.1)"
+    },
+    "fg": {
+     "hex": "#D9E2DE",
+     "oklch": "oklch(0.905 0.011 167.8)"
+    },
+    "fg_2": {
+     "hex": "#BACEC4",
+     "oklch": "oklch(0.833 0.026 164.3)"
+    },
+    "muted": {
+     "hex": "#A0BCAF",
+     "oklch": "oklch(0.770 0.036 165.7)"
+    },
+    "border": {
+     "hex": "#6E8C7E",
+     "oklch": "oklch(0.613 0.040 165.0)"
+    },
+    "accent": {
+     "hex": "#A3E2BF",
+     "oklch": "oklch(0.861 0.080 159.8)"
+    },
+    "accent_hover": {
+     "hex": "#B3F2CF",
+     "oklch": "oklch(0.909 0.080 160.0)"
+    },
+    "accent_on": {
+     "hex": "#103627",
+     "oklch": "oklch(0.301 0.051 164.1)"
+    },
+    "focus_ring": {
+     "hex": "#A3E2BF",
+     "oklch": "oklch(0.861 0.080 159.8)"
+    },
+    "success": {
+     "hex": "#6CB47C",
+     "oklch": "oklch(0.708 0.109 150.0)"
+    },
+    "warning": {
+     "hex": "#CE9B51",
+     "oklch": "oklch(0.723 0.110 74.7)"
+    },
+    "danger": {
+     "hex": "#F58478",
+     "oklch": "oklch(0.736 0.140 27.3)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 10.06,
+    "fg2_bg": 8.05,
+    "muted_bg": 6.53,
+    "muted_surface": 5.64,
+    "muted_surface_2": 4.78,
+    "accent_on_accent": 8.99,
+    "accent_on_accent_hover": 10.46,
+    "accent_bg": 8.99,
+    "border_bg": 3.62,
+    "focus_bg": 8.99,
+    "success_bg": 5.36,
+    "warning_bg": 5.34,
+    "danger_bg": 5.35
+   },
+   "notes": "Deep green as the ground, not forest green on cream (the documented attractor). Success sits near the accent hue: give success an icon and a label."
+  },
+  {
+   "id": "prussian",
+   "name": "Prussian",
+   "mood": "graphic, maritime, cool",
+   "theme": "dark",
+   "ground": "deep",
+   "strategy": "Drenched",
+   "accent_family": "blue",
+   "accent_text": true,
+   "best_for_verticals": [
+    "hotel-hospitality",
+    "architecture-interiors",
+    "events-weddings",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "documentary-photo-led",
+    "swiss-international",
+    "cinematic"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#05304E",
+     "oklch": "oklch(0.299 0.070 245.1)"
+    },
+    "surface": {
+     "hex": "#123B5A",
+     "oklch": "oklch(0.340 0.071 245.1)"
+    },
+    "surface_2": {
+     "hex": "#1E4665",
+     "oklch": "oklch(0.381 0.070 244.6)"
+    },
+    "fg": {
+     "hex": "#D7DEE5",
+     "oklch": "oklch(0.897 0.012 248.0)"
+    },
+    "fg_2": {
+     "hex": "#BAC9D6",
+     "oklch": "oklch(0.828 0.025 244.2)"
+    },
+    "muted": {
+     "hex": "#A2B6C9",
+     "oklch": "oklch(0.767 0.035 246.9)"
+    },
+    "border": {
+     "hex": "#70879B",
+     "oklch": "oklch(0.612 0.040 244.8)"
+    },
+    "accent": {
+     "hex": "#BBDCF6",
+     "oklch": "oklch(0.879 0.050 241.9)"
+    },
+    "accent_hover": {
+     "hex": "#D3ECFF",
+     "oklch": "oklch(0.931 0.037 240.7)"
+    },
+    "accent_on": {
+     "hex": "#05304E",
+     "oklch": "oklch(0.299 0.070 245.1)"
+    },
+    "focus_ring": {
+     "hex": "#BBDCF6",
+     "oklch": "oklch(0.879 0.050 241.9)"
+    },
+    "success": {
+     "hex": "#6BB37B",
+     "oklch": "oklch(0.704 0.109 150.0)"
+    },
+    "warning": {
+     "hex": "#CD9A50",
+     "oklch": "oklch(0.720 0.110 74.7)"
+    },
+    "danger": {
+     "hex": "#F48378",
+     "oklch": "oklch(0.733 0.140 26.8)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 10.05,
+    "fg2_bg": 8.06,
+    "muted_bg": 6.54,
+    "muted_surface": 5.6,
+    "muted_surface_2": 4.75,
+    "accent_on_accent": 9.54,
+    "accent_on_accent_hover": 11.18,
+    "accent_bg": 9.54,
+    "border_bg": 3.66,
+    "focus_bg": 9.54,
+    "success_bg": 5.43,
+    "warning_bg": 5.41,
+    "danger_bg": 5.43
+   },
+   "notes": "Navy is the finance reflex: keep it Prussian (greener) and pair it with large image planes. Blue or violet accent: the house slop check flags this family unless the brief asks for it; never as a gradient."
+  },
+  {
+   "id": "fresh-purple-night",
+   "name": "Fresh Purple Night",
+   "mood": "mysterious, nocturnal, united",
+   "theme": "dark",
+   "ground": "deep",
+   "strategy": "Drenched",
+   "accent_family": "violet",
+   "accent_text": true,
+   "best_for_verticals": [
+    "wellness-spa",
+    "events-weddings",
+    "creative-agency",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "art-deco",
+    "editorial-magazine",
+    "maximalist"
+   ],
+   "trend_tie_in": "WGSN x Coloro A/W 26/27 key colour: Fresh Purple (Coloro 136-32-33); the hex is this library's reading",
+   "pair_of": "fresh-purple",
+   "roles": {
+    "bg": {
+     "hex": "#311F45",
+     "oklch": "oklch(0.282 0.070 304.1)"
+    },
+    "surface": {
+     "hex": "#3B2950",
+     "oklch": "oklch(0.321 0.070 304.0)"
+    },
+    "surface_2": {
+     "hex": "#45335B",
+     "oklch": "oklch(0.360 0.070 303.8)"
+    },
+    "fg": {
+     "hex": "#D7D3DC",
+     "oklch": "oklch(0.873 0.013 306.0)"
+    },
+    "fg_2": {
+     "hex": "#C3BCCD",
+     "oklch": "oklch(0.806 0.025 304.4)"
+    },
+    "muted": {
+     "hex": "#AFA5BC",
+     "oklch": "oklch(0.738 0.034 305.2)"
+    },
+    "border": {
+     "hex": "#827891",
+     "oklch": "oklch(0.590 0.039 303.4)"
+    },
+    "accent": {
+     "hex": "#DBC6F7",
+     "oklch": "oklch(0.860 0.070 304.4)"
+    },
+    "accent_hover": {
+     "hex": "#E9D9FF",
+     "oklch": "oklch(0.910 0.054 304.4)"
+    },
+    "accent_on": {
+     "hex": "#311F45",
+     "oklch": "oklch(0.282 0.070 304.1)"
+    },
+    "focus_ring": {
+     "hex": "#DBC6F7",
+     "oklch": "oklch(0.860 0.070 304.4)"
+    },
+    "success": {
+     "hex": "#62AA72",
+     "oklch": "oklch(0.676 0.110 149.8)"
+    },
+    "warning": {
+     "hex": "#C39146",
+     "oklch": "oklch(0.690 0.110 75.2)"
+    },
+    "danger": {
+     "hex": "#E97A6F",
+     "oklch": "oklch(0.703 0.139 27.0)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 10.08,
+    "fg2_bg": 8.07,
+    "muted_bg": 6.32,
+    "muted_surface": 5.52,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 9.51,
+    "accent_on_accent_hover": 11.21,
+    "accent_bg": 9.51,
+    "border_bg": 3.57,
+    "focus_bg": 9.51,
+    "success_bg": 5.32,
+    "warning_bg": 5.28,
+    "danger_bg": 5.29
+   },
+   "notes": "Blue or violet accent: the house slop check flags this family unless the brief asks for it; never as a gradient."
+  },
+  {
+   "id": "divine-damson",
+   "name": "Divine Damson",
+   "mood": "moody, sumptuous, ripe",
+   "theme": "dark",
+   "ground": "deep",
+   "strategy": "Drenched",
+   "accent_family": "pink",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "hotel-hospitality",
+    "events-weddings",
+    "ecommerce-retail"
+   ],
+   "best_for_aesthetics": [
+    "luxury-fashion",
+    "maximalist",
+    "cinematic"
+   ],
+   "trend_tie_in": "Graham & Brown 2026 Colour of the Year: Divine Damson, a deep plum, used as the ground (hue only)",
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#4A1A33",
+     "oklch": "oklch(0.300 0.080 350.6)"
+    },
+    "surface": {
+     "hex": "#55243E",
+     "oklch": "oklch(0.339 0.080 349.2)"
+    },
+    "surface_2": {
+     "hex": "#612F48",
+     "oklch": "oklch(0.380 0.079 350.2)"
+    },
+    "fg": {
+     "hex": "#E1D7DB",
+     "oklch": "oklch(0.888 0.012 351.0)"
+    },
+    "fg_2": {
+     "hex": "#D2BEC6",
+     "oklch": "oklch(0.821 0.025 351.5)"
+    },
+    "muted": {
+     "hex": "#C3A8B3",
+     "oklch": "oklch(0.758 0.035 351.4)"
+    },
+    "border": {
+     "hex": "#957885",
+     "oklch": "oklch(0.604 0.040 349.7)"
+    },
+    "accent": {
+     "hex": "#F3CBDB",
+     "oklch": "oklch(0.881 0.049 352.2)"
+    },
+    "accent_hover": {
+     "hex": "#FFDDEB",
+     "oklch": "oklch(0.930 0.042 351.2)"
+    },
+    "accent_on": {
+     "hex": "#4A1A33",
+     "oklch": "oklch(0.300 0.080 350.6)"
+    },
+    "focus_ring": {
+     "hex": "#F3CBDB",
+     "oklch": "oklch(0.881 0.049 352.2)"
+    },
+    "success": {
+     "hex": "#65AE76",
+     "oklch": "oklch(0.688 0.110 150.2)"
+    },
+    "warning": {
+     "hex": "#C8964B",
+     "oklch": "oklch(0.706 0.110 75.4)"
+    },
+    "danger": {
+     "hex": "#EE7E72",
+     "oklch": "oklch(0.716 0.140 27.4)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 10.05,
+    "fg2_bg": 8.02,
+    "muted_bg": 6.44,
+    "muted_surface": 5.6,
+    "muted_surface_2": 4.77,
+    "accent_on_accent": 9.67,
+    "accent_on_accent_hover": 11.3,
+    "accent_bg": 9.67,
+    "border_bg": 3.57,
+    "focus_bg": 9.67,
+    "success_bg": 5.29,
+    "warning_bg": 5.33,
+    "danger_bg": 5.29
+   },
+   "notes": "Danger sits near the accent hue: always pair errors with an icon and a sentence."
+  },
+  {
+   "id": "sodium-night",
+   "name": "Sodium Night",
+   "mood": "nocturnal, warm, vigilant",
+   "theme": "dark",
+   "ground": "dark",
+   "strategy": "Restrained",
+   "accent_family": "yellow",
+   "accent_text": true,
+   "best_for_verticals": [
+    "saas-startup",
+    "restaurant",
+    "events-weddings",
+    "construction-trades"
+   ],
+   "best_for_aesthetics": [
+    "data-dense-terminal",
+    "cinematic",
+    "industrial"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#15110C",
+     "oklch": "oklch(0.181 0.012 73.1)"
+    },
+    "surface": {
+     "hex": "#1F1913",
+     "oklch": "oklch(0.218 0.015 66.9)"
+    },
+    "surface_2": {
+     "hex": "#29231B",
+     "oklch": "oklch(0.260 0.017 74.9)"
+    },
+    "fg": {
+     "hex": "#E2DED9",
+     "oklch": "oklch(0.902 0.008 73.7)"
+    },
+    "fg_2": {
+     "hex": "#B0A9A1",
+     "oklch": "oklch(0.738 0.014 71.3)"
+    },
+    "muted": {
+     "hex": "#968D83",
+     "oklch": "oklch(0.648 0.018 70.4)"
+    },
+    "border": {
+     "hex": "#6F675D",
+     "oklch": "oklch(0.518 0.018 73.5)"
+    },
+    "accent": {
+     "hex": "#FAAB3F",
+     "oklch": "oklch(0.800 0.150 70.5)"
+    },
+    "accent_hover": {
+     "hex": "#FFC075",
+     "oklch": "oklch(0.850 0.117 70.0)"
+    },
+    "accent_on": {
+     "hex": "#15110C",
+     "oklch": "oklch(0.181 0.012 73.1)"
+    },
+    "focus_ring": {
+     "hex": "#FAAB3F",
+     "oklch": "oklch(0.800 0.150 70.5)"
+    },
+    "success": {
+     "hex": "#4A925B",
+     "oklch": "oklch(0.598 0.111 149.7)"
+    },
+    "warning": {
+     "hex": "#AB7A2D",
+     "oklch": "oklch(0.615 0.110 74.9)"
+    },
+    "danger": {
+     "hex": "#D06359",
+     "oklch": "oklch(0.629 0.140 27.1)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.04,
+    "fg2_bg": 8.09,
+    "muted_bg": 5.76,
+    "muted_surface": 5.33,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 9.81,
+    "accent_on_accent_hover": 11.68,
+    "accent_bg": 9.81,
+    "border_bg": 3.38,
+    "focus_bg": 9.81,
+    "success_bg": 4.97,
+    "warning_bg": 4.97,
+    "danger_bg": 5.02
+   },
+   "notes": "Warning sits near the accent hue: give warnings an icon and a label."
+  },
+  {
+   "id": "arctic-night",
+   "name": "Arctic Night",
+   "mood": "cold, focused, quiet",
+   "theme": "dark",
+   "ground": "dark",
+   "strategy": "Restrained",
+   "accent_family": "cyan",
+   "accent_text": true,
+   "best_for_verticals": [
+    "saas-startup",
+    "fitness-gym",
+    "finance-accounting",
+    "hotel-hospitality"
+   ],
+   "best_for_aesthetics": [
+    "data-dense-terminal",
+    "scandinavian",
+    "cinematic"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#0C1519",
+     "oklch": "oklch(0.189 0.016 227.3)"
+    },
+    "surface": {
+     "hex": "#131F23",
+     "oklch": "oklch(0.230 0.019 220.6)"
+    },
+    "surface_2": {
+     "hex": "#1C292D",
+     "oklch": "oklch(0.271 0.019 218.7)"
+    },
+    "fg": {
+     "hex": "#DBE2E4",
+     "oklch": "oklch(0.908 0.008 216.6)"
+    },
+    "fg_2": {
+     "hex": "#A2ADB1",
+     "oklch": "oklch(0.740 0.014 221.5)"
+    },
+    "muted": {
+     "hex": "#869499",
+     "oklch": "oklch(0.657 0.018 221.2)"
+    },
+    "border": {
+     "hex": "#5F6C71",
+     "oklch": "oklch(0.522 0.018 222.9)"
+    },
+    "accent": {
+     "hex": "#84D9F3",
+     "oklch": "oklch(0.841 0.090 219.5)"
+    },
+    "accent_hover": {
+     "hex": "#9FE8FF",
+     "oklch": "oklch(0.891 0.079 219.6)"
+    },
+    "accent_on": {
+     "hex": "#0C1519",
+     "oklch": "oklch(0.189 0.016 227.3)"
+    },
+    "focus_ring": {
+     "hex": "#84D9F3",
+     "oklch": "oklch(0.841 0.090 219.5)"
+    },
+    "success": {
+     "hex": "#4D955E",
+     "oklch": "oklch(0.608 0.111 149.7)"
+    },
+    "warning": {
+     "hex": "#AE7D30",
+     "oklch": "oklch(0.625 0.110 75.1)"
+    },
+    "danger": {
+     "hex": "#D2655B",
+     "oklch": "oklch(0.636 0.140 27.1)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.08,
+    "fg2_bg": 8.05,
+    "muted_bg": 5.9,
+    "muted_surface": 5.38,
+    "muted_surface_2": 4.78,
+    "accent_on_accent": 11.61,
+    "accent_on_accent_hover": 13.6,
+    "accent_bg": 11.61,
+    "border_bg": 3.4,
+    "focus_bg": 11.61,
+    "success_bg": 5.08,
+    "warning_bg": 5.08,
+    "danger_bg": 5.06
+   },
+   "notes": "Pale ice accent, not neon cyan: no glow, no gradient, no second neon."
+  },
+  {
+   "id": "dispensary-green-night",
+   "name": "Dispensary Green Night",
+   "mood": "calm, clinical, nocturnal",
+   "theme": "dark",
+   "ground": "dark",
+   "strategy": "Restrained",
+   "accent_family": "green",
+   "accent_text": true,
+   "best_for_verticals": [
+    "medical-clinic",
+    "finance-accounting",
+    "nonprofit-civic",
+    "education"
+   ],
+   "best_for_aesthetics": [
+    "civic",
+    "enterprise-systematic",
+    "document-like"
+   ],
+   "trend_tie_in": null,
+   "pair_of": "dispensary-green",
+   "roles": {
+    "bg": {
+     "hex": "#0D1310",
+     "oklch": "oklch(0.179 0.011 163.4)"
+    },
+    "surface": {
+     "hex": "#151D18",
+     "oklch": "oklch(0.221 0.015 157.5)"
+    },
+    "surface_2": {
+     "hex": "#1D2721",
+     "oklch": "oklch(0.261 0.018 158.5)"
+    },
+    "fg": {
+     "hex": "#DAE0DC",
+     "oklch": "oklch(0.901 0.008 157.1)"
+    },
+    "fg_2": {
+     "hex": "#A2ACA6",
+     "oklch": "oklch(0.735 0.014 159.8)"
+    },
+    "muted": {
+     "hex": "#86928B",
+     "oklch": "oklch(0.648 0.017 160.4)"
+    },
+    "border": {
+     "hex": "#606C65",
+     "oklch": "oklch(0.519 0.018 160.2)"
+    },
+    "accent": {
+     "hex": "#6BCF9D",
+     "oklch": "oklch(0.780 0.120 160.0)"
+    },
+    "accent_hover": {
+     "hex": "#7BDFAC",
+     "oklch": "oklch(0.829 0.120 160.0)"
+    },
+    "accent_on": {
+     "hex": "#0D1310",
+     "oklch": "oklch(0.179 0.011 163.4)"
+    },
+    "focus_ring": {
+     "hex": "#6BCF9D",
+     "oklch": "oklch(0.780 0.120 160.0)"
+    },
+    "success": {
+     "hex": "#4B935D",
+     "oklch": "oklch(0.602 0.110 150.1)"
+    },
+    "warning": {
+     "hex": "#AC7B2E",
+     "oklch": "oklch(0.618 0.110 75.0)"
+    },
+    "danger": {
+     "hex": "#D1645A",
+     "oklch": "oklch(0.632 0.140 27.1)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.03,
+    "fg2_bg": 8.04,
+    "muted_bg": 5.81,
+    "muted_surface": 5.32,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 9.87,
+    "accent_on_accent_hover": 11.62,
+    "accent_bg": 9.87,
+    "border_bg": 3.43,
+    "focus_bg": 9.87,
+    "success_bg": 5.04,
+    "warning_bg": 5.03,
+    "danger_bg": 5.08
+   },
+   "notes": "Mint-emerald at moderate chroma; pushed to acid green it becomes the near-black default. Success sits near the accent hue: give success an icon and a label."
+  },
+  {
+   "id": "transformative-teal-night",
+   "name": "Transformative Teal Night",
+   "mood": "calm, resilient, nocturnal",
+   "theme": "dark",
+   "ground": "dark",
+   "strategy": "Restrained",
+   "accent_family": "teal",
+   "accent_text": true,
+   "best_for_verticals": [
+    "nonprofit-civic",
+    "medical-clinic",
+    "architecture-interiors",
+    "finance-accounting"
+   ],
+   "best_for_aesthetics": [
+    "scandinavian",
+    "solarpunk",
+    "documentary-photo-led"
+   ],
+   "trend_tie_in": "WGSN x Coloro Colour of the Year 2026: Transformative Teal (Coloro 092-37-14); the hex is this library's reading of the code, not an official value",
+   "pair_of": "transformative-teal",
+   "roles": {
+    "bg": {
+     "hex": "#0C1616",
+     "oklch": "oklch(0.190 0.015 196.0)"
+    },
+    "surface": {
+     "hex": "#132020",
+     "oklch": "oklch(0.232 0.018 196.0)"
+    },
+    "surface_2": {
+     "hex": "#1B292A",
+     "oklch": "oklch(0.269 0.019 201.6)"
+    },
+    "fg": {
+     "hex": "#DBE2E2",
+     "oklch": "oklch(0.907 0.008 197.0)"
+    },
+    "fg_2": {
+     "hex": "#A1AEAE",
+     "oklch": "oklch(0.741 0.015 196.8)"
+    },
+    "muted": {
+     "hex": "#859495",
+     "oklch": "oklch(0.655 0.017 201.6)"
+    },
+    "border": {
+     "hex": "#5F6E6E",
+     "oklch": "oklch(0.526 0.018 196.6)"
+    },
+    "accent": {
+     "hex": "#6BC9CC",
+     "oklch": "oklch(0.780 0.089 198.2)"
+    },
+    "accent_hover": {
+     "hex": "#7BDADC",
+     "oklch": "oklch(0.831 0.090 197.3)"
+    },
+    "accent_on": {
+     "hex": "#0C1616",
+     "oklch": "oklch(0.190 0.015 196.0)"
+    },
+    "focus_ring": {
+     "hex": "#6BC9CC",
+     "oklch": "oklch(0.780 0.089 198.2)"
+    },
+    "success": {
+     "hex": "#4D955E",
+     "oklch": "oklch(0.608 0.111 149.7)"
+    },
+    "warning": {
+     "hex": "#AE7D30",
+     "oklch": "oklch(0.625 0.110 75.1)"
+    },
+    "danger": {
+     "hex": "#D3655C",
+     "oklch": "oklch(0.637 0.141 26.5)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.0,
+    "fg2_bg": 8.04,
+    "muted_bg": 5.84,
+    "muted_surface": 5.31,
+    "muted_surface_2": 4.77,
+    "accent_on_accent": 9.5,
+    "accent_on_accent_hover": 11.3,
+    "accent_bg": 9.5,
+    "border_bg": 3.45,
+    "focus_bg": 9.5,
+    "success_bg": 5.06,
+    "warning_bg": 5.06,
+    "danger_bg": 5.07
+   },
+   "notes": ""
+  },
+  {
+   "id": "velvet-rose",
+   "name": "Velvet Rose",
+   "mood": "intimate, plush, late",
+   "theme": "dark",
+   "ground": "dark",
+   "strategy": "Restrained",
+   "accent_family": "pink",
+   "accent_text": true,
+   "best_for_verticals": [
+    "restaurant",
+    "events-weddings",
+    "wellness-spa",
+    "hotel-hospitality"
+   ],
+   "best_for_aesthetics": [
+    "cinematic",
+    "luxury-fashion",
+    "art-deco"
+   ],
+   "trend_tie_in": null,
+   "pair_of": null,
+   "roles": {
+    "bg": {
+     "hex": "#170F11",
+     "oklch": "oklch(0.180 0.014 2.0)"
+    },
+    "surface": {
+     "hex": "#22171A",
+     "oklch": "oklch(0.220 0.019 0.7)"
+    },
+    "surface_2": {
+     "hex": "#2D2023",
+     "oklch": "oklch(0.260 0.021 3.3)"
+    },
+    "fg": {
+     "hex": "#E4DDDE",
+     "oklch": "oklch(0.903 0.008 7.3)"
+    },
+    "fg_2": {
+     "hex": "#B2A7A9",
+     "oklch": "oklch(0.738 0.013 4.9)"
+    },
+    "muted": {
+     "hex": "#998B8E",
+     "oklch": "oklch(0.650 0.017 2.9)"
+    },
+    "border": {
+     "hex": "#726568",
+     "oklch": "oklch(0.520 0.017 2.0)"
+    },
+    "accent": {
+     "hex": "#F090AB",
+     "oklch": "oklch(0.761 0.120 2.2)"
+    },
+    "accent_hover": {
+     "hex": "#FFA1BB",
+     "oklch": "oklch(0.810 0.115 2.1)"
+    },
+    "accent_on": {
+     "hex": "#170F11",
+     "oklch": "oklch(0.180 0.014 2.0)"
+    },
+    "focus_ring": {
+     "hex": "#F090AB",
+     "oklch": "oklch(0.761 0.120 2.2)"
+    },
+    "success": {
+     "hex": "#4A925B",
+     "oklch": "oklch(0.598 0.111 149.7)"
+    },
+    "warning": {
+     "hex": "#AB7A2D",
+     "oklch": "oklch(0.615 0.110 74.9)"
+    },
+    "danger": {
+     "hex": "#D06359",
+     "oklch": "oklch(0.629 0.140 27.1)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.1,
+    "fg2_bg": 8.08,
+    "muted_bg": 5.79,
+    "muted_surface": 5.34,
+    "muted_surface_2": 4.8,
+    "accent_on_accent": 8.34,
+    "accent_on_accent_hover": 9.95,
+    "accent_bg": 8.34,
+    "border_bg": 3.39,
+    "focus_bg": 8.34,
+    "success_bg": 4.99,
+    "warning_bg": 4.99,
+    "danger_bg": 5.04
+   },
+   "notes": "Danger sits near the accent hue: always pair errors with an icon and a sentence."
+  },
+  {
+   "id": "orchid-night",
+   "name": "Orchid Night",
+   "mood": "after-dark, glamorous, sharp",
+   "theme": "dark",
+   "ground": "dark",
+   "strategy": "Restrained",
+   "accent_family": "magenta",
+   "accent_text": true,
+   "best_for_verticals": [
+    "wellness-spa",
+    "ecommerce-retail",
+    "events-weddings",
+    "creative-agency"
+   ],
+   "best_for_aesthetics": [
+    "memphis",
+    "postmodern-new-wave",
+    "luxury-fashion"
+   ],
+   "trend_tie_in": null,
+   "pair_of": "orchid",
+   "roles": {
+    "bg": {
+     "hex": "#150F15",
+     "oklch": "oklch(0.179 0.015 326.2)"
+    },
+    "surface": {
+     "hex": "#20181F",
+     "oklch": "oklch(0.222 0.018 330.3)"
+    },
+    "surface_2": {
+     "hex": "#2A2129",
+     "oklch": "oklch(0.261 0.020 329.8)"
+    },
+    "fg": {
+     "hex": "#E2DDE1",
+     "oklch": "oklch(0.903 0.008 332.1)"
+    },
+    "fg_2": {
+     "hex": "#AFA7AE",
+     "oklch": "oklch(0.737 0.013 329.6)"
+    },
+    "muted": {
+     "hex": "#968B94",
+     "oklch": "oklch(0.649 0.018 331.7)"
+    },
+    "border": {
+     "hex": "#6F656E",
+     "oklch": "oklch(0.519 0.019 329.0)"
+    },
+    "accent": {
+     "hex": "#E38FDB",
+     "oklch": "oklch(0.761 0.140 330.3)"
+    },
+    "accent_hover": {
+     "hex": "#F39FEC",
+     "oklch": "oklch(0.810 0.139 329.7)"
+    },
+    "accent_on": {
+     "hex": "#150F15",
+     "oklch": "oklch(0.179 0.015 326.2)"
+    },
+    "focus_ring": {
+     "hex": "#E38FDB",
+     "oklch": "oklch(0.761 0.140 330.3)"
+    },
+    "success": {
+     "hex": "#4B935D",
+     "oklch": "oklch(0.602 0.110 150.1)"
+    },
+    "warning": {
+     "hex": "#AC7B2E",
+     "oklch": "oklch(0.618 0.110 75.0)"
+    },
+    "danger": {
+     "hex": "#D06359",
+     "oklch": "oklch(0.629 0.140 27.1)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 14.1,
+    "fg2_bg": 8.07,
+    "muted_bg": 5.78,
+    "muted_surface": 5.3,
+    "muted_surface_2": 4.76,
+    "accent_on_accent": 8.3,
+    "accent_on_accent_hover": 9.88,
+    "accent_bg": 8.3,
+    "border_bg": 3.39,
+    "focus_bg": 8.3,
+    "success_bg": 5.07,
+    "warning_bg": 5.06,
+    "danger_bg": 5.05
+   },
+   "notes": "Orchid at moderate chroma: no glow and no second neon, or it slides into synthwave."
+  },
+  {
+   "id": "cloud-dancer-night",
+   "name": "Cloud Dancer Night",
+   "mood": "quiet, simplified, nocturnal",
+   "theme": "dark",
+   "ground": "dark",
+   "strategy": "Restrained",
+   "accent_family": "neutral",
+   "accent_text": true,
+   "best_for_verticals": [
+    "architecture-interiors",
+    "creative-agency",
+    "hotel-hospitality",
+    "law-firm"
+   ],
+   "best_for_aesthetics": [
+    "japanese-minimal",
+    "monochrome",
+    "quiet-luxury"
+   ],
+   "trend_tie_in": "Pantone Color of the Year 2026: PANTONE 11-4201 TCX Cloud Dancer (bg uses the common screen approximation #F0EEE9; Pantone publishes no official hex)",
+   "pair_of": "cloud-dancer",
+   "roles": {
+    "bg": {
+     "hex": "#171613",
+     "oklch": "oklch(0.200 0.006 91.6)"
+    },
+    "surface": {
+     "hex": "#211F1A",
+     "oklch": "oklch(0.240 0.010 88.8)"
+    },
+    "surface_2": {
+     "hex": "#2B2923",
+     "oklch": "oklch(0.281 0.011 91.7)"
+    },
+    "fg": {
+     "hex": "#F0EEE9",
+     "oklch": "oklch(0.949 0.007 88.6)"
+    },
+    "fg_2": {
+     "hex": "#B1ADA3",
+     "oklch": "oklch(0.748 0.015 88.7)"
+    },
+    "muted": {
+     "hex": "#999388",
+     "oklch": "oklch(0.665 0.017 82.8)"
+    },
+    "border": {
+     "hex": "#716B60",
+     "oklch": "oklch(0.530 0.018 82.8)"
+    },
+    "accent": {
+     "hex": "#F0EEE9",
+     "oklch": "oklch(0.949 0.007 88.6)"
+    },
+    "accent_hover": {
+     "hex": "#FFFFFE",
+     "oklch": "oklch(1.000 0.001 0)"
+    },
+    "accent_on": {
+     "hex": "#171613",
+     "oklch": "oklch(0.200 0.006 91.6)"
+    },
+    "focus_ring": {
+     "hex": "#F0EEE9",
+     "oklch": "oklch(0.949 0.007 88.6)"
+    },
+    "success": {
+     "hex": "#4F9760",
+     "oklch": "oklch(0.615 0.110 149.8)"
+    },
+    "warning": {
+     "hex": "#B07F32",
+     "oklch": "oklch(0.631 0.110 75.3)"
+    },
+    "danger": {
+     "hex": "#D5675D",
+     "oklch": "oklch(0.643 0.141 27.0)"
+    }
+   },
+   "contrast": {
+    "fg_bg": 15.61,
+    "fg2_bg": 8.08,
+    "muted_bg": 5.93,
+    "muted_surface": 5.4,
+    "muted_surface_2": 4.77,
+    "accent_on_accent": 15.61,
+    "accent_on_accent_hover": 18.08,
+    "accent_bg": 15.61,
+    "border_bg": 3.42,
+    "focus_bg": 15.61,
+    "success_bg": 5.11,
+    "warning_bg": 5.11,
+    "danger_bg": 5.11
+   },
+   "notes": "Cloud Dancer is the ink and the primary fill; links need underlines."
+  }
+ ]
+}

@@ -1,0 +1,3558 @@
+{
+  "meta": {
+    "version": 1,
+    "created": "2026-11-16",
+    "count": 67,
+    "verified_on": "2026-11-16",
+    "verification": "curl with a browser User-Agent: HTTP 200 for every css_import URL, and the returned CSS declares an @font-face for every requested family (Fontshare: one face per requested weight, because its API answers 200 with an empty body for unknown names or weights).",
+    "sources": {
+      "google": "Google Fonts CSS2 API; licenses checked against the google/fonts repo folder (ofl/apache/ufl)",
+      "fontshare": "Fontshare CSS API v2; ITF Free Font License 2.0 (17 Aug 2026): commercial and self-hosting allowed, no subsetting, format conversion or redistribution (including public repositories)",
+      "other": "Fontsource packages on jsDelivr (open-source foundries; license per entry)"
+    },
+    "trend_values": {
+      "rising": "added to Google Fonts 2023 or later, or inside Google Fonts' top ~350 trending with a popularity rank below the mass market (data: fonts.google.com/metadata/fonts, 2026-11-16)",
+      "steady": "established and in use, neither climbing nor saturated",
+      "classic": "revival or direct descendant of a long-standing model (Caslon, Baskerville, Bodoni, Garamond, Clarendon, Trajan, Franklin Gothic, blackletter, copperplate script)"
+    },
+    "rules": "No face from the house saturated list (core-design/unslop/references/library/typography.md) or impeccable's reflex-reject list appears as an entry; those appear only in notes or avoid_with."
+  },
+  "pairings": [
+    {
+      "id": "switzer-gambetta",
+      "name": "Swiss caption, serif column",
+      "display": {
+        "family": "Switzer",
+        "source": "fontshare",
+        "weights": [
+          "600",
+          "700"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "Gambetta",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=switzer@600,700&display=swap",
+        "https://api.fontshare.com/v2/css?f[]=gambetta@400,401,600&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Switzer\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Gambetta\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "crisp",
+        "literate",
+        "composed"
+      ],
+      "best_for_verticals": [
+        "publishing-media",
+        "consulting",
+        "architecture-interiors",
+        "law-legal",
+        "real-estate"
+      ],
+      "best_for_aesthetics": [
+        "Swiss International",
+        "Editorial magazine",
+        "Document-like"
+      ],
+      "classes": "neo-grotesque + transitional serif",
+      "notes": "Structure axis: grotesque headings over a text serif with real italics. Gambetta carries long reading; keep Switzer for headings, nav and buttons. Fontshare ITF FFL: load from the Fontshare API in public templates, never commit the files.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "literata-hanken",
+      "name": "Book serif, plain sans",
+      "display": {
+        "family": "Literata",
+        "source": "google",
+        "weights": [
+          "500",
+          "600",
+          "400i"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "opsz": "7..72"
+        }
+      },
+      "body": {
+        "family": "Hanken Grotesk",
+        "source": "google",
+        "weights": [
+          "400",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,400&family=Hanken+Grotesk:wght@400;600&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Literata\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Hanken Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "calm",
+        "readable",
+        "trustworthy"
+      ],
+      "best_for_verticals": [
+        "education",
+        "health-clinic",
+        "nonprofit-civic",
+        "publishing-media"
+      ],
+      "best_for_aesthetics": [
+        "Academic",
+        "Document-like",
+        "Scandinavian"
+      ],
+      "classes": "transitional text serif (opsz) + grotesque",
+      "notes": "Literata's opsz axis sharpens it at heading sizes, so one serif covers h1 to captions; Hanken stays in UI chrome. Hanken Grotesk is on the 2026 listicle circuit: log the reason.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "familjen-source-serif",
+      "name": "Stockholm grotesk, Adobe text",
+      "display": {
+        "family": "Familjen Grotesk",
+        "source": "google",
+        "weights": [
+          "600",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Source Serif 4",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "opsz": "8..60"
+        }
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Familjen Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "blunt",
+        "Nordic",
+        "lucid"
+      ],
+      "best_for_verticals": [
+        "architecture-interiors",
+        "agency-studio",
+        "publishing-media",
+        "portfolio-photography"
+      ],
+      "best_for_aesthetics": [
+        "Scandinavian",
+        "Editorial magazine",
+        "Architectural"
+      ],
+      "classes": "grotesque + transitional serif (opsz)",
+      "notes": "Familjen's ink traps and narrow apertures look best from 28px up; below that let Source Serif 4 or its own 400 do the work.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "chivo-faustina",
+      "name": "Heavy grotesque, warm text serif",
+      "display": {
+        "family": "Chivo",
+        "source": "google",
+        "weights": [
+          "800",
+          "900"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Faustina",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Chivo:wght@800;900&family=Faustina:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Chivo\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Faustina\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "sturdy",
+        "warm",
+        "outspoken"
+      ],
+      "best_for_verticals": [
+        "publishing-media",
+        "food-products",
+        "nonprofit-civic",
+        "restaurant"
+      ],
+      "best_for_aesthetics": [
+        "Editorial magazine",
+        "Newspaper",
+        "Food warm"
+      ],
+      "classes": "grotesque (black weights) + contemporary text serif",
+      "notes": "Both are rising on Google Fonts trending (Faustina 56, Chivo 159 in Nov 2026). Chivo's 800-900 weights are the headline voice; never set Chivo Black below 24px.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "caslon-franklin",
+      "name": "Caslon headline, Franklin gothic text",
+      "display": {
+        "family": "Libre Caslon Display",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Libre Franklin",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Libre Caslon Display\", Georgia, \"Times New Roman\", serif",
+        "body": "\"Libre Franklin\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "American",
+        "inky",
+        "civic"
+      ],
+      "best_for_verticals": [
+        "publishing-media",
+        "law-legal",
+        "nonprofit-civic",
+        "bar-brewery-winery"
+      ],
+      "best_for_aesthetics": [
+        "Newspaper",
+        "Craft heritage",
+        "Editorial magazine"
+      ],
+      "classes": "old-style display serif + American gothic",
+      "notes": "Era axis: 18th-century Caslon over early-20th-century Franklin Gothic, the American newspaper pairing. Libre Caslon Display is display only (from 36px); use Libre Caslon Text if a serif must go smaller.",
+      "trend": "classic",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "public-sans-charis",
+      "name": "Public service plain",
+      "display": {
+        "family": "Public Sans",
+        "source": "google",
+        "weights": [
+          "600",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Charis SIL",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Charis+SIL:ital,wght@0,400;0,700;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Public Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Charis SIL\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "plain",
+        "accessible",
+        "dependable"
+      ],
+      "best_for_verticals": [
+        "nonprofit-civic",
+        "health-clinic",
+        "education",
+        "finance-accounting"
+      ],
+      "best_for_aesthetics": [
+        "Civic",
+        "Document-like",
+        "Enterprise systematic"
+      ],
+      "classes": "neo-grotesque + transitional text serif",
+      "notes": "Public Sans was built for the US Web Design System, so outside government it can read as borrowed. Charis SIL has wide language coverage and sturdy serifs for long guidance. Both ship tabular figures; turn them on for fees and dates.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "mona-sans-widths",
+      "name": "One variable family, width as hierarchy",
+      "display": {
+        "family": "Mona Sans",
+        "source": "google",
+        "weights": [
+          "200..900"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wdth": "75..125",
+          "wght": "200..900"
+        }
+      },
+      "body": {
+        "family": "Mona Sans",
+        "source": "google",
+        "weights": [
+          "200..900"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wdth": "75..125",
+          "wght": "200..900"
+        }
+      },
+      "mono": {
+        "family": "Fragment Mono",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Fragment+Mono&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Mona Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Mona Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "mono": "\"Fragment Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+      },
+      "voice": [
+        "engineered",
+        "roomy",
+        "confident"
+      ],
+      "best_for_verticals": [
+        "saas-software",
+        "developer-tools",
+        "fintech",
+        "automotive-mobility"
+      ],
+      "best_for_aesthetics": [
+        "Dark SaaS precision",
+        "Kinetic type",
+        "Enterprise systematic"
+      ],
+      "classes": "neo-grotesque variable (width axis) + grotesque mono",
+      "notes": "Headings at font-stretch 125% and weight 800, body at 100% and 400: contrast of proportion inside one file. Mona Sans is GitHub's brand face, so avoid it for products that compete with GitHub. Fragment Mono only for code.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "zalando-expanded-sans",
+      "name": "Expanded headline, regular text",
+      "display": {
+        "family": "Zalando Sans Expanded",
+        "source": "google",
+        "weights": [
+          "700",
+          "800"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Zalando Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@700;800&family=Zalando+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Zalando Sans Expanded\", \"Arial Black\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Zalando Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "wide",
+        "upbeat",
+        "retail"
+      ],
+      "best_for_verticals": [
+        "ecommerce-fashion",
+        "fitness-sports",
+        "events-weddings"
+      ],
+      "best_for_aesthetics": [
+        "Sports",
+        "Flat",
+        "Bento product"
+      ],
+      "classes": "expanded grotesque + grotesque (superfamily)",
+      "notes": "Added to Google Fonts Sept 2025. Expanded caps suit short words (two to four per line); never set expanded body text. Zalando is a retailer's corporate face: fine for unrelated brands, odd for a fashion retailer competing with it.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "mozilla-headline-text",
+      "name": "Condensed headline, open text",
+      "display": {
+        "family": "Mozilla Headline",
+        "source": "google",
+        "weights": [
+          "75..125"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wdth": "75..125",
+          "wght": "200..700"
+        }
+      },
+      "body": {
+        "family": "Mozilla Text",
+        "source": "google",
+        "weights": [
+          "400",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Mozilla+Headline:wdth,wght@75..125,200..700&family=Mozilla+Text:wght@400;600&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Mozilla Headline\", \"Arial Narrow\", \"Roboto Condensed\", Impact, sans-serif",
+        "body": "\"Mozilla Text\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "open",
+        "outspoken",
+        "public-minded"
+      ],
+      "best_for_verticals": [
+        "nonprofit-civic",
+        "developer-tools",
+        "publishing-media"
+      ],
+      "best_for_aesthetics": [
+        "Civic",
+        "Newspaper",
+        "Kinetic type"
+      ],
+      "classes": "grotesque variable (width axis) + grotesque text",
+      "notes": "Released July 2025 by Studio DRAMA for Mozilla; both rank inside Google Fonts' top 100 trending (Nov 2026). Mozilla Text has no italic: emphasis by weight only. Brand association with Mozilla.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "science-gothic-red-hat-text",
+      "name": "Bank Gothic revival, humane text",
+      "display": {
+        "family": "Science Gothic",
+        "source": "google",
+        "weights": [
+          "100..900"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wdth": "50..200",
+          "wght": "100..900"
+        }
+      },
+      "body": {
+        "family": "Red Hat Text",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Science+Gothic:wdth,wght@50..200,100..900&family=Red+Hat+Text:ital,wght@0,400;0,500;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Science Gothic\", \"Arial Black\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Red Hat Text\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "engineered",
+        "retro",
+        "exact"
+      ],
+      "best_for_verticals": [
+        "automotive-mobility",
+        "trades-construction",
+        "outdoor-gear",
+        "games"
+      ],
+      "best_for_aesthetics": [
+        "Industrial",
+        "Retro computing",
+        "HUD sci-fi"
+      ],
+      "classes": "square gothic variable (width, contrast axes) + humanist-grotesque text",
+      "notes": "Science Gothic (Thomas Phinney and team, Nov 2025) revives Bank Gothic with width 50-200 and a contrast axis. Caps-led and short; set body in Red Hat Text. Avoid for real aerospace, where it reads as fiction.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "national-park-vollkorn",
+      "name": "Routed park sign, sturdy book serif",
+      "display": {
+        "family": "National Park",
+        "source": "google",
+        "weights": [
+          "600",
+          "800"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Vollkorn",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=National+Park:wght@600;800&family=Vollkorn:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"National Park\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Vollkorn\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "outdoorsy",
+        "carved",
+        "public"
+      ],
+      "best_for_verticals": [
+        "outdoor-gear",
+        "hotel-travel",
+        "nonprofit-civic",
+        "education"
+      ],
+      "best_for_aesthetics": [
+        "Organic natural",
+        "Craft heritage",
+        "Transit wayfinding"
+      ],
+      "classes": "signage sans (routed-wood lettering) + old-style text serif",
+      "notes": "National Park (2025) draws on US National Park Service routed signs; trending rank 23 in Nov 2026. It has no italic and is a display voice: headings, wayfinding labels, not paragraphs.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "special-gothic-family",
+      "name": "Condensed gothic over its own text cut",
+      "display": {
+        "family": "Special Gothic Condensed One",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Special Gothic",
+        "source": "google",
+        "weights": [
+          "400",
+          "500",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&family=Special+Gothic:wght@400;500;700&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Special Gothic Condensed One\", \"Arial Narrow\", \"Roboto Condensed\", Impact, sans-serif",
+        "body": "\"Special Gothic\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "punchy",
+        "compact",
+        "newsy"
+      ],
+      "best_for_verticals": [
+        "publishing-media",
+        "fitness-sports",
+        "events-weddings"
+      ],
+      "best_for_aesthetics": [
+        "Newspaper",
+        "Sports",
+        "Constructivism"
+      ],
+      "classes": "condensed grotesque + grotesque (superfamily)",
+      "notes": "Alistair McCready, Google Fonts April 2025. Proportion axis inside one design. Condensed caps lose word shapes in long headlines: keep heads under about 8 words. No italics in the family.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "big-shoulders-archivo",
+      "name": "Chicago condensed, wide-axis workhorse",
+      "display": {
+        "family": "Big Shoulders",
+        "source": "google",
+        "weights": [
+          "700",
+          "800"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "opsz": "10..72"
+        }
+      },
+      "body": {
+        "family": "Archivo",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700;10..72,800&family=Archivo:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Big Shoulders\", \"Arial Narrow\", \"Roboto Condensed\", Impact, sans-serif",
+        "body": "\"Archivo\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "civic",
+        "muscular",
+        "blue-collar"
+      ],
+      "best_for_verticals": [
+        "fitness-sports",
+        "trades-construction",
+        "events-weddings",
+        "bar-brewery-winery"
+      ],
+      "best_for_aesthetics": [
+        "Sports",
+        "Industrial",
+        "Constructivism"
+      ],
+      "classes": "condensed gothic (opsz) + grotesque",
+      "notes": "Big Shoulders' opsz axis (2025 consolidation) opens spacing at small sizes. Archivo is very popular (rank 44): keep it in body, never as the headline voice.",
+      "trend": "rising",
+      "avoid_with": [
+        "Bebas Neue",
+        "Oswald"
+      ],
+      "verified": true
+    },
+    {
+      "id": "league-gothic-caslon-text",
+      "name": "Woodtype gothic, Caslon text",
+      "display": {
+        "family": "League Gothic",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wdth": "75..100"
+        }
+      },
+      "body": {
+        "family": "Libre Caslon Text",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"League Gothic\", \"Arial Narrow\", \"Roboto Condensed\", Impact, sans-serif",
+        "body": "\"Libre Caslon Text\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "vintage",
+        "theatrical",
+        "newsprint"
+      ],
+      "best_for_verticals": [
+        "bar-brewery-winery",
+        "events-weddings",
+        "music-arts-culture",
+        "publishing-media"
+      ],
+      "best_for_aesthetics": [
+        "Craft heritage",
+        "Newspaper",
+        "Retro 70s"
+      ],
+      "classes": "condensed gothic + old-style text serif",
+      "notes": "League Gothic is The League of Moveable Type's revival of Alternate Gothic No.1 (OFL). Uppercase only at display sizes with +0.02em tracking.",
+      "trend": "classic",
+      "avoid_with": [
+        "Bebas Neue"
+      ],
+      "verified": true
+    },
+    {
+      "id": "sofia-sans-condensed-family",
+      "name": "Extra condensed heads, Sofia text",
+      "display": {
+        "family": "Sofia Sans Extra Condensed",
+        "source": "google",
+        "weights": [
+          "700",
+          "800"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Sofia Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Sofia Sans Extra Condensed\", \"Arial Narrow\", \"Roboto Condensed\", Impact, sans-serif",
+        "body": "\"Sofia Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "sporty",
+        "tidy",
+        "modular"
+      ],
+      "best_for_verticals": [
+        "fitness-sports",
+        "events-weddings",
+        "saas-software"
+      ],
+      "best_for_aesthetics": [
+        "Sports",
+        "Transit wayfinding",
+        "Flat"
+      ],
+      "classes": "extra-condensed grotesque + grotesque (superfamily)",
+      "notes": "Lettersoup's family runs from weight 1 to 1000 in four widths, so headings, labels and body stay in one design. Use the Semi Condensed cut for dense tables.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "erode-general-sans",
+      "name": "Wedge serif, contemporary sans",
+      "display": {
+        "family": "Erode",
+        "source": "fontshare",
+        "weights": [
+          "500",
+          "600",
+          "500i"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "General Sans",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=erode@500,600,501&display=swap",
+        "https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Erode\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"General Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "warm",
+        "poised",
+        "contemporary"
+      ],
+      "best_for_verticals": [
+        "wellness-spa-beauty",
+        "hotel-travel",
+        "ecommerce-home-goods",
+        "real-estate"
+      ],
+      "best_for_aesthetics": [
+        "Quiet luxury",
+        "Organic natural",
+        "Scandinavian"
+      ],
+      "classes": "contemporary serif + neo-grotesque",
+      "notes": "General Sans is Fontshare's third most viewed family: popular but not yet a reflex. Fontshare ITF FFL forbids subsetting or converting the files.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "supreme-sentient",
+      "name": "Grotesque headline, newspaper serif",
+      "display": {
+        "family": "Supreme",
+        "source": "fontshare",
+        "weights": [
+          "700",
+          "800"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "Sentient",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=supreme@700,800&display=swap",
+        "https://api.fontshare.com/v2/css?f[]=sentient@400,401,500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Supreme\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Sentient\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "assertive",
+        "literate",
+        "modern"
+      ],
+      "best_for_verticals": [
+        "publishing-media",
+        "consulting",
+        "finance-accounting"
+      ],
+      "best_for_aesthetics": [
+        "Editorial magazine",
+        "Newspaper"
+      ],
+      "classes": "grotesque + contemporary text serif",
+      "notes": "Sentient is tagged for newspapers and books; it holds up at 17-19px body. Watch the editorial-typographic lane: no mono labels or hairline-rule columns unless the brand is a publication.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "bespoke-slab-sans",
+      "name": "Slab heads, sibling sans",
+      "display": {
+        "family": "Bespoke Slab",
+        "source": "fontshare",
+        "weights": [
+          "700",
+          "800"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "Bespoke Sans",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=bespoke-slab@700,800&display=swap",
+        "https://api.fontshare.com/v2/css?f[]=bespoke-sans@400,401,500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Bespoke Slab\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Bespoke Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "sturdy",
+        "friendly",
+        "crafted"
+      ],
+      "best_for_verticals": [
+        "trades-construction",
+        "food-products",
+        "education",
+        "outdoor-gear"
+      ],
+      "best_for_aesthetics": [
+        "Craft heritage",
+        "Industrial",
+        "Food warm"
+      ],
+      "classes": "slab serif + grotesque (superfamily)",
+      "notes": "Jérémie Hornus and Théo Guillard drew Sans, Serif, Slab and Stencil on one skeleton, so x-heights match by design. The Stencil cut can replace the slab for one signage moment.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "zodiak-ranade",
+      "name": "High-contrast serif, humanist sans",
+      "display": {
+        "family": "Zodiak",
+        "source": "fontshare",
+        "weights": [
+          "700",
+          "800",
+          "400i"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "Ranade",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=zodiak@700,800,401&display=swap",
+        "https://api.fontshare.com/v2/css?f[]=ranade@400,500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Zodiak\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Ranade\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "dramatic",
+        "refined",
+        "nocturnal"
+      ],
+      "best_for_verticals": [
+        "ecommerce-fashion",
+        "wellness-spa-beauty",
+        "publishing-media",
+        "hotel-travel"
+      ],
+      "best_for_aesthetics": [
+        "Luxury fashion",
+        "Editorial magazine",
+        "Cinematic"
+      ],
+      "classes": "high-contrast serif + humanist sans",
+      "notes": "Zodiak's heavy weights and hairlines want 40px and up; at body sizes switch to Ranade. If you must use Playfair Display (an existing brand), pair it this way and log the reason.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "boska-switzer",
+      "name": "Sharp display serif, neutral sans",
+      "display": {
+        "family": "Boska",
+        "source": "fontshare",
+        "weights": [
+          "500",
+          "700",
+          "500i"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "Switzer",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=boska@500,700,501&display=swap",
+        "https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Boska\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Switzer\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "chic",
+        "sharp",
+        "after-dark"
+      ],
+      "best_for_verticals": [
+        "ecommerce-fashion",
+        "bar-brewery-winery",
+        "events-weddings"
+      ],
+      "best_for_aesthetics": [
+        "Luxury fashion",
+        "Cinematic",
+        "Monochrome"
+      ],
+      "classes": "high-contrast display serif + neo-grotesque",
+      "notes": "Boska's italic is the signature: use it for the whole headline or not at all (rule 3, no lone italic word).",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "tanker-plein",
+      "name": "Poster heavyweight, plain grotesk",
+      "display": {
+        "family": "Tanker",
+        "source": "fontshare",
+        "weights": [
+          "400"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "Plein",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap",
+        "https://api.fontshare.com/v2/css?f[]=plein@400,401,500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Tanker\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Plein\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "loud",
+        "chunky",
+        "streetwise"
+      ],
+      "best_for_verticals": [
+        "food-products",
+        "music-arts-culture",
+        "events-weddings",
+        "fitness-sports"
+      ],
+      "best_for_aesthetics": [
+        "Neo-brutalism",
+        "Risograph zine",
+        "Maximalist"
+      ],
+      "classes": "heavy display sans + grotesque",
+      "notes": "Tanker has one weight; hierarchy comes from size. Keep it to short lines and the wordmark.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "panchang-general-sans",
+      "name": "Wide geometric, neutral text",
+      "display": {
+        "family": "Panchang",
+        "source": "fontshare",
+        "weights": [
+          "600",
+          "700"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "General Sans",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=panchang@600,700&display=swap",
+        "https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Panchang\", \"Arial Black\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"General Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "wide",
+        "calm",
+        "architectural"
+      ],
+      "best_for_verticals": [
+        "architecture-interiors",
+        "automotive-mobility",
+        "agency-studio"
+      ],
+      "best_for_aesthetics": [
+        "Architectural",
+        "Monochrome",
+        "Y2K"
+      ],
+      "classes": "wide geometric display + neo-grotesque",
+      "notes": "Wide faces suit short words and section titles; three words per line is plenty at 390px.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "nippo-supreme",
+      "name": "Jersey numerals, grotesque text",
+      "display": {
+        "family": "Nippo",
+        "source": "fontshare",
+        "weights": [
+          "500",
+          "700"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "Supreme",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=nippo@500,700&display=swap",
+        "https://api.fontshare.com/v2/css?f[]=supreme@400,500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Nippo\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Supreme\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "athletic",
+        "retro",
+        "punchy"
+      ],
+      "best_for_verticals": [
+        "fitness-sports",
+        "events-weddings",
+        "games"
+      ],
+      "best_for_aesthetics": [
+        "Sports",
+        "Retro 70s",
+        "Gamified"
+      ],
+      "classes": "sports display sans + grotesque",
+      "notes": "Nippo's numerals are the asset: scores, splits and prices with tabular figures in the body face.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "telma-gambetta",
+      "name": "Brush script accent, text serif",
+      "display": {
+        "family": "Telma",
+        "source": "fontshare",
+        "weights": [
+          "500",
+          "700"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "Gambetta",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=telma@500,700&display=swap",
+        "https://api.fontshare.com/v2/css?f[]=gambetta@400,401,600&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Telma\", \"Snell Roundhand\", \"Segoe Script\", cursive",
+        "body": "\"Gambetta\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "lively",
+        "handmade",
+        "festive"
+      ],
+      "best_for_verticals": [
+        "cafe-bakery",
+        "events-weddings",
+        "food-products"
+      ],
+      "best_for_aesthetics": [
+        "Food warm",
+        "Hand-drawn",
+        "Retro 70s"
+      ],
+      "classes": "brush script + transitional serif",
+      "notes": "Script appears once (wordmark or one headline) and never below 28px or in caps; all information sits in Gambetta.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "alegreya-family",
+      "name": "Calligraphic serif, sibling sans",
+      "display": {
+        "family": "Alegreya",
+        "source": "google",
+        "weights": [
+          "700",
+          "800",
+          "400i"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Alegreya Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,700;0,800;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Alegreya\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Alegreya Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "literary",
+        "humane",
+        "lively"
+      ],
+      "best_for_verticals": [
+        "education",
+        "publishing-media",
+        "nonprofit-civic",
+        "music-arts-culture"
+      ],
+      "best_for_aesthetics": [
+        "Academic",
+        "Botanical",
+        "Editorial magazine"
+      ],
+      "classes": "calligraphic old-style serif + humanist sans (superfamily)",
+      "notes": "Huerta Tipográfica's superfamily: the match is built in, so the contrast can feel polite. Alegreya has true small caps for labels.",
+      "trend": "classic",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "commissioner-flare",
+      "name": "One family, flared heads",
+      "display": {
+        "family": "Commissioner",
+        "source": "google",
+        "weights": [
+          "100..900"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wght": "100..900",
+          "FLAR": "0..100"
+        }
+      },
+      "body": {
+        "family": "Commissioner",
+        "source": "google",
+        "weights": [
+          "100..900"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wght": "100..900",
+          "FLAR": "0..100"
+        }
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR@100..900,0..100&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Commissioner\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Commissioner\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "civic",
+        "chiselled",
+        "warm"
+      ],
+      "best_for_verticals": [
+        "nonprofit-civic",
+        "music-arts-culture",
+        "education",
+        "law-legal"
+      ],
+      "best_for_aesthetics": [
+        "Civic",
+        "Craft heritage",
+        "Academic"
+      ],
+      "classes": "humanist sans variable (flare axis), one family",
+      "notes": "Headings at font-variation-settings 'FLAR' 100 gain glyphic flared terminals; body stays at FLAR 0. One file, two voices. No italic.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "atkinson-next-system",
+      "name": "Hyperlegible system with mono",
+      "display": {
+        "family": "Atkinson Hyperlegible Next",
+        "source": "google",
+        "weights": [
+          "700",
+          "800"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Atkinson Hyperlegible Next",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "mono": {
+        "family": "Atkinson Hyperlegible Mono",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;0,800;1,400&family=Atkinson+Hyperlegible+Mono&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Atkinson Hyperlegible Next\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "mono": "\"Atkinson Hyperlegible Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+      },
+      "voice": [
+        "clear",
+        "inclusive",
+        "plain"
+      ],
+      "best_for_verticals": [
+        "health-clinic",
+        "nonprofit-civic",
+        "education",
+        "finance-accounting"
+      ],
+      "best_for_aesthetics": [
+        "Civic",
+        "Enterprise systematic",
+        "Document-like"
+      ],
+      "classes": "humanist grotesque, one family + matching mono",
+      "notes": "Braille Institute's 2025 Next version adds weights and a mono. Letterforms are differentiated for low vision (l, I, 1; O, 0). Mono only for account numbers or codes.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "ibarra-proza",
+      "name": "Spanish royal serif, open sans",
+      "display": {
+        "family": "Ibarra Real Nova",
+        "source": "google",
+        "weights": [
+          "600",
+          "700",
+          "400i"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Proza Libre",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,600;0,700;1,400&family=Proza+Libre:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Ibarra Real Nova\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Proza Libre\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "warm",
+        "articulate",
+        "Mediterranean"
+      ],
+      "best_for_verticals": [
+        "hotel-travel",
+        "restaurant",
+        "publishing-media",
+        "bar-brewery-winery"
+      ],
+      "best_for_aesthetics": [
+        "Food warm",
+        "Craft heritage",
+        "Editorial magazine"
+      ],
+      "classes": "transitional serif + humanist sans",
+      "notes": "Ibarra Real Nova revives the types of Joaquín Ibarra's 1780 Don Quixote. Proza Libre is climbing Google Fonts trending (57 in Nov 2026).",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "b612-cockpit",
+      "name": "Cockpit sans with its mono",
+      "display": {
+        "family": "B612",
+        "source": "google",
+        "weights": [
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "B612",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "mono": {
+        "family": "B612 Mono",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"B612\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"B612\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "mono": "\"B612 Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+      },
+      "voice": [
+        "cockpit",
+        "exact",
+        "legible"
+      ],
+      "best_for_verticals": [
+        "automotive-mobility",
+        "developer-tools",
+        "trades-construction"
+      ],
+      "best_for_aesthetics": [
+        "HUD sci-fi",
+        "Data-dense terminal",
+        "Industrial"
+      ],
+      "classes": "humanist grotesque (aviation display face) + mono",
+      "notes": "Drawn for Airbus cockpit screens; trending 100-105 in Nov 2026. Only 400 and 700, so hierarchy comes from size. The mono is for readouts and part numbers, not labels.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "bodoni-moda-jost",
+      "name": "Didone over geometric",
+      "display": {
+        "family": "Bodoni Moda",
+        "source": "google",
+        "weights": [
+          "500",
+          "700",
+          "500i"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "opsz": "6..96"
+        }
+      },
+      "body": {
+        "family": "Jost",
+        "source": "google",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:wght@400;500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Bodoni Moda\", Georgia, \"Times New Roman\", serif",
+        "body": "\"Jost\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "glossy",
+        "haughty",
+        "precise"
+      ],
+      "best_for_verticals": [
+        "ecommerce-fashion",
+        "wellness-spa-beauty",
+        "events-weddings",
+        "real-estate"
+      ],
+      "best_for_aesthetics": [
+        "Luxury fashion",
+        "Art Deco",
+        "Quiet luxury"
+      ],
+      "classes": "didone (opsz) + geometric sans",
+      "notes": "The Bodoni-and-Futura pairing; Bodoni Moda's opsz axis keeps hairlines alive from 6 to 96pt. Still keep the didone at 32px and up; Jost carries everything readable, tracked +0.08em in caps.",
+      "trend": "classic",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "league-spartan-baskervville",
+      "name": "Bold geometric, ANRT Baskerville",
+      "display": {
+        "family": "League Spartan",
+        "source": "google",
+        "weights": [
+          "700",
+          "800"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Baskervville",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Baskervville:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"League Spartan\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Baskervville\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "bold",
+        "bookish",
+        "Bauhaus"
+      ],
+      "best_for_verticals": [
+        "education",
+        "agency-studio",
+        "publishing-media"
+      ],
+      "best_for_aesthetics": [
+        "Bauhaus",
+        "Mid-century modern",
+        "Academic"
+      ],
+      "classes": "geometric sans + transitional serif",
+      "notes": "League Spartan is The League of Moveable Type's geometric (OFL); Baskervville is ANRT's Baskerville revival. Construction axis: compass-drawn heads, calligraphic text.",
+      "trend": "classic",
+      "avoid_with": [
+        "Libre Baskerville"
+      ],
+      "verified": true
+    },
+    {
+      "id": "red-hat-family",
+      "name": "Corporate open superfamily",
+      "display": {
+        "family": "Red Hat Display",
+        "source": "google",
+        "weights": [
+          "700",
+          "900"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Red Hat Text",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "mono": {
+        "family": "Red Hat Mono",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:ital,wght@0,400;0,500;1,400&family=Red+Hat+Mono&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Red Hat Display\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Red Hat Text\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "mono": "\"Red Hat Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+      },
+      "voice": [
+        "open",
+        "technical",
+        "friendly"
+      ],
+      "best_for_verticals": [
+        "developer-tools",
+        "saas-software",
+        "education"
+      ],
+      "best_for_aesthetics": [
+        "Enterprise systematic",
+        "Flat",
+        "Material"
+      ],
+      "classes": "geometric-grotesque display + text + mono (superfamily)",
+      "notes": "MCKL's family for Red Hat: display and text cuts have tuned spacing, which beats one face at every size. Strong association with Red Hat in open-source circles.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "elms-castoro",
+      "name": "Utilitarian geometric, Dutch text serif",
+      "display": {
+        "family": "Elms Sans",
+        "source": "google",
+        "weights": [
+          "700",
+          "800"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Castoro",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Elms+Sans:wght@700;800&family=Castoro:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Elms Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Castoro\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "modern",
+        "scholarly",
+        "grounded"
+      ],
+      "best_for_verticals": [
+        "education",
+        "nonprofit-civic",
+        "publishing-media"
+      ],
+      "best_for_aesthetics": [
+        "Academic",
+        "Editorial magazine",
+        "Scandinavian"
+      ],
+      "classes": "geometric sans + old-style text serif",
+      "notes": "Elms Sans (Gida Type Studio, Nov 2025) is new and rising (trending 239). Castoro (Tiro Typeworks) is a Dutch-style text serif with real italics.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "source-serif-system",
+      "name": "One serif, optical sizes, matching mono",
+      "display": {
+        "family": "Source Serif 4",
+        "source": "google",
+        "weights": [
+          "600",
+          "700",
+          "400i"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "opsz": "8..60"
+        }
+      },
+      "body": {
+        "family": "Source Serif 4",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "opsz": "8..60"
+        }
+      },
+      "mono": {
+        "family": "Source Code Pro",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Code+Pro&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Source Serif 4\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "mono": "\"Source Code Pro\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+      },
+      "voice": [
+        "scholarly",
+        "crisp",
+        "trustworthy"
+      ],
+      "best_for_verticals": [
+        "law-legal",
+        "finance-accounting",
+        "publishing-media",
+        "education"
+      ],
+      "best_for_aesthetics": [
+        "Academic",
+        "Document-like",
+        "Newspaper"
+      ],
+      "classes": "transitional serif (opsz), one family + mono",
+      "notes": "opsz does the display work (font-optical-sizing: auto). Source Code Pro only for code and identifiers.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "spectral-albert",
+      "name": "Light serif, Nordic sans",
+      "display": {
+        "family": "Spectral",
+        "source": "google",
+        "weights": [
+          "300",
+          "400",
+          "300i"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Albert Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=Albert+Sans:wght@400;500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Spectral\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Albert Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "quiet",
+        "literate",
+        "airy"
+      ],
+      "best_for_verticals": [
+        "architecture-interiors",
+        "hotel-travel",
+        "portfolio-photography",
+        "real-estate"
+      ],
+      "best_for_aesthetics": [
+        "Quiet luxury",
+        "Scandinavian",
+        "Japanese minimal"
+      ],
+      "classes": "transitional serif (light) + geometric-grotesque",
+      "notes": "Spectral Light at large sizes gives calm display without didone fragility. Keep weights modest and the scale at 1.25-1.333.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "petrona-schibsted",
+      "name": "Robust serif, newsroom grotesque",
+      "display": {
+        "family": "Petrona",
+        "source": "google",
+        "weights": [
+          "800",
+          "900",
+          "700i"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Schibsted Grotesk",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,800;0,900;1,700&family=Schibsted+Grotesk:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Petrona\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Schibsted Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "robust",
+        "literary",
+        "outspoken"
+      ],
+      "best_for_verticals": [
+        "publishing-media",
+        "nonprofit-civic",
+        "food-products"
+      ],
+      "best_for_aesthetics": [
+        "Editorial magazine",
+        "Newspaper",
+        "Food warm"
+      ],
+      "classes": "contemporary serif (heavy) + grotesque",
+      "notes": "Petrona runs 100-900 with italics; the black weights give headline punch without a fat face. Schibsted was built for a Nordic news group.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "libertinus-academic",
+      "name": "Scholarly serif with small caps",
+      "display": {
+        "family": "Libertinus Serif",
+        "source": "google",
+        "weights": [
+          "600",
+          "700",
+          "400i"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Libertinus Serif",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Libertinus Serif\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Libertinus Serif\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "scholarly",
+        "footnoted",
+        "careful"
+      ],
+      "best_for_verticals": [
+        "education",
+        "publishing-media",
+        "law-legal"
+      ],
+      "best_for_aesthetics": [
+        "Academic",
+        "Document-like",
+        "Botanical"
+      ],
+      "classes": "transitional book serif, one family",
+      "notes": "Libertinus (the Linux Libertine fork) joined Google Fonts in July 2025. Use font-variant-caps: all-small-caps for abbreviations and oldstyle figures in prose.",
+      "trend": "classic",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "ancizar-family",
+      "name": "University superfamily",
+      "display": {
+        "family": "Ancizar Serif",
+        "source": "google",
+        "weights": [
+          "600",
+          "700",
+          "400i"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Ancizar Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Ancizar+Serif:ital,wght@0,600;0,700;1,400&family=Ancizar+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Ancizar Serif\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Ancizar Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "institutional",
+        "clear",
+        "open"
+      ],
+      "best_for_verticals": [
+        "education",
+        "nonprofit-civic",
+        "health-clinic"
+      ],
+      "best_for_aesthetics": [
+        "Academic",
+        "Civic",
+        "Enterprise systematic"
+      ],
+      "classes": "transitional serif + humanist sans (superfamily)",
+      "notes": "Commissioned by Universidad Nacional de Colombia, Google Fonts May 2025. New: test at shipping sizes before committing.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "redaction-grades",
+      "name": "Legal serif and its degraded grades",
+      "display": {
+        "family": "Redaction 35",
+        "source": "google",
+        "weights": [
+          "400",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Redaction",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Redaction+35:wght@400;700&family=Redaction:ital,wght@0,400;0,700;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Redaction 35\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Redaction\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "legal",
+        "weathered",
+        "defiant"
+      ],
+      "best_for_verticals": [
+        "law-legal",
+        "publishing-media",
+        "nonprofit-civic",
+        "music-arts-culture"
+      ],
+      "best_for_aesthetics": [
+        "Document-like",
+        "Risograph zine",
+        "Dithered low-tech"
+      ],
+      "classes": "text serif + bitmap-degraded grade of the same design",
+      "notes": "MCKL drew Redaction for The Redaction (Titus Kaphar and Reginald Dwayne Betts), about criminal-justice records; it joined Google Fonts on 28 Oct 2026. The degraded grades (10-100) are display only, above 32px. Use where that story fits.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "eb-garamond-fira",
+      "name": "Garamond book, humanist UI",
+      "display": {
+        "family": "EB Garamond",
+        "source": "google",
+        "weights": [
+          "500",
+          "600",
+          "500i"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Fira Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Fira+Sans:ital,wght@0,400;0,500;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"EB Garamond\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Fira Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "bookish",
+        "unhurried",
+        "humane"
+      ],
+      "best_for_verticals": [
+        "publishing-media",
+        "education",
+        "music-arts-culture"
+      ],
+      "best_for_aesthetics": [
+        "Academic",
+        "Editorial magazine",
+        "Botanical"
+      ],
+      "classes": "old-style serif + humanist sans",
+      "notes": "EB Garamond carries headings and pull quotes; set long reading in it too if the brand is literary, and keep Fira Sans for UI. Garamond needs 18px+ on screen.",
+      "trend": "classic",
+      "avoid_with": [
+        "Cormorant Garamond"
+      ],
+      "verified": true
+    },
+    {
+      "id": "piazzolla-system",
+      "name": "Compact text serif, one family",
+      "display": {
+        "family": "Piazzolla",
+        "source": "google",
+        "weights": [
+          "800",
+          "900",
+          "700i"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "opsz": "8..30"
+        }
+      },
+      "body": {
+        "family": "Piazzolla",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "opsz": "8..30"
+        }
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Piazzolla:ital,opsz,wght@0,8..30,400;0,8..30,600;0,8..30,800;0,8..30,900;1,8..30,400;1,8..30,700&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Piazzolla\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Piazzolla\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "compact",
+        "energetic",
+        "Latin American"
+      ],
+      "best_for_verticals": [
+        "publishing-media",
+        "education",
+        "nonprofit-civic"
+      ],
+      "best_for_aesthetics": [
+        "Newspaper",
+        "Editorial magazine",
+        "Academic"
+      ],
+      "classes": "contemporary text serif (opsz), one family",
+      "notes": "Huerta Tipográfica built Piazzolla for dense, economical text; the heavy weights double as headlines. Trending 179 (Nov 2026).",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "zen-old-mincho-kaku",
+      "name": "Mincho and Gothic, bilingual",
+      "display": {
+        "family": "Zen Old Mincho",
+        "source": "google",
+        "weights": [
+          "500",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Zen Kaku Gothic New",
+        "source": "google",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Zen Old Mincho\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Zen Kaku Gothic New\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "quiet",
+        "exact",
+        "airy"
+      ],
+      "best_for_verticals": [
+        "hotel-travel",
+        "cafe-bakery",
+        "wellness-spa-beauty",
+        "ecommerce-home-goods"
+      ],
+      "best_for_aesthetics": [
+        "Japanese minimal",
+        "Script-native bilingual",
+        "Quiet luxury"
+      ],
+      "classes": "Mincho serif + Gothic sans (Japanese with Latin)",
+      "notes": "For Japanese-language or bilingual sites; Google Fonts serves the CJK glyphs in unicode-range slices. Line height 1.8+ for Japanese text.",
+      "trend": "classic",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "gloock-rethink",
+      "name": "Glossy display serif, rounded-corner sans",
+      "display": {
+        "family": "Gloock",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Rethink Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Gloock&family=Rethink+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Gloock\", Georgia, \"Times New Roman\", serif",
+        "body": "\"Rethink Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "confident",
+        "glossy",
+        "warm"
+      ],
+      "best_for_verticals": [
+        "restaurant",
+        "ecommerce-home-goods",
+        "wellness-spa-beauty"
+      ],
+      "best_for_aesthetics": [
+        "Food warm",
+        "Luxury fashion",
+        "Retro 70s"
+      ],
+      "classes": "high-contrast display serif + grotesque",
+      "notes": "Gloock has one weight and no italic; it is a headline face only. Avoid it on cream with a terracotta accent: that is the 2026 AI default cluster.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "young-serif-franklin",
+      "name": "Heavy soft serif, gothic text",
+      "display": {
+        "family": "Young Serif",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Libre Franklin",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Young+Serif&family=Libre+Franklin:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Young Serif\", Georgia, \"Times New Roman\", serif",
+        "body": "\"Libre Franklin\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "warm",
+        "cheeky",
+        "retro"
+      ],
+      "best_for_verticals": [
+        "cafe-bakery",
+        "restaurant",
+        "food-products",
+        "kids-family"
+      ],
+      "best_for_aesthetics": [
+        "Retro 70s",
+        "Food warm",
+        "Mid-century modern"
+      ],
+      "classes": "heavy old-style display serif + American gothic",
+      "notes": "Young Serif (2023) is the non-reflex answer to 'warm serif' (warm is not Fraunces). One weight: hierarchy from size.",
+      "trend": "rising",
+      "avoid_with": [
+        "Fraunces",
+        "Recoleta"
+      ],
+      "verified": true
+    },
+    {
+      "id": "zilla-slab-schibsted",
+      "name": "Slab heads, grotesque text",
+      "display": {
+        "family": "Zilla Slab",
+        "source": "google",
+        "weights": [
+          "600",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Schibsted Grotesk",
+        "source": "google",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Schibsted+Grotesk:wght@400;500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Zilla Slab\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Schibsted Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "sturdy",
+        "practical",
+        "plainspoken"
+      ],
+      "best_for_verticals": [
+        "trades-construction",
+        "outdoor-gear",
+        "education",
+        "food-products"
+      ],
+      "best_for_aesthetics": [
+        "Industrial",
+        "Craft heritage",
+        "Flat"
+      ],
+      "classes": "slab serif + grotesque",
+      "notes": "Zilla Slab began as Mozilla's brand face (Typotheque). Heavy slab heads over a grotesque is the workwear pairing.",
+      "trend": "steady",
+      "avoid_with": [
+        "Roboto Slab"
+      ],
+      "verified": true
+    },
+    {
+      "id": "bitter-system",
+      "name": "Text slab, one family",
+      "display": {
+        "family": "Bitter",
+        "source": "google",
+        "weights": [
+          "700",
+          "800"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Bitter",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Bitter\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Bitter\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "honest",
+        "sturdy",
+        "practical"
+      ],
+      "best_for_verticals": [
+        "trades-construction",
+        "education",
+        "food-products",
+        "nonprofit-civic"
+      ],
+      "best_for_aesthetics": [
+        "Craft heritage",
+        "Industrial",
+        "Document-like"
+      ],
+      "classes": "text slab serif, one family",
+      "notes": "Bitter was drawn for screen reading, so it carries body on its own; contrast comes from 400 vs 800 and a 1.333 scale.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "besley-proza",
+      "name": "Clarendon over humanist",
+      "display": {
+        "family": "Besley",
+        "source": "google",
+        "weights": [
+          "800",
+          "900",
+          "700i"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Proza Libre",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,800;0,900;1,700&family=Proza+Libre:ital,wght@0,400;0,500;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Besley\", ui-serif, Georgia, \"Times New Roman\", serif",
+        "body": "\"Proza Libre\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "Victorian",
+        "hearty",
+        "emphatic"
+      ],
+      "best_for_verticals": [
+        "bar-brewery-winery",
+        "food-products",
+        "restaurant",
+        "events-weddings"
+      ],
+      "best_for_aesthetics": [
+        "Craft heritage",
+        "Retro 70s",
+        "Food warm"
+      ],
+      "classes": "Clarendon (bracketed slab) + humanist sans",
+      "notes": "Besley is Owen Earl's Clarendon revival: the wood-type poster serif. Pairs with a quieter humanist so the label voice does not tip into costume.",
+      "trend": "classic",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "ultra-chivo",
+      "name": "Fat slab, grotesque text",
+      "display": {
+        "family": "Ultra",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "Apache-2.0"
+      },
+      "body": {
+        "family": "Chivo",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Ultra&family=Chivo:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Ultra\", Georgia, \"Times New Roman\", serif",
+        "body": "\"Chivo\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "brawny",
+        "Americana",
+        "loud"
+      ],
+      "best_for_verticals": [
+        "restaurant",
+        "bar-brewery-winery",
+        "food-products",
+        "events-weddings"
+      ],
+      "best_for_aesthetics": [
+        "Retro 70s",
+        "Craft heritage",
+        "Maximalist"
+      ],
+      "classes": "fat-face slab + grotesque",
+      "notes": "Ultra is a single heavy display weight; give it big sizes and tight but not negative tracking. Body Chivo keeps it from turning into a costume.",
+      "trend": "classic",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "michroma-hanken",
+      "name": "Square-wide display, neutral text",
+      "display": {
+        "family": "Michroma",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Hanken Grotesk",
+        "source": "google",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Michroma&family=Hanken+Grotesk:wght@400;500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Michroma\", \"Arial Black\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Hanken Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "fast",
+        "metallic",
+        "engineered"
+      ],
+      "best_for_verticals": [
+        "automotive-mobility",
+        "music-arts-culture",
+        "outdoor-gear"
+      ],
+      "best_for_aesthetics": [
+        "Industrial",
+        "Cinematic",
+        "Y2K"
+      ],
+      "classes": "square extended sans (Eurostile-like) + grotesque",
+      "notes": "Michroma is a one-weight extended face for short caps lines and model names; never paragraphs. Avoid for real aerospace or AI companies, where it reads as sci-fi.",
+      "trend": "steady",
+      "avoid_with": [
+        "Orbitron"
+      ],
+      "verified": true
+    },
+    {
+      "id": "shrikhand-mukta",
+      "name": "Bold italic display, Ek Type text",
+      "display": {
+        "family": "Shrikhand",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Mukta",
+        "source": "google",
+        "weights": [
+          "400",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Shrikhand&family=Mukta:wght@400;600&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Shrikhand\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Mukta\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "exuberant",
+        "spicy",
+        "festive"
+      ],
+      "best_for_verticals": [
+        "restaurant",
+        "events-weddings",
+        "food-products",
+        "music-arts-culture"
+      ],
+      "best_for_aesthetics": [
+        "Maximalist",
+        "Food warm",
+        "Retro 70s"
+      ],
+      "classes": "heavy italic display (Gujarati-lettering inspired) + humanist sans",
+      "notes": "Shrikhand draws on Gujarati lettering; on South Asian brands use it with the community's own direction, not as shorthand. One headline per view. Mukta has Devanagari for bilingual copy.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "bagel-lexend",
+      "name": "Chunky display, reading-first text",
+      "display": {
+        "family": "Bagel Fat One",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Lexend",
+        "source": "google",
+        "weights": [
+          "400",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lexend:wght@400;600&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Bagel Fat One\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Lexend\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "chunky",
+        "gleeful",
+        "safe"
+      ],
+      "best_for_verticals": [
+        "kids-family",
+        "pets",
+        "cafe-bakery",
+        "games"
+      ],
+      "best_for_aesthetics": [
+        "Playful kids",
+        "Claymorphism",
+        "Gamified"
+      ],
+      "classes": "heavy rounded display + geometric reading sans",
+      "notes": "Lexend's widths were designed around reading-proficiency research; good for young readers. Bagel Fat One only for short titles. Lexend has no italic.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "bungee-overpass",
+      "name": "Vertical signage, highway text",
+      "display": {
+        "family": "Bungee",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Overpass",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Bungee&family=Overpass:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Bungee\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Overpass\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "urban",
+        "signposted",
+        "loud"
+      ],
+      "best_for_verticals": [
+        "food-products",
+        "music-arts-culture",
+        "events-weddings",
+        "games"
+      ],
+      "best_for_aesthetics": [
+        "Neo-brutalism",
+        "Postmodern new wave",
+        "Transit wayfinding"
+      ],
+      "classes": "signage display (caps, vertical-capable) + highway gothic",
+      "notes": "Bungee (David Jonathan Ross) is built for signs and can run vertically; it is caps-only. Overpass derives from Highway Gothic, so the pair stays in the street-signage world.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "climate-crisis-inclusive",
+      "name": "Data-driven display, inclusive text",
+      "display": {
+        "family": "Climate Crisis",
+        "source": "google",
+        "weights": [
+          "1979..2050"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "YEAR": "1979..2050"
+        }
+      },
+      "body": {
+        "family": "Inclusive Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979..2050&family=Inclusive+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Climate Crisis\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Inclusive Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "urgent",
+        "factual",
+        "melting"
+      ],
+      "best_for_verticals": [
+        "nonprofit-civic",
+        "publishing-media",
+        "education"
+      ],
+      "best_for_aesthetics": [
+        "Kinetic type",
+        "Solarpunk",
+        "Monochrome"
+      ],
+      "classes": "variable display (YEAR axis) + inclusive humanist sans",
+      "notes": "The YEAR axis melts letterforms in step with Arctic sea-ice data (1979-2050). Tie the axis to a real figure, animate once, and freeze it under prefers-reduced-motion.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "anybody-epilogue",
+      "name": "Elastic display, sibling text",
+      "display": {
+        "family": "Anybody",
+        "source": "google",
+        "weights": [
+          "50..150"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wdth": "50..150",
+          "wght": "100..900"
+        }
+      },
+      "body": {
+        "family": "Epilogue",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Epilogue:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Anybody\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Epilogue\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "elastic",
+        "playful",
+        "loud"
+      ],
+      "best_for_verticals": [
+        "music-arts-culture",
+        "events-weddings",
+        "agency-studio"
+      ],
+      "best_for_aesthetics": [
+        "Kinetic type",
+        "Maximalist",
+        "Postmodern new wave"
+      ],
+      "classes": "variable display (width 50-150) + grotesque",
+      "notes": "Both by Tyler Finck (ETC). One moving face per page; animated width must stop under prefers-reduced-motion (rule 20).",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "funnel-family",
+      "name": "Funnel display and sans",
+      "display": {
+        "family": "Funnel Display",
+        "source": "google",
+        "weights": [
+          "600",
+          "800"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Funnel Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;800&family=Funnel+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Funnel Display\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Funnel Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "quirky",
+        "Nordic",
+        "productive"
+      ],
+      "best_for_verticals": [
+        "saas-software",
+        "agency-studio",
+        "ecommerce-home-goods"
+      ],
+      "best_for_aesthetics": [
+        "Scandinavian",
+        "Flat",
+        "Bento product"
+      ],
+      "classes": "display grotesque + text grotesque (superfamily)",
+      "notes": "NORD ID, Nov 2024; Funnel Sans is at trending 167. 2026 'best new fonts' lists already promote it, so it may saturate: write a voice reason.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "geologica-sharp",
+      "name": "Sharpness axis, one family, mono for code",
+      "display": {
+        "family": "Geologica",
+        "source": "google",
+        "weights": [
+          "100..900"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wght": "100..900",
+          "SHRP": "0..100"
+        }
+      },
+      "body": {
+        "family": "Geologica",
+        "source": "google",
+        "weights": [
+          "100..900"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wght": "100..900",
+          "SHRP": "0..100"
+        }
+      },
+      "mono": {
+        "family": "Spline Sans Mono",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@100..900,0..100&family=Spline+Sans+Mono&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Geologica\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Geologica\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "mono": "\"Spline Sans Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+      },
+      "voice": [
+        "sharp",
+        "Nordic",
+        "technical"
+      ],
+      "best_for_verticals": [
+        "fintech",
+        "saas-software",
+        "ai-product"
+      ],
+      "best_for_aesthetics": [
+        "Enterprise systematic",
+        "Swiss International",
+        "Dark SaaS precision"
+      ],
+      "classes": "grotesque variable (sharpness axis) + mono",
+      "notes": "Geologica's SHRP axis turns rounded joins into cut corners: headings at 'SHRP' 100, body at 0. No italic (use the slnt axis sparingly). Mono only for code.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "martian-mono-host",
+      "name": "Mono headline for developer tools",
+      "display": {
+        "family": "Martian Mono",
+        "source": "google",
+        "weights": [
+          "75..112.5"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wdth": "75..112.5",
+          "wght": "100..800"
+        }
+      },
+      "body": {
+        "family": "Host Grotesk",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Host+Grotesk:ital,wght@0,400;0,500;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Martian Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "body": "\"Host Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "terse",
+        "exact",
+        "developer"
+      ],
+      "best_for_verticals": [
+        "developer-tools",
+        "ai-product"
+      ],
+      "best_for_aesthetics": [
+        "Data-dense terminal",
+        "Dark SaaS precision",
+        "Retro computing"
+      ],
+      "classes": "monospace variable (width axis) + grotesque",
+      "notes": "Allowed only because the product is a developer tool (rule 4): mono headings and code, grotesque for everything else. Martian Mono's width axis keeps long commands from wrapping. Trending 109.",
+      "trend": "rising",
+      "avoid_with": [
+        "JetBrains Mono",
+        "Geist Mono"
+      ],
+      "verified": true
+    },
+    {
+      "id": "switzer-commit-mono",
+      "name": "Neutral sans, honest mono",
+      "display": {
+        "family": "Switzer",
+        "source": "fontshare",
+        "weights": [
+          "600",
+          "700"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "body": {
+        "family": "Switzer",
+        "source": "fontshare",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "ITF FFL 2.0 (Fontshare)"
+      },
+      "mono": {
+        "family": "Commit Mono",
+        "source": "other",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1 (Eigil Nikolajsen (open source))",
+        "host": "Fontsource via jsDelivr"
+      },
+      "css_import": [
+        "https://api.fontshare.com/v2/css?f[]=switzer@600,700,400,401,500&display=swap",
+        "https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5/index.css"
+      ],
+      "font_family_css": {
+        "display": "\"Switzer\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Switzer\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "mono": "\"Commit Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+      },
+      "voice": [
+        "neutral",
+        "exact",
+        "quiet"
+      ],
+      "best_for_verticals": [
+        "developer-tools",
+        "saas-software",
+        "ai-product"
+      ],
+      "best_for_aesthetics": [
+        "Enterprise systematic",
+        "Document-like",
+        "Swiss International"
+      ],
+      "classes": "neo-grotesque, one family + monospace",
+      "notes": "For docs and product sites: Switzer at three weights, Commit Mono for code blocks only. Commit Mono is open source (OFL) and served here from Fontsource on jsDelivr.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "silkscreen-spline",
+      "name": "Pixel caps, clean text",
+      "display": {
+        "family": "Silkscreen",
+        "source": "google",
+        "weights": [
+          "400",
+          "700"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Spline Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Spline+Sans:wght@400;500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Silkscreen\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Spline Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "lo-fi",
+        "playful",
+        "8-bit"
+      ],
+      "best_for_verticals": [
+        "games",
+        "music-arts-culture",
+        "developer-tools"
+      ],
+      "best_for_aesthetics": [
+        "Pixel",
+        "Retro computing",
+        "Gamified"
+      ],
+      "classes": "pixel display + grotesque",
+      "notes": "Set Silkscreen only at whole multiples of its pixel grid (16, 24, 32px) and short labels or titles; everything readable in Spline Sans.",
+      "trend": "steady",
+      "avoid_with": [
+        "Press Start 2P"
+      ],
+      "verified": true
+    },
+    {
+      "id": "doto-albert",
+      "name": "Dot-matrix display, plain sans",
+      "display": {
+        "family": "Doto",
+        "source": "google",
+        "weights": [
+          "100..900"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wght": "100..900",
+          "ROND": "0..100"
+        }
+      },
+      "body": {
+        "family": "Albert Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Doto:wght,ROND@100..900,0..100&family=Albert+Sans:wght@400;500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Doto\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Albert Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "dotty",
+        "digital",
+        "departure-board"
+      ],
+      "best_for_verticals": [
+        "music-arts-culture",
+        "events-weddings",
+        "hotel-travel",
+        "developer-tools"
+      ],
+      "best_for_aesthetics": [
+        "Dithered low-tech",
+        "Retro computing",
+        "Transit wayfinding"
+      ],
+      "classes": "dot-matrix display (roundness axis) + geometric-grotesque",
+      "notes": "Doto (Nov 2024) sits at trending 55: lo-fi digital display is a 2025-2026 wave. Use for times, gates and counters with tabular figures; never paragraphs.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "grenze-familjen",
+      "name": "Blackletter nameplate, plain grotesque",
+      "display": {
+        "family": "Grenze Gotisch",
+        "source": "google",
+        "weights": [
+          "600",
+          "800"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Familjen Grotesk",
+        "source": "google",
+        "weights": [
+          "400",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Familjen+Grotesk:wght@400;500&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Grenze Gotisch\", Georgia, \"Times New Roman\", serif",
+        "body": "\"Familjen Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "heavy",
+        "historic",
+        "defiant"
+      ],
+      "best_for_verticals": [
+        "bar-brewery-winery",
+        "music-arts-culture",
+        "ecommerce-fashion"
+      ],
+      "best_for_aesthetics": [
+        "Craft heritage",
+        "Maximalist"
+      ],
+      "classes": "variable blackletter + grotesque",
+      "notes": "Blackletter takes one nameplate or one word. In some places it carries nationalist associations: check the audience against the brief.",
+      "trend": "classic",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "marcellus-spectral",
+      "name": "Carved caps, text serif",
+      "display": {
+        "family": "Marcellus",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "Spectral",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Marcellus\", Georgia, \"Times New Roman\", serif",
+        "body": "\"Spectral\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "chiselled",
+        "ceremonial",
+        "calm"
+      ],
+      "best_for_verticals": [
+        "bar-brewery-winery",
+        "music-arts-culture",
+        "events-weddings",
+        "hotel-travel"
+      ],
+      "best_for_aesthetics": [
+        "Quiet luxury",
+        "Academic",
+        "Art Deco"
+      ],
+      "classes": "glyphic flared caps + transitional serif",
+      "notes": "Marcellus is a flared, Trajan-like face: caps for short titles with +0.06em tracking. The non-cliché alternative to Cinzel.",
+      "trend": "classic",
+      "avoid_with": [
+        "Cinzel"
+      ],
+      "verified": true
+    },
+    {
+      "id": "pinyon-garamond",
+      "name": "Engraved script, Garamond information",
+      "display": {
+        "family": "Pinyon Script",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1"
+      },
+      "body": {
+        "family": "EB Garamond",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Pinyon Script\", \"Snell Roundhand\", \"Segoe Script\", cursive",
+        "body": "\"EB Garamond\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "ceremonial",
+        "romantic",
+        "engraved"
+      ],
+      "best_for_verticals": [
+        "events-weddings",
+        "wellness-spa-beauty",
+        "bar-brewery-winery"
+      ],
+      "best_for_aesthetics": [
+        "Quiet luxury",
+        "Botanical",
+        "Luxury fashion"
+      ],
+      "classes": "copperplate script + old-style serif",
+      "notes": "Script for names only, from 32px, never in caps; dates, places and RSVP details in EB Garamond with small caps.",
+      "trend": "classic",
+      "avoid_with": [
+        "Great Vibes"
+      ],
+      "verified": true
+    },
+    {
+      "id": "ballet-literata",
+      "name": "Optical-size script, book serif",
+      "display": {
+        "family": "Ballet",
+        "source": "google",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "opsz": "16..72"
+        }
+      },
+      "body": {
+        "family": "Literata",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "opsz": "7..72"
+        }
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Ballet:opsz,wght@16..72,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Ballet\", \"Snell Roundhand\", \"Segoe Script\", cursive",
+        "body": "\"Literata\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "graceful",
+        "theatrical",
+        "slow"
+      ],
+      "best_for_verticals": [
+        "events-weddings",
+        "music-arts-culture",
+        "cafe-bakery"
+      ],
+      "best_for_aesthetics": [
+        "Quiet luxury",
+        "Art Deco",
+        "Botanical"
+      ],
+      "classes": "formal script (opsz) + transitional text serif",
+      "notes": "Ballet has an opsz axis (16-72), rare for a script, so it holds detail at headline sizes. One line of script per view; trending 168.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "shantell-inclusive",
+      "name": "Marker hand, inclusive text",
+      "display": {
+        "family": "Shantell Sans",
+        "source": "google",
+        "weights": [
+          "300..800"
+        ],
+        "license": "OFL-1.1",
+        "axes": {
+          "wght": "300..800",
+          "INFM": "0..100"
+        }
+      },
+      "body": {
+        "family": "Inclusive Sans",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Shantell+Sans:wght,INFM@300..800,0..100&family=Inclusive+Sans:ital,wght@0,400;0,600;1,400&display=swap"
+      ],
+      "font_family_css": {
+        "display": "\"Shantell Sans\", \"Segoe Print\", \"Bradley Hand\", cursive",
+        "body": "\"Inclusive Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "doodly",
+        "friendly",
+        "human"
+      ],
+      "best_for_verticals": [
+        "kids-family",
+        "education",
+        "cafe-bakery",
+        "pets"
+      ],
+      "best_for_aesthetics": [
+        "Hand-drawn",
+        "Playful kids",
+        "Gamified"
+      ],
+      "classes": "handwriting variable (informality axis) + humanist sans",
+      "notes": "Shantell Sans (artist Shantell Martin with Arrow Type) is at trending 10 in Nov 2026. INFM 100 for headings, 0 for anything long; Inclusive Sans for UI.",
+      "trend": "rising",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "apfel-brygada",
+      "name": "Quirky grotesk, Polish revival text",
+      "display": {
+        "family": "Apfel Grotezk",
+        "source": "other",
+        "weights": [
+          "400"
+        ],
+        "license": "OFL-1.1 (Collletttivo)",
+        "host": "Fontsource via jsDelivr"
+      },
+      "body": {
+        "family": "Brygada 1918",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "600"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400;0,600;1,400&display=swap",
+        "https://cdn.jsdelivr.net/npm/@fontsource/apfel-grotezk@5/index.css"
+      ],
+      "font_family_css": {
+        "display": "\"Apfel Grotezk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "body": "\"Brygada 1918\", ui-serif, Georgia, \"Times New Roman\", serif"
+      },
+      "voice": [
+        "quirky",
+        "indie",
+        "bookish"
+      ],
+      "best_for_verticals": [
+        "agency-studio",
+        "music-arts-culture",
+        "publishing-media"
+      ],
+      "best_for_aesthetics": [
+        "Risograph zine",
+        "Postmodern new wave",
+        "Collage"
+      ],
+      "classes": "quirky grotesque (Collletttivo) + revival text serif",
+      "notes": "Apfel Grotezk is from the Italian open-source collective Collletttivo (OFL), served from Fontsource on jsDelivr at 400 (display sizes). Brygada 1918 revives a 1918 Polish typeface.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    },
+    {
+      "id": "bluu-host",
+      "name": "Velvetyne display serif, neutral text",
+      "display": {
+        "family": "Bluu Next",
+        "source": "other",
+        "weights": [
+          "700"
+        ],
+        "license": "OFL-1.1 (Velvetyne)",
+        "host": "Fontsource via jsDelivr"
+      },
+      "body": {
+        "family": "Host Grotesk",
+        "source": "google",
+        "weights": [
+          "400",
+          "400i",
+          "500"
+        ],
+        "license": "OFL-1.1"
+      },
+      "css_import": [
+        "https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;0,500;1,400&display=swap",
+        "https://cdn.jsdelivr.net/npm/@fontsource/bluu-next@5/700.css"
+      ],
+      "font_family_css": {
+        "display": "\"Bluu Next\", Georgia, \"Times New Roman\", serif",
+        "body": "\"Host Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+      },
+      "voice": [
+        "gothic-modern",
+        "bold",
+        "theatrical"
+      ],
+      "best_for_verticals": [
+        "music-arts-culture",
+        "events-weddings",
+        "publishing-media"
+      ],
+      "best_for_aesthetics": [
+        "Postmodern new wave",
+        "Maximalist",
+        "Editorial magazine"
+      ],
+      "classes": "bold display serif (Velvetyne) + grotesque",
+      "notes": "Bluu Next is a Velvetyne open-source display serif (OFL) with one bold weight; headlines only. Served from Fontsource on jsDelivr.",
+      "trend": "steady",
+      "avoid_with": [],
+      "verified": true
+    }
+  ]
+}

@@ -46,6 +46,15 @@ will read it as part of its system prompt.
 Folders use ASCII slugs — dotted brands are normalized (`linear.app` →
 `linear-app`, `x.ai` → `x-ai`, etc.).
 
+- **13 more product systems** were added in December 2026 from
+  `awesome-design-md` @ `fcc7028` (MIT), as `DESIGN.md`-only folders in
+  upstream's newer frontmatter format (YAML tokens on top, prose below):
+  1win · aljazeera · dell-1996 · dji · hp · jobright · mercury · mydealz ·
+  nerdwallet · nintendo-2001 · oracle · oura · sap. `dell-1996` and
+  `nintendo-2001` are period web styles (catalog-era and Y2K), useful for
+  retro directions. getdesign.md's paid files (Pro, private, Catalog Pass)
+  are not included.
+
 ## Design System Project Shape
 
 The current runtime still supports legacy folders that contain only

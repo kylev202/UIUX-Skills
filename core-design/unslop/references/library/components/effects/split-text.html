@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  split-text: staggered word or character entrance for a headline.
+  Original implementation for the unslop library (MIT, same as this repo).
+  Use: hero headline entrance, once per page. Pick words for long lines, chars for short display type.
+  Knobs: data-split="words|chars", --stagger, --dur, --rise.
+  A11y: the original text stays in aria-label; spans are aria-hidden. Reduced motion shows text at once.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>split-text</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f1ea; color: #1b1a17; font-family: Georgia, serif; }
+  h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 14ch; text-wrap: balance; margin: 0; }
+
+  /* effect */
+  [data-split] { --stagger: 40ms; --dur: 700ms; --rise: 0.6em; }
+  [data-split] .s-unit { display: inline-block; white-space: pre; opacity: 0; transform: translateY(var(--rise)); filter: blur(6px);
+    transition: opacity var(--dur) cubic-bezier(.2,.7,.2,1), transform var(--dur) cubic-bezier(.2,.7,.2,1), filter var(--dur) ease-out;
+    transition-delay: calc(var(--i) * var(--stagger)); }
+  [data-split].is-in .s-unit { opacity: 1; transform: none; filter: none; }
+  @media (prefers-reduced-motion: reduce) { [data-split] .s-unit { opacity: 1; transform: none; filter: none; transition: none; } }
+</style>
+</head>
+<body>
+<h1 data-split="words">Software that respects your afternoon.</h1>
+<script>
+function splitText(el) {
+  const mode = el.dataset.split || 'words';
+  const text = el.textContent.trim();
+  el.setAttribute('aria-label', text);
+  el.textContent = '';
+  const parts = mode === 'chars' ? [...text] : text.split(/(\s+)/);
+  let i = 0;
+  for (const p of parts) {
+    if (/^\s+$/.test(p)) { el.append(p); continue; }
+    const s = document.createElement('span');
+    s.className = 's-unit'; s.textContent = p; s.setAttribute('aria-hidden', 'true');
+    s.style.setProperty('--i', i++);
+    el.append(s);
+  }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.2 });
+  requestAnimationFrame(() => io.observe(el));
+}
+document.querySelectorAll('[data-split]').forEach(splitText);
+</script>
+</body>
+</html>

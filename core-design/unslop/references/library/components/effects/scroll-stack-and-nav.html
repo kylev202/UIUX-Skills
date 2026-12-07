@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+  scroll-stack-and-nav:
+    .stack       cards pin and pile up as you scroll (CSS position: sticky; JS only dims the cards underneath)
+    [data-pills] nav/segmented control with one indicator that glides to the active item (FLIP-free: one absolutely positioned element)
+  Original implementation for the unslop library (MIT).
+  Use: stack for 3–5 feature or process steps; pills for top nav, tabs, pricing toggles.
+  Knobs: --stack-top, --stack-step; indicator style via .pills__ind.
+  A11y: stack is plain content in order; pills keep real links/buttons and aria-current; reduced motion removes the glide.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scroll stack + gliding pills</title>
+<style>
+  body { margin: 0; background: #efede7; color: #191919; font: 16px/1.5 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: center; padding: 16px; }
+
+  .pills { position: relative; display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: #ffffffcc; backdrop-filter: blur(10px); box-shadow: 0 0 0 1px #0000000f, 0 6px 20px #0000000d; }
+  .pills a { position: relative; z-index: 1; padding: 8px 16px; border-radius: 999px; color: #555; text-decoration: none; font-weight: 600; font-size: 14px; transition: color .2s; }
+  .pills a[aria-current="page"] { color: #fff; }
+  .pills__ind { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 999px; background: #191919; transition: transform .35s cubic-bezier(.3,.8,.3,1), width .35s cubic-bezier(.3,.8,.3,1); }
+
+  .intro { height: 50vh; display: grid; place-items: center; font: 600 clamp(1.8rem, 4vw, 3rem)/1.1 system-ui; letter-spacing: -0.02em; }
+  .stack { --stack-top: 96px; --stack-step: 14px; max-width: 720px; margin: 0 auto; padding: 0 20px 40vh; }
+  .stack__card { position: sticky; top: calc(var(--stack-top) + var(--i) * var(--stack-step)); height: 56vh; margin-bottom: 8vh; border-radius: 24px; padding: 36px;
+    background: #fff; box-shadow: 0 0 0 1px #0000000d, 0 20px 40px -20px #00000033; transform-origin: top center; transition: transform .2s linear, filter .2s linear; }
+  .stack__card h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+
+  @media (prefers-reduced-motion: reduce) { .pills__ind, .stack__card { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="pills" data-pills aria-label="Main">
+    <span class="pills__ind" aria-hidden="true"></span>
+    <a href="#" aria-current="page">Product</a><a href="#">Pricing</a><a href="#">Changelog</a><a href="#">Docs</a>
+  </nav>
+</header>
+<div class="intro">How it works</div>
+<div class="stack">
+  <article class="stack__card" style="--i:0"><h2>1. Import</h2><p>Drop in a CSV or connect your bank.</p></article>
+  <article class="stack__card" style="--i:1"><h2>2. Review</h2><p>We flag duplicates and odd charges.</p></article>
+  <article class="stack__card" style="--i:2"><h2>3. Reconcile</h2><p>One click per month, done before coffee.</p></article>
+</div>
+<script>
+// gliding pills
+document.querySelectorAll('[data-pills]').forEach(nav => {
+  const ind = nav.querySelector('.pills__ind'), links = [...nav.querySelectorAll('a,button')];
+  const move = el => { ind.style.width = el.offsetWidth + 'px'; ind.style.transform = `translateX(${el.offsetLeft}px)`; };
+  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); move(a); }));
+  const init = () => move(nav.querySelector('[aria-current]') || links[0]);
+  document.fonts?.ready.then(init); init();
+  addEventListener('resize', init);
+});
+
+// stack: scale and dim each card as the next one covers it
+const cards = [...document.querySelectorAll('.stack__card')];
+let ticking = false;
+const update = () => {
+  ticking = false;
+  cards.forEach((c, i) => {
+    const next = cards[i + 1]; if (!next) return;
+    const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+    const cover = Math.min(1, Math.max(0, (a.bottom - b.top) / a.height));
+    c.style.transform = `scale(${1 - cover * 0.06})`; c.style.filter = `brightness(${1 - cover * 0.18})`;
+  });
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+update();
+</script>
+</body>
+</html>

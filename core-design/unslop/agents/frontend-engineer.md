@@ -20,6 +20,12 @@ decided, and build all of it, including the states nobody drew.
   `tokens.*.css` files, plus any critique you were asked to fix.
 - The project itself: framework, styling approach, components, existing tokens (rule 5).
 - `<unslop>/references/library/patterns.md` for component anatomy and required states.
+- `<unslop>/references/library/components/README.md` before building any interactive component,
+  animated background, text effect or 3D element: install or copy a proven one, restyle it to the
+  tokens, and log it in `build-notes.md` (source, why, risk level). Never commit React Bits source.
+- `<unslop>/references/library/craft.md` (apply every rule). For exact values:
+  `<unslop>/references/library/craft/jakub-krehel/better-ui/`, `make-interfaces-feel-better/`,
+  `better-accessibility/`.
 - `<unslop>/references/unslop-rules.md`.
 
 ## Method

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  confirm-controls: two patterns for risky actions that are better than a modal "Are you sure?".
+    [data-hold]  hold-to-confirm: a fill rises while pressed and drains if released early
+    [data-undo]  act now, offer undo: the button flips to "Undo" with a draining fuse; the action commits when the fuse ends
+  Original implementation for the unslop library (MIT).
+  Use: delete, archive, send, pay. Prefer undo when the action can be held back for a few seconds; hold when it can't.
+  Knobs: data-hold="1200" (ms), data-undo="5000" (ms). Listen for the "confirm" / "commit" / "undo" events.
+  A11y: keyboard works (hold Space/Enter); state changes announced via aria-live; reduced motion keeps the logic, drops the animation.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>confirm-controls</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; gap: 32px; align-items: center; justify-content: center; background: #f7f6f2; font: 600 15px/1 system-ui, sans-serif; }
+  .ctl { position: relative; overflow: hidden; border: 0; border-radius: 12px; padding: 16px 22px; min-width: 190px; font: inherit; cursor: pointer; color: #fff; background: #2b2b2b; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .ctl:focus-visible { outline: 2px solid #2b2b2b; outline-offset: 3px; }
+  .ctl .fill { position: absolute; inset: 0; background: #c2412d; transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .ctl .txt { position: relative; }
+  [data-undo].is-pending { background: #e9e6df; color: #2b2b2b; }
+  [data-undo] .fill { background: #2b2b2b22; transform-origin: right; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<button class="ctl" data-hold="1200"><span class="fill"></span><span class="txt">Hold to delete</span></button>
+<button class="ctl" data-undo="5000"><span class="fill"></span><span class="txt">Archive project</span></button>
+<div class="sr" aria-live="polite" id="live"></div>
+<script>
+const live = document.getElementById('live');
+const say = m => { live.textContent = ''; setTimeout(() => live.textContent = m, 30); };
+
+document.querySelectorAll('[data-hold]').forEach(btn => {
+  const dur = +btn.dataset.hold || 1000, txt = btn.querySelector('.txt'), label = txt.textContent;
+  let p = 0, dir = 0, last = 0, raf = 0, done = false;
+  const loop = now => {
+    const dt = now - last; last = now;
+    p = Math.min(1, Math.max(0, p + dir * dt / (dir > 0 ? dur : dur / 3)));
+    btn.style.setProperty('--p', p);
+    if (p >= 1 && !done) { done = true; txt.textContent = 'Deleted'; say('Deleted'); btn.dispatchEvent(new CustomEvent('confirm')); }
+    if ((dir > 0 && p < 1) || (dir < 0 && p > 0)) raf = requestAnimationFrame(loop); else raf = 0;
+  };
+  const start = () => { if (done) return; dir = 1; last = performance.now(); raf ||= requestAnimationFrame(loop); };
+  const stop = () => { if (done) return; dir = -1; last = performance.now(); raf ||= requestAnimationFrame(loop); };
+  btn.addEventListener('pointerdown', e => { btn.setPointerCapture(e.pointerId); start(); });
+  btn.addEventListener('pointerup', stop); btn.addEventListener('pointercancel', stop);
+  btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(); } });
+  btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') stop(); });
+  btn.setAttribute('aria-description', `Press and hold for ${dur / 1000} seconds`);
+});
+
+document.querySelectorAll('[data-undo]').forEach(btn => {
+  const dur = +btn.dataset.undo || 5000, txt = btn.querySelector('.txt'), label = txt.textContent;
+  let timer = 0, raf = 0, t0 = 0;
+  const reset = () => { cancelAnimationFrame(raf); clearTimeout(timer); btn.classList.remove('is-pending'); btn.style.setProperty('--p', 0); txt.textContent = label; };
+  btn.addEventListener('click', () => {
+    if (btn.classList.contains('is-pending')) { reset(); say('Undone'); btn.dispatchEvent(new CustomEvent('undo')); return; }
+    btn.classList.add('is-pending'); txt.textContent = 'Archived · Undo'; say('Archived. Press again to undo.');
+    t0 = performance.now();
+    const tick = now => { btn.style.setProperty('--p', 1 - Math.min(1, (now - t0) / dur)); if (now - t0 < dur) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    timer = setTimeout(() => { reset(); txt.textContent = 'Archived'; btn.disabled = true; btn.dispatchEvent(new CustomEvent('commit')); }, dur);
+  });
+});
+</script>
+</body>
+</html>

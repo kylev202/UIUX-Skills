@@ -17,6 +17,8 @@ Where things live in this repo, what each holds, and which unslop role should op
 
 - `core-design/unslop/references/unslop-rules.md`: the full text of the 20 rules with their owners. Every role.
 - `core-design/unslop/references/library/color.md`, `library/typography.md`, `library/layout.md`, `library/patterns.md`, `library/aesthetics.md`: the colorist's, typographer's, layout designer's, UX strategist and engineer's, and art director's libraries. Each role starts with its own file; the sections below are where they point next.
+- `core-design/unslop/references/library/components/`: the component library (React Bits catalog, our vanilla `effects/`, ShaderGradient, R3F, vendored liquid-glass-js and liquid-logo) with licence rules. Engineer and motion designer, before building anything interactive.
+- `core-design/unslop/references/library/craft.md` and `library/craft/jakub-krehel/`: finishing-detail rules and Jakub Krehel's MIT interface skills. Engineer, motion designer, critic.
 - `core-design/unslop/references/ai-slop-atlas.md`: why models converge and the fix for each habit. Art director and critic.
 - `core-design/unslop/references/canon.md` and `rubric.md`: established principles with stable IDs, and the critic's scoring rubric. Critic, and every role when a decision needs a principle.
 - `core-design/unslop/references/agent-architecture.md`: how the studio runs in Claude Code. Creative director, at setup.

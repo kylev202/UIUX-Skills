@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIUX Skills hub</title>
+<meta name="description" content="Every template, website, motion effect and background in the UIUX Skills repo: preview them, customize website templates with parts from the library, and hand them to an agent.">
+<link rel="alternate" type="application/json" href="manifest.json" title="Hub manifest for agents">
+<link rel="help" href="agents.md" title="How agents use this hub">
+<style>
+/* VOICE: a calm workshop index; dense but quiet
+   IDEA: a contact sheet of the whole library with a bench to try parts on any website
+   COLOUR+TYPE: warm grey page, white cards, ink, one accent for state; Instrument Sans from the library
+   LAYOUT: header with search, group tabs and category chips, even card grid, full-screen viewer with a customize panel */
+@font-face { font-family: "Instrument Sans"; src: url("templates/website-library/08-torsa-pilates/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --bg: #eeece8; --card: #ffffff; --ink: #161514; --ink-2: #5b5853; --ink-3: #8a867f; --line: rgb(22 21 20 / 0.1); --accent: #3b5bdb; --r: 20px;
+  --sh: 0 0 0 1px rgb(22 21 20 / 0.06), 0 12px 28px -20px rgb(22 21 20 / 0.35); --ease: cubic-bezier(.23, 1, .32, 1); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+</style>
+</head>
+<body>
+
+<style>
+header.top { max-width: 1320px; margin: 0 auto; padding: 28px 20px 10px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.02em; font-size: 17px; text-decoration: none; }
+.brand i { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
+.toplinks { display: flex; gap: 6px; flex-wrap: wrap; }
+.toplinks a { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; background: var(--card); box-shadow: var(--sh); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: transform 160ms var(--ease); }
+.toplinks a:active { transform: scale(0.97); }
+.intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin: 34px 0 20px; }
+.intro h1 { margin: 0; font-size: clamp(30px, 4.4vw, 52px); line-height: 1; letter-spacing: -0.045em; font-weight: 600; max-width: 16ch; text-wrap: balance; }
+.intro h1 span { color: var(--ink-3); }
+.intro p { margin: 10px 0 0; color: var(--ink-2); max-width: 54ch; }
+.search { display: flex; align-items: center; gap: 8px; width: min(100%, 420px); height: 48px; padding: 0 8px 0 16px; border-radius: 999px; background: var(--card); box-shadow: var(--sh); }
+.search input { flex: 1; border: 0; outline: none; background: none; font-size: 15.5px; }
+.search kbd { font: 600 12px/1 system-ui; color: var(--ink-3); padding: 6px 8px; border-radius: 8px; background: var(--bg); }
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); box-shadow: var(--sh); width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tabs button { flex: none; height: 38px; padding: 0 14px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--ink-2); white-space: nowrap; transition: background-color 160ms, color 160ms; }
+.tabs button b { font-weight: 600; color: var(--ink-3); margin-left: 4px; font-variant-numeric: tabular-nums; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; } .tabs button[aria-selected="true"] b { color: rgb(255 255 255 / 0.6); }
+.cats { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; min-height: 0; }
+.cats button { height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 160ms, color 160ms; }
+.cats button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+main.grid-wrap { max-width: 1320px; margin: 0 auto; padding: 18px 20px 80px; }
+.count { color: var(--ink-3); font-size: 13.5px; margin: 0 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+.card { display: flex; flex-direction: column; text-align: left; text-decoration: none; color: inherit; background: var(--card); border-radius: var(--r); padding: 8px; box-shadow: var(--sh); transition: transform 240ms var(--ease), box-shadow 240ms var(--ease); }
+@media (hover: hover) { .card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgb(22 21 20 / 0.08), 0 20px 36px -20px rgb(22 21 20 / 0.45); } }
+.card:active { transform: scale(0.99); }
+.thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: linear-gradient(140deg, #e5e2dc, #d4d0c8); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 500ms var(--ease); }
+@media (hover: hover) { .card:hover .thumb img { transform: scale(1.03); } }
+.thumb .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; font-weight: 600; letter-spacing: -0.04em; color: rgb(22 21 20 / 0.35); }
+.thumb .grp { position: absolute; left: 8px; top: 8px; padding: 4px 9px; border-radius: 999px; background: rgb(255 255 255 / 0.9); font-size: 11.5px; font-weight: 600; backdrop-filter: blur(6px); }
+.cb { padding: 12px 8px 8px; display: grid; gap: 4px; }
+.cb h2 { margin: 0; font-size: 16px; letter-spacing: -0.015em; font-weight: 600; }
+.cb .cat { font-size: 12.5px; color: var(--ink-3); }
+.cb p { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.empty { padding: 60px 20px; text-align: center; color: var(--ink-2); background: var(--card); border-radius: var(--r); box-shadow: var(--sh); }
+</style>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#/"><i><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></i>UIUX Skills hub</a>
+    <nav class="toplinks" aria-label="Resources"><a href="agents.md">For agents</a><a href="manifest.json">manifest.json</a><a href="llms.txt">llms.txt</a><a id="gh" href="#" target="_blank" rel="noopener">GitHub</a></nav>
+  </div>
+  <div class="intro">
+    <div><h1>Every template in the library, <span>ready to try on.</span></h1><p id="sub">Preview anything, swap nav styles, mobile bars, backgrounds, fonts and accents onto the website templates, then copy the result or hand it to an agent.</p></div>
+    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><span class="vh">Search templates</span><input id="q" type="search" placeholder="Search: pricing, podium, deck, florist…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Group" id="tabs"></div>
+  <div class="cats" id="cats" role="group" aria-label="Category"></div>
+</header>
+<main class="grid-wrap"><p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div></main>
+
+<style>
+.viewer { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: grid; grid-template-rows: auto minmax(0, 1fr); opacity: 0; visibility: hidden; transform: scale(0.985); transition: opacity 200ms var(--ease), transform 260ms var(--ease), visibility 200ms; }
+.viewer.open { opacity: 1; visibility: visible; transform: none; }
+.vbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: rgb(238 236 232 / 0.92); backdrop-filter: blur(10px); flex-wrap: wrap; }
+.vbar .ttl { flex: 1; min-width: 160px; } .vbar .ttl b { display: block; font-weight: 650; letter-spacing: -0.015em; } .vbar .ttl span { font-size: 12.5px; color: var(--ink-3); }
+.ibtn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 999px; background: var(--card); box-shadow: var(--sh); font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform 160ms var(--ease); }
+.ibtn:active { transform: scale(0.97); } .ibtn.dark { background: var(--ink); color: #fff; box-shadow: none; }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--card); box-shadow: var(--sh); }
+.seg button { height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink-2); transition: background-color 160ms, color 160ms; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.vbody { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; }
+.stage { position: relative; overflow: auto; display: grid; justify-content: center; align-content: start; padding: 18px; }
+.frame { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgb(0 0 0 / 0.4); }
+.frame iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
+.frame img { display: block; max-width: 100%; height: auto; }
+.side { border-left: 1px solid var(--line); overflow: auto; padding: 18px; display: grid; gap: 18px; align-content: start; background: rgb(255 255 255 / 0.5); }
+.side h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.side p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.kv { display: grid; gap: 6px; font-size: 13.5px; } .kv div { display: flex; justify-content: space-between; gap: 10px; } .kv span { color: var(--ink-3); } .kv b { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt { height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 160ms, background-color 160ms; }
+.opt[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+.bgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.bgs button { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--card) center / cover; box-shadow: inset 0 0 0 1px var(--line); }
+.bgs button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+.bgs button.none { display: grid; place-items: center; font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+.fonts { display: grid; gap: 6px; }
+.fonts button { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 12px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); text-align: left; font-size: 17px; letter-spacing: -0.02em; }
+.fonts button small { font: 500 11.5px/1 system-ui; color: var(--ink-3); letter-spacing: 0; }
+.fonts button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+.sw { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw button { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.sw button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+.sw button.none { background: conic-gradient(#ddd 0 25%, #fff 0 50%, #ddd 0 75%, #fff 0) 0 0 / 10px 10px; }
+.tog { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
+.tog .t { width: 42px; height: 24px; border-radius: 12px; background: rgb(22 21 20 / 0.15); position: relative; transition: background-color 200ms; flex: none; }
+.tog .t::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); transition: transform 280ms cubic-bezier(.34, 1.56, .64, 1); }
+.tog[aria-checked="true"] .t { background: var(--ink); } .tog[aria-checked="true"] .t::after { transform: translateX(18px); }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .acts .ibtn { justify-content: center; }
+.hint { font-size: 12.5px; color: var(--ink-3); }
+.note { padding: 10px 12px; border-radius: 12px; background: #fff7e0; color: #6b5413; font-size: 13px; }
+.toast { position: fixed; left: 50%; bottom: 22px; z-index: 80; transform: translate(-50%, 16px); opacity: 0; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; pointer-events: none; transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 600px) { .vbar { gap: 8px; } .vbar .ttl { min-width: 0; flex-basis: calc(100% - 180px); } #v-src { display: none; } }
+@media (max-width: 900px) { .vbody { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; } .side { border-left: 0; border-top: 1px solid var(--line); max-height: 46vh; } .stage { padding: 10px; } .vbar .seg { order: 3; } }
+</style>
+<section class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" hidden>
+  <div class="vbar">
+    <a class="ibtn" href="#/" id="v-back" aria-label="Back to all templates"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>All</a>
+    <div class="ttl"><b id="v-title"></b><span id="v-cat"></span></div>
+    <div class="seg" id="v-dev" role="group" aria-label="Preview width"><button data-w="390" aria-pressed="false">Mobile</button><button data-w="820" aria-pressed="false">Tablet</button><button data-w="1440" aria-pressed="true">Desktop</button></div>
+    <a class="ibtn" id="v-open" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>Open</a>
+    <a class="ibtn" id="v-src" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Source</a>
+  </div>
+  <div class="vbody"><div class="stage" id="stage"></div><aside class="side" id="side" aria-label="Details"></aside></div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="hub/manifest.js"></script>
+<script>
+{
+  const H = window.HUB || { items: [], options: {}, counts: {} };
+  const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ABS = p => new URL(p, location.href).href;
+  const GH = `https://github.com/${H.repo}`, RAW = `https://raw.githubusercontent.com/${H.repo}/${H.branch}/`;
+  $('#gh').href = GH;
+  let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000); };
+  const copy = async (txt, msg) => { try { await navigator.clipboard.writeText(txt); toast(msg); } catch { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg); } };
+
+  /* ---------- index ---------- */
+  const GROUPS = [['All', H.items.length], ['Websites', H.counts.websites], ['Templates', H.counts.templates], ['Effects', H.counts.effects], ['Backgrounds', H.counts.backgrounds]];
+  let group = 'All', cat = null, q = '';
+  $('#tabs').innerHTML = GROUPS.map(([g, n]) => `<button role="tab" aria-selected="${g === group}" data-g="${g}">${g}<b>${n || 0}</b></button>`).join('');
+  $('#sub').textContent = `${H.counts.websites} websites, ${H.counts.templates} templates, ${H.counts.effects} motion effects and ${H.counts.backgrounds} backgrounds, synced from the repo on every push. Swap nav styles, mobile bars, backgrounds, fonts and accents onto the websites, then copy the result or hand it to an agent.`;
+  const initials = t => t.replace(/^\d+\s*/, '').split(/\s+/).slice(0, 2).map(w => w[0]).join('');
+  function renderIndex() {
+    const pool = H.items.filter(it => group === 'All' || it.group === group);
+    const cats = [...new Set(pool.map(it => it.category))].sort();
+    $('#cats').innerHTML = group === 'All' || cats.length < 2 ? '' : [`<button aria-pressed="${!cat}" data-c="">All</button>`, ...cats.map(c => `<button aria-pressed="${cat === c}" data-c="${esc(c)}">${esc(c)}</button>`)].join('');
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = pool.filter(it => (!cat || it.category === cat) && words.every(w => `${it.title} ${it.subtitle} ${it.category} ${it.description} ${it.tags} ${it.group}`.toLowerCase().includes(w)));
+    $('#count').textContent = `${list.length} ${list.length === 1 ? 'item' : 'items'}${q ? ` for “${q}”` : ''}`;
+    $('#grid').innerHTML = list.length ? list.map(it => `<a class="card" href="#/view/${encodeURIComponent(it.id)}"><div class="thumb">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : `<span class="ph">${esc(initials(it.title))}</span>`}<span class="grp">${esc(it.group.replace(/s$/, ''))}</span></div>
+      <div class="cb"><h2>${esc(it.title)}</h2><span class="cat">${esc(it.category)}${it.subtitle && it.group !== 'Templates' ? ' · ' + esc(it.subtitle) : ''}</span><p>${esc(it.description)}</p></div></a>`).join('')
+      : `<div class="empty" style="grid-column:1/-1">Nothing matches “${esc(q)}”. Try another word, or clear the filters.</div>`;
+  }
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; group = b.dataset.g; cat = null; [...$('#tabs').children].forEach(x => x.setAttribute('aria-selected', x === b)); renderIndex(); });
+  $('#cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c || null; renderIndex(); });
+  $('#q').addEventListener('input', e => { q = e.target.value.trim(); renderIndex(); });
+  document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && !$('#viewer').classList.contains('open')) { e.preventDefault(); $('#q').focus(); } if (e.key === 'Escape' && $('#viewer').classList.contains('open')) location.hash = '#/'; });
+
+  /* ---------- viewer ---------- */
+  const O = H.options || {};
+  let cur = null, cfg = {}, width = innerWidth < 700 ? 390 : 1440, frameWin = null;
+  const parse = s => Object.fromEntries(new URLSearchParams(s || ''));
+  function toConfig(it, p) {
+    const c = {};
+    if (p.nav && p.nav !== 'default') c.nav = p.nav;
+    if (p.bar && p.bar !== 'none') c.bar = p.bar;
+    const bg = (O.backgrounds || []).find(b => b.id === p.bg); if (bg) c.bg = { url: ABS(bg.url), scrim: bg.scrim, ink: bg.ink, focal: bg.focal };
+    const f = (O.fonts || []).find(x => x.id === p.font); if (f) c.font = { family: f.family, url: ABS(f.url) };
+    if (p.accent && it.accentVar) c.accent = { var: it.accentVar, value: '#' + p.accent.replace('#', '') };
+    if (p.grain === '1') c.grain = true;
+    return c;
+  }
+  const params = () => parse((location.hash.split('?')[1]) || '');
+  function setParam(k, v) { const p = params(); if (v == null || v === '' || v === 'default' || v === 'none') delete p[k]; else p[k] = v; const qs = new URLSearchParams(p).toString(); history.replaceState(null, '', `#/view/${encodeURIComponent(cur.id)}${qs ? '?' + qs : ''}`); syncControls(); applyCustom(); }
+  function fit() {
+    const st = $('#stage'), fr = st.querySelector('.frame'), ifr = fr && fr.querySelector('iframe'); if (!ifr) return;
+    const availW = st.clientWidth - 24, availH = st.clientHeight - 24, s = Math.min(1, availW / width);
+    ifr.style.width = width + 'px'; ifr.style.height = Math.round(availH / s) + 'px'; ifr.style.transform = `scale(${s})`;
+    fr.style.width = Math.round(width * s) + 'px'; fr.style.height = Math.round(availH) + 'px';
+  }
+  addEventListener('resize', fit);
+  function applyCustom() {
+    if (!cur || cur.group !== 'Websites') return; cfg = toConfig(cur, params());
+    try { const w = frameWin; if (!w || !w.document) throw 0;
+      const go = () => w.HubCustomize.apply(Object.keys(cfg).length ? cfg : null);
+      if (w.HubCustomize) go(); else if (!w.document.getElementById('hub-customize-js')) { const s = w.document.createElement('script'); s.id = 'hub-customize-js'; s.src = ABS('hub/customize.js'); s.onload = go; w.document.body.appendChild(s); }
+      $('#cust-note') && ($('#cust-note').hidden = true);
+    } catch { const n = $('#cust-note'); if (n) n.hidden = false; }
+  }
+  const btns = (name, list, val) => `<div class="opts" role="group" aria-label="${name}">${list.map(o => `<button class="opt" data-k="${name}" data-v="${o.id}" aria-pressed="${(val || list[0].id) === o.id}">${esc(o.label)}</button>`).join('')}</div>`;
+  function agentPrompt(it) {
+    const p = params(), lines = [];
+    if (it.group === 'Websites') {
+      lines.push(`Build from the "${it.title}" website template in ${H.repo}.`, `Start from: ${it.entry} (raw: ${RAW}${it.entry}). Read ${it.skill} and core-design/unslop first.`);
+      const c = toConfig(it, p);
+      if (Object.keys(c).length) {
+        lines.push('', 'Apply these library parts (picked in the hub):');
+        if (c.nav) lines.push(`- Desktop nav style "${c.nav}" (CSS in hub/customize.js).`);
+        if (c.bar) lines.push(`- Mobile bottom bar "${c.bar}" from core-design/unslop/references/library/components/effects/tab-bars.html.`);
+        if (p.bg) lines.push(`- Hero background "${p.bg}" from templates/website-library/backgrounds (use its index.json entry: text zone, ink, scrim, focal; licence unknown, drafts only).`);
+        if (p.font) { const f = O.fonts.find(x => x.id === p.font); lines.push(`- Font ${f.family}: copy ${f.url} into the project's fonts/ and use it as the only family.`); }
+        if (c.accent) lines.push(`- Accent ${c.accent.value} on ${c.accent.var}.`);
+        if (c.grain) lines.push('- Grain overlay from effects/grain-and-gradients.html at about 8% opacity.');
+        lines.push('', `Quick preview without editing code: append <script src="${ABS('hub/customize.js')}" data-config='${JSON.stringify(c)}'><\/script> before <\/body>.`);
+      }
+      lines.push(`Hub view: ${location.href}`);
+    } else if (it.group === 'Backgrounds') {
+      lines.push(`Use the background "${it.data.id}" from ${H.repo}: ${it.path} (raw: ${RAW}${it.path}).`, `Catalogue entry (templates/website-library/backgrounds/index.json): ${JSON.stringify(it.data)}`, 'Follow templates/website-library/backgrounds/README.md for placement. Licence unknown: drafts and internal templates only.');
+    } else {
+      lines.push(`Use the "${it.title}" ${it.group === 'Effects' ? 'effect' : 'template'} from ${H.repo}.`, `Read ${it.skill} (raw: ${RAW}${it.skill}).`, it.entry ? `Working example: ${it.entry} (raw: ${RAW}${it.entry}).` : 'There is no HTML example; follow the SKILL.md.', `Hub view: ${location.href}`);
+    }
+    return lines.join('\n');
+  }
+  async function download(it) {
+    try {
+      const [html, js] = await Promise.all([fetch(it.entry).then(r => r.text()), fetch('hub/customize.js').then(r => r.text())]);
+      const base = ABS(it.path + '/');
+      let out = html.replace(/url\((['"]?)(?!https?:|data:|\/|#)([^'")]+)\1\)/g, (m, qt, p) => `url(${qt}${new URL(p, base).href}${qt})`);
+      const c = toConfig(it, params());
+      out = out.replace(/<\/body>/i, `<script>window.HUB_CUSTOM=${JSON.stringify(c)};<\/script>\n<script>\n${js}\n<\/script>\n</body>`);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'text/html' })); a.download = it.path.split('/').pop() + '-custom.html'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('Downloaded');
+    } catch { toast('Download needs the hub served over http'); }
+  }
+  function syncControls() {
+    const p = params(); document.querySelectorAll('#side [data-k]').forEach(b => { const k = b.dataset.k, def = { nav: 'default', bar: 'none', bg: '', font: '', accent: '' }[k] ?? ''; b.setAttribute('aria-pressed', (p[k] || def) === b.dataset.v); });
+    const g = $('#t-grain'); if (g) g.setAttribute('aria-checked', p.grain === '1');
+  }
+  function renderSide(it) {
+    const side = $('#side'), p = params();
+    let html = `<div><h3>About</h3><p>${esc(it.description || 'No description yet.')}</p></div><div class="kv">${[['Group', it.group], ['Category', it.category], it.look && ['Look', it.look], it.font && ['Font', it.font], ['Path', it.path]].filter(Boolean).map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
+    if (it.group === 'Websites') {
+      const bgs = O.backgrounds || [], fonts = O.fonts || [], acc = O.accents || [];
+      html += `<p class="note" id="cust-note" hidden>Customizing needs the hub served over http (GitHub Pages, or <code>python3 -m http.server -d _site</code>).</p>
+        <div><h3>Desktop nav style</h3>${btns('nav', O.nav || [], p.nav)}${it.hooks && !it.hooks.nav ? '<p class="hint">This template has no nav hook; it uses its main nav.</p>' : ''}</div>
+        <div><h3>Mobile bottom bar</h3>${btns('bar', O.bar || [], p.bar)}<p class="hint">Shows below 760px. Switch the preview to Mobile to see it.</p></div>
+        <div><h3>Hero background</h3>${it.hooks && it.hooks.hero ? `<div class="bgs" role="group" aria-label="Hero background"><button class="none" data-k="bg" data-v="" aria-pressed="${!p.bg}">None</button>${bgs.map(b => `<button data-k="bg" data-v="${b.id}" aria-pressed="${p.bg === b.id}" aria-label="${esc(b.id)}" title="${esc(b.id)}" style="background-image:url('${esc(b.url)}')"></button>`).join('')}</div><p class="hint">From the background library. Licence unknown: drafts only.</p>` : '<p class="hint">This template has no hero hook.</p>'}</div>
+        <div><h3>Font</h3><div class="fonts" role="group" aria-label="Font"><button data-k="font" data-v="" aria-pressed="${!p.font}">Template default <small>${esc(it.font || '')}</small></button>${fonts.map(f => `<button data-k="font" data-v="${f.id}" aria-pressed="${p.font === f.id}" style="font-family:'hub-${f.id}',system-ui">${esc(f.family)} <small>from ${esc(f.from.slice(3))}</small></button>`).join('')}</div></div>
+        <div><h3>Accent</h3>${it.accentVar ? `<div class="sw" role="group" aria-label="Accent"><button class="none" data-k="accent" data-v="" aria-pressed="${!p.accent}" aria-label="Template default"></button>${acc.map(a => `<button data-k="accent" data-v="${esc(a.hex.replace('#', ''))}" aria-pressed="${p.accent === a.hex.replace('#', '')}" aria-label="${esc(a.from)} ${esc(a.hex)}" title="${esc(a.from)} ${esc(a.hex)}" style="background:${esc(a.hex)}"></button>`).join('')}</div>` : '<p class="hint">No accent token found in this template.</p>'}</div>
+        <button class="tog" id="t-grain" role="switch" aria-checked="${p.grain === '1'}">Grain overlay<span class="t" aria-hidden="true"></span></button>
+        <div class="acts"><button class="ibtn" id="a-link">Copy link</button><button class="ibtn" id="a-reset">Reset</button><button class="ibtn" id="a-dl">Download HTML</button><button class="ibtn dark" id="a-agent">Copy for agent</button></div>`;
+    } else if (it.group === 'Backgrounds') {
+      const d = it.data, pairs = (d.pairsWithTemplates || []).map(n => H.items.find(x => x.group === 'Websites' && x.number === n)).filter(Boolean);
+      html += `<div class="kv">${[['Size', `${d.width}×${d.height}`], ['Tone', d.tone], ['Text zone', `${d.textZone.x} / ${d.textZone.y}`], ['Text colour', d.ink], ['Scrim', d.scrim || 'none'], ['Focal point', d.focal], ['Podium', d.podium ? `x ${d.podium.x}%, y ${d.podium.y}%` : 'none']].map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+        <div><h3>Try it on a website</h3><div class="opts">${pairs.map(w => `<a class="opt" style="display:inline-flex;align-items:center;text-decoration:none" href="#/view/${encodeURIComponent(w.id)}?bg=${d.id}">${esc(w.title)}</a>`).join('') || '<span class="hint">No pairing listed.</span>'}</div></div>
+        <div class="acts"><a class="ibtn" href="${esc(it.image)}" download>Download image</a><button class="ibtn dark" id="a-agent">Copy for agent</button></div>`;
+    } else {
+      html += `<div class="acts"><a class="ibtn" href="${GH}/blob/${H.branch}/${esc(it.skill)}" target="_blank" rel="noopener">Read SKILL.md</a><button class="ibtn dark" id="a-agent">Copy for agent</button></div>`;
+    }
+    side.innerHTML = html; side.scrollTop = 0;
+    side.onclick = e => {
+      const b = e.target.closest('[data-k]'); if (b) { setParam(b.dataset.k, b.dataset.v); if (b.dataset.k === 'bar' && b.dataset.v !== 'none' && width > 760) setWidth(390); return; }
+      if (e.target.closest('#t-grain')) { setParam('grain', params().grain === '1' ? null : '1'); return; }
+      if (e.target.closest('#a-link')) copy(location.href, 'Link copied');
+      if (e.target.closest('#a-reset')) { history.replaceState(null, '', `#/view/${encodeURIComponent(it.id)}`); syncControls(); applyCustom(); toast('Reset'); }
+      if (e.target.closest('#a-dl')) download(it);
+      if (e.target.closest('#a-agent')) copy(agentPrompt(it), 'Prompt copied for your agent');
+    };
+  }
+  function setWidth(w) { width = w; document.querySelectorAll('#v-dev button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === w)); fit(); }
+  $('#v-dev').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) setWidth(+b.dataset.w); });
+  // preview the library fonts in the font picker
+  (O.fonts || []).forEach(f => { try { const ff = new FontFace('hub-' + f.id, `url(${ABS(f.url)})`); ff.load().then(x => document.fonts.add(x)).catch(() => {}); } catch {} });
+
+  function openViewer(id) {
+    const it = H.items.find(x => x.id === id); if (!it) { location.hash = '#/'; return; }
+    const v = $('#viewer'), firstOpen = !v.classList.contains('open');
+    if (!cur || cur.id !== it.id) {
+      cur = it; $('#v-title').textContent = it.title; $('#v-cat').textContent = `${it.group} · ${it.category}`;
+      const open = it.entry || it.image; $('#v-open').href = open || '#'; $('#v-open').hidden = !open;
+      $('#v-src').href = `${GH}/${it.group === 'Backgrounds' || it.group === 'Effects' ? 'blob' : 'tree'}/${H.branch}/${it.path}`;
+      $('#v-dev').hidden = !it.entry;
+      const st = $('#stage');
+      if (it.entry) { st.innerHTML = `<div class="frame"><iframe title="Preview of ${esc(it.title)}" src="${esc(it.entry)}"></iframe></div>`; const f = st.querySelector('iframe');
+        f.addEventListener('load', () => { try { frameWin = f.contentWindow; void frameWin.document; } catch { frameWin = null; } applyCustom(); });
+        setWidth(innerWidth < 700 ? 390 : it.group === 'Templates' && /Social|Video/.test(it.category) ? 820 : 1440); }
+      else if (it.image) st.innerHTML = `<div class="frame" style="max-width:min(100%,900px)"><img src="${esc(it.image)}" alt="${esc(it.title)} background"></div>`;
+      else st.innerHTML = `<div class="empty" style="max-width:520px;margin-top:40px">No HTML preview for this template. Read its SKILL.md for how to use it.</div>`;
+      renderSide(it);
+    } else { syncControls(); applyCustom(); }
+    v.hidden = false; requestAnimationFrame(() => { v.classList.add('open'); fit(); });
+    document.body.style.overflow = 'hidden'; if (firstOpen) setTimeout(() => $('#v-back').focus(), 50);
+  }
+  function closeViewer() { const v = $('#viewer'); if (!v.classList.contains('open')) return; v.classList.remove('open'); document.body.style.overflow = ''; setTimeout(() => { if (!v.classList.contains('open')) { v.hidden = true; $('#stage').innerHTML = ''; cur = null; frameWin = null; } }, 220); }
+  function route() { const h = location.hash; const m = h.match(/^#\/view\/([^?]+)/); if (m) openViewer(decodeURIComponent(m[1])); else closeViewer(); }
+  addEventListener('hashchange', route);
+  renderIndex(); route();
+}
+</script>
+</body>
+</html>

@@ -9,6 +9,11 @@ project's `.claude/skills/`), or point Claude at this library and let it read th
 relevant `SKILL.md` by path. Folder groups below are for organization; each skill
 works independently.
 
+**Hub:** https://kylev202.github.io/UIUX-Skills/ previews every template, website, motion
+effect and background, and lets you try nav styles, mobile bars, backgrounds, fonts and
+accents on the website templates. Agents read `manifest.json`, `llms.txt` and `agents.md`
+there. It rebuilds from `hub/` on every push to `main`.
+
 ---
 
 ## Routing guide — which skill for which task

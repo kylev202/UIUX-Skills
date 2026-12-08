@@ -1,0 +1,80 @@
+---
+name: website-library
+description: |
+  Seven complete, working website templates in the Dec 2026 style (rounded framed
+  pages, glass panels over photos, bento grids, pill navigation, two-tone hero
+  headlines, muted natural palettes with one accent). Each is one self-contained
+  index.html plus a fonts/ folder, with real interactive components and labelled
+  photo slots. Use when the brief asks for a full marketing site, landing page,
+  shop, booking site, dashboard, agency site, app landing page or cafe site, and
+  you want a proven starting point instead of a blank page.
+triggers:
+  - "website template"
+  - "landing page"
+  - "booking site"
+  - "online shop"
+  - "agency site"
+  - "real estate site"
+  - "app landing"
+  - "cafe website"
+od:
+  mode: prototype
+  platform: responsive
+  scenario: marketing
+  preview:
+    type: html
+    entry: 01-fernhollow-hospitality/index.html
+---
+
+# Website library
+
+Seven full sites, each a different business type, layout, palette and font, built
+and checked at 390, 820 and 1440 px with no console errors. Start from the closest
+one, then restyle it for the new brand.
+
+| # | Folder | Type | Look | Key components |
+|---|---|---|---|---|
+| 01 | `01-fernhollow-hospitality` | Hospitality / booking | Sage + sand, lime accent, Inter Tight | Notched search bar with dropdowns and a guest stepper, cabin bento with filters, experiences tabs, review slider, newsletter form |
+| 02 | `02-arcfin-dashboard` | SaaS dashboard | Monochrome + copper, Manrope | Icon rail, arc gauges, live SVG chart with hover and period tabs, filterable and sortable table, AI assistant panel |
+| 03 | `03-mossa-shop` | Online shop | Olive + cream, butter badges, Plus Jakarta Sans | Giant wordmark hero, product grid with filters, sort and swatches, cart drawer with quantities and a free-shipping bar, toast |
+| 04 | `04-ostra-studio` | Agency / portfolio | Warm white + ink, Geist | Split hero, stats band, filtered case grid, services accordion, process steps, enquiry form with chips and a budget slider |
+| 05 | `05-arden-realestate` | Real estate listings | Cool white, navy, sky, Urbanist | Notched search that drives the filters, price slider, beds segment, compare bar, quick-view dialog, mortgage calculator |
+| 06 | `06-lumi-smarthome` | App / product landing | Warm dark glass, orange "on" state, Sora | Live phone mockup (slider drives the page glow), thermostat dial, light toggles, scenes, energy chart, monthly/yearly pricing, FAQ |
+| 07 | `07-kissa-teahouse` | Cafe / restaurant | Cream, espresso, matcha, Albert Sans | Live open-now hours in Melbourne time, tabbed menu with a vegan filter, booking with time slots and a party stepper, gallery scroller |
+
+Previews of each first screen are in `previews/`.
+
+## How to use a template
+
+1. **Pick the closest type**, not the closest colours. Layout and components are the
+   expensive part; colours and fonts are cheap to change.
+2. **Copy the folder** into the project. Keep `index.html` and `fonts/` together.
+3. **Restyle the tokens first.** Every colour, radius and font lives in `:root` at the
+   top of the file. Change those before touching any section.
+4. **Replace the content.** All names, prices, reviews and numbers are made-up sample
+   content, marked on the page with a small "sample" line. Replace every one, or keep
+   the marker until real content arrives. Never ship invented reviews or stats.
+5. **Swap photo slots for real photos.** Each `.slot` is a labelled stand-in that says
+   what shot belongs there. Replace it with an `<img>` (`object-fit: cover`) or a
+   `background-image`, and keep the radius. Get photos from the user first; generate
+   them only with their approval.
+6. **Delete what the brief doesn't need**, then run the unslop critic pass
+   (`core-design/unslop`) on the rendered page.
+
+## Rules these templates follow (keep them when adapting)
+
+- One font family per template. Hierarchy comes from size and weight, not from mixing faces.
+- A two-tone headline (ink, then grey) only in the hero. Section headings are plain.
+- No decorative italics and no bolding random words in body copy.
+- Even grids: cards in a row share one size, and columns end together.
+- One accent colour, used for state ("on", selected, primary action), not decoration.
+- Every section opens the same way: a small dot label, then the heading.
+- Real states for every control: hover, focus-visible, pressed, disabled, empty, loading, error, success.
+- Motion is small and shared: hover lifts, arrow chips that rotate, one entrance. All of it is off under `prefers-reduced-motion`.
+- Effort split when building something new from these: about 25% structure, 40% components, 20% theme, 15% motion and checks. No single effect over 20%.
+
+## Fonts
+
+Fonts are self-hosted WOFF2 files from Fontsource, all under the SIL Open Font License 1.1
+(Inter Tight, Manrope, Plus Jakarta Sans, Geist, Urbanist, Sora, Albert Sans). Keep this
+note with the files when you copy them.

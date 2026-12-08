@@ -71,10 +71,11 @@ or `critique`; for lookups → `ui-ux-pro-max`.
 | `image-to-code` | Generate design images first, analyze them, then implement the site to match. |
 | `research-decision-room` | Synthesize messy user research (notes, tickets, surveys) into decisions. |
 
-### `templates/` — deliverable blueprints (60)
+### `templates/` — deliverable blueprints (61)
 
 Ready-made, self-contained starting points. Pick by deliverable type:
 
+- **Full websites (Dec 2026 style):** `website-library`: seven working sites (booking, SaaS dashboard, shop, agency, real estate, app landing, cafe) with interactive components and photo slots
 - **Web pages:** `saas-landing`, `pricing-page`, `waitlist-page`, `docs-page`, `blog-post`, `faq-page`, `contact-widget`, `email-marketing`
 - **Product UI:** `dashboard`, `live-dashboard`, `kanban-board`, `mobile-app`, `mobile-onboarding`, `login-flow`, `gamified-app`
 - **Prototyping:** `web-prototype` (+ `-taste-brutalist` / `-taste-editorial` / `-taste-soft`), `wireframe-sketch`, `wireframe-greybox`, `wireframe-annotated`, `wireframe-mobile-flow`

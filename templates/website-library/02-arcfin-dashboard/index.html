@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcfin dashboard</title>
+<meta name="claude:search" content="A finance dashboard template for a small business, called Arcfin (made up). It shows collection, overdue and runway gauges, a revenue and expenses chart with period tabs and hover values, a filterable and sortable invoice table, and an AI assistant panel. Frosted white app window over a photo backdrop, monochrome with a copper accent, like a modern SaaS admin or fintech app.">
+<style>
+/* VOICE: calm, competent, quick to scan; an owner checking money over coffee
+   IDEA: a SaaS app window floating over a photo, glass panels, gauges and a live chart
+   PICTURE: KPI gauges + the revenue chart fill the first screen
+   COLOUR+TYPE: cool greys, ink black, one copper accent; Manrope, big thin numbers
+   LAYOUT: icon sidebar, top bar, KPI row, chart + assistant, invoices table */
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: light;
+  --page: #C9CBCF; --win: rgb(246 247 248 / 0.8); --card: #FFFFFF; --soft: #ECEDEF; --ink: #111111; --ink-2: #62656C; --ink-3: #9A9DA4;
+  --line: rgb(17 17 17 / 0.08); --accent: #E08A52; --accent-ink: #9A5126; --good: #2F7D5B; --bad: #B4452B; --dark: #141414; --on-dark: #F4F4F5; --on-dark-2: #A1A4AB;
+  --r-win: 32px; --r-card: 22px; --r-inner: 14px; --r-pill: 999px;
+  --shadow: 0 1px 2px rgb(17 17 17 / 0.05), 0 10px 30px -14px rgb(17 17 17 / 0.2);
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { background: var(--page); color: var(--ink); font: 400 15px/1.5 "Manrope", system-ui, sans-serif; overflow-x: clip; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.num { font-variant-numeric: tabular-nums; }
+.backdrop { position: fixed; inset: 0; z-index: -1; background: radial-gradient(70% 60% at 75% 10%, rgb(255 244 230 / 0.7), transparent 60%), linear-gradient(170deg, #B9BDC4, #7E8790 55%, #5C6168); }
+.backdrop span { position: absolute; left: 16px; bottom: 16px; font-size: 12px; color: #fff; background: rgb(0 0 0 / 0.3); padding: 6px 10px; border-radius: 10px; backdrop-filter: blur(6px); }
+.round { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 1px var(--line); flex: none; transition: transform 180ms var(--ease); position: relative; }
+@media (hover: hover) { .round:hover { transform: translateY(-1px); } }
+.badge { position: absolute; top: 6px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--card); }
+.seg { display: inline-flex; padding: 4px; border-radius: var(--r-pill); background: var(--soft); gap: 2px; }
+.seg button { height: 32px; padding: 0 14px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; color: var(--ink-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chip.up { background: rgb(47 125 91 / 0.1); color: var(--good); } .chip.down { background: rgb(180 69 43 / 0.1); color: var(--bad); }
+.chip svg.i { width: 13px; height: 13px; }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><span>Backdrop photo slot: soft misty hills</span></div>
+
+<style>
+.app { max-width: 1440px; margin: 16px auto; width: calc(100% - 32px); min-height: calc(100svh - 32px); display: grid; grid-template-columns: 88px minmax(0, 1fr); background: var(--win); border-radius: var(--r-win); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6) inset, 0 40px 80px -30px rgb(0 0 0 / 0.35); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); overflow: clip; }
+.rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 0; border-right: 1px solid var(--line); }
+.logo { width: 44px; height: 44px; border-radius: 14px; background: var(--ink); color: var(--accent); display: grid; place-items: center; margin-bottom: 18px; }
+.rail a { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; color: var(--ink-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.rail a[aria-current] { background: var(--ink); color: #fff; }
+@media (hover: hover) { .rail a:not([aria-current]):hover { background: var(--card); color: var(--ink); } }
+.rail a .tip { position: absolute; left: 58px; padding: 6px 10px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(-4px); transition: opacity 140ms var(--ease), transform 140ms var(--ease); z-index: 5; }
+@media (hover: hover) { .rail a:hover .tip { opacity: 1; transform: none; } }
+.rail .spacer { flex: 1; }
+.me { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #D8C3AE, #8C7663); box-shadow: 0 0 0 3px var(--card); }
+.main { padding: 24px clamp(16px, 2.4vw, 32px) 32px; display: flex; flex-direction: column; gap: 16px; }
+.topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hello { margin-right: auto; }
+.hello p { font-size: 13px; color: var(--ink-2); }
+.hello h1 { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+.hello h1 span { color: var(--ink-3); }
+.search { display: flex; align-items: center; gap: 8px; height: 44px; width: min(260px, 100%); padding: 0 8px 0 14px; border-radius: var(--r-pill); background: var(--card); box-shadow: 0 0 0 1px var(--line); color: var(--ink-2); }
+.search input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 14px; color: var(--ink); min-height: 40px; }
+.search:focus-within { box-shadow: 0 0 0 2px var(--ink); }
+.search kbd { font: 600 11px/1 "Manrope"; padding: 5px 7px; border-radius: 7px; background: var(--soft); color: var(--ink-2); }
+@media (max-width: 1000px) {
+  .app { grid-template-columns: 1fr; width: calc(100% - 16px); margin: 8px auto 84px; border-radius: 26px; }
+  .rail { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 20; flex-direction: row; justify-content: space-around; padding: 8px; border: 0; border-radius: 22px; background: rgb(255 255 255 / 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow); }
+  .rail .logo, .rail .spacer, .rail .me, .rail .hide-sm { display: none; }
+  .rail a .tip { display: none; }
+}
+@media (max-width: 640px) { .hello { flex: 1 1 calc(100% - 56px); } .search { order: 3; width: 100%; } .topbar .seg { order: 4; } }
+</style>
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <div class="logo" aria-label="Arcfin"><svg class="i" viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18 16 11"/></svg></div>
+    <a href="#overview" aria-current="page" aria-label="Overview"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span class="tip">Overview</span></a>
+    <a href="#invoices" aria-label="Invoices"><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span class="tip">Invoices</span></a>
+    <a href="#chart" aria-label="Payments"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg><span class="tip">Payments</span></a>
+    <a href="#invoices" aria-label="Clients"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.9 3 6"/></svg><span class="tip">Clients</span></a>
+    <a href="#chart" aria-label="Reports" class="hide-sm"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="tip">Reports</span></a>
+    <span class="spacer"></span>
+    <a href="#overview" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="tip">Settings</span></a>
+    <span class="me" role="img" aria-label="Alex, signed in"></span>
+  </nav>
+
+  <main class="main" id="overview">
+    <header class="topbar">
+      <div class="hello"><p id="today">Tuesday</p><h1>Good morning, Alex. <span>Here’s your money.</span></h1></div>
+      <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search invoices</span><input id="q" type="search" placeholder="Search clients or invoices" autocomplete="off"><kbd>/</kbd></label>
+      <div class="seg" role="group" aria-label="Period" id="period"><button aria-pressed="false" data-p="7">7D</button><button aria-pressed="true" data-p="30">30D</button><button aria-pressed="false" data-p="90">90D</button><button aria-pressed="false" data-p="365">12M</button></div>
+      <button class="round" aria-label="Notifications, 3 new"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="badge"></span></button>
+    </header>
+
+<style>
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.1fr); gap: 12px; }
+.card { background: var(--card); border-radius: var(--r-card); padding: 18px; box-shadow: var(--shadow); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-head h2 { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.card-head h2 svg.i { color: var(--ink-2); }
+.card-head .round { width: 34px; height: 34px; }
+.legend { display: flex; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+.legend b { color: var(--ink); font-weight: 600; }
+.legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: var(--ink); vertical-align: 1px; }
+.legend i.c { background: var(--accent); }
+.gauge { position: relative; margin-top: 10px; aspect-ratio: 2 / 1.08; }
+.gauge svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.gauge .val { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: clamp(1.8rem, 1.2rem + 1.2vw, 2.4rem); font-weight: 300; letter-spacing: -0.05em; line-height: 1; }
+.gauge .val small { font-size: 0.55em; color: var(--ink-3); }
+.kpi-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+.dark { background: var(--dark); color: var(--on-dark); }
+.dark .card-head h2 svg.i, .dark .kpi-foot { color: var(--on-dark-2); }
+.dark .round { background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); color: #fff; }
+.runway { font-size: clamp(2.2rem, 1.4rem + 1.6vw, 3rem); font-weight: 300; letter-spacing: -0.05em; line-height: 1; margin-top: 16px; }
+.runway small { font-size: 0.4em; letter-spacing: 0; color: var(--on-dark-2); margin-left: 6px; font-weight: 500; }
+.bars { display: flex; align-items: end; gap: 5px; height: 64px; margin-top: 14px; }
+.bars i { flex: 1; border-radius: 4px; background: rgb(255 255 255 / 0.16); }
+.bars i.on { background: var(--accent); }
+@media (max-width: 1200px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kpis { grid-template-columns: 1fr 1fr; gap: 10px; } .kpis .card { padding: 14px; } .kpis .legend, .kpis .kpi-foot > span:first-child, .kpis .card-head .round { display: none; } .kpis .card-head h2 { font-size: 13px; } .kpis .dark .bars { height: 52px; } .runway { font-size: 2rem; } .gauge .val { font-size: 1.6rem; } }
+</style>
+    <section class="kpis" aria-label="Key numbers">
+      <article class="card">
+        <div class="card-head"><h2><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Collected</h2><button class="round" aria-label="Open collected details"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
+        <div class="legend"><span><i></i>Paid <b class="num" id="k-paid">$48.2k</b></span><span><i class="c"></i>Pending <b class="num" id="k-pend">$14.1k</b></span></div>
+        <div class="gauge" data-g="collected"><svg viewBox="0 0 200 108" aria-hidden="true"></svg><div class="val num"><span id="g-collected">77</span><small>%</small></div></div>
+        <div class="kpi-foot"><span>Of invoices due this period</span><span class="chip up" id="c-collected"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>4.2%</span></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h2><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>On-time payments</h2><button class="round" aria-label="Open on-time details"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
+        <div class="legend"><span><i></i>On time <b class="num" id="k-on">41</b></span><span><i class="c"></i>Late <b class="num" id="k-late">9</b></span></div>
+        <div class="gauge" data-g="ontime"><svg viewBox="0 0 200 108" aria-hidden="true"></svg><div class="val num"><span id="g-ontime">82</span><small>%</small></div></div>
+        <div class="kpi-foot"><span>Average 3.4 days early</span><span class="chip up" id="c-ontime"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>1.8%</span></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h2><svg class="i" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>Overdue</h2><button class="round" aria-label="Open overdue details"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
+        <div class="legend"><span><i class="c"></i>Overdue <b class="num" id="k-over">$6.9k</b></span><span><i></i>Invoices <b class="num" id="k-overn">4</b></span></div>
+        <div class="gauge" data-g="overdue"><svg viewBox="0 0 200 108" aria-hidden="true"></svg><div class="val num"><span id="g-overdue">11</span><small>%</small></div></div>
+        <div class="kpi-foot"><span>Of money owed to you</span><span class="chip down" id="c-overdue"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></svg>2.1%</span></div>
+      </article>
+      <article class="card dark">
+        <div class="card-head"><h2><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Cash runway</h2><button class="round" aria-label="Open runway details"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
+        <p class="runway num">7.4<small>months</small></p>
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <div class="kpi-foot"><span>At this month’s spending</span><span>Updated 9:41</span></div>
+      </article>
+    </section>
+
+<style>
+.mid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 12px; }
+.chart-card .big { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.chart-card .big b { font-size: clamp(2rem, 1.3rem + 1.4vw, 2.8rem); font-weight: 300; letter-spacing: -0.05em; line-height: 1; }
+.toggles { display: flex; gap: 6px; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+.toggle i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); } .toggle.c i { background: var(--accent); }
+.toggle[aria-pressed="false"] { color: var(--ink-3); } .toggle[aria-pressed="false"] i { background: var(--ink-3); }
+.fig { position: relative; height: 280px; margin-top: 12px; }
+.fig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tipbox { position: absolute; top: 0; padding: 10px 12px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 12px; pointer-events: none; white-space: nowrap; opacity: 0; transition: opacity 120ms var(--ease); transform: translateX(-50%); }
+.tipbox b { display: block; font-size: 14px; font-weight: 600; }
+.tipbox span { color: var(--on-dark-2); }
+/* assistant */
+.ai { display: flex; flex-direction: column; }
+.msgs { flex: 1; display: flex; flex-direction: column; gap: 12px; margin-top: 14px; overflow-y: auto; max-height: 300px; padding-right: 4px; }
+.msg { display: flex; gap: 10px; font-size: 13px; }
+.msg .av { width: 28px; height: 28px; border-radius: 50%; flex: none; background: var(--ink); color: var(--accent); display: grid; place-items: center; }
+.msg .av svg.i { width: 14px; height: 14px; }
+.msg.me .av { background: linear-gradient(140deg, #D8C3AE, #8C7663); }
+.msg p { padding: 10px 12px; border-radius: 14px; background: var(--soft); max-width: 34ch; }
+.msg.me { flex-direction: row-reverse; } .msg.me p { background: var(--ink); color: #fff; }
+.typing span { display: inline-block; width: 6px; height: 6px; margin: 0 1px; border-radius: 50%; background: var(--ink-3); animation: blink 1s infinite; } .typing span:nth-child(2) { animation-delay: .15s; } .typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 50% { opacity: .25; } }
+.quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.quick button { height: 30px; padding: 0 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+@media (hover: hover) { .quick button:hover { background: var(--soft); } }
+.ask { display: flex; gap: 6px; margin-top: 10px; padding: 5px 5px 5px 14px; border-radius: var(--r-pill); background: var(--soft); }
+.ask input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 16px; min-height: 38px; }
+.ask:focus-within { box-shadow: 0 0 0 2px var(--ink); }
+.send { width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
+@media (max-width: 1100px) { .mid { grid-template-columns: 1fr; } }
+</style>
+    <section class="mid">
+      <article class="card chart-card" id="chart">
+        <div class="card-head"><h2><svg class="i" viewBox="0 0 24 24"><path d="M4 19 9 13l4 3 7-9"/></svg>Revenue and expenses</h2>
+          <div class="toggles"><button class="toggle" aria-pressed="true" data-s="rev"><i></i>Revenue</button><button class="toggle c" aria-pressed="true" data-s="exp"><i></i>Expenses</button></div></div>
+        <div class="big"><b class="num" id="net">$21,480</b><span style="color:var(--ink-2);font-size:13px">net profit, <span id="plabel">last 30 days</span></span><span class="chip up" id="c-net"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>12%</span></div>
+        <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Line chart of revenue and expenses"></svg><div class="tipbox" id="tip"></div></div>
+      </article>
+      <article class="card ai" aria-labelledby="ai-h">
+        <div class="card-head"><h2 id="ai-h"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Assistant</h2><span class="chip up">Online</span></div>
+        <div class="msgs" id="msgs" role="log" aria-live="polite">
+          <div class="msg"><span class="av"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span><p>Morning. Four invoices are overdue. Want me to draft reminders?</p></div>
+          <div class="msg"><span class="av"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span><p>Also: revenue is up 12% on last month, mostly from two retainers.</p></div>
+        </div>
+        <div class="quick" id="quick"><button>What’s overdue?</button><button>Biggest client</button><button>How’s this month?</button></div>
+        <form class="ask" id="ask"><label for="askin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask the assistant</label><input id="askin" placeholder="Ask about your money" autocomplete="off"><button class="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+      </article>
+    </section>
+
+<style>
+.table-card .tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter { height: 32px; padding: 0 12px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); }
+.filter[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.filter b { font-weight: 600; opacity: .6; margin-left: 4px; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+th { text-align: left; font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th button { font-weight: 600; display: inline-flex; align-items: center; gap: 4px; color: inherit; }
+th button svg.i { width: 14px; height: 14px; }
+td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr { transition: background-color 120ms var(--ease); }
+@media (hover: hover) { tbody tr:hover { background: rgb(17 17 17 / 0.025); } }
+.amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+th.amt { text-align: right; }
+.client { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.client i { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; background: var(--soft); color: var(--ink-2); flex: none; }
+.client span { display: block; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.status { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.status.paid { background: rgb(47 125 91 / 0.1); color: var(--good); } .status.due { background: var(--soft); color: var(--ink-2); } .status.overdue { background: rgb(224 138 82 / 0.16); color: var(--accent-ink); }
+.status svg.i { width: 13px; height: 13px; }
+.act { height: 32px; padding: 0 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; }
+.act.sent { color: var(--good); box-shadow: inset 0 0 0 1px rgb(47 125 91 / 0.3); }
+.empty-row td { text-align: center; padding: 40px 12px; color: var(--ink-2); }
+.sample { font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+@media (max-width: 720px) {
+  thead { display: none; }
+  tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+  td { padding: 0; border: 0; } td.due-c { grid-column: 1; font-size: 12px; color: var(--ink-2); } td.st-c { grid-column: 2; grid-row: 2; justify-self: end; } td.act-c { grid-column: 1 / -1; }
+  .empty-row { display: block !important; } .empty-row td { display: block; }
+}
+</style>
+    <section class="card table-card" id="invoices" aria-labelledby="inv-h">
+      <div class="card-head"><h2 id="inv-h"><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Invoices</h2><button class="round" aria-label="New invoice"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <div class="tools"><div class="filters" role="group" aria-label="Filter invoices" id="filters"></div><span style="font-size:12px;color:var(--ink-2)" id="count" role="status"></span></div>
+      <table><thead><tr><th>Client</th><th>Invoice</th><th>Due</th><th>Status</th><th class="amt"><button id="sort" aria-label="Sort by amount">Amount <svg class="i" viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button></th><th><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Action</span></th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="sample">Sample data. Arcfin and its clients are made up for this template.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const d = new Date(); $('#today').textContent = d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
+  const money = v => '$' + Math.round(v).toLocaleString('en-AU');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* gauges */
+  const vals = { collected: 77, ontime: 82, overdue: 11 };
+  function gauge(el, v, warn) {
+    const svg = el.querySelector('svg'), r = 84, cx = 100, cy = 100, a0 = Math.PI, a1 = Math.PI * (1 - v / 100);
+    const pt = a => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+    const [x0, y0] = pt(a0), [x1, y1] = pt(a1), [xe, ye] = pt(0);
+    let ticks = ''; for (let k = 0; k <= 40; k++) { const a = Math.PI * (1 - k / 40), [ax, ay] = [cx + 98 * Math.cos(a), cy - 98 * Math.sin(a)], [bx, by] = [cx + 104 * Math.cos(a), cy - 104 * Math.sin(a)]; ticks += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${k / 40 <= v / 100 ? 'var(--ink)' : 'var(--line)'}" stroke-width="1.4" stroke-linecap="round"/>`; }
+    svg.innerHTML = `${ticks}<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${xe} ${ye}" fill="none" stroke="var(--soft)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}" fill="none" stroke="${warn ? 'var(--accent)' : 'var(--ink)'}" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="${x1}" cy="${y1}" r="9" fill="var(--card)" stroke="${warn ? 'var(--accent)' : 'var(--ink)'}" stroke-width="3"/>`;
+  }
+  const drawGauges = () => $$('[data-g]').forEach(g => { const k = g.dataset.g; gauge(g, vals[k], k === 'overdue'); $('#g-' + k).textContent = vals[k]; });
+  drawGauges();
+  $('#bars').innerHTML = [5, 7, 6, 8, 9, 7, 10, 9, 11, 10, 12, 11].map((h, i) => `<i class="${i > 8 ? 'on' : ''}" style="height:${h * 8}%"></i>`).join('');
+
+  /* chart data per period: deterministic sample series */
+  const series = p => { const n = p === 7 ? 7 : p === 30 ? 30 : p === 90 ? 13 : 12; const rev = [], exp = [];
+    for (let i = 0; i < n; i++) { const t = i / (n - 1); rev.push(Math.round((p === 365 ? 52 : p === 90 ? 12 : p === 30 ? 2.1 : 2.3) * 1000 * (0.75 + 0.35 * t + (n > 20 ? 0.06 : 0.1) * Math.sin(i * 1.7) + 0.05 * Math.cos(i * 0.6)))); exp.push(Math.round(rev[i] * (0.62 + 0.08 * Math.sin(i * 1.1 + 1)))); }
+    return { n, rev, exp, labels: Array.from({ length: n }, (_, i) => p === 365 ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][i] : p === 90 ? 'Wk ' + (i + 1) : p === 30 ? String(i + 1) : ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]) }; };
+  const plabels = { 7: 'last 7 days', 30: 'last 30 days', 90: 'last 90 days', 365: 'last 12 months' };
+  let period = 30, data = series(30), show = { rev: true, exp: true };
+  const svg = $('#svg'), fig = $('#fig'), tip = $('#tip');
+  function draw() {
+    const W = svg.clientWidth, H = svg.clientHeight, padL = W < 520 ? 34 : 44, padB = 26, padT = 10;
+    const raw = Math.max(...data.rev) * 1.08, mag = Math.pow(10, Math.floor(Math.log10(raw))), max = Math.ceil(raw / (mag / 2)) * (mag / 2), x = i => padL + (W - padL - 8) * i / (data.n - 1), y = v => padT + (H - padT - padB) * (1 - v / max);
+    const smooth = arr => arr.map((v, i) => { if (!i) return `M${x(0)} ${y(v)}`; const px = x(i - 1), py = y(arr[i - 1]), cx = (px + x(i)) / 2; return `C${cx} ${py} ${cx} ${y(v)} ${x(i)} ${y(v)}`; }).join(' ');
+    let grid = ''; for (let k = 0; k <= 4; k++) { const v = max * k / 4, yy = y(v); grid += `<line x1="${padL}" x2="${W - 8}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${padL - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${v >= 1000 ? +(v / 1000).toFixed(1) + 'k' : Math.round(v)}</text>`; }
+    const step = Math.ceil(data.n / (W < 520 ? 5 : 8)); let xl = '';
+    data.labels.forEach((l, i) => { if (i % step === 0 || i === data.n - 1) xl += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--ink-3)">${l}</text>`; });
+    const area = show.rev ? `<path d="${smooth(data.rev)} L${x(data.n - 1)} ${y(0)} L${x(0)} ${y(0)}Z" fill="url(#g1)"/>` : '';
+    svg.innerHTML = `<defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#111" stop-opacity=".1"/><stop offset="1" stop-color="#111" stop-opacity="0"/></linearGradient></defs>${grid}${xl}${area}
+      ${show.exp ? `<path d="${smooth(data.exp)}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="5 5"/>` : ''}
+      ${show.rev ? `<path d="${smooth(data.rev)}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>` : ''}
+      <line id="cross" x1="0" x2="0" y1="${padT}" y2="${H - padB}" stroke="var(--ink)" stroke-width="1" opacity="0"/><circle id="dot" r="5" fill="var(--card)" stroke="var(--ink)" stroke-width="2.4" opacity="0"/>`;
+    svg._x = x; svg._y = y; svg._padL = padL;
+    const r = data.rev.reduce((a, b) => a + b, 0), e = data.exp.reduce((a, b) => a + b, 0);
+    $('#net').textContent = money(r - e); $('#plabel').textContent = plabels[period];
+  }
+  new ResizeObserver(draw).observe(svg);
+  fig.addEventListener('pointermove', ev => {
+    const rect = svg.getBoundingClientRect(), mx = ev.clientX - rect.left; if (!svg._x) return;
+    const i = Math.max(0, Math.min(data.n - 1, Math.round((mx - svg._padL) / ((rect.width - svg._padL - 8) / (data.n - 1)))));
+    const xx = svg._x(i), cross = $('#cross'), dot = $('#dot');
+    cross.setAttribute('x1', xx); cross.setAttribute('x2', xx); cross.setAttribute('opacity', .25);
+    dot.setAttribute('cx', xx); dot.setAttribute('cy', svg._y(show.rev ? data.rev[i] : data.exp[i])); dot.setAttribute('opacity', 1);
+    tip.innerHTML = `<span>${esc(data.labels[i])}</span><b>${money(data.rev[i])}</b><span>Expenses ${money(data.exp[i])}</span>`;
+    tip.style.left = Math.max(60, Math.min(rect.width - 60, xx)) + 'px'; tip.style.opacity = 1;
+  });
+  fig.addEventListener('pointerleave', () => { tip.style.opacity = 0; $('#cross')?.setAttribute('opacity', 0); $('#dot')?.setAttribute('opacity', 0); });
+  $$('.toggle').forEach(b => b.addEventListener('click', () => { const k = b.dataset.s; if (show[k] && !show[k === 'rev' ? 'exp' : 'rev']) return; show[k] = !show[k]; b.setAttribute('aria-pressed', show[k]); draw(); }));
+  $('#period').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; period = +b.dataset.p; $$('#period button').forEach(x => x.setAttribute('aria-pressed', x === b)); data = series(period);
+    const f = { 7: [74, 80, 9], 30: [77, 82, 11], 90: [79, 84, 12], 365: [81, 86, 10] }[period]; vals.collected = f[0]; vals.ontime = f[1]; vals.overdue = f[2]; drawGauges(); draw(); });
+
+  /* invoices */
+  const inv = [
+    ['Harbour & Pine', 'Studio fit-out', 'INV-2041', 'Overdue', 2840, '12 Nov'], ['Little Kiln Co.', 'Monthly retainer', 'INV-2043', 'Paid', 4200, '18 Nov'],
+    ['Northside Dental', 'Website care', 'INV-2044', 'Due', 1150, '14 Dec'], ['Fern & Fold', 'Packaging run', 'INV-2038', 'Overdue', 2310, '4 Nov'],
+    ['Bright Lane Cafe', 'POS setup', 'INV-2046', 'Due', 3600, '20 Dec'], ['Tidewater Yoga', 'Booking system', 'INV-2039', 'Paid', 5480, '8 Nov'],
+    ['Oak Street Books', 'Ecommerce build', 'INV-2035', 'Overdue', 1220, '28 Oct'], ['Saltbush Nursery', 'Photography', 'INV-2047', 'Due', 890, '22 Dec'],
+    ['Mason Physio', 'Quarterly ads', 'INV-2040', 'Overdue', 530, '10 Nov'], ['Kettle & Co.', 'Brand refresh', 'INV-2042', 'Paid', 6100, '15 Nov']
+  ];
+  const icon = { Paid: '<path d="M20 6 9 17l-5-5"/>', Due: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', Overdue: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>' };
+  let filt = 'All', sortDir = 0, sent = new Set();
+  function rows() {
+    const q = $('#q').value.trim().toLowerCase();
+    let list = inv.filter(r => (filt === 'All' || r[3] === filt) && (!q || (r[0] + r[1] + r[2]).toLowerCase().includes(q)));
+    if (sortDir) list = [...list].sort((a, b) => (a[4] - b[4]) * sortDir);
+    $('#rows').innerHTML = list.length ? list.map(r => `<tr><td><div class="client"><i>${esc(r[0].split(' ').filter(w => /^[A-Za-z]/.test(w)).map(w => w[0]).join('').slice(0, 2))}</i><div>${esc(r[0])}<span>${esc(r[1])}</span></div></div></td>
+      <td class="num" style="color:var(--ink-2)">${esc(r[2])}</td><td class="due-c">Due ${esc(r[5])}</td>
+      <td class="st-c"><span class="status ${r[3].toLowerCase()}"><svg class="i" viewBox="0 0 24 24">${icon[r[3]]}</svg>${r[3]}</span></td>
+      <td class="amt">${money(r[4])}</td>
+      <td class="act-c" style="text-align:right">${r[3] === 'Paid' ? '<button class="act" data-id="' + r[2] + '">Receipt</button>' : `<button class="act ${sent.has(r[2]) ? 'sent' : ''}" data-id="${r[2]}" data-remind>${sent.has(r[2]) ? 'Reminder sent' : 'Send reminder'}</button>`}</td></tr>`).join('')
+      : `<tr class="empty-row"><td colspan="6">No invoices match. <button class="act" id="clear">Clear search</button></td></tr>`;
+    $('#count').textContent = `${list.length} of ${inv.length} invoices`;
+    const counts = { All: inv.length }; inv.forEach(r => counts[r[3]] = (counts[r[3]] || 0) + 1);
+    $('#filters').innerHTML = ['All', 'Due', 'Overdue', 'Paid'].map(f => `<button class="filter" aria-pressed="${f === filt}" data-f="${f}">${f}<b>${counts[f] || 0}</b></button>`).join('');
+  }
+  rows();
+  $('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filt = b.dataset.f; rows(); } });
+  $('#q').addEventListener('input', rows);
+  $('#sort').addEventListener('click', () => { sortDir = sortDir === -1 ? 1 : -1; $('#sort').setAttribute('aria-label', 'Sort by amount, ' + (sortDir === -1 ? 'largest first' : 'smallest first')); rows(); });
+  $('#rows').addEventListener('click', e => { if (e.target.id === 'clear') { $('#q').value = ''; filt = 'All'; rows(); return; } const b = e.target.closest('[data-remind]'); if (b && !sent.has(b.dataset.id)) { b.textContent = 'Sending…'; b.disabled = true; setTimeout(() => { sent.add(b.dataset.id); rows(); }, 700); } });
+  document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#q').focus(); } });
+
+  /* assistant: answers computed from the sample data */
+  const over = inv.filter(r => r[3] === 'Overdue'), top = [...inv].sort((a, b) => b[4] - a[4])[0];
+  function answer(q) {
+    q = q.toLowerCase();
+    if (q.includes('overdue') || q.includes('late')) return `${over.length} invoices are overdue, ${money(over.reduce((a, r) => a + r[4], 0))} in total. The oldest is ${[...over].sort((a, b) => Date.parse(a[5] + ' 2026') - Date.parse(b[5] + ' 2026'))[0][0]}.`;
+    if (q.includes('client') || q.includes('biggest') || q.includes('largest')) return `${top[0]} is your largest invoice this period at ${money(top[4])} (${top[1]}).`;
+    if (q.includes('month') || q.includes('profit') || q.includes('how')) return `Net profit is ${$('#net').textContent} for the ${plabels[period]}. Collection is at ${vals.collected}% of what was due.`;
+    return 'I can answer questions about invoices, clients and profit in this sample data. Try “What’s overdue?”';
+  }
+  function say(text, me) { const m = document.createElement('div'); m.className = 'msg' + (me ? ' me' : ''); m.innerHTML = `<span class="av">${me ? '' : '<svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>'}</span><p></p>`; m.querySelector('p').textContent = text; $('#msgs').append(m); $('#msgs').scrollTop = 1e6; return m; }
+  function ask(q) { if (!q.trim()) return; say(q, true); const t = say('', false); t.querySelector('p').innerHTML = '<span class="typing"><span></span><span></span><span></span></span>'; setTimeout(() => { t.querySelector('p').textContent = answer(q); $('#msgs').scrollTop = 1e6; }, 650); }
+  $('#ask').addEventListener('submit', e => { e.preventDefault(); ask($('#askin').value); $('#askin').value = ''; });
+  $('#quick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumi smart home app</title>
+<meta name="claude:search" content="A landing page template for a made-up smart home app called Lumi. Visitors try a working phone mockup with a brightness slider and room toggles, play with widgets for temperature, lights, energy and scenes, switch pricing between monthly and yearly, and read an FAQ. Warm dark brown with frosted glass panels and an orange accent, like a modern IoT or home automation app site.">
+<style>
+/* VOICE: warm, calm, reassuring; tech that disappears into the home
+   IDEA: an app landing page where the product works on the page
+   PICTURE: a live phone mockup over a dim living-room photo slot; the lamp glow follows the slider
+   COLOUR+TYPE: warm dark brown, cream text, orange only for "on" states; Sora only
+   LAYOUT: nav, hero with phone, widget bento, how it works, pricing, FAQ, CTA, footer */
+@font-face { font-family: "Sora"; src: url("fonts/sora-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --bg: #1C1612; --bg-2: #2A221C; --glass: rgb(255 240 225 / 0.07); --glass-2: rgb(255 240 225 / 0.12); --glass-line: rgb(255 240 225 / 0.14);
+  --text: #F5EEE6; --text-2: #B8A99A; --text-3: #85776A; --on: #F08A4B; --cream: #F5EEE6; --ink: #1C1612;
+  --r-big: 32px; --r: 24px; --r-sm: 16px; --r-pill: 999px; --ease: cubic-bezier(.2,.7,.2,1);
+  --glow: 0.64;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--bg); color: var(--text); font: 400 16px/1.6 "Sora", system-ui, sans-serif; overflow-x: clip; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; border-radius: 8px; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(16px, 3.4vw, 48px); }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.045em; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3.2rem); }
+.label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); margin-bottom: 16px; }
+.label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--on); }
+.glass { background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(20px) saturate(1.2); -webkit-backdrop-filter: blur(20px) saturate(1.2); }
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 6px 6px 22px; border-radius: var(--r-pill); font-weight: 600; font-size: 15px; white-space: nowrap; transition: transform 160ms var(--ease), background-color 200ms var(--ease); }
+.btn .chip { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; transition: transform 240ms var(--ease); }
+.btn:active { transform: scale(0.97); }
+.btn-cream { background: var(--cream); color: var(--ink); } .btn-cream .chip { background: var(--ink); color: var(--cream); }
+.btn-glass { padding: 0 22px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line); }
+@media (hover: hover) { .btn:hover .chip { transform: rotate(-45deg); } .btn-glass:hover { background: var(--glass-2); } }
+.round { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line); flex: none; transition: background-color 160ms var(--ease); }
+@media (hover: hover) { .round:hover { background: var(--glass-2); } }
+.toggle { position: relative; width: 52px; height: 30px; border-radius: 15px; background: rgb(255 240 225 / 0.16); flex: none; transition: background-color 200ms var(--ease); }
+.toggle::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--cream); transition: transform 220ms var(--ease); box-shadow: 0 2px 6px rgb(0 0 0 / 0.3); }
+.toggle[aria-checked="true"] { background: var(--on); } .toggle[aria-checked="true"]::after { transform: translateX(22px); }
+.slot { position: relative; overflow: hidden; background: radial-gradient(90% 70% at var(--lx, 40%) var(--ly, 35%), rgb(255 190 130 / 0.35), transparent 60%), linear-gradient(var(--ang, 170deg), var(--c1, #5A463A), var(--c2, #1E1712)); }
+.slot-label { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 10px; font-size: 11.5px; line-height: 1.3; color: #fff; background: rgb(0 0 0 / 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sample { font-size: 12.5px; color: var(--text-3); }
+</style>
+</head>
+<body>
+
+<style>
+.page-bg { position: absolute; inset: 0 0 auto 0; height: min(1000px, 120svh); z-index: -1; --c1: #4E3B30; --c2: #1C1612; --lx: 70%; --ly: 30%; }
+.page-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(40% 40% at 72% 38%, rgb(255 170 100 / calc(var(--glow) * 0.45)), transparent 70%), linear-gradient(180deg, transparent 50%, var(--bg)); transition: background 200ms linear; pointer-events: none; }
+.page-bg .slot-label { top: 96px; left: auto; right: 16px; }
+.nav { position: sticky; top: 12px; z-index: 30; margin-top: 12px; }
+.nav .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 8px 0 18px; border-radius: var(--r-pill); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 19px; letter-spacing: -0.04em; }
+.brand i { width: 32px; height: 32px; border-radius: 50%; background: var(--on); color: var(--ink); display: grid; place-items: center; }
+.links { display: flex; gap: 2px; }
+.links a { padding: 9px 16px; border-radius: var(--r-pill); font-size: 14.5px; color: var(--text-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.links a[aria-current] { background: var(--cream); color: var(--ink); font-weight: 600; }
+@media (hover: hover) { .links a:not([aria-current]):hover { color: var(--text); background: var(--glass); } }
+.nav .btn { min-height: 48px; }
+@media (max-width: 860px) { .links { display: none; } }
+@media (max-width: 480px) { .nav .btn { padding-left: 16px; font-size: 14px; } }
+</style>
+<div class="page-bg slot" aria-hidden="true"><span class="slot-label">Background photo: dim living room, warm lamp, blurred</span></div>
+<div class="wrap nav"><div class="bar glass">
+  <a class="brand" href="#top" aria-label="Lumi home"><i><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.2-1 2.1H9.5c0-.9-.4-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></i>Lumi</a>
+  <nav class="links" aria-label="Main"><a href="#top" aria-current="page">Home</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-cream" href="#pricing">Get the app <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></span></a>
+</div></div>
+
+<style>
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(48px, 7vw, 104px) clamp(56px, 7vw, 104px); }
+.hero h1 { font-size: clamp(2.6rem, 1.2rem + 3.8vw, 4.6rem); }
+.hero h1 span { color: var(--text-3); }
+.hero p { margin-top: 22px; color: var(--text-2); max-width: 40ch; font-size: 17px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+.proof { display: flex; gap: 24px; margin-top: 40px; flex-wrap: wrap; }
+.proof div b { display: block; font-size: 26px; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.proof div span { font-size: 13px; color: var(--text-2); }
+/* phone */
+.phone-wrap { display: flex; justify-content: center; }
+.phone { width: min(340px, 100%); border-radius: 46px; padding: 12px; background: rgb(255 240 225 / 0.06); border: 1px solid var(--glass-line); box-shadow: 0 50px 100px -30px rgb(0 0 0 / 0.7); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.screen { border-radius: 36px; padding: 18px 16px 16px; background: rgb(28 22 18 / 0.72); display: grid; gap: 12px; }
+.sbar { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); padding: 0 6px; font-variant-numeric: tabular-nums; }
+.hello { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px 0; }
+.hello b { display: block; font-size: 22px; font-weight: 500; letter-spacing: -0.04em; } .hello span { font-size: 12.5px; color: var(--text-2); }
+.av { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #E2C2A4, #8A6A50); }
+.rooms { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.rooms::-webkit-scrollbar { display: none; }
+.rooms button { flex: none; height: 34px; padding: 0 12px; border-radius: var(--r-pill); font-size: 12.5px; white-space: nowrap; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line); color: var(--text-2); }
+.rooms button[aria-pressed="true"] { background: var(--cream); color: var(--ink); font-weight: 600; box-shadow: none; }
+.lamp-card { position: relative; border-radius: 24px; padding: 16px; background: var(--glass); border: 1px solid var(--glass-line); overflow: hidden; }
+.lamp-card::before { content: ""; position: absolute; left: 50%; top: 28px; width: 180px; height: 180px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgb(255 190 120 / calc(var(--glow) * 0.75)), transparent 65%); pointer-events: none; transition: opacity 200ms; }
+.lamp { position: relative; display: block; margin: 0 auto; width: 120px; height: 96px; }
+.lamp-meta { position: relative; display: flex; justify-content: space-between; align-items: end; margin-top: 8px; }
+.lamp-meta b { font-size: 34px; font-weight: 500; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.lamp-meta b small { font-size: 16px; color: var(--text-2); }
+.lamp-meta span { font-size: 12.5px; color: var(--text-2); display: block; }
+input[type="range"].bright { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin-top: 10px; border-radius: 22px; background: linear-gradient(90deg, rgb(255 240 225 / 0.85) var(--p, 64%), rgb(255 240 225 / 0.12) var(--p, 64%)); cursor: pointer; }
+input[type="range"].bright::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 26px; border-radius: 2px; background: var(--ink); }
+input[type="range"].bright::-moz-range-thumb { width: 4px; height: 26px; border: 0; border-radius: 2px; background: var(--ink); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { border-radius: 20px; padding: 14px; background: var(--glass); border: 1px solid var(--glass-line); display: flex; flex-direction: column; gap: 14px; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+.tile.is-on { background: var(--cream); color: var(--ink); } .tile.is-on span { color: rgb(28 22 18 / 0.6); }
+.tile-top { display: flex; justify-content: space-between; align-items: center; }
+.tile .toggle { width: 44px; height: 26px; } .tile .toggle::after { width: 20px; height: 20px; } .tile .toggle[aria-checked="true"]::after { transform: translateX(18px); }
+.tile b { display: block; font-size: 14px; font-weight: 600; } .tile span { font-size: 12px; color: var(--text-2); }
+.tabbar { display: flex; justify-content: space-around; padding: 8px; border-radius: 22px; background: var(--glass); }
+.tabbar span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--text-2); }
+.tabbar span.on { background: var(--on); color: var(--ink); }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap hero" id="top" aria-labelledby="hero-h">
+  <div>
+    <p class="label">Smart home app</p>
+    <h1 id="hero-h">Your whole home, <span>one gentle tap away.</span></h1>
+    <p>Lights, heating, locks and cameras in one calm app. Set the mood for the evening, then forget about it. Try the phone on this page, it works.</p>
+    <div class="hero-cta">
+      <a class="btn btn-cream" href="#pricing">Download for iPhone <span class="chip"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span></a>
+      <a class="btn btn-glass" href="#pricing">Get it on Android</a>
+    </div>
+    <div class="proof"><div><b>2,400+</b><span>Devices supported</span></div><div><b>4.8</b><span>Average app rating</span></div><div><b>30s</b><span>To add a new light</span></div></div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone" role="group" aria-label="Interactive app preview">
+      <div class="screen">
+        <div class="sbar" aria-hidden="true"><span id="clock">9:41</span><span>Lumi</span></div>
+        <div class="hello"><div><b>Hi Sam</b><span>Welcome home</span></div><span class="av" aria-hidden="true"></span></div>
+        <div class="rooms" role="group" aria-label="Room" id="rooms"><button aria-pressed="true">Living room</button><button aria-pressed="false">Kitchen</button><button aria-pressed="false">Bedroom</button><button aria-pressed="false">Office</button></div>
+        <div class="lamp-card">
+          <svg class="lamp" viewBox="0 0 120 96" aria-hidden="true"><line x1="60" y1="0" x2="60" y2="30" stroke="#B8A99A" stroke-width="1.5"/><path d="M28 62 Q60 22 92 62 Z" fill="#2A221C" stroke="#4A3D33"/><ellipse cx="60" cy="62" rx="32" ry="5" fill="#FFD7A8" id="bulb" opacity=".9"/></svg>
+          <div class="lamp-meta"><div><span>Pendant light</span><b id="bv">64<small>%</small></b></div><span id="room-name">Living room</span></div>
+          <label for="bright" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Brightness</label>
+          <input class="bright" type="range" id="bright" min="0" max="100" value="64">
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <div class="tabbar" aria-hidden="true"><span class="on"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.2-1 2.1H9.5c0-.9-.4-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.features { padding-bottom: clamp(56px, 7vw, 104px); }
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.w { border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.w h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.03em; display: flex; align-items: center; gap: 10px; }
+.w h3 svg.i { color: var(--text-2); }
+.w p.d { font-size: 14px; color: var(--text-2); }
+.w-thermo { grid-column: span 4; grid-row: span 2; }
+.w-lights { grid-column: span 8; }
+.w-energy { grid-column: span 4; }
+.w-scenes { grid-column: span 4; }
+.dial { position: relative; width: min(260px, 100%); aspect-ratio: 1; margin: 8px auto 0; }
+.dial svg { width: 100%; height: 100%; display: block; }
+.dial .read { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.dial .read span { font-size: 13px; color: var(--text-2); }
+.dial .read b { font-size: 56px; font-weight: 400; letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+.dial .read b sup { font-size: 20px; color: var(--text-2); }
+.dial-ctl { display: flex; justify-content: center; gap: 14px; align-items: center; }
+.dial-ctl .round { width: 52px; height: 52px; }
+.mode { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-2); margin-top: auto; padding-top: 14px; border-top: 1px solid var(--glass-line); }
+.mode b { color: var(--text); font-weight: 500; }
+.lights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.light { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 14px 16px; border-radius: var(--r-sm); background: var(--glass); }
+.light b { display: block; font-weight: 500; font-size: 14.5px; } .light span { font-size: 12.5px; color: var(--text-2); }
+.on-count { font-size: 13px; color: var(--text-2); margin-left: auto; font-weight: 400; letter-spacing: 0; }
+.seg { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--glass); margin-left: auto; }
+.seg button { height: 28px; padding: 0 12px; border-radius: var(--r-pill); font-size: 12.5px; color: var(--text-2); }
+.seg button[aria-pressed="true"] { background: var(--cream); color: var(--ink); font-weight: 600; }
+.ebars { display: flex; align-items: end; gap: 6px; height: 120px; }
+.ebars i { flex: 1; border-radius: 6px; background: var(--glass-2); transition: height 300ms var(--ease); position: relative; }
+.ebars i.hi { background: var(--on); }
+.etotal { display: flex; justify-content: space-between; align-items: baseline; }
+.etotal b { font-size: 30px; font-weight: 500; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; } .etotal span { font-size: 13px; color: var(--text-2); }
+.scenes { display: grid; gap: 8px; }
+.scene { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--glass); text-align: left; font-size: 14.5px; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+.scene i { width: 34px; height: 34px; border-radius: 50%; background: var(--glass-2); display: grid; place-items: center; flex: none; }
+.scene[aria-pressed="true"] { background: var(--cream); color: var(--ink); } .scene[aria-pressed="true"] i { background: var(--on); }
+.w-cam { grid-column: span 12; padding: 8px; flex-direction: row; align-items: stretch; }
+.w-cam .cam { flex: 1; min-height: 200px; }
+.w-cam .cam-row { flex-direction: column; align-items: flex-start; justify-content: space-between; width: 260px; padding: 16px; }
+.cam { position: relative; border-radius: 18px; min-height: 220px; flex: 1; --c1: #6A5A4C; --c2: #2A221C; --lx: 30%; }
+.cam .live { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: var(--r-pill); background: rgb(0 0 0 / 0.45); font-size: 12.5px; }
+.cam .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FF6B5A; animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: 0.3; } }
+.cam-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 10px 4px 12px; }
+.cam-row b { font-weight: 500; } .cam-row span { font-size: 12.5px; color: var(--text-2); display: block; }
+@media (max-width: 1060px) { .w-thermo, .w-lights, .w-energy, .w-scenes { grid-column: span 6; grid-row: auto; } .w-cam { grid-column: span 12; } }
+@media (max-width: 680px) { .w-cam { flex-direction: column; } .w-cam .cam-row { width: auto; flex-direction: row; align-items: center; } }
+@media (max-width: 680px) { .bento { grid-template-columns: 1fr; } .w-thermo, .w-lights, .w-energy, .w-scenes, .w-cam { grid-column: auto; } .lights { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap features" id="features" aria-labelledby="f-h">
+  <p class="label">Features</p><h2 id="f-h">Everything at home, in one place</h2>
+  <div class="bento">
+    <article class="w glass w-thermo">
+      <h3><svg class="i" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg>Temperature</h3>
+      <div class="dial"><svg viewBox="0 0 200 200" id="dial" aria-hidden="true"></svg><div class="read" role="status" aria-live="polite"><span>Goal</span><b id="temp">22<sup>°C</sup></b><span id="now">Now 19°C</span></div></div>
+      <div class="dial-ctl"><button class="round" id="tdown" aria-label="Lower temperature"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="round" id="tup" aria-label="Raise temperature"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div>
+      <div class="mode"><span>Mode <b id="mode">Heating</b></span><span>Schedule <b>6:00 – 22:00</b></span></div>
+    </article>
+    <article class="w glass w-lights">
+      <h3><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M12 3a6 6 0 0 1 3.5 10.9c-.6.5-1 1.2-1 2.1H9.5c0-.9-.4-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg>Lights <span class="on-count" id="oncount" role="status"></span></h3>
+      <div class="lights" id="lights"></div>
+    </article>
+    <article class="w glass w-energy">
+      <h3><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Energy<span class="seg" role="group" aria-label="Period" id="eseg"><button aria-pressed="true" data-e="w">Week</button><button aria-pressed="false" data-e="m">Month</button></span></h3>
+      <div class="etotal"><b id="etotal">38.4 kWh</b><span id="ediff">12% less than last week</span></div>
+      <div class="ebars" id="ebars" aria-hidden="true"></div>
+    </article>
+    <article class="w glass w-scenes">
+      <h3><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Scenes</h3>
+      <div class="scenes" id="scenes"></div>
+    </article>
+    <article class="w glass w-cam">
+      <div class="cam slot" role="img" aria-label="Camera feed slot"><span class="slot-label">Camera still: front door, evening</span><span class="live">Live</span></div>
+      <div class="cam-row"><div><b>Front door</b><span>Last motion 4 min ago</span></div><a class="round" href="#features" aria-label="Open camera"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </article>
+  </div>
+  <p class="sample" style="margin-top:14px">Every widget above works. Readings are sample data.</p>
+</section>
+
+<style>
+.pricing { padding-bottom: clamp(56px, 7vw, 104px); }
+.phead { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.bill { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-2); }
+.bill b { color: var(--text); font-weight: 500; }
+.save { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: var(--r-pill); background: var(--on); color: var(--ink); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.plan { border-radius: var(--r); padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+.plan.pop { background: var(--cream); color: var(--ink); border-color: transparent; }
+.plan.pop .muted, .plan.pop li { color: rgb(28 22 18 / 0.7); }
+.plan h3 { font-size: 20px; display: flex; justify-content: space-between; align-items: center; }
+.plan .tag { font-size: 12px; font-weight: 600; letter-spacing: 0; padding: 4px 10px; border-radius: var(--r-pill); background: var(--on); color: var(--ink); }
+.price { font-size: 48px; font-weight: 500; letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+.price small { font-size: 15px; letter-spacing: 0; color: var(--text-2); font-weight: 400; }
+.plan.pop .price small { color: rgb(28 22 18 / 0.6); }
+.muted { font-size: 14px; color: var(--text-2); }
+.plan ul { list-style: none; padding: 0; display: grid; gap: 10px; font-size: 14.5px; color: var(--text-2); margin-top: auto; }
+.plan li { display: flex; gap: 10px; align-items: start; } .plan li svg.i { width: 16px; height: 16px; margin-top: 4px; color: var(--on); }
+.plan.pop li svg.i { color: var(--ink); }
+.plan .btn { justify-content: center; padding-left: 6px; }
+.plan.pop .btn-cream { background: var(--ink); color: var(--cream); } .plan.pop .btn-cream .chip { background: var(--cream); color: var(--ink); }
+@media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
+.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(24px, 4vw, 64px); padding-bottom: clamp(56px, 7vw, 104px); }
+.faq aside p { color: var(--text-2); margin-top: 14px; max-width: 30ch; }
+.qa { border-top: 1px solid var(--glass-line); }
+.qa-item { border-bottom: 1px solid var(--glass-line); }
+.qa-item h3 { margin: 0; }
+.qa-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; text-align: left; font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
+.qa-btn .pm { width: 36px; height: 36px; border-radius: 50%; background: var(--glass); display: grid; place-items: center; flex: none; transition: transform 260ms var(--ease), background-color 200ms var(--ease); }
+.qa-item.open .pm { transform: rotate(45deg); background: var(--on); color: var(--ink); }
+.qa-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms var(--ease); }
+.qa-panel > div { overflow: hidden; } .qa-item.open .qa-panel { grid-template-rows: 1fr; }
+.qa-panel p { color: var(--text-2); padding-bottom: 22px; max-width: 62ch; font-size: 15px; }
+@media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
+.cta { border-radius: var(--r-big); padding: clamp(32px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 24px; align-items: center; margin-bottom: clamp(40px, 5vw, 72px); background: linear-gradient(120deg, rgb(240 138 75 / 0.22), rgb(255 240 225 / 0.06)); border: 1px solid var(--glass-line); }
+.cta p { color: var(--text-2); margin-top: 12px; max-width: 44ch; }
+.foot { border-top: 1px solid var(--glass-line); padding-block: 40px 28px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--text-2); }
+.foot ul { list-style: none; padding: 0; display: flex; gap: 24px; flex-wrap: wrap; }
+@media (max-width: 760px) { .cta { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap pricing" id="pricing" aria-labelledby="p-h">
+  <div class="phead"><div><p class="label">Pricing</p><h2 id="p-h">Free to start, simple to grow</h2></div>
+    <div class="bill"><span>Monthly</span><button class="toggle" role="switch" aria-checked="false" id="yearly" aria-label="Bill yearly"></button><span><b>Yearly</b></span><span class="save">Save 20%</span></div></div>
+  <div class="plans" id="plans"></div>
+  <p class="sample" style="margin-top:14px">Sample plans and prices in AUD.</p>
+</section>
+<section class="wrap faq" id="faq" aria-labelledby="q-h">
+  <aside><p class="label">FAQ</p><h2 id="q-h">Good questions</h2><p>Still unsure? Our support team replies within a few hours, seven days a week.</p></aside>
+  <div class="qa" id="qa"></div>
+</section>
+<section class="wrap"><div class="cta"><div><h2>Come home to a calmer house</h2><p>Download Lumi free. Connect your first light in under a minute, no hub needed.</p></div><a class="btn btn-cream" href="#top">Get the app <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></span></a></div></section>
+<footer class="wrap foot"><span>© 2026 Lumi (a made-up app for this template)</span><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">Support</a></li><li><a href="#top">Privacy</a></li></ul></footer>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const now = new Date(); $('#clock').textContent = now.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }).replace(/\s?[ap]m/i, '');
+
+  /* phone: brightness drives the glow on the page */
+  const root = document.documentElement, br = $('#bright');
+  const setBright = v => { root.style.setProperty('--glow', v / 100); br.style.setProperty('--p', v + '%'); $('#bv').innerHTML = `${v}<small>%</small>`; $('#bulb').setAttribute('opacity', 0.25 + v / 100 * 0.75); };
+  br.addEventListener('input', () => setBright(+br.value)); setBright(64);
+  const roomState = { 'Living room': 64, Kitchen: 80, Bedroom: 30, Office: 100 };
+  $('#rooms').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; roomState[$('#room-name').textContent] = +br.value;
+    $$('#rooms button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#room-name').textContent = b.textContent; br.value = roomState[b.textContent]; setBright(+br.value); });
+  const tiles = [['Speaker', 'Playing jazz', true], ['Blinds', '60% open', false], ['Door lock', 'Locked', true], ['Air purifier', 'Off', false]];
+  $('#tiles').innerHTML = tiles.map(([n, s, on], i) => `<div class="tile ${on ? 'is-on' : ''}"><div class="tile-top"><svg class="i" viewBox="0 0 24 24">${['<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="14" r="3"/>', '<path d="M4 4h16M5 4v10h14V4M12 14v6"/>', '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', '<path d="M4 8h10a3 3 0 1 0-3-3M4 12h14a3 3 0 1 1-3 3M4 16h6"/>'][i]}</svg><button class="toggle" role="switch" aria-checked="${on}" aria-label="${esc(n)}"></button></div><div><b>${esc(n)}</b><span>${esc(s)}</span></div></div>`).join('');
+  $('#tiles').addEventListener('click', e => { const t = e.target.closest('.toggle'); if (!t) return; const on = t.getAttribute('aria-checked') !== 'true'; t.setAttribute('aria-checked', on); t.closest('.tile').classList.toggle('is-on', on); });
+
+  /* thermostat */
+  let goal = 22; const cur = 19;
+  function dial() {
+    const min = 10, max = 30, a0 = 135, sweep = 270, cx = 100, cy = 100, r = 82;
+    const pt = deg => { const a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+    const arc = (d0, d1) => { const [x0, y0] = pt(d0), [x1, y1] = pt(d1); return `M${x0} ${y0} A${r} ${r} 0 ${d1 - d0 > 180 ? 1 : 0} 1 ${x1} ${y1}`; };
+    const dg = v => a0 + (v - min) / (max - min) * sweep;
+    const [kx, ky] = pt(dg(goal)), [nx, ny] = pt(dg(cur));
+    let ticks = ''; for (let k = 0; k <= 40; k++) { const d = a0 + sweep * k / 40, a = d * Math.PI / 180; ticks += `<line x1="${cx + 94 * Math.cos(a)}" y1="${cy + 94 * Math.sin(a)}" x2="${cx + 99 * Math.cos(a)}" y2="${cy + 99 * Math.sin(a)}" stroke="rgb(255 240 225 / ${d <= dg(goal) ? .7 : .18})" stroke-width="1.4" stroke-linecap="round"/>`; }
+    $('#dial').innerHTML = `${ticks}<path d="${arc(a0, a0 + sweep)}" fill="none" stroke="rgb(255 240 225 / .1)" stroke-width="14" stroke-linecap="round"/><path d="${arc(a0, dg(goal))}" fill="none" stroke="#F08A4B" stroke-width="14" stroke-linecap="round"/><circle cx="${nx}" cy="${ny}" r="4" fill="#F5EEE6"/><circle cx="${kx}" cy="${ky}" r="11" fill="#F5EEE6" stroke="#F08A4B" stroke-width="4"/>`;
+    $('#temp').innerHTML = `${goal}<sup>°C</sup>`; $('#mode').textContent = goal > cur ? 'Heating' : goal < cur ? 'Cooling' : 'Holding';
+    $('#tdown').disabled = goal <= 10; $('#tup').disabled = goal >= 30;
+  }
+  $('#tup').addEventListener('click', () => { goal = Math.min(30, goal + 1); dial(); }); $('#tdown').addEventListener('click', () => { goal = Math.max(10, goal - 1); dial(); }); dial();
+
+  /* lights */
+  const lights = [['Living room', 'Pendant, 64%', true], ['Kitchen', 'Downlights', true], ['Bedroom', 'Bedside lamp', false], ['Office', 'Desk lamp', false], ['Porch', 'Sensor light', true], ['Garden', 'Path lights', false]];
+  function renderLights() { $('#lights').innerHTML = lights.map(([n, s, on], i) => `<div class="light"><div><b>${esc(n)}</b><span>${esc(s)}</span></div><button class="toggle" role="switch" aria-checked="${on}" aria-label="${esc(n)} light" data-l="${i}"></button></div>`).join(''); $('#oncount').textContent = `${lights.filter(l => l[2]).length} of ${lights.length} on`; }
+  renderLights();
+  $('#lights').addEventListener('click', e => { const t = e.target.closest('[data-l]'); if (!t) return; lights[+t.dataset.l][2] = !lights[+t.dataset.l][2]; renderLights(); $$('.scene').forEach(s => s.setAttribute('aria-pressed', 'false')); });
+
+  /* energy */
+  const E = { w: { v: [5.2, 6.1, 4.8, 7.4, 5.9, 4.1, 4.9], t: '38.4 kWh', d: '12% less than last week' }, m: { v: [32, 41, 38, 29, 35, 44, 31, 27, 36, 40, 33, 30], t: '156 kWh', d: '8% less than last month' } };
+  function energy(k) { const d = E[k], mx = Math.max(...d.v); $('#ebars').innerHTML = d.v.map(v => `<i class="${v === mx ? 'hi' : ''}" style="height:${v / mx * 100}%"></i>`).join(''); $('#etotal').textContent = d.t; $('#ediff').textContent = d.d; }
+  $('#eseg').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (!b) return; $$('#eseg button').forEach(x => x.setAttribute('aria-pressed', x === b)); energy(b.dataset.e); }); energy('w');
+
+  /* scenes set lights and brightness */
+  const scenes = [['Morning', [1, 1, 1, 1, 0, 0], 90, '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>'], ['Movie night', [1, 0, 0, 0, 0, 0], 20, '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>'], ['Away', [0, 0, 0, 0, 1, 1], 0, '<path d="M4 11 12 4l8 7v9H4z"/>']];
+  $('#scenes').innerHTML = scenes.map(([n, , , ic], i) => `<button class="scene" aria-pressed="false" data-s="${i}"><i><svg class="i" viewBox="0 0 24 24">${ic}</svg></i>${n}</button>`).join('');
+  $('#scenes').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const [, st, bv] = scenes[+b.dataset.s]; st.forEach((v, i) => lights[i][2] = !!v); renderLights(); $$('.scene').forEach(x => x.setAttribute('aria-pressed', x === b)); br.value = bv; setBright(bv); });
+
+  /* pricing */
+  const plans = [['Free', 0, 'For one room to start', ['Up to 10 devices', 'Scenes and schedules', 'Works without a hub'], false], ['Plus', 6.99, 'For the whole home', ['Unlimited devices', 'Camera history, 7 days', 'Energy reports', 'Priority support'], true], ['Family', 11.99, 'For homes with lots of people', ['Everything in Plus', 'Up to 6 members', 'Camera history, 30 days', 'Guest access codes'], false]];
+  function renderPlans() { const y = $('#yearly').getAttribute('aria-checked') === 'true';
+    $('#plans').innerHTML = plans.map(([n, p, d, f, pop]) => `<article class="plan ${pop ? 'pop' : 'glass'}"><h3>${n}${pop ? '<span class="tag">Most popular</span>' : ''}</h3><div><p class="price">${p ? '$' + (y ? (p * 0.8).toFixed(2) : p.toFixed(2)) : '$0'}<small> / month</small></p><p class="muted" style="margin-top:8px">${p ? (y ? 'Billed $' + (p * 0.8 * 12).toFixed(2) + ' yearly' : 'Billed monthly') : 'Free forever'}</p></div><p class="muted">${d}</p>
+      <ul>${f.map(x => `<li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>${x}</li>`).join('')}</ul><a class="btn btn-cream" href="#top">${p ? 'Start free trial' : 'Download free'} <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></article>`).join(''); }
+  $('#yearly').addEventListener('click', e => { e.currentTarget.setAttribute('aria-checked', e.currentTarget.getAttribute('aria-checked') !== 'true'); renderPlans(); }); renderPlans();
+
+  /* faq */
+  const qa = [['Do I need a hub?', 'No. Lumi talks to most Wi-Fi, Matter and Thread devices directly from your phone. A hub only helps if you have very old Zigbee bulbs.'], ['Which devices work with Lumi?', 'Over 2,400 lights, plugs, locks, thermostats and cameras from the big brands. Search the device list before you buy.'], ['What happens if the internet drops?', 'Lights, locks and schedules keep working on your local network. Remote access and camera history come back when the connection does.'], ['Can I share access with family?', 'Yes. The Family plan adds up to six people, each with their own settings, plus guest codes for cleaners or friends.']];
+  $('#qa').innerHTML = qa.map(([q, a], i) => `<div class="qa-item${i === 0 ? ' open' : ''}"><h3><button class="qa-btn" aria-expanded="${i === 0}" aria-controls="qp${i}" id="qb${i}">${q}<span class="pm"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="qa-panel" id="qp${i}" role="region" aria-labelledby="qb${i}"><div><p>${a}</p></div></div></div>`).join('');
+  $('#qa').addEventListener('click', e => { const b = e.target.closest('.qa-btn'); if (!b) return; const item = b.closest('.qa-item'), open = item.classList.contains('open');
+    $$('.qa-item').forEach(x => { x.classList.remove('open'); x.querySelector('.qa-btn').setAttribute('aria-expanded', 'false'); }); if (!open) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); } });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mossa lamps shop</title>
+<meta name="claude:search" content="An online shop template for a made-up ceramic lamp brand called Mossa. Shoppers browse a product grid with filters, sorting and colour swatches, add lamps to a slide-out cart with quantity steppers and a free-shipping bar, and read about materials. Olive green and cream with a giant wordmark hero and labelled product photo slots, like a modern Shopify or DTC home goods store.">
+<style>
+/* VOICE: warm, tactile, small-batch; a maker’s shop, not a megastore
+   IDEA: a DTC product store: giant wordmark with the product in front, a real cart
+   PICTURE: hero product cut-out over the MOSSA wordmark on an olive field
+   COLOUR+TYPE: olive and cream, butter yellow only for badges and progress; Plus Jakarta Sans
+   LAYOUT: bar, nav, hero, categories, product grid, materials story, perks, reviews, newsletter, footer, cart drawer */
+@font-face { font-family: "Jakarta"; src: url("fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #F2EDE3; --card: #FFFFFF; --olive: #5C6A3D; --olive-d: #3F4729; --sage: #A9B38C; --sand: #E4DCCB; --ink: #23261C; --ink-2: #6A6D60; --line: rgb(35 38 28 / 0.12);
+  --butter: #F2D477; --on-olive: #F2EDE3;
+  --r-big: 32px; --r-card: 22px; --r-inner: 14px; --r-pill: 999px;
+  --shadow: 0 1px 2px rgb(35 38 28 / 0.06), 0 16px 36px -16px rgb(35 38 28 / 0.25);
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 "Jakarta", system-ui, sans-serif; overflow-x: clip; }
+body.locked { overflow: hidden; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-inline: clamp(16px, 3.4vw, 48px); }
+h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.04; font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 1.1rem + 2.2vw, 3rem); text-transform: uppercase; letter-spacing: -0.03em; }
+.num { font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 6px 6px 6px 22px; border-radius: var(--r-pill); font-weight: 650; font-size: 15px; white-space: nowrap; transition: transform 160ms var(--ease), background-color 200ms var(--ease); }
+.btn .chip { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; transition: transform 240ms var(--ease); }
+.btn:active { transform: scale(0.97); }
+.btn-ink { background: var(--ink); color: var(--bg); } .btn-ink .chip { background: var(--bg); color: var(--ink); }
+.btn-cream { background: var(--bg); color: var(--ink); } .btn-cream .chip { background: var(--olive); color: var(--on-olive); }
+.btn-line { padding: 0 22px; box-shadow: inset 0 0 0 1px var(--line); }
+@media (hover: hover) { .btn:hover .chip { transform: rotate(-45deg); } .btn-line:hover { background: var(--card); } }
+.icon-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background-color 160ms var(--ease); }
+@media (hover: hover) { .icon-btn:hover { background: var(--sand); } }
+.count { position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--olive); color: var(--on-olive); font-size: 11px; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.count.bump { animation: bump 400ms var(--ease); } @keyframes bump { 40% { transform: scale(1.35); } }
+.slot { position: relative; overflow: hidden; background: radial-gradient(110% 90% at var(--lx, 50%) var(--ly, 30%), rgb(255 250 236 / 0.75), transparent 55%), linear-gradient(var(--ang, 165deg), var(--c1, #D9D1BF), var(--c2, #A79C86)); }
+.slot-label { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 5px 9px; border-radius: 9px; font-size: 11.5px; line-height: 1.3; color: #fff; background: rgb(35 38 28 / 0.4); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: var(--r-pill); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.sample { font-size: 12.5px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+
+<style>
+.bar { background: var(--olive-d); color: var(--on-olive); font-size: 13px; text-align: center; padding: 9px 16px; }
+.bar b { font-weight: 650; }
+.nav { position: sticky; top: 0; z-index: 30; background: rgb(242 237 227 / 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.04em; }
+.brand i { width: 34px; height: 34px; border-radius: 11px; background: var(--olive); color: var(--on-olive); display: grid; place-items: center; }
+.links { display: flex; gap: 4px; }
+.links a { padding: 10px 14px; border-radius: var(--r-pill); font-size: 15px; font-weight: 550; color: var(--ink-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.links a[aria-current] { color: var(--ink); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+@media (hover: hover) { .links a:not([aria-current]):hover { color: var(--ink); } }
+.tools { display: flex; gap: 2px; }
+@media (max-width: 820px) { .links { display: none; } }
+</style>
+<p class="bar">Free shipping on orders over <b>$150</b> in Australia. Made by hand in Brunswick.</p>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mossa home"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0z"/><path d="M12 12v5M9 20h6"/></svg></i>mossa</a>
+    <nav class="links" aria-label="Main"><a href="#shop" aria-current="page">Shop</a><a href="#materials">Materials</a><a href="#reviews">Reviews</a><a href="#footer">About</a></nav>
+    <div class="tools">
+      <button class="icon-btn" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+      <button class="icon-btn" aria-label="Account"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></button>
+      <button class="icon-btn" id="open-cart" aria-label="Cart, 0 items" aria-controls="cart" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero { position: relative; margin: 8px clamp(8px, 1.4vw, 20px) 0; border-radius: var(--r-big); background: var(--olive); color: var(--on-olive); overflow: hidden; min-height: min(760px, calc(100svh - 130px)); display: grid; grid-template-rows: auto 1fr auto; padding: clamp(18px, 2.4vw, 32px); isolation: isolate; }
+.wordmark { font-size: clamp(5rem, 1rem + 19vw, 19rem); font-weight: 800; letter-spacing: -0.07em; line-height: 0.8; text-align: center; color: var(--bg); margin-top: 6px; z-index: 0; user-select: none; }
+.prod { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: clamp(220px, 30vw, 420px); aspect-ratio: 3 / 4; z-index: 1; border-radius: 48% 48% 18px 18px / 36% 36% 18px 18px; --c1: #D9DEC6; --c2: #8F9C6C; --lx: 45%; --ly: 25%; box-shadow: 0 40px 60px -30px rgb(0 0 0 / 0.45); }
+.prod .slot-label { left: 50%; transform: translateX(-50%); bottom: 18%; text-align: center; width: max-content; max-width: 90%; }
+.hero-row { display: flex; justify-content: space-between; align-items: end; gap: 24px; z-index: 2; }
+.hero-copy { max-width: 300px; }
+.hero-copy p { font-size: 15px; color: rgb(242 237 227 / 0.86); margin-bottom: 18px; }
+.mini { display: flex; gap: 12px; align-items: center; padding: 10px 10px 10px 10px; width: 300px; border-radius: 20px; background: rgb(255 255 255 / 0.14); border: 1px solid rgb(255 255 255 / 0.26); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.mini .slot { width: 72px; height: 72px; border-radius: 14px; flex: none; --c1: #EDE6D6; --c2: #C9B99A; }
+.mini b { display: block; font-weight: 650; } .mini span { font-size: 13px; color: rgb(242 237 227 / 0.8); }
+.mini .add { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; background: var(--bg); color: var(--ink); display: grid; place-items: center; flex: none; }
+.badge-spin { position: absolute; right: clamp(18px, 3vw, 40px); top: 46%; width: 120px; height: 120px; z-index: 2; display: grid; place-items: center; }
+.badge-spin svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: rot 22s linear infinite; }
+.badge-spin a { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; }
+@keyframes rot { to { transform: rotate(360deg); } }
+@media (max-width: 860px) {
+  .hero { min-height: auto; grid-template-rows: auto auto auto; }
+  .prod { position: relative; left: auto; transform: none; margin: -2rem auto 0; width: min(72%, 300px); }
+  .hero-row { flex-direction: column; align-items: stretch; margin-top: 20px; }
+  .mini { width: 100%; }
+  .badge-spin { display: none; }
+}
+</style>
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <h1 class="wordmark" id="hero-h" aria-label="Mossa ceramic lamps">MOSSA</h1>
+  <div class="prod slot" role="img" aria-label="Photo slot for the Bloom lamp cut-out"><span class="slot-label">Cut-out photo: Bloom lamp in sage, no background</span></div>
+  <div class="hero-row">
+    <div class="hero-copy">
+      <p>Stoneware lamps thrown by hand, glazed in small batches, and wired to glow warm like late afternoon.</p>
+      <a class="btn btn-cream" href="#shop">Shop lamps <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+    <div class="mini">
+      <div class="slot" role="img" aria-label="Photo slot, Dune lamp"></div>
+      <div><b>Dune 02</b><span class="num">Sand glaze · $219</span></div>
+      <button class="add" data-add="dune" aria-label="Add Dune 02 to cart"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+  </div>
+  <div class="badge-spin" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 120 120"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-size="10.5" font-weight="650" letter-spacing="3.2" fill="#F2EDE3"><textPath href="#c">HANDMADE IN BRUNSWICK · SMALL BATCH ·</textPath></text></svg>
+    <a href="#materials" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</section>
+
+<style>
+.shop { padding-block: clamp(56px, 7vw, 104px); }
+.shop-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+.shop-head p { color: var(--ink-2); max-width: 36ch; margin-top: 10px; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.cats { display: flex; gap: 6px; flex-wrap: wrap; }
+.cat { height: 42px; padding: 0 16px; border-radius: var(--r-pill); font-size: 14.5px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); transition: background-color 160ms var(--ease); }
+.cat b { font-weight: 600; color: var(--ink-2); margin-left: 4px; }
+.cat[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; } .cat[aria-pressed="true"] b { color: rgb(242 237 227 / 0.6); }
+@media (hover: hover) { .cat[aria-pressed="false"]:hover { background: var(--card); } }
+.sort { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.sort select { height: 42px; padding: 0 36px 0 16px; border-radius: var(--r-pill); border: 0; box-shadow: inset 0 0 0 1px var(--line); background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2323261C' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; appearance: none; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.p { display: flex; flex-direction: column; gap: 12px; }
+.p-img { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-card); transition: transform 260ms var(--ease), box-shadow 260ms var(--ease); }
+@media (hover: hover) { .p:hover .p-img { transform: translateY(-4px); box-shadow: var(--shadow); } }
+.p-img .tag { position: absolute; top: 12px; left: 12px; background: var(--butter); color: var(--ink); }
+.p-img .heart { position: absolute; top: 8px; right: 8px; background: rgb(255 255 255 / 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.p-img .heart[aria-pressed="true"] svg { fill: var(--olive); stroke: var(--olive); }
+.p-img .quick { position: absolute; left: 10px; right: 10px; bottom: 10px; opacity: 0; transform: translateY(6px); transition: opacity 200ms var(--ease), transform 200ms var(--ease); justify-content: center; width: auto; }
+.p-img .slot-label { bottom: auto; top: 12px; left: auto; right: 58px; display: none; }
+@media (hover: hover) { .p:hover .quick, .p:focus-within .quick { opacity: 1; transform: none; } }
+@media (hover: none) { .p-img .quick { display: none; } }
+.p-row { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.p-row h3 { font-size: 17px; letter-spacing: -0.02em; font-weight: 650; }
+.p-row p { font-size: 13.5px; color: var(--ink-2); }
+.price { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sw { display: flex; gap: 6px; align-items: center; }
+.sw button { width: 26px; height: 26px; border-radius: 50%; position: relative; }
+.sw button i { position: absolute; inset: 4px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.sw button[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.add-m { margin-left: auto; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; transition: transform 160ms var(--ease); }
+.add-m:active { transform: scale(0.92); }
+@media (max-width: 1080px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .p-row h3 { font-size: 15px; } }
+</style>
+<section class="wrap shop" id="shop" aria-labelledby="shop-h">
+  <div class="shop-head">
+    <div><h2 id="shop-h">The collection</h2><p>Eight shapes, five glazes. Every lamp is a little different, which is the point.</p></div>
+  </div>
+  <div class="controls">
+    <div class="cats" role="group" aria-label="Filter by type" id="cats"></div>
+    <label class="sort">Sort <select id="sort"><option value="feat">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="new">Newest</option></select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="sample" style="margin-top:16px">Sample shop. Mossa, its products and prices are made up for this template.</p>
+</section>
+
+<style>
+.materials { padding-bottom: clamp(56px, 7vw, 104px); }
+.mat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; }
+.mat-copy { background: var(--card); border-radius: var(--r-big); padding: clamp(24px, 3.4vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.mat-copy p { color: var(--ink-2); max-width: 40ch; margin-top: 16px; }
+.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; }
+.specs b { display: block; font-size: 28px; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.specs b sup { font-size: 12px; letter-spacing: 0; color: var(--ink-2); margin-left: 2px; }
+.specs span { font-size: 13px; color: var(--ink-2); }
+.mat-img { position: relative; border-radius: var(--r-big); min-height: 520px; --c1: #6B7A4B; --c2: #2E3420; --lx: 55%; --ly: 40%; }
+.callout { position: absolute; display: flex; align-items: center; gap: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+.callout .dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.3); flex: none; }
+.callout .ln { width: 56px; height: 1px; background: rgb(255 255 255 / 0.8); }
+.callout .lbl { padding: 8px 12px; border-radius: var(--r-pill); background: var(--bg); white-space: nowrap; box-shadow: var(--shadow); }
+.callout.r { flex-direction: row-reverse; }
+@media (max-width: 900px) { .mat { grid-template-columns: 1fr; } .mat-img { min-height: 420px; } }
+@media (max-width: 520px) { .callout .ln { width: 24px; } .specs b { font-size: 22px; } }
+</style>
+<section class="wrap materials" id="materials" aria-labelledby="mat-h">
+  <div class="mat">
+    <div class="mat-copy">
+      <div><span class="tag" style="background:var(--sand)">Materials</span><h2 id="mat-h" style="margin-top:16px">Not just light. A feeling.</h2>
+      <p>Each base is thrown on the wheel from Australian stoneware, fired twice, and fitted with a linen cord and a dimmable warm bulb. Built to be repaired, not replaced.</p></div>
+      <div class="specs"><div><b>2700<sup>K</sup></b><span>Warm bulb</span></div><div><b>2<sup>x</sup></b><span>Kiln fired</span></div><div><b>10<sup>yr</sup></b><span>Wiring warranty</span></div></div>
+    </div>
+    <div class="mat-img slot" role="img" aria-label="Photo slot, Bloom lamp lit on a dark sideboard">
+      <span class="slot-label" style="top:12px;bottom:auto">Photo: Bloom lamp lit on a dark timber sideboard</span>
+      <div class="callout" style="left:52%;top:30%"><span class="dot"></span><span class="ln"></span><span class="lbl">Hand-glazed shade</span></div>
+      <div class="callout r" style="right:52%;top:56%"><span class="dot"></span><span class="ln"></span><span class="lbl">Stoneware base</span></div>
+      <div class="callout" style="left:56%;top:78%"><span class="dot"></span><span class="ln"></span><span class="lbl">Linen cord, 2.4m</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-bottom: clamp(56px, 7vw, 104px); }
+.perk { display: flex; gap: 14px; align-items: start; padding: 20px; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); }
+.perk i { width: 44px; height: 44px; border-radius: 14px; background: var(--sand); display: grid; place-items: center; flex: none; }
+.perk b { display: block; font-weight: 650; } .perk span { font-size: 13.5px; color: var(--ink-2); }
+@media (max-width: 1000px) { .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .perks { grid-template-columns: 1fr; } }
+.reviews { padding-bottom: clamp(56px, 7vw, 104px); }
+.rv-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; margin-top: 24px; }
+.rv:not(.ph) { background: var(--card); } .rv { border-radius: var(--r-card); padding: 24px; display: flex; flex-direction: column; gap: 18px; justify-content: space-between; }
+.rv.ph { padding: 0; min-height: 280px; --c1: #E4DCCB; --c2: #A79C86; }
+.rv q { font-size: 18px; line-height: 1.4; letter-spacing: -0.015em; }
+.rv .who { font-size: 14px; } .rv .who span { display: block; color: var(--ink-2); font-size: 13px; }
+.stars { color: var(--olive); letter-spacing: 2px; font-size: 14px; }
+@media (max-width: 900px) { .rv-grid { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap perks" aria-label="Why buy from Mossa">
+  <div class="perk"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></i><div><b>Free shipping</b><span>On orders over $150</span></div></div>
+  <div class="perk"><i><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></svg></i><div><b>30-day returns</b><span>Free, no questions</span></div></div>
+  <div class="perk"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i><div><b>10-year warranty</b><span>On all wiring</span></div></div>
+  <div class="perk"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 3c4 3 6 6 6 9a6 6 0 0 1-12 0c0-3 2-6 6-9z"/></svg></i><div><b>Packed in hemp</b><span>No plastic, ever</span></div></div>
+</section>
+<section class="wrap reviews" id="reviews" aria-labelledby="rv-h">
+  <h2 id="rv-h">Seen in homes</h2>
+  <div class="rv-grid">
+    <div class="rv ph slot" role="img" aria-label="Photo slot, customer living room"><span class="slot-label">Customer photo: Bloom on a bedside table</span></div>
+    <figure class="rv"><div class="stars" aria-label="5 out of 5">★★★★★</div><q>The glaze is even better in person. It turned our hallway into the nicest room in the house.</q><figcaption class="who"><b>Ellie T.</b><span>Bloom 01, sage</span></figcaption></figure>
+    <figure class="rv"><div class="stars" aria-label="5 out of 5">★★★★★</div><q>Arrived in two days, packed beautifully. The warm light is perfect for reading.</q><figcaption class="who"><b>Sam K.</b><span>Dune 02, sand</span></figcaption></figure>
+  </div>
+  <p class="sample" style="margin-top:12px">Sample reviews written for this template.</p>
+</section>
+
+<style>
+.news { margin: 0 clamp(8px, 1.4vw, 20px); border-radius: var(--r-big); background: var(--olive-d); color: var(--on-olive); padding: clamp(32px, 5vw, 72px) clamp(20px, 4vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.news h2 { color: var(--bg); }
+.news p { color: rgb(242 237 227 / 0.75); margin-top: 12px; max-width: 40ch; }
+.nf label { display: block; font-size: 14px; margin-bottom: 8px; color: rgb(242 237 227 / 0.8); }
+.nf-row { display: flex; gap: 6px; padding: 6px; border-radius: var(--r-pill); background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2); }
+.nf-row:focus-within { box-shadow: inset 0 0 0 2px var(--bg); }
+.nf-row.bad { box-shadow: inset 0 0 0 2px var(--butter); }
+.nf input { flex: 1; border: 0; outline: 0; background: transparent; padding: 0 14px; font-size: 16px; color: var(--bg); min-height: 44px; }
+.nf input::placeholder { color: rgb(242 237 227 / 0.55); }
+.nf-msg { min-height: 22px; margin-top: 8px; font-size: 13.5px; }
+.foot { padding-block: clamp(48px, 6vw, 80px) 28px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
+.foot h3 { font-size: 14px; letter-spacing: 0; text-transform: none; margin-bottom: 12px; }
+.foot ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: 14.5px; color: var(--ink-2); }
+.foot p { font-size: 14.5px; color: var(--ink-2); margin-top: 14px; max-width: 32ch; }
+.legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+@media (max-width: 860px) { .news { grid-template-columns: 1fr; } .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > :first-child { grid-column: 1 / -1; } }
+</style>
+<section class="news" aria-labelledby="news-h">
+  <div><h2 id="news-h">First dibs on new glazes</h2><p>Small batches sell out. Join the list and we’ll tell you a day before each drop.</p></div>
+  <form class="nf" id="nf" novalidate>
+    <label for="em">Email address</label>
+    <div class="nf-row" id="nf-row"><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-describedby="nf-msg"><button class="btn btn-cream" type="submit">Join <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+    <p class="nf-msg" id="nf-msg" role="status"></p>
+  </form>
+</section>
+<footer class="wrap foot" id="footer">
+  <div class="foot-grid">
+    <div><a class="brand" href="#top"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0z"/><path d="M12 12v5M9 20h6"/></svg></i>mossa</a><p>Ceramic lamps made by hand in a small studio in Brunswick, Melbourne.</p></div>
+    <div><h3>Shop</h3><ul><li><a href="#shop">All lamps</a></li><li><a href="#shop">Table</a></li><li><a href="#shop">Pendant</a></li><li><a href="#shop">Gift cards</a></li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="#footer">Shipping</a></li><li><a href="#footer">Returns</a></li><li><a href="#footer">Care guide</a></li><li><a href="#footer">Contact</a></li></ul></div>
+    <div><h3>Studio</h3><ul><li><a href="#materials">Materials</a></li><li><a href="#reviews">Reviews</a></li><li>hello@mossa.example</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Mossa (a made-up brand for this template)</span><span>Prices in AUD, including GST</span></div>
+</footer>
+
+<style>
+.scrim { position: fixed; inset: 0; z-index: 40; background: rgb(35 38 28 / 0.35); opacity: 0; pointer-events: none; transition: opacity 240ms var(--ease); }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.cart { position: fixed; top: 8px; right: 8px; bottom: 8px; z-index: 50; width: min(420px, calc(100% - 16px)); background: var(--bg); border-radius: 26px; box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.4); display: flex; flex-direction: column; transform: translateX(calc(100% + 16px)); transition: transform 320ms var(--ease); visibility: hidden; }
+.cart.on { transform: none; visibility: visible; }
+.cart-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 12px 22px; }
+.cart-head h2 { font-size: 22px; text-transform: none; letter-spacing: -0.03em; }
+.ship { margin: 0 22px; padding: 12px 14px; border-radius: 16px; background: var(--card); font-size: 13.5px; }
+.ship .track { height: 6px; border-radius: 3px; background: var(--sand); margin-top: 8px; overflow: hidden; }
+.ship .fill { height: 100%; background: var(--olive); border-radius: 3px; transition: width 300ms var(--ease); }
+.items { flex: 1; overflow-y: auto; padding: 12px 22px; display: flex; flex-direction: column; gap: 12px; }
+.it { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: center; }
+.it .slot { width: 72px; height: 84px; border-radius: 14px; }
+.it b { font-weight: 650; display: block; } .it span { font-size: 13px; color: var(--ink-2); }
+.qty { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 3px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line); font-variant-numeric: tabular-nums; font-size: 14px; }
+.qty button { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; } .qty button svg.i { width: 14px; height: 14px; }
+@media (hover: hover) { .qty button:hover { background: var(--sand); } }
+.qty output { min-width: 18px; text-align: center; }
+.rm { font-size: 12.5px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; margin-top: 6px; display: block; }
+.it .price { align-self: start; }
+.empty { margin: auto; text-align: center; color: var(--ink-2); padding: 32px 0; }
+.empty b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 6px; }
+.cart-foot { padding: 16px 22px 22px; border-top: 1px solid var(--line); }
+.sub { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 4px; } .sub.total { font-size: 18px; font-weight: 700; margin-top: 6px; }
+.checkout { width: 100%; justify-content: center; margin-top: 14px; padding-left: 6px; }
+.checkout[disabled] { opacity: 0.4; cursor: not-allowed; }
+.toast { position: fixed; left: 50%; bottom: 20px; z-index: 60; transform: translate(-50%, 20px); opacity: 0; padding: 12px 18px; border-radius: var(--r-pill); background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600; transition: opacity 200ms var(--ease), transform 200ms var(--ease); pointer-events: none; white-space: nowrap; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-h">
+  <div class="cart-head"><h2 id="cart-h">Your cart</h2><button class="icon-btn" id="close-cart" aria-label="Close cart"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="cart-foot">
+    <div class="sub"><span>Subtotal</span><span class="num" id="subtotal">$0</span></div>
+    <div class="sub"><span>Shipping</span><span class="num" id="shipping">–</span></div>
+    <div class="sub total"><span>Total</span><span class="num" id="total">$0</span></div>
+    <button class="btn btn-ink checkout" id="checkout">Checkout <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <p class="sample" id="co-msg" role="status" style="margin-top:10px;text-align:center"></p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = v => '$' + v.toLocaleString('en-AU');
+  const glaze = { sage: ['#C9D1B2', '#7D8A5C', 'Sage'], sand: ['#EDE3CF', '#BFA985', 'Sand'], moss: ['#8E9A6B', '#3F4729', 'Moss'], chalk: ['#F5F1E8', '#C9C2B2', 'Chalk'], clay: ['#E3C6A8', '#A57A57', 'Clay'] };
+  const products = [
+    { id: 'bloom', name: 'Bloom 01', type: 'Table', price: 189, new: true, order: 1, glazes: ['sage', 'chalk', 'clay'] },
+    { id: 'dune', name: 'Dune 02', type: 'Table', price: 219, new: false, order: 2, glazes: ['sand', 'chalk'] },
+    { id: 'pebble', name: 'Pebble', type: 'Table', price: 149, new: false, order: 3, glazes: ['moss', 'sand', 'chalk'] },
+    { id: 'halo', name: 'Halo pendant', type: 'Pendant', price: 259, new: true, order: 4, glazes: ['chalk', 'sage'] },
+    { id: 'tide', name: 'Tide', type: 'Table', price: 169, new: false, order: 5, glazes: ['clay', 'sand'] },
+    { id: 'reed', name: 'Reed floor', type: 'Floor', price: 449, new: false, order: 6, glazes: ['moss', 'chalk'] },
+    { id: 'drop', name: 'Drop pendant', type: 'Pendant', price: 199, new: false, order: 7, glazes: ['sage', 'clay', 'moss'] },
+    { id: 'bud', name: 'Bud mini', type: 'Table', price: 99, new: true, order: 8, glazes: ['chalk', 'clay', 'sage', 'moss'] }
+  ];
+  const pick = Object.fromEntries(products.map(p => [p.id, p.glazes[0]]));
+  let cat = 'All', sort = 'feat';
+  const heart = '<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+  const plus = '<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+  function renderCats() { const c = { All: products.length }; products.forEach(p => c[p.type] = (c[p.type] || 0) + 1);
+    $('#cats').innerHTML = ['All', 'Table', 'Pendant', 'Floor'].map(k => `<button class="cat" aria-pressed="${k === cat}" data-c="${k}">${k}<b>${c[k] || 0}</b></button>`).join(''); }
+  function renderGrid() {
+    let list = products.filter(p => cat === 'All' || p.type === cat);
+    list = [...list].sort((a, b) => sort === 'lo' ? a.price - b.price : sort === 'hi' ? b.price - a.price : sort === 'new' ? (b.new - a.new) || a.order - b.order : a.order - b.order);
+    $('#grid').innerHTML = list.map(p => { const g = glaze[pick[p.id]];
+      return `<article class="p" data-id="${p.id}"><div class="p-img slot" style="--c1:${g[0]};--c2:${g[1]};--lx:${30 + p.order * 6}%" role="img" aria-label="Photo slot, ${esc(p.name)} in ${g[2]}">
+        ${p.new ? '<span class="tag">New</span>' : ''}<button class="icon-btn heart" aria-pressed="false" aria-label="Save ${esc(p.name)}">${heart}</button>
+        <button class="btn btn-ink quick" data-add="${p.id}">Add to cart</button></div>
+        <div class="p-row"><div><h3>${esc(p.name)}</h3><p>${p.type} lamp · <span data-gname>${g[2]}</span></p></div><span class="price">${money(p.price)}</span></div>
+        <div class="sw" role="group" aria-label="Glaze for ${esc(p.name)}">${p.glazes.map(k => `<button aria-pressed="${k === pick[p.id]}" aria-label="${glaze[k][2]}" data-g="${k}" style="--c:${glaze[k][1]}"><i></i></button>`).join('')}
+        <button class="add-m" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">${plus}</button></div></article>`; }).join('');
+  }
+  renderCats(); renderGrid();
+  $('#cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; renderCats(); renderGrid(); } });
+  $('#sort').addEventListener('change', e => { sort = e.target.value; renderGrid(); });
+  $('#grid').addEventListener('click', e => {
+    const s = e.target.closest('[data-g]'); if (s) { const card = s.closest('.p'); pick[card.dataset.id] = s.dataset.g; const g = glaze[s.dataset.g];
+      card.querySelector('.p-img').style.setProperty('--c1', g[0]); card.querySelector('.p-img').style.setProperty('--c2', g[1]); card.querySelector('[data-gname]').textContent = g[2];
+      card.querySelector('.p-img').setAttribute('aria-label', `Photo slot, ${products.find(p => p.id === card.dataset.id).name} in ${g[2]}`);
+      card.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x === s)); return; }
+    const h = e.target.closest('.heart'); if (h) h.setAttribute('aria-pressed', h.getAttribute('aria-pressed') !== 'true');
+  });
+
+  /* cart */
+  const cart = new Map(); const FREE = 150, SHIP = 12;
+  const key = (id, g) => id + ':' + g;
+  function add(id) { const g = pick[id] || products.find(p => p.id === id).glazes[0], k = key(id, g); cart.set(k, (cart.get(k) || 0) + 1); renderCart(); const c = $('#count'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+    toast(`${products.find(p => p.id === id).name} in ${glaze[g][2]} added`); }
+  function renderCart() {
+    let sub = 0, n = 0; const rows = [];
+    cart.forEach((q, k) => { const [id, g] = k.split(':'), p = products.find(x => x.id === id); sub += p.price * q; n += q;
+      rows.push(`<div class="it"><div class="slot" style="--c1:${glaze[g][0]};--c2:${glaze[g][1]}" role="img" aria-label="Photo slot, ${esc(p.name)}"></div><div><b>${esc(p.name)}</b><span>${glaze[g][2]} glaze</span>
+      <div><span class="qty"><button data-q="${k}" data-d="-1" aria-label="One fewer ${esc(p.name)}"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><output>${q}</output><button data-q="${k}" data-d="1" aria-label="One more ${esc(p.name)}"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></span></div>
+      <button class="rm" data-rm="${k}">Remove</button></div><span class="price">${money(p.price * q)}</span></div>`); });
+    $('#items').innerHTML = rows.length ? rows.join('') : '<div class="empty"><b>Your cart is empty</b>Find a lamp you like and it will wait here.<br><br><a class="btn btn-line" href="#shop" id="browse">Browse lamps</a></div>';
+    const shipping = n === 0 ? 0 : sub >= FREE ? 0 : SHIP;
+    $('#subtotal').textContent = money(sub); $('#shipping').textContent = n === 0 ? '–' : shipping ? money(shipping) : 'Free'; $('#total').textContent = money(sub + shipping);
+    $('#ship').innerHTML = sub >= FREE ? 'You’ve unlocked <b>free shipping</b>.' : `Add <b class="num">${money(FREE - sub)}</b> more for free shipping.`;
+    $('#ship').insertAdjacentHTML('beforeend', `<div class="track"><div class="fill" style="width:${Math.min(100, sub / FREE * 100)}%"></div></div>`);
+    $('#count').textContent = n; $('#open-cart').setAttribute('aria-label', `Cart, ${n} item${n === 1 ? '' : 's'}`);
+    $('#checkout').disabled = n === 0; $('#co-msg').textContent = '';
+  }
+  renderCart();
+  document.addEventListener('click', e => { const a = e.target.closest('[data-add]'); if (a) add(a.dataset.add); });
+  $('#items').addEventListener('click', e => {
+    const q = e.target.closest('[data-q]'); if (q) { const v = (cart.get(q.dataset.q) || 0) + +q.dataset.d; v > 0 ? cart.set(q.dataset.q, v) : cart.delete(q.dataset.q); renderCart(); return; }
+    const r = e.target.closest('[data-rm]'); if (r) { cart.delete(r.dataset.rm); renderCart(); }
+    if (e.target.id === 'browse') closeCart();
+  });
+  $('#checkout').addEventListener('click', () => { const b = $('#checkout'); b.disabled = true; b.firstChild.textContent = 'Processing '; setTimeout(() => { b.firstChild.textContent = 'Checkout '; b.disabled = false; $('#co-msg').textContent = 'This is a template, so checkout stops here. Connect your payment provider.'; }, 800); });
+  let last = null;
+  function openCart() { last = document.activeElement; $('#cart').classList.add('on'); $('#scrim').classList.add('on'); document.body.classList.add('locked'); $('#open-cart').setAttribute('aria-expanded', 'true'); setTimeout(() => $('#close-cart').focus(), 50); }
+  function closeCart() { $('#cart').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.classList.remove('locked'); $('#open-cart').setAttribute('aria-expanded', 'false'); last && last.focus(); }
+  $('#open-cart').addEventListener('click', openCart); $('#close-cart').addEventListener('click', closeCart); $('#scrim').addEventListener('click', closeCart);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#cart').classList.contains('on')) closeCart();
+    if (e.key === 'Tab' && $('#cart').classList.contains('on')) { const f = [...$('#cart').querySelectorAll('button:not([disabled]), a[href]')]; if (!f.length) return; const first = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); } else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); } } });
+  let tt; function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 1800); }
+
+  /* newsletter */
+  $('#nf').addEventListener('submit', e => { e.preventDefault(); const i = $('#em'), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim());
+    $('#nf-row').classList.toggle('bad', !ok); i.setAttribute('aria-invalid', !ok);
+    $('#nf-msg').textContent = ok ? 'You’re on the list. We’ll email before the next drop (template, nothing sent).' : 'Please enter a valid email address.'; if (!ok) i.focus(); else i.value = ''; });
+}
+</script>
+</body>
+</html>

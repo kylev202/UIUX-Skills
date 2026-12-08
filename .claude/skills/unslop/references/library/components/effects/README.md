@@ -2,6 +2,8 @@
 
 Framework-free HTML/CSS/JS versions of the effects that come up most. They were written from scratch for this library (MIT, same as the repo), so you can copy them into any project. Each file is a working demo. Open it to see the effect, then copy the marked `/* effect */` CSS and the script function.
 
+Motion values and choreography for these live in `../../motion.md`; the style they come from is in `../../style-board-2026-12.md` and `../../not-boring.md`.
+
 Every effect handles `prefers-reduced-motion`, touch devices (no hover-only meaning), off-screen pausing where it animates continuously, and a DPR cap for canvases.
 
 | File | Effects | Use for | React Bits equivalent |
@@ -17,6 +19,10 @@ Every effect handles `prefers-reduced-motion`, touch devices (no hover-only mean
 | `shader-background.html` | WebGL runner + `silk` and `rays` shaders | one atmospheric hero | Silk, LightRays |
 | `confirm-controls.html` | hold-to-confirm, act-then-undo fuse | destructive or paid actions | HoldButton, FuseButton |
 | `scroll-stack-and-nav.html` | sticky card stack, gliding nav indicator | 3–5 step stories; nav, tabs, toggles | ScrollStack, PillNav |
+| `tab-bars.html` | seven bottom navs: sliding pill, expanding label, liquid bulge, floating notch, icon fill, bubble float, badge roll (shared spring) | mobile app or mobile web nav | Dock, GooeyNav (partly) |
+| `fab-and-menus.html` | centre create fan, glow action pill, expandable menu panel, compose-in-place, AI listening pill | the one primary action beside a bottom bar; overflow tools | none |
+| `notch-frame.html` | inverted-corner notches, edge cut-outs with parallax swap, corner-notch product cards, slide rail, rotating ring badge, hotspots | framed heroes and product grids in the Dec 2026 style | CircularText (ring only) |
+| `juice.html` | Not Boring-style game feel: WebAudio sound variants, haptics, hold-to-check with windup, cancel and burst, tilting keypad, swipe-to-set ruler with detents, rotate-and-scale skins | one signature interaction in a playful product | none |
 
 ## Rules when using them
 

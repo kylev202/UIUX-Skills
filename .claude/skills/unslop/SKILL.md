@@ -226,6 +226,9 @@ Read only what the current phase needs. Each role file names its own reading lis
 | `references/library/patterns.md` | Components, states, forms, navigation, data display, flows | ux-strategist, layout-designer, engineer | Phases 1, 3, 4 |
 | `references/library/components/` | Component library: React Bits catalog (222, with role, slop risk, weight, install), our vanilla `effects/`, ShaderGradient, R3F, vendored liquid-glass and liquid-logo, licence rules | engineer, motion-designer, art-director, critic | Phases 2, 4, 5, 6 |
 | `references/library/craft.md` | Finishing details as checkable rules: radii, shadows, motion, type, colour, a11y, layout, copy | engineer, motion-designer, critic | Phases 4 to 6 |
+| `references/library/style-board-2026-12.md` | Kyle's Dec 2026 board: bottom-nav variants (anatomy, when each fits) and framed web layouts (notches, edge cut-outs, bento, overlapping hero type), with what to adapt | art-director, layout-designer, critic | Phases 2 to 4 |
+| `references/library/not-boring.md` | Not Boring Software study: game feel, windup and payoff, sound variation, haptics, skins, and how to do each on the web | art-director, motion-designer | Phases 2 and 5, playful products |
+| `references/library/motion.md` | Motion system for the current style: tokens, spring presets, choreography per pattern, juice layers, reduced-motion map, how to test motion with frame strips | motion-designer, engineer, critic | Phases 4 to 6 |
 | `references/library/craft/jakub-krehel/` | Jakub Krehel's MIT interface skills (better-ui/-motion/-typography/-colors/-layout/-writing/-accessibility, interface reviews, variants, state rendering); its README maps folders to roles | each role, its own folder | when exact values or a review procedure is needed |
 | `references/heydamir/` | Damir Sokolovsky's CC BY 4.0 unslop: the redline pass for Polish mode, a signs-of-slop audit list, per-pass tokens, RTL and CJK rules, hero visual and image-prompt guide, glyph effects, live-site snapshot and story video scripts; its README maps files to roles | you, critic, art-director, engineer | Step 0, Polish mode, Phases 2, 4 and 6 |
 
@@ -240,6 +243,7 @@ what generators already over-use. They are allowed only when the brief gives a r
 | `scripts/log.mjs add\|check\|recent\|lessons` | Cross-project memory: logs choices and findings, flags repeats, surfaces recurring problems | you, art-director, critic |
 | `scripts/contrast.mjs "<fg> on <bg>"` or `--css tokens.css` | WCAG contrast computed, not guessed (hex, rgb, oklch) | colorist, critic |
 | `scripts/shoot.mjs <file-or-url> <outdir>` | Full-page screenshots at 390, 820 and 1440 wide, with overflow warnings | engineer, critic |
+| `scripts/frames.mjs <file> <out.png> <selector> "<js>" [n] [gap]` | Motion strip: screenshots one element every few ms after a trigger and tiles them, to check movement, overshoot and rest state | motion-designer, critic |
 | `scripts/lint.mjs <files or dir>` | Static checks for mechanical slop (gradient text, filler badges, buzzwords, em dashes, eyebrows, 100vh, missing reduced motion and others) | engineer, critic |
 | `scripts/install-agents.sh [--user]` | Installs the nine roles as `unslop-*` Claude Code subagents | user's choice |
 | `scripts/hooks/*.mjs` | Optional hooks: lint on every UI edit, and a stop gate that requires a critique verdict | user's choice |

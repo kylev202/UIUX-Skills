@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background library</title>
+<style>
+  /* Shows every background with the catalogue's settings applied: focal point, text zone, ink, scrim and
+     podium position. Use it to choose a background and to see how it should be dressed. */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eceae6; color: #1b1a18; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 1240px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; font-weight: 650; text-wrap: balance; }
+  .lede { margin: 6px 0 22px; color: #5e5b56; max-width: 64ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chips button { height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; color: #5e5b56; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); transition: background-color 160ms, color 160ms; }
+  .chips button[aria-pressed="true"] { background: #1b1a18; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  figure { margin: 0; min-width: 0; }
+  .bg { position: relative; border-radius: 22px; overflow: hidden; isolation: isolate; background: #222; }
+  .bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .bg .scrim { position: absolute; inset: 0; z-index: -1; }
+  .bg .copy { position: absolute; padding: 22px; max-width: 78%; display: grid; gap: 8px; }
+  .bg .copy b { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 650; }
+  .bg .copy span { font-size: 13.5px; opacity: 0.85; }
+  .bg .copy i { justify-self: start; font-style: normal; height: 34px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; }
+  .ink-light { color: #fff; } .ink-light i { background: #fff; color: #111; }
+  .ink-dark { color: #17140f; } .ink-dark i { background: #17140f; color: #fff; }
+  .card-panel { background: rgb(255 255 255 / 0.92); color: #17140f; border-radius: 16px; margin: 18px; padding: 18px !important; box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.5); }
+  .card-panel i { background: #17140f; color: #fff; }
+  .product { position: absolute; z-index: 1; transform: translate(-50%, -100%); display: grid; justify-items: center; pointer-events: none; }
+  .product .jar { width: 100%; aspect-ratio: 1 / 1.25; border-radius: 30% 30% 12% 12% / 22% 22% 8% 8%; background: linear-gradient(110deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.15) 40%, rgb(0 0 0 / 0.08)); backdrop-filter: blur(2px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5); display: grid; place-items: center; font-size: 10px; font-weight: 600; color: rgb(0 0 0 / 0.55); text-align: center; padding: 6px; }
+  .product .shadow { width: 120%; height: 10px; margin-top: -5px; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.35), transparent); }
+  figcaption { padding: 10px 4px 0; font-size: 13.5px; color: #5e5b56; }
+  figcaption b { color: #1b1a18; font-weight: 600; font-size: 14.5px; }
+  figcaption .sw { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 6px; }
+  figcaption .sw i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+  .meta { display: block; margin-top: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Background library</h1>
+  <p class="lede">Every background with the catalogue's settings applied: crop focus, where text goes, text colour, scrim, and where a product sits on the podiums. The jar is a stand-in for the user's product cut-out.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter by kind"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<script src="catalog.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const all = window.BACKGROUNDS || [];
+  const kinds = ['all', ...new Set(all.map(b => b.kind))];
+  let kind = 'all';
+  const pos = z => { const s = []; s.push(z.y === 'top' ? 'top:0' : z.y === 'bottom' ? 'bottom:0' : 'top:50%'); s.push(z.x === 'left' ? 'left:0' : z.x === 'right' ? 'right:0;text-align:right;justify-items:end' : 'left:50%');
+    const tx = z.x === 'center' ? '-50%' : '0', ty = z.y === 'middle' ? '-50%' : '0'; if (tx !== '0' || ty !== '0') s.push(`transform:translate(${tx},${ty})`); if (z.x === 'center') s.push('text-align:center;justify-items:center'); return s.join(';'); };
+  function render() {
+    document.getElementById('chips').innerHTML = kinds.map(k => `<button aria-pressed="${k === kind}" data-k="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('');
+    document.getElementById('grid').innerHTML = all.filter(b => kind === 'all' || b.kind === kind).map(b => {
+      const panel = b.scrim && b.scrim.startsWith('none');
+      const ratio = b.podium ? `${b.width} / ${b.height}` : (b.orientation === 'portrait' ? '4 / 5' : '16 / 10');
+      return `<figure><div class="bg" style="aspect-ratio:${ratio}">
+        <img src="${esc(b.file)}" alt="" loading="lazy" style="object-position:${esc(b.focal)}">
+        ${b.scrim && !panel ? `<span class="scrim" style="background:${esc(b.scrim)}"></span>` : ''}
+        <div class="copy ${panel ? 'card-panel' : 'ink-' + b.ink}" style="${panel ? 'left:0;top:50%;transform:translateY(-50%)' : pos(b.textZone)}"><b>Headline sits here</b><span>${esc(b.mood.join(', '))}</span><i>Call to action</i></div>
+        ${b.podium ? `<div class="product" style="left:${b.podium.x}%;top:${b.podium.y}%;width:${Math.round(b.podium.width * 0.32)}%"><span class="jar">Product cut-out</span><span class="shadow"></span></div>` : ''}
+      </div><figcaption><b>${esc(b.id)}</b><span class="sw" aria-hidden="true">${b.palette.slice(0, 5).map(c => `<i style="background:${c}"></i>`).join('')}</span>
+        <span class="meta">${esc(b.kind)} · ${esc(b.tone)} · ${b.width}×${b.height}${b.maxDisplayWidth ? ` · max ${b.maxDisplayWidth}px` : ''}</span><span class="meta">Suits: ${esc(b.suits.join(', '))}</span></figcaption></figure>`; }).join('');
+  }
+  document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { kind = b.dataset.k; render(); } });
+  render();
+}
+</script>
+</body>
+</html>

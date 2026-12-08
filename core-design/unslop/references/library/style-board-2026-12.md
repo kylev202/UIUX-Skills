@@ -67,6 +67,9 @@ The references use real celebrities, film and TV artwork and brand logos. Take t
 - **Two typefaces** (Olive & Oven script subtitle, FORME serif headline): replace with weight and width contrast inside one family.
 - **Tiny low-contrast body text** in several references: keep body at 15–17px with AA contrast.
 
+## Backgrounds
+Kyle's matching background images (grain gradients, podiums, soft-light interiors, abstract forms) are in `templates/website-library/backgrounds/`, each with its text zone, ink, scrim and podium position in `index.json`.
+
 ## Checklist when using this board
 - [ ] One framed container, notches holding real controls, fillets drawn cleanly at every breakpoint.
 - [ ] Imagery leads: a real subject (or labelled slot) in the hero, overlapping the type where the brand allows.

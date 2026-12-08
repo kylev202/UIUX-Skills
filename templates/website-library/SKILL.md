@@ -21,6 +21,9 @@ triggers:
   - "pilates studio"
   - "florist website"
   - "hair salon website"
+  - "website background"
+  - "hero background"
+  - "product podium"
 od:
   mode: prototype
   platform: responsive
@@ -65,7 +68,14 @@ Previews of each first screen are in `previews/`.
    what shot belongs there. Replace it with an `<img>` (`object-fit: cover`) or a
    `background-image`, and keep the radius. Get photos from the user first; generate
    them only with their approval.
-6. **Delete what the brief doesn't need**, then run the unslop critic pass
+6. **Dress the hero and bands with a library background** when there are no photos yet,
+   or when a section needs atmosphere or a product stage. `backgrounds/` holds 18 images
+   (gradients, podiums, interiors, abstract forms) and `backgrounds/index.json` says what
+   each suits and exactly how to use it: text zone, text colour, scrim, crop focus and
+   where a product sits on a podium. Read `backgrounds/README.md` first; open
+   `backgrounds/demo.html` to compare. Their licence is unknown: fine for drafts and
+   internal templates, but confirm or replace them before a client or public site.
+7. **Delete what the brief doesn't need**, then run the unslop critic pass
    (`core-design/unslop`) on the rendered page.
 
 ## Rules these templates follow (keep them when adapting)
@@ -79,6 +89,14 @@ Previews of each first screen are in `previews/`.
 - Real states for every control: hover, focus-visible, pressed, disabled, empty, loading, error, success.
 - Motion is small and shared: hover lifts, arrow chips that rotate, one entrance. All of it is off under `prefers-reduced-motion`.
 - Effort split when building something new from these: about 25% structure, 40% components, 20% theme, 15% motion and checks. No single effect over 20%.
+
+## Backgrounds
+
+`backgrounds/` is the shared image library for these templates. Pick by tone, mood and
+`suits` in `index.json`, take the page accent from the image's palette, use one or two per
+page, and keep the catalogue's text zone, ink and scrim (they pass AA at the default crop).
+Podium images keep their own aspect ratio so the product lands on the podium. Real photos
+of the user's product, place or people still come first.
 
 ## Fonts
 

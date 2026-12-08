@@ -41,6 +41,7 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 | "Design like Stripe/Apple/Notion…" or study a real system | `design-systems/brand-systems/<brand>/` (reference, not a skill) |
 | Generate images: art, brand identity, web/mobile mockups | `image-direction/*` |
 | Build a full website in the current style (booking, shop, agency, real estate, app landing, cafe, dashboard, fitness studio, florist, salon) | `templates/website-library` as the starting point, with `core-design/unslop` driving |
+| Hero or section backgrounds, product podium stages, atmosphere images for a site | `templates/website-library/backgrounds/` (`README.md`, `index.json` with text zone, ink, scrim, focal and podium coordinates; `demo.html`) |
 | Build a specific deliverable (deck, dashboard, invoice, wireframe, poster, video frame…) | `templates/<name>` — scan the README template list first |
 | Build a complex claude.ai artifact | `artifacts/artifacts-builder` (+ `full-output-enforcement`) |
 

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marlo Hair, Northcote</title>
+<meta name="claude:search" content="A website template for a made-up hair salon called Marlo in Northcote, Melbourne. Visitors see the next free chair and live opening hours, browse a service menu priced by hair length, meet stylists at different price levels, and book services with a stylist, day and time slot, including a patch-test rule for new colour clients. Cool stone and near-black with a fuchsia accent, Onest, a bento hero with photo slots, like a modern hair salon, barber or beauty studio site.">
+<style>
+/* VOICE: confident, warm, straight about price and time; a neighbourhood salon with good taste
+   IDEA: a salon site that answers: when can I get in, what will it cost for my hair, who should I see
+   PICTURE: a bento hero: a big portrait photo with the headline, a live "next free chair" card, a colour photo and today's hours
+   COLOUR+TYPE: cool stone page, near-black cards and bands, fuchsia only for state and the primary action; Onest only
+   LAYOUT: bento hero, service menu with length toggle, stylists, booking band, lookbook scroller, reviews, FAQ, footer
+   FONT: Onest, SIL Open Font License 1.1 (fonts/OFL.txt), self-hosted from Fontsource */
+@font-face { font-family: "Onest"; src: url("fonts/onest-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #ECEBE8; --panel: #E2E0DB; --card: #F7F7F5; --ink: #151515; --ink-2: #55534F; --ink-3: #75726D; --line: rgb(21 21 21 / 0.12);
+  --dark: #1C1C1C; --dark-2: #262626; --on-dark: #ECEBE8; --on-dark-2: #A9A6A0; --line-dark: rgb(236 235 232 / 0.15);
+  --accent: #D62F73; --accent-l: #F8D7E5;
+  --r-big: 28px; --r: 22px; --r-in: 14px; --r-sm: 12px; --r-pill: 999px;
+  --sh: 0 0 0 1px rgb(21 21 21 / 0.06), 0 1px 2px rgb(21 21 21 / 0.04), 0 14px 30px -18px rgb(21 21 21 / 0.25);
+  --sh-hover: 0 0 0 1px rgb(21 21 21 / 0.08), 0 2px 4px rgb(21 21 21 / 0.05), 0 22px 40px -18px rgb(21 21 21 / 0.33);
+  --ease: cubic-bezier(.2,.7,.2,1); --t1: 160ms; --t2: 240ms; --t3: 600ms; --sec: clamp(64px, 8vw, 112px);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 400 16.5px/1.6 "Onest", system-ui, sans-serif; overflow-x: clip; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+[id] { scroll-margin-top: 16px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 10px; }
+.on-dark :focus-visible { outline-color: var(--on-dark); }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(16px, 3.4vw, 48px); }
+h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+h1, h2 { font-weight: 500; } h3 { font-weight: 600; letter-spacing: -0.015em; }
+h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem); }
+p { text-wrap: pretty; }
+.label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
+.label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+.on-dark .label { color: var(--on-dark-2); } .on-dark .label::before { background: var(--on-dark); }
+.shead { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 36px); }
+.lede { color: var(--ink-2); max-width: 40ch; }
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 6px 6px 6px 22px; border-radius: var(--r-pill); font-weight: 600; font-size: 15px; white-space: nowrap; transition: transform var(--t1) var(--ease), background-color var(--t1) var(--ease); }
+.btn .chip { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; transition: transform var(--t2) var(--ease); }
+.btn:active { transform: scale(0.97); } .btn:disabled { cursor: progress; opacity: 0.8; }
+.btn-dark { background: var(--ink); color: var(--on-dark); } .btn-dark .chip { background: var(--on-dark); color: var(--ink); }
+.btn-pink { background: var(--accent); color: #fff; } .btn-pink .chip { background: #fff; color: var(--accent); }
+.btn-light { background: var(--on-dark); color: var(--ink); } .btn-light .chip { background: var(--ink); color: var(--on-dark); }
+.btn-glass { padding: 0 20px; background: rgb(255 255 255 / 0.14); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+@media (hover: hover) { .btn:hover .chip { transform: rotate(-45deg); } .btn-glass:hover { background: rgb(255 255 255 / 0.24); } }
+.round { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); flex: none; transition: background-color var(--t1) var(--ease), opacity var(--t1) var(--ease); }
+.round:disabled { opacity: 0.35; cursor: not-allowed; }
+@media (hover: hover) { .round:not(:disabled):hover { background: var(--card); } }
+.slot { position: relative; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(21 21 21 / 0.08); background: radial-gradient(55% 55% at var(--lx, 55%) var(--ly, 30%), rgb(255 245 240 / 0.45), transparent 62%), linear-gradient(var(--ang, 165deg), var(--c1, #B9AFA8), var(--c2, #3A3434)); }
+.slot-label { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.3; color: #fff; background: rgb(21 21 21 / 0.42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sample { font-size: 13px; color: var(--ink-2); margin-top: 16px; }
+.on-dark .sample { color: var(--on-dark-2); }
+.seg { display: inline-flex; padding: 4px; border-radius: var(--r-pill); background: var(--panel); }
+.seg button { height: 38px; padding: 0 16px; border-radius: var(--r-pill); font-size: 14.5px; font-weight: 600; color: var(--ink-2); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: var(--ink); color: var(--on-dark); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .rise { animation: rise var(--t3) var(--ease) both; animation-delay: var(--d, 0ms); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 700ms linear infinite; }
+</style>
+</head>
+<body>
+
+<style>
+/* ---------- hero (bento) ---------- */
+.hero { padding: 10px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px clamp(8px, 2vw, 24px) 18px; position: relative; z-index: 5; }
+.logo { font-size: 25px; font-weight: 600; letter-spacing: -0.05em; display: inline-flex; align-items: center; gap: 10px; }
+.logo i { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--on-dark); display: grid; place-items: center; }
+.pillnav { display: flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: var(--card); box-shadow: var(--sh); }
+.pillnav a { height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--r-pill); font-size: 15px; font-weight: 500; color: var(--ink-2); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+.pillnav a[aria-current="true"] { background: var(--ink); color: var(--on-dark); }
+@media (hover: hover) { .pillnav a:not([aria-current="true"]):hover { color: var(--ink); background: var(--panel); } }
+.top-r { display: flex; gap: 8px; align-items: center; position: relative; }
+.menu-btn { display: none; }
+.mmenu { position: absolute; right: 0; top: calc(100% + 8px); width: min(260px, calc(100vw - 44px)); padding: 8px; border-radius: var(--r); background: var(--card); box-shadow: var(--sh-hover); display: grid; z-index: 6; transform-origin: top right; transition: opacity var(--t1) var(--ease), transform var(--t1) var(--ease), visibility var(--t1); }
+.mmenu[hidden] { display: grid; opacity: 0; transform: scale(0.96) translateY(-4px); visibility: hidden; pointer-events: none; }
+.mmenu a { padding: 12px 14px; border-radius: var(--r-in); font-weight: 500; }
+@media (hover: hover) { .mmenu a:hover { background: var(--panel); } }
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(300px, 1fr) minmax(280px, 1fr); gap: 10px; min-height: min(760px, calc(100svh - 96px)); }
+.b-main { grid-column: span 7; grid-row: span 2; border-radius: var(--r-big); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 3vw, 40px); color: #fff; --c1: #A99A93; --c2: #2E2828; --lx: 60%; --ly: 25%; }
+.b-main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(15 12 12 / 0.7), transparent 60%); pointer-events: none; }
+.b-main > * { position: relative; z-index: 1; } .b-main > .slot-label { position: absolute; }
+.b-main h1 { font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5.4rem); letter-spacing: -0.05em; line-height: 0.98; max-width: 11ch; }
+.b-main h1 span { display: block; color: rgb(255 255 255 / 0.62); }
+.b-main p { margin-top: 16px; max-width: 40ch; color: rgb(255 255 255 / 0.86); }
+.b-cta { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+.b-next { grid-column: span 5; border-radius: var(--r-big); background: var(--dark); color: var(--on-dark); padding: clamp(20px, 2.4vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.b-next .k { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--on-dark-2); }
+.b-next .k::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgb(214 47 115 / 0.25); }
+.b-next .big { font-size: clamp(2.4rem, 1.4rem + 2.6vw, 3.8rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; margin-top: 10px; }
+.b-next .who { color: var(--on-dark-2); margin-top: 8px; }
+.b-next .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.avs { display: flex; } .avs span { width: 36px; height: 36px; border-radius: 50%; margin-left: -8px; box-shadow: 0 0 0 2px var(--dark); display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--ink); }
+.avs span:first-child { margin-left: 0; }
+.b-pair { grid-column: span 5; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.b-img { border-radius: var(--r-big); display: flex; align-items: flex-end; padding: 10px; --c1: #C9A79A; --c2: #6B3D3A; --lx: 40%; }
+.b-img .glass { position: relative; width: 100%; padding: 12px 14px; border-radius: var(--r-in); background: rgb(247 247 245 / 0.78); border: 1px solid rgb(255 255 255 / 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 13.5px; color: var(--ink-2); line-height: 1.35; }
+.b-img .glass b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; }
+.b-hours { border-radius: var(--r-big); background: var(--card); box-shadow: var(--sh); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.stat { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: var(--r-pill); background: var(--accent-l); font-size: 13px; font-weight: 600; }
+.stat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.stat.closed { background: var(--panel); } .stat.closed::before { background: var(--ink-3); }
+.b-hours b { display: block; font-size: 22px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.b-hours span { font-size: 14px; color: var(--ink-2); }
+@media (max-width: 1080px) { .b-main { grid-column: span 12; grid-row: auto; min-height: 560px; } .b-next, .b-pair { grid-column: span 6; } .bento { grid-template-rows: auto; min-height: 0; } }
+@media (max-width: 960px) { .pillnav { display: none; } .menu-btn { display: grid; } .top-r > .btn { min-height: 44px; font-size: 14px; padding-left: 16px; } .top-r > .btn .chip { width: 32px; height: 32px; } }
+@media (max-width: 760px) { .b-next, .b-pair { grid-column: span 12; } .b-pair { min-height: 240px; } .b-main { min-height: 520px; } }
+@media (max-width: 420px) { .b-pair { grid-template-columns: 1fr; } .b-img { min-height: 220px; } }
+</style>
+<header class="hero" id="top">
+  <div class="top">
+    <a class="logo" href="#top" aria-label="Marlo Hair home"><i><svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M8.8 15.2 18 4M15.2 15.2 6 4"/></svg></i>marlo</a>
+    <nav class="pillnav" aria-label="Main" id="pillnav"><a href="#services">Services</a><a href="#team">Stylists</a><a href="#book">Book</a><a href="#looks">Lookbook</a><a href="#faq">FAQ</a></nav>
+    <div class="top-r">
+      <a class="btn btn-dark" href="#book">Book now <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <button class="round menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+      <nav class="mmenu" id="mmenu" aria-label="Main" hidden><a href="#services">Services</a><a href="#team">Stylists</a><a href="#book">Book</a><a href="#looks">Lookbook</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </div>
+  <div class="bento">
+    <div class="b-main slot" role="img" aria-label="Photo slot: portrait of a client with a fresh cut, side light"><span class="slot-label">Photo: client portrait with a fresh cut, side light</span>
+      <h1 class="rise">Good hair, <span>no guesswork.</span></h1>
+      <p class="rise" style="--d:90ms">Cuts, colour and curls in Northcote. See the price for your hair length before you book, and the next free chair right now.</p>
+      <div class="b-cta rise" style="--d:180ms"><a class="btn btn-light" href="#book">Book a visit <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="btn btn-glass" href="#services">See prices</a></div>
+    </div>
+    <div class="b-next on-dark" aria-live="polite">
+      <div><span class="k">Next free chair</span><p class="big" id="nx-when">–</p><p class="who" id="nx-who">Checking the book…</p></div>
+      <div class="foot"><div class="avs" aria-hidden="true" id="avs"></div><button class="btn btn-pink" id="nx-go" type="button">Take this time <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+    </div>
+    <div class="b-pair">
+      <div class="b-img slot" role="img" aria-label="Photo slot: close-up of soft blonde balayage"><span class="slot-label">Photo: balayage close-up</span><div class="glass"><b>Colour specialists</b>Balayage, gloss and colour correction</div></div>
+      <div class="b-hours"><span class="stat" id="open">Open now</span><div><b id="h-today">Today 9am–6pm</b><span>27 Peel Lane, Northcote</span></div><span id="h-late">Late nights Thursday and Friday</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+/* ---------- services ---------- */
+.services { padding-block: var(--sec); }
+.svtools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.svtools .lenl { font-size: 14px; color: var(--ink-2); margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+.menu { background: var(--card); border-radius: var(--r); box-shadow: var(--sh); padding: 6px clamp(10px, 2vw, 24px); }
+.sv { display: grid; grid-template-columns: minmax(0, 1fr) 90px 110px 112px; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sv:last-child { border-bottom: 0; }
+.sv h3 { font-size: 17px; } .sv p { font-size: 14.5px; color: var(--ink-2); margin-top: 2px; }
+.sv .dur { font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sv .pr { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; } .sv .pr small { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-2); }
+.pick { justify-self: end; height: 40px; padding: 0 16px; border-radius: var(--r-pill); font-weight: 600; font-size: 14px; box-shadow: inset 0 0 0 1px var(--line); display: inline-flex; align-items: center; gap: 6px; transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease), transform var(--t1) var(--ease); }
+.pick:active { transform: scale(0.96); }
+.pick[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+@media (hover: hover) { .pick[aria-pressed="false"]:hover { background: var(--panel); } }
+.tray { position: sticky; bottom: 14px; z-index: 20; margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 8px 8px 22px; border-radius: var(--r-pill); background: var(--ink); color: var(--on-dark); box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.6); transition: opacity var(--t2) var(--ease), transform var(--t2) var(--ease); }
+.tray[data-empty="true"] { display: none; }
+.tray span { font-size: 15px; font-variant-numeric: tabular-nums; } .tray b { font-weight: 600; }
+@media (max-width: 760px) { .sv { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n pick" "meta pr"; row-gap: 8px; } .sv > div:first-child { grid-area: n; } .sv .pick { grid-area: pick; } .sv .dur { grid-area: meta; } .sv .pr { grid-area: pr; } .svtools .lenl { margin-left: 0; } }
+@media (max-width: 480px) { .tray { border-radius: var(--r); flex-direction: column; align-items: stretch; padding: 14px; } .tray .btn { justify-content: space-between; } }
+</style>
+<section class="wrap services" id="services" aria-labelledby="sv-h">
+  <div class="shead"><div><p class="label">Services</p><h2 id="sv-h">Prices for your hair</h2></div><p class="lede">Prices are for a senior stylist. Graduate stylists are 20% less, and our director is 20% more.</p></div>
+  <div class="svtools"><div class="seg" role="tablist" aria-label="Service type" id="cats"></div><span class="lenl" id="len-l">Hair length <span class="seg" role="group" aria-labelledby="len-l" id="lens"><button aria-pressed="false" data-l="0">Short</button><button aria-pressed="true" data-l="1">Medium</button><button aria-pressed="false" data-l="2">Long</button></span></span></div>
+  <div class="menu" id="svlist" role="tabpanel" aria-live="polite"></div>
+  <div class="tray" id="tray" data-empty="true" aria-live="polite"><span id="tray-t">0 services</span><a class="btn btn-pink" href="#book">Continue to booking <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  <p class="sample">Sample menu and prices in AUD for this template.</p>
+</section>
+
+<style>
+/* ---------- stylists ---------- */
+.team { padding-bottom: var(--sec); }
+.tgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.st { background: var(--card); border-radius: var(--r); padding: 8px; box-shadow: var(--sh); display: flex; flex-direction: column; transition: transform var(--t2) var(--ease), box-shadow var(--t2) var(--ease); }
+@media (hover: hover) { .st:hover { transform: translateY(-3px); box-shadow: var(--sh-hover); } }
+.st .slot { aspect-ratio: 4 / 4.6; border-radius: var(--r-in); }
+.lv { position: absolute; right: 10px; bottom: 10px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: var(--r-pill); background: var(--card); }
+.st-b { padding: 14px 10px 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.st-b h3 { font-size: 19px; } .st-b .role { font-size: 14px; color: var(--ink-2); } .st-b p { font-size: 14.5px; color: var(--ink-2); flex: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; } .tags span { font-size: 12.5px; font-weight: 500; padding: 4px 10px; border-radius: var(--r-pill); background: var(--bg); white-space: nowrap; }
+.st-b .btn { min-height: 44px; font-size: 14px; justify-content: space-between; padding-left: 18px; } .st-b .btn .chip { width: 32px; height: 32px; }
+@media (max-width: 1040px) { .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .st .slot { aspect-ratio: 4 / 3.4; } }
+@media (max-width: 520px) { .tgrid { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap team" id="team" aria-labelledby="t-h">
+  <div class="shead"><div><p class="label">Stylists</p><h2 id="t-h">Pick your stylist</h2></div><p class="lede">Not sure? Choose “Any available” when you book and we’ll match you with the right person for the job.</p></div>
+  <div class="tgrid" id="tgrid"></div>
+  <p class="sample">Stylists are made-up for this template.</p>
+</section>
+
+<style>
+/* ---------- booking ---------- */
+.book { margin: 0 10px; border-radius: var(--r-big); background: var(--dark); color: var(--on-dark); }
+.book .wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(28px, 4vw, 72px); padding-block: var(--sec); }
+.book aside { align-self: start; position: sticky; top: 24px; }
+.book aside > p { color: var(--on-dark-2); margin-top: 16px; max-width: 36ch; }
+.summary { margin-top: 28px; padding: 20px; border-radius: var(--r); background: var(--dark-2); box-shadow: inset 0 0 0 1px var(--line-dark); display: grid; gap: 12px; font-size: 15px; }
+.summary .row { display: flex; justify-content: space-between; gap: 12px; } .summary .row span { color: var(--on-dark-2); } .summary .row b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.summary .tot { padding-top: 12px; border-top: 1px solid var(--line-dark); }
+.summary ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.summary li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14.5px; }
+.summary li b { font-weight: 500; font-variant-numeric: tabular-nums; margin-left: auto; }
+.summary li button { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--on-dark-2); }
+@media (hover: hover) { .summary li button:hover { background: rgb(236 235 232 / 0.1); color: var(--on-dark); } }
+.summary .none { color: var(--on-dark-2); font-size: 14.5px; }
+.bform { display: grid; gap: 28px; align-content: start; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend, .fld label { font-size: 14px; color: var(--on-dark-2); margin-bottom: 10px; display: block; padding: 0; }
+legend b { color: var(--on-dark); font-weight: 600; margin-right: 6px; }
+.quick { display: flex; gap: 8px; flex-wrap: wrap; }
+.quick button { height: 40px; padding: 0 16px; border-radius: var(--r-pill); font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line-dark); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+.quick button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+@media (hover: hover) { .quick button[aria-pressed="false"]:hover { background: rgb(236 235 232 / 0.08); } }
+.stys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.opt { position: relative; }
+.opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.opt > span { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 12px; border-radius: var(--r-in); box-shadow: inset 0 0 0 1px var(--line-dark); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+.opt b { font-weight: 600; font-size: 15px; line-height: 1.25; } .opt small { font-size: 12.5px; color: var(--on-dark-2); }
+.days .opt > span { align-items: center; text-align: center; padding: 10px 4px; }
+.opt input:checked + span { background: var(--on-dark); color: var(--ink); box-shadow: none; } .opt input:checked + span small { color: var(--ink-2); }
+.opt input:focus-visible + span { outline: 2px solid var(--on-dark); outline-offset: 3px; }
+.opt input:disabled + span { opacity: 0.38; } .opt input:disabled { cursor: not-allowed; }
+@media (hover: hover) { .opt input:not(:checked):not(:disabled):hover + span { background: rgb(236 235 232 / 0.06); } }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.slots button { height: 48px; border-radius: var(--r-in); font-weight: 600; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px rgb(236 235 232 / 0.22); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+.slots button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+@media (hover: hover) { .slots button:not([aria-pressed="true"]):hover { background: rgb(236 235 232 / 0.08); } }
+.hint { padding: 16px 18px; border-radius: var(--r-in); box-shadow: inset 0 0 0 1px var(--line-dark); color: var(--on-dark-2); font-size: 15px; }
+.hint a { color: var(--on-dark); text-decoration: underline; text-underline-offset: 3px; }
+.patch { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-in); background: rgb(214 47 115 / 0.16); color: var(--on-dark); font-size: 14.5px; margin-top: 10px; }
+.patch[hidden] { display: none; }
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+.fld { display: flex; flex-direction: column; } .fld.full { grid-column: 1 / -1; }
+.fld input, .fld textarea { width: 100%; background: var(--dark-2); border: 1px solid var(--line-dark); border-radius: var(--r-sm); padding: 12px 14px; font-size: 16px; color: var(--on-dark); outline: none; resize: vertical; transition: border-color var(--t1) var(--ease); }
+.fld input:focus, .fld textarea:focus { border-color: var(--on-dark); } .fld input[aria-invalid="true"] { border-color: #F2A0B8; }
+.fld textarea::placeholder { color: rgb(169 166 160 / 0.75); }
+.err { font-size: 13px; color: #F6B8CB; min-height: 18px; margin-top: 6px; }
+.check { grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-start; font-size: 15px; cursor: pointer; margin-top: 4px; }
+.check input { appearance: none; width: 22px; height: 22px; border-radius: 7px; border: 1px solid rgb(236 235 232 / 0.4); display: grid; place-items: center; flex: none; margin-top: 1px; cursor: pointer; transition: background-color var(--t1) var(--ease); }
+.check input:checked { background: var(--on-dark); border-color: var(--on-dark); }
+.check input:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid var(--ink); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.check small { display: block; color: var(--on-dark-2); font-size: 13.5px; }
+.bsub { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; } .bsub .note { font-size: 13.5px; color: var(--on-dark-2); }
+.ok { padding: clamp(24px, 3vw, 36px); border-radius: var(--r); background: var(--on-dark); color: var(--ink); }
+.ok .tick { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; margin-bottom: 18px; }
+.ok h3 { font-size: 28px; } .ok p { margin-top: 10px; color: var(--ink-2); max-width: 54ch; } .ok .btn { margin-top: 22px; }
+@media (max-width: 1100px) { .stys { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stys .opt:first-child { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .book .wrap { grid-template-columns: 1fr; } .book aside { position: static; } }
+@media (max-width: 560px) { .details { grid-template-columns: 1fr; } .days { grid-template-columns: repeat(4, minmax(0, 1fr)); }  }
+</style>
+<section class="book on-dark" id="book" aria-labelledby="b-h">
+  <div class="wrap">
+    <aside>
+      <p class="label">Book</p><h2 id="b-h">Book your visit</h2>
+      <p>Choose your services, a stylist and a time. We’ll text a reminder the day before, and you can move it free up to 24 hours ahead.</p>
+      <div class="summary" id="summary" aria-live="polite"></div>
+    </aside>
+    <form class="bform" id="bform" novalidate>
+      <fieldset><legend><b>1</b>Services</legend><div class="quick" id="quick"></div><p class="hint" id="sv-hint" style="margin-top:10px">Pick a quick option, or choose from the <a href="#services">full service menu</a>.</p></fieldset>
+      <fieldset><legend><b>2</b>Stylist</legend><div class="stys" id="stys"></div></fieldset>
+      <fieldset><legend><b>3</b>Day</legend><div class="days" id="days"></div><p class="patch" id="patch" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>New to colour with us? We do a free patch test at least 48 hours before, so colour can’t be booked for today or tomorrow.</span></p></fieldset>
+      <fieldset><legend><b>4</b>Time</legend><div class="slots" id="slots"></div><p class="err" id="e-time" role="alert"></p></fieldset>
+      <fieldset><legend><b>5</b>Your details</legend>
+        <div class="details">
+          <div class="fld"><label for="bname">Name</label><input id="bname" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+          <div class="fld"><label for="bphone">Mobile</label><input id="bphone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+          <div class="fld full"><label for="bnote">Anything we should know? (optional)</label><textarea id="bnote" rows="2" placeholder="For example: growing out a fringe, sensitive scalp, bringing a reference photo"></textarea></div>
+          <label class="check"><input type="checkbox" id="bnew"><span>I’m new to Marlo<small>We’ll add ten minutes for a consultation, at no cost.</small></span></label>
+        </div>
+      </fieldset>
+      <div class="bsub"><button class="btn btn-light" type="submit" id="bgo"><span class="lbl">Confirm booking</span><span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><span class="note">Pay in the salon after your visit.</span></div>
+    </form>
+  </div>
+</section>
+
+<style>
+/* ---------- lookbook ---------- */
+.looks { padding-block: var(--sec); }
+.lnav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips button { height: 40px; padding: 0 16px; border-radius: var(--r-pill); font-size: 14.5px; font-weight: 600; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--on-dark); box-shadow: none; }
+@media (hover: hover) { .chips button:not([aria-pressed="true"]):hover { background: var(--card); color: var(--ink); } }
+.ltrack { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.ltrack::-webkit-scrollbar { display: none; }
+.look { flex: 0 0 calc((100% - 48px) / 4); scroll-snap-align: start; margin: 0; }
+.look .slot { aspect-ratio: 3 / 4; border-radius: var(--r); }
+.look figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 12px 4px 0; font-size: 14.5px; } .look figcaption span { color: var(--ink-2); }
+.l-empty { padding: 40px; color: var(--ink-2); }
+@media (max-width: 1040px) { .look { flex-basis: calc((100% - 16px) / 2); } }
+@media (max-width: 520px) { .look { flex-basis: 78%; } }
+</style>
+<section class="wrap looks" id="looks" aria-labelledby="l-h">
+  <div class="shead"><div><p class="label">Lookbook</p><h2 id="l-h">Recent work</h2></div><div class="lnav"><div class="chips" id="lchips" role="group" aria-label="Filter looks"></div><button class="round" id="lprev" aria-label="Previous looks"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="round" id="lnext" aria-label="Next looks"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+  <div class="ltrack" id="ltrack" tabindex="0" aria-label="Lookbook, use arrow keys to scroll"></div>
+</section>
+
+<style>
+/* ---------- reviews ---------- */
+.reviews { padding-bottom: var(--sec); }
+.rv { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
+.rv-q { background: var(--card); border-radius: var(--r); box-shadow: var(--sh); padding: clamp(24px, 3.4vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 340px; }
+.rv-q blockquote { font-size: clamp(1.4rem, 1rem + 1.2vw, 2.1rem); line-height: 1.25; letter-spacing: -0.025em; font-weight: 500; }
+.rv-q .by { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rv-q .by div { display: flex; align-items: center; gap: 12px; } .rv-q .by b { display: block; font-weight: 600; } .rv-q .by span { color: var(--ink-2); font-size: 14px; }
+.av { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-l); display: grid; place-items: center; font-weight: 600; flex: none; }
+.rv-nav { display: flex; align-items: center; gap: 10px; } .rv-q .by .cnt b { display: inline; }
+.rv-nav .cnt { white-space: nowrap; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; margin-right: 4px; } .rv-nav .cnt b { color: var(--ink); font-weight: 600; }
+.rv-side { border-radius: var(--r); --c1: #B7A49C; --c2: #403838; display: flex; align-items: flex-end; padding: 10px; min-height: 340px; }
+.rv-side .glass { position: relative; width: 100%; padding: 16px 18px; border-radius: var(--r-in); background: rgb(247 247 245 / 0.8); border: 1px solid rgb(255 255 255 / 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 14.5px; color: var(--ink-2); }
+.rv-side .glass b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; }
+@media (max-width: 900px) { .rv { grid-template-columns: 1fr; } .rv-side { min-height: 260px; } }
+</style>
+<section class="wrap reviews" id="reviews" aria-labelledby="r-h">
+  <div class="shead"><div><p class="label">Reviews</p><h2 id="r-h">What clients say</h2></div></div>
+  <div class="rv">
+    <figure class="rv-q" style="margin:0"><blockquote id="rq"></blockquote><figcaption class="by"><div><span class="av" id="ra" aria-hidden="true"></span><span><b id="rn"></b><span id="rs"></span></span></div><div class="rv-nav"><span class="cnt"><b id="ri">01</b> / <span id="rt">04</span></span><button class="round" id="rprev" aria-label="Previous review"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="round" id="rnext" aria-label="Next review"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></figcaption></figure>
+    <div class="rv-side slot" role="img" aria-label="Photo slot: the salon floor with two chairs"><span class="slot-label">Photo: the salon floor, two chairs by the window</span><div class="glass"><b>Four chairs, one at a time</b>We book one client per stylist, so nobody waits on a half-finished colour.</div></div>
+  </div>
+  <p class="sample">Sample reviews written for this template, not from real clients.</p>
+</section>
+
+<style>
+/* ---------- FAQ ---------- */
+.faq { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(28px, 4vw, 72px); padding-bottom: var(--sec); }
+.faq aside > p { color: var(--ink-2); margin-top: 16px; max-width: 34ch; }
+.qa { background: var(--card); border-radius: var(--r); box-shadow: var(--sh); padding: 4px clamp(16px, 2vw, 28px); }
+.q { border-bottom: 1px solid var(--line); } .q:last-child { border-bottom: 0; }
+.q h3 { font-size: 17px; letter-spacing: -0.01em; }
+.q button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; text-align: left; font-weight: 600; }
+.q .pm { width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; flex: none; transition: transform var(--t2) var(--ease), background-color var(--t1) var(--ease); }
+.q.open .pm { transform: rotate(45deg); background: var(--ink); color: var(--on-dark); box-shadow: none; }
+.q .a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t2) var(--ease); } .q .a > div { overflow: hidden; }
+.q .a p { padding: 0 48px 20px 0; color: var(--ink-2); } .q.open .a { grid-template-rows: 1fr; }
+@media (max-width: 900px) { .faq { grid-template-columns: 1fr; } .q .a p { padding-right: 0; } }
+</style>
+<section class="wrap faq" id="faq" aria-labelledby="f-h">
+  <aside><p class="label">FAQ</p><h2 id="f-h">Before you come in</h2><p>Still unsure what to book? Call the salon and we’ll help you pick, or book a free ten-minute consultation.</p></aside>
+  <div class="qa" id="qa"></div>
+</section>
+
+<style>
+/* ---------- footer ---------- */
+.foot { margin: 0 10px 10px; border-radius: var(--r-big); background: var(--dark); color: var(--on-dark); }
+.foot .wrap { padding-block: clamp(48px, 6vw, 80px) 28px; }
+.fgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+.foot .logo i { background: var(--on-dark); color: var(--ink); }
+.fbrand p { color: var(--on-dark-2); margin-top: 16px; max-width: 30ch; }
+.foot h3 { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--on-dark-2); margin-bottom: 14px; }
+.foot ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+@media (hover: hover) { .foot ul a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.hrs li { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; } .hrs li span:first-child { color: var(--on-dark-2); }
+.hrs li.today span { color: var(--on-dark); font-weight: 600; }
+.fbottom { margin-top: clamp(40px, 5vw, 64px); padding-top: 22px; border-top: 1px solid var(--line-dark); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13.5px; color: var(--on-dark-2); }
+@media (max-width: 900px) { .fgrid { grid-template-columns: 1fr 1fr; } .fbrand { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .fgrid { grid-template-columns: 1fr; } }
+</style>
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><a class="logo" href="#top" aria-label="Marlo Hair home"><i><svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M8.8 15.2 18 4M15.2 15.2 6 4"/></svg></i>marlo</a><p>Cuts, colour and curls on Peel Lane, Northcote.</p></div>
+      <div><h3>Salon</h3><ul><li>27 Peel Lane</li><li>Northcote VIC 3070</li><li>Tram 86 to High Street</li><li>hello@marlo.example</li></ul></div>
+      <div><h3>Hours</h3><ul class="hrs" id="fhrs"></ul></div>
+      <div><h3>Explore</h3><ul><li><a href="#services">Services</a></li><li><a href="#team">Stylists</a></li><li><a href="#book">Book</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Marlo Hair, a made-up salon for this template</span><span>Address and email are placeholders</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = n => '$' + Math.round(n);
+  const pad = n => String(n).padStart(2, '0');
+  const ARROW = '<svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  const TICK = '<svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+  /* ---------- data (sample) ---------- */
+  const CATS = { cut: 'Cuts and styling', colour: 'Colour', treat: 'Treatments' };
+  // [id, cat, name, description, [short, medium, long] senior price, minutes]
+  const SV = [
+    ['cutfin', 'cut', 'Cut and finish', 'Wash, cut and a blow-dry finish', [80, 90, 105], 60],
+    ['restyle', 'cut', 'Restyle cut', 'A big change, with a longer consultation', [100, 115, 130], 75],
+    ['curly', 'cut', 'Curly cut', 'Cut dry, curl by curl, with a diffuse finish', [95, 110, 125], 75],
+    ['clipper', 'cut', 'Clipper cut', 'Short back and sides, skin fades', [50, 50, 50], 30],
+    ['blow', 'cut', 'Blow-dry', 'Smooth, bouncy or undone', [55, 65, 80], 45],
+    ['regrowth', 'colour', 'Regrowth colour', 'Roots touched up to match', [110, 120, 130], 90],
+    ['full', 'colour', 'Full colour', 'One colour, roots to ends', [130, 150, 175], 105],
+    ['balayage', 'colour', 'Balayage', 'Hand-painted, soft grow-out, includes toner', [240, 280, 330], 180],
+    ['half', 'colour', 'Half-head highlights', 'Foils through the top and sides', [170, 195, 220], 120],
+    ['gloss', 'colour', 'Gloss and tone', 'Refreshes shine and tone between colours', [50, 60, 70], 30],
+    ['bond', 'treat', 'Bond repair', 'Strengthens colour-treated or heat-damaged hair', [45, 50, 55], 20],
+    ['scalp', 'treat', 'Scalp treatment', 'Exfoliating scrub and massage', [40, 40, 40], 25],
+    ['keratin', 'treat', 'Smoothing treatment', 'Softens frizz for around three months', [250, 300, 360], 150]
+  ];
+  const svById = id => SV.find(s => s[0] === id);
+  const TEAM = [
+    { id: 'jade', name: 'Jade Moreau', level: 'Director', mult: 1.2, bio: 'Fifteen years of colour. Brilliant at fixing colour that’s gone wrong.', tags: ['Balayage', 'Colour correction'], c: ['#C3AEA4', '#4A3A37'], tone: '#E9D5CC' },
+    { id: 'kai', name: 'Kai Okoro', level: 'Senior', mult: 1, bio: 'Curly and textured hair, cut dry and shaped curl by curl.', tags: ['Curly cuts', 'Fades'], c: ['#A99A93', '#2E2828'], tone: '#D9CFC8' },
+    { id: 'lena', name: 'Lena Petrova', level: 'Senior', mult: 1, bio: 'Soft blondes and lived-in colour that grows out well.', tags: ['Highlights', 'Gloss'], c: ['#D2BBB0', '#6B4E48'], tone: '#F0DED5' },
+    { id: 'ruby', name: 'Ruby Hall', level: 'Graduate', mult: 0.8, bio: 'Precise cuts and great blow-dries, at a lower price.', tags: ['Cuts', 'Blow-dries'], c: ['#BBB1AB', '#3E3A39'], tone: '#E4DCD7' }
+  ];
+  // weekday 0 = Monday. [open, close] hours
+  const HOURS = [null, [9, 18], [9, 18], [9, 20], [9, 20], [8, 16], [10, 16]];
+  const DNAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const fmtH = h => { const hh = Math.floor(h), m = Math.round((h - hh) * 60); return `${hh % 12 || 12}${m ? ':' + pad(m) : ''}${hh < 12 ? 'am' : 'pm'}`; };
+
+  /* ---------- Melbourne time ---------- */
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Melbourne', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const NOW = { y: +p.year, m: +p.month, d: +p.day, t: (+p.hour % 24) + (+p.minute) / 60 };
+  const DAYS = Array.from({ length: 7 }, (_, k) => { const dt = new Date(Date.UTC(NOW.y, NOW.m - 1, NOW.d + k, 12)); const wd = (dt.getUTCDay() + 6) % 7;
+    return { k, wd, iso: dt.toISOString().slice(0, 10), short: dt.toLocaleDateString('en-AU', { weekday: 'short', timeZone: 'UTC' }), dnum: dt.getUTCDate(), mon: dt.toLocaleDateString('en-AU', { month: 'short', timeZone: 'UTC' }) }; });
+  const dayLabel = k => k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : `${DAYS[k].short} ${DAYS[k].dnum} ${DAYS[k].mon}`;
+  const hash = s => { let h = 11; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 99991; return h; };
+  const taken = {}; // bookings made on this page
+
+  /* ---------- availability ---------- */
+  function freeAt(sty, k, start, mins) { // stylist free for the whole block?
+    const H = HOURS[DAYS[k].wd]; if (!H) return false; if (start + mins / 60 > H[1] || start < H[0]) return false;
+    if (k === 0 && start <= NOW.t + 0.5) return false;
+    for (let t = start; t < start + mins / 60; t += 0.5) { const key = `${sty}-${DAYS[k].iso}-${t}`; if (taken[key] || hash(key) % 10 < 5) return false; }
+    return true;
+  }
+  function slotsFor(styId, k, mins) { const H = HOURS[DAYS[k].wd]; if (!H) return [];
+    const out = []; for (let t = H[0]; t + mins / 60 <= H[1]; t += 0.5) { const who = styId === 'any' ? TEAM.find(s => freeAt(s.id, k, t, mins)) : (freeAt(styId, k, t, mins) ? TEAM.find(s => s.id === styId) : null); if (who) out.push({ t, who }); }
+    return out; }
+
+  /* ---------- hours ---------- */
+  const today = DAYS[0], H0 = HOURS[today.wd], openNow = H0 && NOW.t >= H0[0] && NOW.t < H0[1];
+  $('#open').textContent = openNow ? 'Open now' : 'Closed now'; $('#open').classList.toggle('closed', !openNow);
+  if (openNow) $('#h-today').textContent = `Open until ${fmtH(H0[1])}`;
+  else { let k = 0; while (k < 7 && (!HOURS[DAYS[k].wd] || (k === 0 && NOW.t >= HOURS[DAYS[k].wd][0]))) k++; const H = HOURS[DAYS[k].wd]; $('#h-today').textContent = `Opens ${k === 0 ? 'today' : k === 1 ? 'tomorrow' : DNAMES[DAYS[k].wd]} at ${fmtH(H[0])}`; }
+  $('#fhrs').innerHTML = DNAMES.map((n, i) => `<li class="${i === today.wd ? 'today' : ''}"><span>${n}</span><span>${HOURS[i] ? fmtH(HOURS[i][0]) + '–' + fmtH(HOURS[i][1]) : 'Closed'}</span></li>`).join('');
+
+  /* ---------- state ---------- */
+  const firstDay = Math.max(0, DAYS.findIndex(d => HOURS[d.wd] && (d.k > 0 || NOW.t < HOURS[d.wd][1] - 1)));
+  const B = { picked: [], len: 1, sty: 'any', day: firstDay, slot: null, isNew: false };
+  const isColour = () => B.picked.some(id => svById(id)[1] === 'colour');
+  const multOf = id => id === 'any' ? 1 : TEAM.find(s => s.id === id).mult;
+  const totals = () => { const mins = B.picked.reduce((a, id) => a + svById(id)[5], 0) + (B.isNew ? 10 : 0); const price = B.picked.reduce((a, id) => a + svById(id)[4][B.len], 0) * multOf(B.slot ? B.slot.who.id : B.sty); return { mins, price }; };
+  const fmtMins = m => `${Math.floor(m / 60) ? Math.floor(m / 60) + 'h ' : ''}${m % 60 ? m % 60 + 'm' : ''}`.trim();
+  const dayBlocked = k => !HOURS[DAYS[k].wd] || (B.isNew && isColour() && k < 2);
+
+  /* ---------- hero: next free chair ---------- */
+  let nextFree = null;
+  function renderNext() {
+    nextFree = null;
+    for (let k = 0; k < 7 && !nextFree; k++) { const s = slotsFor('any', k, 60)[0]; if (s) nextFree = { k, ...s }; }
+    if (!nextFree) { $('#nx-when').textContent = 'Fully booked'; $('#nx-who').textContent = 'Call us for cancellations.'; $('#nx-go').disabled = true; return; }
+    $('#nx-when').textContent = `${nextFree.k === 0 ? 'Today' : nextFree.k === 1 ? 'Tomorrow' : DAYS[nextFree.k].short} ${fmtH(nextFree.t)}`;
+    $('#nx-who').textContent = `With ${nextFree.who.name}, ${nextFree.who.level.toLowerCase()} stylist · 60 minutes`;
+  }
+  $('#avs').innerHTML = TEAM.map(s => `<span style="background:${s.tone}">${s.name[0]}</span>`).join('');
+  $('#nx-go').addEventListener('click', () => {
+    if (!nextFree) return; if (!B.picked.length) B.picked.push('cutfin');
+    B.sty = nextFree.who.id; B.day = nextFree.k; renderAll();
+    const s = slotsFor(B.sty, B.day, totals().mins).find(x => x.t === nextFree.t); B.slot = s || null; renderSlots(); renderSummary();
+    $('#book').scrollIntoView({ behavior: smooth() }); setTimeout(() => $('#slots [aria-pressed="true"]')?.focus({ preventScroll: true }), 500);
+  });
+
+  /* ---------- services menu ---------- */
+  let cat = 'cut';
+  $('#cats').innerHTML = Object.entries(CATS).map(([k, n]) => `<button role="tab" aria-selected="${k === cat}" data-c="${k}">${n}</button>`).join('');
+  function renderMenu() {
+    $('#svlist').innerHTML = SV.filter(s => s[1] === cat).map(([id, , n, d, pr, mins]) => { const on = B.picked.includes(id);
+      return `<div class="sv"><div><h3>${esc(n)}</h3><p>${esc(d)}</p></div><span class="dur">${fmtMins(mins)}</span><span class="pr">${money(pr[B.len])}<small>senior stylist</small></span><button class="pick" data-id="${id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(n)}">${on ? TICK + ' Added' : 'Add'}</button></div>`; }).join('');
+  }
+  function renderTray() { const n = B.picked.length, t = totals(); $('#tray').dataset.empty = n === 0;
+    $('#tray-t').innerHTML = n ? `<b>${n} ${n === 1 ? 'service' : 'services'}</b> · ${fmtMins(t.mins)} · about ${money(t.price)}` : '0 services'; }
+  $('#cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; $$('#cats button').forEach(x => x.setAttribute('aria-selected', x === b)); renderMenu(); });
+  $('#lens').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; B.len = +b.dataset.l; $$('#lens button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderAll(); });
+  const toggleSv = id => { const i = B.picked.indexOf(id); i > -1 ? B.picked.splice(i, 1) : B.picked.push(id); B.slot = null; renderAll(); };
+  $('#svlist').addEventListener('click', e => { const b = e.target.closest('.pick'); if (b) toggleSv(b.dataset.id); });
+
+  /* ---------- stylists ---------- */
+  $('#tgrid').innerHTML = TEAM.map((s, i) => `<article class="st"><div class="slot" style="--c1:${s.c[0]};--c2:${s.c[1]};--lx:${40 + i * 7}%" role="img" aria-label="Photo slot: portrait of ${esc(s.name)}"><span class="slot-label">Photo: ${esc(s.name.split(' ')[0])}, portrait at the mirror</span><span class="lv">${s.level}${s.mult !== 1 ? (s.mult > 1 ? ' · +20%' : ' · −20%') : ''}</span></div>
+    <div class="st-b"><h3>${esc(s.name)}</h3><span class="role">${s.level} stylist</span><p>${esc(s.bio)}</p><div class="tags">${s.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div><button class="btn btn-dark" type="button" data-sty="${s.id}">Book with ${esc(s.name.split(' ')[0])} <span class="chip">${ARROW}</span></button></div></article>`).join('');
+  $('#tgrid').addEventListener('click', e => { const b = e.target.closest('[data-sty]'); if (!b) return; B.sty = b.dataset.sty; B.slot = null; renderAll(); $('#book').scrollIntoView({ behavior: smooth() }); });
+
+  /* ---------- booking ---------- */
+  const QUICK = ['cutfin', 'curly', 'blow', 'regrowth', 'balayage', 'gloss'];
+  function renderQuick() { $('#quick').innerHTML = QUICK.map(id => { const on = B.picked.includes(id); return `<button type="button" data-q="${id}" aria-pressed="${on}">${esc(svById(id)[2])}</button>`; }).join('');
+    const extra = B.picked.filter(id => !QUICK.includes(id)).map(id => svById(id)[2]);
+    $('#sv-hint').innerHTML = extra.length ? `Also from the menu: ${esc(extra.join(', '))}. Change them in the <a href="#services">service menu</a>.` : 'Pick a quick option, or choose from the <a href="#services">full service menu</a>.'; }
+  function renderStys() { $('#stys').innerHTML = [{ id: 'any', name: 'Any available', level: 'First free stylist' }, ...TEAM].map(s => `<label class="opt"><input type="radio" name="sty" value="${s.id}" ${s.id === B.sty ? 'checked' : ''}><span><b>${esc(s.id === 'any' ? s.name : s.name.split(' ')[0])}</b><small>${esc(s.id === 'any' ? s.level : s.level + (s.mult !== 1 ? (s.mult > 1 ? ', +20%' : ', −20%') : ''))}</small></span></label>`).join(''); }
+  function renderDays() {
+    if (dayBlocked(B.day)) { const k = DAYS.findIndex(d => !dayBlocked(d.k)); B.day = k < 0 ? 0 : k; B.slot = null; }
+    $('#days').innerHTML = DAYS.map(d => { const blocked = dayBlocked(d.k), closed = !HOURS[d.wd];
+      return `<label class="opt"><input type="radio" name="day" value="${d.k}" ${d.k === B.day ? 'checked' : ''} ${blocked ? 'disabled' : ''} aria-label="${esc(dayLabel(d.k))}${closed ? ', closed' : blocked ? ', not available for new colour clients' : ''}"><span><b>${d.k === 0 ? 'Today' : d.short}</b><small>${closed ? 'Closed' : blocked ? 'Patch test' : d.dnum + ' ' + d.mon}</small></span></label>`; }).join('');
+    $('#patch').hidden = !(B.isNew && isColour());
+  }
+  function renderSlots() {
+    const box = $('#slots');
+    if (!B.picked.length) { box.innerHTML = '<p class="hint" style="grid-column:1/-1">Choose at least one service to see times.</p>'; return; }
+    const mins = totals().mins, list = slotsFor(B.sty, B.day, mins);
+    if (!list.length) { let alt = null; for (let j = 1; j < 7 && !alt; j++) { const k = (B.day + j) % 7; if (dayBlocked(k)) continue; const s = slotsFor(B.sty, k, mins)[0]; if (s) alt = { k, ...s }; }
+      box.innerHTML = `<p class="hint" style="grid-column:1/-1">No ${fmtMins(mins)} gap ${B.day === 0 ? 'left today' : 'on ' + esc(dayLabel(B.day))}${B.sty === 'any' ? '' : ' with ' + esc(TEAM.find(s => s.id === B.sty).name.split(' ')[0])}.${alt ? ` The next one is ${esc(dayLabel(alt.k))} at ${fmtH(alt.t)}. <a href="#book" data-alt="${alt.k}">Show that day</a>` : ''}</p>`; return; }
+    box.innerHTML = list.map(s => `<button type="button" data-t="${s.t}" aria-pressed="${!!(B.slot && B.slot.t === s.t)}" aria-label="${fmtH(s.t)} with ${esc(s.who.name)}">${fmtH(s.t)}</button>`).join('');
+  }
+  function renderSummary() {
+    const t = totals(), sty = B.slot ? B.slot.who : B.sty === 'any' ? null : TEAM.find(s => s.id === B.sty);
+    $('#summary').innerHTML = `${B.picked.length ? `<ul>${B.picked.map(id => `<li><span>${esc(svById(id)[2])}</span><b>${money(svById(id)[4][B.len] * multOf(sty ? sty.id : 'any'))}</b><button type="button" data-rm="${id}" aria-label="Remove ${esc(svById(id)[2])}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`).join('')}</ul>` : '<p class="none">No services yet.</p>'}
+      <div class="row"><span>Hair length</span><b>${['Short', 'Medium', 'Long'][B.len]}</b></div>
+      <div class="row"><span>Stylist</span><b>${sty ? esc(sty.name) : 'Any available'}</b></div>
+      <div class="row"><span>When</span><b>${B.slot ? `${esc(dayLabel(B.day))}, ${fmtH(B.slot.t)}` : 'Pick a time'}</b></div>
+      <div class="row"><span>Time in the chair</span><b>${B.picked.length ? fmtMins(t.mins) : '–'}</b></div>
+      <div class="row tot"><span>Estimate</span><b>${B.picked.length ? money(t.price) : '–'}</b></div>`;
+  }
+  function renderAll() { renderMenu(); renderTray(); renderQuick(); renderStys(); renderDays(); renderSlots(); renderSummary(); renderNext(); }
+  const form = $('#bform');
+  form.addEventListener('click', e => {
+    const q = e.target.closest('[data-q]'); if (q) { toggleSv(q.dataset.q); return; }
+    const a = e.target.closest('[data-alt]'); if (a) { e.preventDefault(); B.day = +a.dataset.alt; B.slot = null; renderDays(); renderSlots(); renderSummary(); return; }
+    const s = e.target.closest('#slots button[data-t]'); if (s) { const t = +s.dataset.t; B.slot = slotsFor(B.sty, B.day, totals().mins).find(x => x.t === t) || null; $$('#slots button').forEach(x => x.setAttribute('aria-pressed', x === s)); $('#e-time').textContent = ''; renderSummary(); }
+  });
+  form.addEventListener('change', e => { const t = e.target;
+    if (t.name === 'sty') { B.sty = t.value; B.slot = null; renderSlots(); renderSummary(); }
+    if (t.name === 'day') { B.day = +t.value; B.slot = null; renderSlots(); renderSummary(); }
+    if (t.id === 'bnew') { B.isNew = t.checked; B.slot = null; renderDays(); renderSlots(); renderSummary(); renderTray(); }
+  });
+  $('#summary').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) toggleSv(b.dataset.rm); });
+  const formHTML = form.innerHTML;
+  form.addEventListener('submit', e => {
+    e.preventDefault(); const errs = [];
+    const set = (el, ok, id, msg) => { el.setAttribute('aria-invalid', !ok); $(id).textContent = ok ? '' : msg; if (!ok) errs.push(el); };
+    if (!B.picked.length) { $('#e-time').textContent = 'Choose a service first.'; errs.push($('#quick button')); }
+    else if (!B.slot) { $('#e-time').textContent = 'Pick a time to book.'; errs.push($('#slots button') || $('#slots a') || $('#quick button')); }
+    else $('#e-time').textContent = '';
+    set($('#bname'), $('#bname').value.trim().length > 1, '#e-name', 'Add your name.');
+    set($('#bphone'), /^[\d\s+()-]{8,}$/.test($('#bphone').value.trim()), '#e-phone', 'Add a mobile number for your reminder text.');
+    if (errs.length) { errs[0] && errs[0].focus(); return; }
+    const btn = $('#bgo'); btn.disabled = true; btn.querySelector('.lbl').textContent = 'Booking'; btn.querySelector('.chip').innerHTML = '<span class="spinner" aria-hidden="true"></span>';
+    const t = totals(), slot = B.slot, name = $('#bname').value.trim().split(/\s+/)[0], colourNew = B.isNew && isColour();
+    setTimeout(() => {
+      for (let x = slot.t; x < slot.t + t.mins / 60; x += 0.5) taken[`${slot.who.id}-${DAYS[B.day].iso}-${x}`] = 1;
+      form.innerHTML = `<div class="ok" role="status" tabindex="-1"><div class="tick">${TICK}</div><h3>See you soon, ${esc(name)}.</h3><p>${esc(B.picked.map(id => svById(id)[2]).join(', '))} with ${esc(slot.who.name)}, ${esc(dayLabel(B.day))} at ${fmtH(slot.t)}. About ${fmtMins(t.mins)}, around ${money(t.price)}.${colourNew ? ' We’ll text you to book your free patch test.' : ''} This is a template, so no booking was made. Connect your booking system to take real appointments.</p><button type="button" class="btn btn-dark" id="again">Book another visit <span class="chip">${ARROW}</span></button></div>`;
+      $('#bform .ok').focus();
+      B.picked = []; B.slot = null; B.isNew = false; renderMenu(); renderTray(); renderSummary(); renderNext();
+      $('#again').addEventListener('click', () => { form.innerHTML = formHTML; renderAll(); $('#quick button').focus(); });
+    }, 900);
+  });
+
+  /* ---------- lookbook ---------- */
+  const LOOKS = [['Soft copper bob', 'Colour', '#C79A80', '#5B3A2E'], ['Curly shag', 'Curls', '#A99A93', '#2E2828'], ['Lived-in blonde', 'Colour', '#D9C5AE', '#7A6450'], ['Textured crop', 'Cuts', '#B3ABA6', '#3A3636'], ['Long layers', 'Cuts', '#C2B0A6', '#54443E'], ['Defined coils', 'Curls', '#9E8F8A', '#2A2424'], ['Espresso gloss', 'Colour', '#8C766C', '#2B2220'], ['Grown-out fringe', 'Cuts', '#C9BDB6', '#5E5450']];
+  let lf = 'All';
+  $('#lchips').innerHTML = ['All', 'Cuts', 'Colour', 'Curls'].map(c => `<button aria-pressed="${c === lf}" data-f="${c}">${c}</button>`).join('');
+  const tr = $('#ltrack');
+  function renderLooks() { const list = LOOKS.filter(l => lf === 'All' || l[1] === lf);
+    tr.innerHTML = list.map(([n, c, a, b], i) => `<figure class="look"><div class="slot" style="--c1:${a};--c2:${b};--lx:${35 + i * 5}%" role="img" aria-label="Photo slot: ${esc(n)}"><span class="slot-label">Photo: ${esc(n)}, back or side view</span></div><figcaption><b>${esc(n)}</b><span>${c}</span></figcaption></figure>`).join('');
+    tr.scrollLeft = 0; syncL(); }
+  const stepW = () => (tr.firstElementChild ? tr.firstElementChild.offsetWidth + 16 : 0);
+  function syncL() { const max = tr.scrollWidth - tr.clientWidth - 2; $('#lprev').disabled = tr.scrollLeft <= 2; $('#lnext').disabled = tr.scrollLeft >= max; }
+  $('#lchips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; lf = b.dataset.f; $$('#lchips button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderLooks(); });
+  $('#lprev').addEventListener('click', () => tr.scrollBy({ left: -stepW(), behavior: smooth() }));
+  $('#lnext').addEventListener('click', () => tr.scrollBy({ left: stepW(), behavior: smooth() }));
+  tr.addEventListener('scroll', syncL, { passive: true }); addEventListener('resize', syncL);
+  tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); tr.scrollBy({ left: stepW(), behavior: smooth() }); } if (e.key === 'ArrowLeft') { e.preventDefault(); tr.scrollBy({ left: -stepW(), behavior: smooth() }); } });
+  renderLooks();
+
+  /* ---------- reviews ---------- */
+  const REV = [['Nina', 'Balayage with Jade', 'I showed Jade three photos and a lot of hand waving. She got it exactly, and it’s grown out beautifully for four months.'], ['Sam', 'Curly cut with Kai', 'First person who has ever cut my curls dry. I finally know what my hair is supposed to look like.'], ['Ellie', 'Cut and finish with Ruby', 'Ruby’s graduate pricing is a great deal, and my bob is the sharpest it’s ever been.'], ['Marcus', 'Clipper cut with Kai', 'In and out in thirty minutes on my lunch break, and the price on the site was the price I paid.']];
+  let ri = 0;
+  function showR() { const [n, s, q] = REV[ri]; $('#rq').textContent = `“${q}”`; $('#rn').textContent = n; $('#rs').textContent = s; $('#ra').textContent = n[0]; $('#ri').textContent = pad(ri + 1); $('#rt').textContent = pad(REV.length); $('#rprev').disabled = ri === 0; $('#rnext').disabled = ri === REV.length - 1; }
+  $('#rprev').addEventListener('click', () => { ri = Math.max(0, ri - 1); showR(); }); $('#rnext').addEventListener('click', () => { ri = Math.min(REV.length - 1, ri + 1); showR(); });
+  showR();
+
+  /* ---------- FAQ ---------- */
+  const FAQ = [['How do I know which service to book?', 'Pick the closest match and add a note. If it turns out you need more or less time, we’ll adjust on the day and tell you the price before we start.'], ['Why do new colour clients need a patch test?', 'Some people react to hair colour. A quick skin test at least 48 hours before your appointment keeps you safe. It’s free and takes five minutes.'], ['What does hair length mean for price?', 'Short is above the chin, medium is chin to shoulders, and long is past the shoulders. Longer and thicker hair takes more product and time.'], ['What’s your cancellation policy?', 'Move or cancel free up to 24 hours before. Inside 24 hours we charge 50% of the booked services, because the chair is hard to fill at short notice.'], ['Do you cut children’s hair?', 'Yes, for kids aged 4 and up. Book a clipper cut or a cut and finish with short length, and tell us their age in the notes.']];
+  $('#qa').innerHTML = FAQ.map(([q, a], i) => `<div class="q ${i === 0 ? 'open' : ''}"><h3><button type="button" id="qb${i}" aria-expanded="${i === 0}" aria-controls="qp${i}">${esc(q)}<span class="pm" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span></button></h3><div class="a" id="qp${i}" role="region" aria-labelledby="qb${i}"><div><p>${esc(a)}</p></div></div></div>`).join('');
+  $('#qa').addEventListener('click', e => { const b = e.target.closest('button[aria-expanded]'); if (!b) return; const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); b.closest('.q').classList.toggle('open', on); });
+
+  /* ---------- nav ---------- */
+  const mb = $('#menu-btn'), mm = $('#mmenu');
+  const setMenu = open => { mm.hidden = !open; mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  mb.addEventListener('click', e => { e.stopPropagation(); setMenu(mm.hidden); });
+  mm.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (!mm.hidden && !e.target.closest('#mmenu')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { setMenu(false); mb.focus(); } });
+  const links = $$('#pillnav a');
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.getAttribute('href') === '#' + en.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), { rootMargin: '-45% 0px -50% 0px' });
+  ['services', 'team', 'book', 'looks', 'faq'].forEach(id => io.observe(document.getElementById(id)));
+
+  renderAll();
+}
+</script>
+</body>
+</html>

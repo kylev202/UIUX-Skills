@@ -1,12 +1,13 @@
 ---
 name: website-library
 description: |
-  Seven complete, working website templates in the Dec 2026 style (rounded framed
+  Ten complete, working website templates in the Dec 2026 style (rounded framed
   pages, glass panels over photos, bento grids, pill navigation, two-tone hero
   headlines, muted natural palettes with one accent). Each is one self-contained
   index.html plus a fonts/ folder, with real interactive components and labelled
   photo slots. Use when the brief asks for a full marketing site, landing page,
-  shop, booking site, dashboard, agency site, app landing page or cafe site, and
+  shop, booking site, dashboard, agency site, app landing page, cafe site,
+  fitness or pilates studio, florist or hair salon site, and
   you want a proven starting point instead of a blank page.
 triggers:
   - "website template"
@@ -17,6 +18,9 @@ triggers:
   - "real estate site"
   - "app landing"
   - "cafe website"
+  - "pilates studio"
+  - "florist website"
+  - "hair salon website"
 od:
   mode: prototype
   platform: responsive
@@ -28,7 +32,7 @@ od:
 
 # Website library
 
-Seven full sites, each a different business type, layout, palette and font, built
+Ten full sites, each a different business type, layout, palette and font, built
 and checked at 390, 820 and 1440 px with no console errors. Start from the closest
 one, then restyle it for the new brand.
 
@@ -41,6 +45,9 @@ one, then restyle it for the new brand.
 | 05 | `05-arden-realestate` | Real estate listings | Cool white, navy, sky, Urbanist | Notched search that drives the filters, price slider, beds segment, compare bar, quick-view dialog, mortgage calculator |
 | 06 | `06-lumi-smarthome` | App / product landing | Warm dark glass, orange "on" state, Sora | Live phone mockup (slider drives the page glow), thermostat dial, light toggles, scenes, energy chart, monthly/yearly pricing, FAQ |
 | 07 | `07-kissa-teahouse` | Cafe / restaurant | Cream, espresso, matcha, Albert Sans | Live open-now hours in Melbourne time, tabbed menu with a vegan filter, booking with time slots and a party stepper, gallery scroller |
+| 08 | `08-torsa-pilates` | Fitness / pilates studio | Warm stone + mulberry, coral accent, Instrument Sans | Giant wordmark hero with an arch photo slot and a live next-class callout, timetable with day tabs and spots-left meters, class booking (class, day, slot) prefilled from the timetable, intro-offer pricing, review slider, FAQ |
+| 09 | `09-larkspur-florist` | Florist / flower delivery | Butter cream + deep green, cornflower accent, Hanken Grotesk | Live same-day cut-off countdown in Melbourne time, postcode delivery checker that lights up the zone, occasion filter with Classic/Grand sizes, order popover, bouquet builder with live price and a 160-character card message, subscription frequency toggle |
+| 10 | `10-marlo-salon` | Hair salon / barber / beauty | Cool stone + near-black, fuchsia accent, Onest | Bento hero with a live next-free-chair card and opening hours, service menu priced by hair length, stylist levels that change the price, booking with services, stylist, day and duration-aware slots, patch-test rule for new colour clients, lookbook filter |
 
 Previews of each first screen are in `previews/`.
 
@@ -76,5 +83,6 @@ Previews of each first screen are in `previews/`.
 ## Fonts
 
 Fonts are self-hosted WOFF2 files from Fontsource, all under the SIL Open Font License 1.1
-(Inter Tight, Manrope, Plus Jakarta Sans, Geist, Urbanist, Sora, Albert Sans). Keep this
+(Inter Tight, Manrope, Plus Jakarta Sans, Geist, Urbanist, Sora, Albert Sans,
+Instrument Sans, Hanken Grotesk, Onest). Keep this
 note with the files when you copy them.

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkspur Flowers, Brunswick</title>
+<meta name="claude:search" content="A website template for a made-up florist called Larkspur in Brunswick, Melbourne. Visitors check same-day delivery for their postcode against a live cut-off countdown, shop bouquets by occasion and size, build their own bouquet with a live price and card message, compare flower subscriptions and enquire about weddings. Butter cream and deep green with a cornflower blue accent, Hanken Grotesk, a centred hero with a postcode bar over a wide photo slot, like a modern flower shop or plant store site.">
+<style>
+/* VOICE: fresh, friendly, practical about delivery times and prices
+   IDEA: a florist site that answers: can you deliver to me today, what can I send, how much with delivery
+   PICTURE: a wide market-morning flower photo under a centred headline and a postcode bar, with a live cut-off chip
+   COLOUR+TYPE: butter cream page, deep green bands, cornflower blue only for state and the primary action; Hanken Grotesk only
+   LAYOUT: centred hero + panorama, occasion shop grid, bouquet builder, delivery zones, subscriptions, events, reviews, footer
+   FONT: Hanken Grotesk, SIL Open Font License 1.1 (fonts/OFL.txt), self-hosted from Fontsource */
+@font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #F5F0E1; --panel: #EDE5CF; --card: #FBF8EF; --ink: #22231E; --ink-2: #5A5950; --ink-3: #7A786D; --line: rgb(34 35 30 / 0.12);
+  --green: #1F2A22; --green-2: #2A372D; --on-dark: #F5F0E1; --on-dark-2: #B9BCA8; --line-dark: rgb(245 240 225 / 0.16);
+  --accent: #4A63E7; --accent-ink: #3B54D6; --accent-l: #DCE1FB;
+  --r-big: 28px; --r: 22px; --r-in: 14px; --r-sm: 12px; --r-pill: 999px;
+  --sh: 0 0 0 1px rgb(34 35 30 / 0.06), 0 1px 2px rgb(34 35 30 / 0.04), 0 14px 30px -18px rgb(34 35 30 / 0.24);
+  --sh-hover: 0 0 0 1px rgb(34 35 30 / 0.08), 0 2px 4px rgb(34 35 30 / 0.05), 0 22px 40px -18px rgb(34 35 30 / 0.32);
+  --ease: cubic-bezier(.2,.7,.2,1); --t1: 160ms; --t2: 240ms; --t3: 600ms; --sec: clamp(64px, 8vw, 112px);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 400 16.5px/1.6 "Hanken Grotesk", system-ui, sans-serif; overflow-x: clip; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+[id] { scroll-margin-top: 16px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 10px; }
+.on-dark :focus-visible { outline-color: var(--on-dark); }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(16px, 3.4vw, 48px); }
+h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+h1, h2 { font-weight: 600; } h3 { font-weight: 600; letter-spacing: -0.015em; }
+h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3.1rem); }
+p { text-wrap: pretty; }
+.label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
+.label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+.on-dark .label { color: var(--on-dark-2); } .on-dark .label::before { background: var(--on-dark); }
+.shead { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 36px); }
+.lede { color: var(--ink-2); max-width: 40ch; }
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 6px 6px 6px 22px; border-radius: var(--r-pill); font-weight: 600; font-size: 15px; white-space: nowrap; transition: transform var(--t1) var(--ease), background-color var(--t1) var(--ease); }
+.btn .chip { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; transition: transform var(--t2) var(--ease); }
+.btn:active { transform: scale(0.97); } .btn:disabled { cursor: progress; opacity: 0.8; }
+.btn-dark { background: var(--ink); color: var(--on-dark); } .btn-dark .chip { background: var(--on-dark); color: var(--ink); }
+.btn-blue { background: var(--accent); color: #fff; } .btn-blue .chip { background: #fff; color: var(--accent-ink); }
+.btn-light { background: var(--on-dark); color: var(--ink); } .btn-light .chip { background: var(--ink); color: var(--on-dark); }
+@media (hover: hover) { .btn:hover .chip { transform: rotate(-45deg); } }
+.slot { position: relative; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(34 35 30 / 0.08); background: radial-gradient(60% 60% at var(--lx, 40%) var(--ly, 35%), rgb(255 250 235 / 0.6), transparent 62%), linear-gradient(var(--ang, 160deg), var(--c1, #C9C3A0), var(--c2, #4F5B40)); }
+.slot-label { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.3; color: #fff; background: rgb(34 35 30 / 0.42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sample { font-size: 13px; color: var(--ink-2); margin-top: 16px; }
+.on-dark .sample { color: var(--on-dark-2); }
+.seg { display: inline-flex; padding: 4px; border-radius: var(--r-pill); background: var(--panel); }
+.seg button { height: 36px; padding: 0 14px; border-radius: var(--r-pill); font-size: 14px; font-weight: 600; color: var(--ink-2); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(34 35 30 / 0.15); }
+.toast { position: fixed; z-index: 50; left: 50%; bottom: 20px; transform: translate(-50%, 20px); opacity: 0; padding: 12px 18px; border-radius: var(--r-pill); background: var(--ink); color: var(--on-dark); font-size: 14.5px; font-weight: 500; pointer-events: none; transition: opacity var(--t2) var(--ease), transform var(--t2) var(--ease); white-space: nowrap; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .rise { animation: rise var(--t3) var(--ease) both; animation-delay: var(--d, 0ms); } }
+</style>
+</head>
+<body>
+
+<style>
+/* ---------- hero ---------- */
+.hero { margin: 10px; border-radius: var(--r-big); background: var(--panel); padding: 16px clamp(16px, 3vw, 36px) clamp(16px, 3vw, 36px); position: relative; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; z-index: 5; }
+.logo { font-size: 24px; font-weight: 700; letter-spacing: -0.04em; display: inline-flex; align-items: center; gap: 10px; }
+.logo i { width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: var(--on-dark); display: grid; place-items: center; }
+.pillnav { display: flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: rgb(255 255 255 / 0.55); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.8); }
+.pillnav a { height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--r-pill); font-size: 15px; font-weight: 500; color: var(--ink-2); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+.pillnav a[aria-current="true"] { background: var(--ink); color: var(--on-dark); }
+@media (hover: hover) { .pillnav a:not([aria-current="true"]):hover { color: var(--ink); background: rgb(255 255 255 / 0.7); } }
+.top-r { display: flex; align-items: center; gap: 8px; position: relative; }
+.bag { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: var(--r-pill); background: rgb(255 255 255 / 0.55); font-weight: 600; font-size: 14.5px; transition: background-color var(--t1) var(--ease); }
+.bag b { min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--r-pill); background: var(--ink); color: var(--on-dark); font-size: 12.5px; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.bag b.has { background: var(--accent); color: #fff; }
+@media (hover: hover) { .bag:hover { background: rgb(255 255 255 / 0.85); } }
+.pop { position: absolute; right: 0; top: calc(100% + 8px); width: min(340px, calc(100vw - 44px)); padding: 16px; border-radius: var(--r); background: var(--card); box-shadow: var(--sh-hover); transform-origin: top right; transition: opacity var(--t1) var(--ease), transform var(--t1) var(--ease), visibility var(--t1); z-index: 6; }
+.pop[hidden] { display: block; opacity: 0; transform: scale(0.96) translateY(-4px); visibility: hidden; pointer-events: none; }
+.pop h3 { font-size: 16px; margin-bottom: 8px; }
+.pop ul { list-style: none; padding: 0; display: grid; max-height: 260px; overflow: auto; }
+.pop li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.pop li span small { display: block; color: var(--ink-2); font-size: 13px; }
+.pop li b { font-variant-numeric: tabular-nums; font-weight: 600; margin-left: auto; }
+.pop .rm { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); }
+@media (hover: hover) { .pop .rm:hover { background: var(--panel); color: var(--ink); } }
+.pop .tot { display: flex; justify-content: space-between; padding-top: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pop .empty { color: var(--ink-2); font-size: 14.5px; padding: 8px 0 4px; }
+.pop .note { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.menu-btn { display: none; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / 0.55); place-items: center; }
+.hero-c { text-align: center; padding: clamp(36px, 5vw, 64px) 0 clamp(24px, 3vw, 36px); display: grid; justify-items: center; }
+.live { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px 0 12px; border-radius: var(--r-pill); background: var(--card); font-size: 14px; font-weight: 500; box-shadow: var(--sh); font-variant-numeric: tabular-nums; }
+.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-l); }
+.live.off::before { background: var(--ink-3); box-shadow: 0 0 0 4px rgb(34 35 30 / 0.08); }
+.hero h1 { margin-top: 18px; font-size: clamp(2.4rem, 1rem + 3.7vw, 4.6rem); letter-spacing: -0.045em; line-height: 1; }
+.hero h1 span { display: block; color: var(--ink-3); }
+.hero-c > p { margin-top: 18px; max-width: 46ch; color: var(--ink-2); font-size: 17.5px; }
+.pc { margin-top: 24px; width: min(100%, 560px); display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px; border-radius: var(--r-pill); background: var(--card); box-shadow: var(--sh); text-align: left; }
+.pc svg { color: var(--ink-2); }
+.pc input { flex: 1; border: 0; background: none; outline: none; font-size: 16px; padding: 10px 4px; }
+.pc input::placeholder { color: var(--ink-3); }
+.pc:focus-within { box-shadow: 0 0 0 2px var(--ink), var(--sh); }
+.pc .btn { min-height: 46px; }
+.pc-res { min-height: 26px; margin-top: 12px; font-size: 15px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.pc-res b { color: var(--ink); font-weight: 600; }
+.pc-res.ok b.z { background: var(--accent-l); padding: 2px 10px; border-radius: var(--r-pill); }
+.pc-res.no { color: #9A3B22; }
+.pano { position: relative; border-radius: var(--r); aspect-ratio: 21 / 7.5; --c1: #D9CFA6; --c2: #556344; --lx: 30%; --ly: 30%; }
+.pano .slot-label { left: 50%; transform: translateX(-50%); top: auto; bottom: 14px; }
+.callout { position: absolute; display: flex; align-items: center; }
+.callout .card { padding: 10px 14px 10px 10px; border-radius: var(--r-in); background: rgb(251 248 239 / 0.75); border: 1px solid rgb(255 255 255 / 0.8); box-shadow: 0 14px 30px -16px rgb(34 35 30 / 0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; gap: 12px; align-items: center; font-size: 13.5px; line-height: 1.35; white-space: nowrap; }
+.callout .card .th { width: 44px; height: 44px; border-radius: 10px; --c1: #E3B9A8; --c2: #8E5A4A; }
+.callout .card strong { display: block; font-size: 15px; font-weight: 600; }
+.callout .card small { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.callout .lead { width: 48px; height: 1px; background: var(--on-dark); opacity: 0.9; }
+.callout .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 4px rgb(251 248 239 / 0.45); flex: none; }
+.c1 { left: 6%; top: 18%; } .c2 { right: 6%; top: 46%; flex-direction: row-reverse; }
+.c2 .card { padding-left: 14px; }
+@media (max-width: 960px) {
+  .pillnav { display: none; } .menu-btn { display: grid; } .top-r > .btn { display: none; }
+  .pano { aspect-ratio: 4 / 3; } .c1 { left: 12px; top: 14px; } .c2 { right: 12px; top: auto; bottom: 56px; } .callout .lead, .callout .dot { display: none; }
+}
+@media (max-width: 520px) { .c2 { display: none; } .pc { flex-wrap: wrap; border-radius: var(--r); padding: 8px; } .pc > svg { display: none; } .pc input { padding: 10px; min-width: 100%; } .pc .btn { width: 100%; justify-content: space-between; } .bag .t { display: none; } .pano { aspect-ratio: 4 / 4.2; } }
+.mmenu { position: absolute; right: 0; top: calc(100% + 8px); width: min(260px, calc(100vw - 44px)); padding: 8px; border-radius: var(--r); background: var(--card); box-shadow: var(--sh-hover); display: grid; z-index: 6; transform-origin: top right; transition: opacity var(--t1) var(--ease), transform var(--t1) var(--ease), visibility var(--t1); }
+.mmenu[hidden] { display: grid; opacity: 0; transform: scale(0.96) translateY(-4px); visibility: hidden; pointer-events: none; }
+.mmenu a { padding: 12px 14px; border-radius: var(--r-in); font-weight: 500; }
+@media (hover: hover) { .mmenu a:hover { background: var(--panel); } }
+</style>
+<header class="hero" id="top">
+  <div class="top">
+    <a class="logo" href="#top" aria-label="Larkspur Flowers home"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 21V10M12 10c0-3 2-5.5 5-6-.3 3.2-2 5.6-5 6zM12 13c0-2.6-1.8-4.6-4.5-5 .3 2.8 1.8 4.6 4.5 5z"/></svg></i>larkspur</a>
+    <nav class="pillnav" aria-label="Main" id="pillnav"><a href="#shop">Shop</a><a href="#build">Build your own</a><a href="#delivery">Delivery</a><a href="#subs">Subscriptions</a><a href="#events">Weddings</a></nav>
+    <div class="top-r">
+      <button class="bag" id="bag" aria-expanded="false" aria-controls="pop"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="t">Order</span><b id="bagn">0</b></button>
+      <a class="btn btn-dark" href="#shop">Send flowers <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+      <div class="pop" id="pop" hidden role="dialog" aria-label="Your order"><h3>Your order</h3><div id="popbody"></div></div>
+      <nav class="mmenu" id="mmenu" aria-label="Main" hidden><a href="#shop">Shop</a><a href="#build">Build your own</a><a href="#delivery">Delivery</a><a href="#subs">Subscriptions</a><a href="#events">Weddings and events</a></nav>
+    </div>
+  </div>
+  <div class="hero-c">
+    <span class="live rise" id="cutoff" role="status">Same-day delivery</span>
+    <h1 class="rise" style="--d:80ms">Flowers from the market, <span>at the door by five.</span></h1>
+    <p class="rise" style="--d:160ms">Seasonal bouquets made each morning in Brunswick and delivered across Melbourne’s inner north. Order by 1pm, Monday to Saturday, for same-day delivery.</p>
+    <form class="pc rise" style="--d:240ms" id="pcform" role="search" aria-label="Check delivery"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><label for="pcin" class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Postcode or suburb</label><input id="pcin" placeholder="Postcode or suburb, e.g. 3070" autocomplete="postal-code" list="subs-list"><button class="btn btn-blue" type="submit">Check delivery <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></form>
+    <datalist id="subs-list"></datalist>
+    <p class="pc-res" id="pcres" aria-live="polite"></p>
+  </div>
+  <div class="pano slot" role="img" aria-label="Photo slot: bunches of seasonal flowers on the studio bench"><span class="slot-label">Photo: seasonal flowers on the studio bench</span>
+    <div class="callout c1"><div class="card"><span class="th slot" aria-hidden="true"></span><span><strong>The Lygon</strong><small>From $85 · this week’s best seller</small></span></div><span class="lead"></span><span class="dot"></span></div>
+    <div class="callout c2"><div class="card"><span><strong>Picked at 5am</strong><small>Melbourne Flower Market</small></span></div><span class="lead"></span><span class="dot"></span></div>
+  </div>
+</header>
+
+<style>
+/* ---------- shop ---------- */
+.shop { padding-block: var(--sec); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips button { height: 40px; padding: 0 16px; border-radius: var(--r-pill); font-size: 14.5px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--on-dark); box-shadow: none; }
+@media (hover: hover) { .chips button:not([aria-pressed="true"]):hover { background: var(--card); color: var(--ink); } }
+.pgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.prod { background: var(--card); border-radius: var(--r); padding: 8px; box-shadow: var(--sh); display: flex; flex-direction: column; transition: transform var(--t2) var(--ease), box-shadow var(--t2) var(--ease); }
+@media (hover: hover) { .prod:hover { transform: translateY(-3px); box-shadow: var(--sh-hover); } }
+.prod .slot { aspect-ratio: 4 / 4.4; border-radius: var(--r-in); }
+.prod .tag { position: absolute; right: 10px; bottom: 10px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: var(--r-pill); background: var(--card); }
+.pb { padding: 14px 10px 10px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.pb .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pb h3 { font-size: 18px; } .pb .price { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 17px; }
+.pb p { font-size: 14.5px; color: var(--ink-2); flex: 1; }
+.pb .act { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.pb .seg button { height: 32px; padding: 0 12px; font-size: 13.5px; }
+.add { height: 40px; padding: 0 16px; border-radius: var(--r-pill); background: var(--ink); color: var(--on-dark); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; transition: transform var(--t1) var(--ease), background-color var(--t1) var(--ease); }
+.add:active { transform: scale(0.96); } .add.done { background: var(--accent); color: #fff; }
+.p-empty { grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--ink-2); background: var(--card); border-radius: var(--r); }
+@media (max-width: 1080px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pgrid { grid-template-columns: 1fr; } .prod .slot { aspect-ratio: 4 / 3.2; } }
+</style>
+<section class="wrap shop" id="shop" aria-labelledby="sh-h">
+  <div class="shead"><div><p class="label">Shop</p><h2 id="sh-h">This week’s bouquets</h2></div><div class="chips" id="occ" role="group" aria-label="Filter by occasion"></div></div>
+  <div class="pgrid" id="pgrid" aria-live="polite"></div>
+  <p class="sample">Sample bouquets and prices in AUD. Flowers change with the season and what’s best at the market.</p>
+</section>
+
+<style>
+/* ---------- builder ---------- */
+.build { margin: 0 10px; border-radius: var(--r-big); background: var(--green); color: var(--on-dark); }
+.build .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: clamp(28px, 4vw, 72px); padding-block: var(--sec); }
+.bform { display: grid; gap: 28px; align-content: start; }
+.bform h2 + p { color: var(--on-dark-2); margin-top: 14px; max-width: 48ch; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend, .fl { font-size: 14px; color: var(--on-dark-2); margin-bottom: 10px; display: block; padding: 0; }
+legend b { color: var(--on-dark); margin-right: 6px; font-weight: 600; }
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.opts.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.opt { position: relative; }
+.opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.opt > span { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 14px; border-radius: var(--r-in); box-shadow: inset 0 0 0 1px var(--line-dark); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+.opt span b { font-weight: 600; font-size: 15.5px; } .opt span small { font-size: 13px; color: var(--on-dark-2); font-variant-numeric: tabular-nums; }
+.opt input:checked + span { background: var(--on-dark); color: var(--ink); box-shadow: none; } .opt input:checked + span small { color: var(--ink-2); }
+.opt input:focus-visible + span { outline: 2px solid var(--on-dark); outline-offset: 3px; }
+.opt input:disabled + span { opacity: 0.4; cursor: not-allowed; } .opt input:disabled { cursor: not-allowed; }
+@media (hover: hover) { .opt input:not(:checked):not(:disabled):hover + span { background: rgb(245 240 225 / 0.06); } }
+.sw { display: flex; gap: 4px; margin-bottom: 8px; font-style: normal; } .sw i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.days .opt span { align-items: center; text-align: center; padding: 10px 4px; }
+.toggle { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: var(--r-in); box-shadow: inset 0 0 0 1px var(--line-dark); cursor: pointer; }
+.toggle .tx { flex: 1; } .toggle .tx b { display: block; font-weight: 600; } .toggle .tx small { color: var(--on-dark-2); font-size: 13.5px; }
+.switch { position: relative; width: 48px; height: 28px; border-radius: 14px; background: rgb(245 240 225 / 0.22); flex: none; transition: background-color var(--t2) var(--ease); }
+.switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform var(--t2) var(--ease); }
+.switch[aria-checked="true"] { background: var(--accent); } .switch[aria-checked="true"]::after { transform: translateX(20px); }
+textarea { width: 100%; background: var(--green-2); border: 1px solid var(--line-dark); border-radius: var(--r-sm); padding: 12px 14px; font-size: 16px; color: var(--on-dark); outline: none; resize: vertical; transition: border-color var(--t1) var(--ease); }
+textarea:focus { border-color: var(--on-dark); } textarea::placeholder { color: rgb(185 188 168 / 0.7); }
+.count { display: flex; justify-content: space-between; font-size: 13px; color: var(--on-dark-2); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.count .over { color: #F2B5A0; }
+.receipt { align-self: start; position: sticky; top: 24px; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--r); background: var(--on-dark); color: var(--ink); display: grid; gap: 18px; }
+.receipt .prev { aspect-ratio: 4 / 3; border-radius: var(--r-in); --c1: #E6C4B3; --c2: #8B5D50; transition: background var(--t2) var(--ease); }
+.receipt h3 { font-size: 22px; }
+.lines { display: grid; gap: 10px; font-size: 15px; }
+.lines div { display: flex; justify-content: space-between; gap: 12px; } .lines span { color: var(--ink-2); } .lines b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.lines .tot { padding-top: 12px; border-top: 1px solid var(--line); font-size: 18px; } .lines .tot span { color: var(--ink); font-weight: 600; }
+.receipt .btn { justify-content: space-between; }
+.receipt .note { font-size: 13px; color: var(--ink-2); }
+@media (max-width: 960px) { .build .wrap { grid-template-columns: 1fr; } .receipt { position: static; } }
+@media (max-width: 620px) { .opts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .opts { grid-template-columns: 1fr; } }
+</style>
+<section class="build on-dark" id="build" aria-labelledby="b-h">
+  <div class="wrap">
+    <form class="bform" id="bform" novalidate>
+      <div><p class="label">Build your own</p><h2 id="b-h">Make it yours</h2><p>Pick a size and a colour story, and our florists choose the best stems of the day to match. Every bouquet is wrapped in recycled paper with a water pouch.</p></div>
+      <fieldset><legend><b>1</b>Size</legend><div class="opts" id="sizes"></div></fieldset>
+      <fieldset><legend><b>2</b>Colour story</legend><div class="opts four" id="palettes"></div></fieldset>
+      <div class="toggle" id="vase-row"><span class="tx"><b>Add a glass vase</b><small>Recycled glass, sized to the bouquet · $30</small></span><button type="button" class="switch" role="switch" aria-checked="false" id="vase" aria-label="Add a glass vase for $30"></button></div>
+      <fieldset><legend><b>3</b>Delivery day</legend><div class="days" id="bdays"></div></fieldset>
+      <div><label class="fl" for="msg">Card message (optional)</label><textarea id="msg" rows="3" maxlength="200" placeholder="Happy birthday, Sam. Thinking of you today."></textarea><div class="count"><span>Handwritten on a recycled card</span><span id="msgn">0 / 160</span></div></div>
+    </form>
+    <aside class="receipt" aria-live="polite">
+      <div class="prev slot" id="prev" role="img" aria-label="Photo slot: example bouquet in the chosen colour story"><span class="slot-label" id="prevl">Photo: example bouquet, soft blush</span></div>
+      <h3 id="r-title">Classic bouquet, soft blush</h3>
+      <div class="lines"><div><span>Bouquet</span><b id="r-b">$95</b></div><div><span>Vase</span><b id="r-v">None</b></div><div><span>Delivery</span><b id="r-d">Check your postcode</b></div><div><span>Arrives</span><b id="r-day">–</b></div><div class="tot"><span>Total</span><b id="r-t">$95</b></div></div>
+      <button class="btn btn-blue" type="button" id="badd">Add to order <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <p class="note" id="r-note">Delivery is added once you check your postcode at the top of the page.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+/* ---------- delivery ---------- */
+.delivery { padding-block: var(--sec); }
+.zgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.zone { background: var(--card); border-radius: var(--r); padding: clamp(20px, 2vw, 28px); box-shadow: var(--sh); display: flex; flex-direction: column; gap: 14px; transition: box-shadow var(--t2) var(--ease); }
+.zone.hit { box-shadow: 0 0 0 2px var(--accent), var(--sh); }
+.zone .zt { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.zone h3 { font-size: 18px; }
+.zone .fee { font-size: 40px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.zone .fee small { margin-left: 6px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
+.zone p { font-size: 14.5px; color: var(--ink-2); flex: 1; }
+.zone .yours { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: var(--r-pill); background: var(--accent); color: #fff; }
+.zone .yours[hidden] { display: none; }
+.dfacts { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.fact { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); }
+.fact i { width: 40px; height: 40px; border-radius: 12px; background: var(--panel); display: grid; place-items: center; flex: none; }
+.fact b { display: block; font-weight: 600; } .fact span { font-size: 14.5px; color: var(--ink-2); }
+@media (max-width: 900px) { .zgrid, .dfacts { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap delivery" id="delivery" aria-labelledby="d-h">
+  <div class="shead"><div><p class="label">Delivery</p><h2 id="d-h">Where we deliver</h2></div><p class="lede">Delivered by our own drivers between 10am and 5pm. Order by 1pm for today, or choose a day up to a week ahead.</p></div>
+  <div class="zgrid" id="zgrid"></div>
+  <div class="dfacts">
+    <div class="fact"><i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><div><b>Same day by 1pm</b><span>Monday to Saturday. Sunday orders go out Monday.</span></div></div>
+    <div class="fact"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></i><div><b>Free pick-up</b><span>From the studio on Tallow Lane, Brunswick, from 11am.</span></div></div>
+    <div class="fact"><i><svg class="i" viewBox="0 0 24 24"><path d="M4 12h3l3 7 4-14 3 7h3"/></svg></i><div><b>Nobody home?</b><span>We leave it somewhere shaded and text you a photo.</span></div></div>
+  </div>
+  <p class="sample">Sample zones and fees for this template.</p>
+</section>
+
+<style>
+/* ---------- subscriptions ---------- */
+.subs { padding-bottom: var(--sec); }
+.sgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.plan { border-radius: var(--r); padding: clamp(20px, 2vw, 28px); background: var(--card); box-shadow: var(--sh); display: flex; flex-direction: column; gap: 18px; transition: transform var(--t2) var(--ease), box-shadow var(--t2) var(--ease); }
+@media (hover: hover) { .plan:hover { transform: translateY(-3px); box-shadow: var(--sh-hover); } }
+.plan.pop2 { background: var(--green); color: var(--on-dark); }
+.plan .pt { display: flex; justify-content: space-between; align-items: center; min-height: 28px; gap: 10px; }
+.plan h3 { font-size: 18px; }
+.badge { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: var(--r-pill); background: var(--accent); color: #fff; white-space: nowrap; }
+.plan .pr { font-size: clamp(40px, 3.6vw, 52px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan .pr small { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--ink-2); }
+.plan.pop2 .pr small, .plan.pop2 .muted { color: var(--on-dark-2); }
+.muted { font-size: 14.5px; color: var(--ink-2); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.plan ul { list-style: none; padding: 18px 0 0; display: grid; gap: 10px; align-content: start; font-size: 15px; flex: 1; border-top: 1px solid var(--line); }
+.plan.pop2 ul { border-color: var(--line-dark); }
+.plan li { display: flex; gap: 10px; } .plan li svg { margin-top: 3px; }
+.plan .btn { justify-content: space-between; }
+@media (max-width: 900px) { .sgrid { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap subs" id="subs" aria-labelledby="s-h">
+  <div class="shead"><div><p class="label">Subscriptions</p><h2 id="s-h">Fresh flowers on repeat</h2></div><div class="seg" id="freq" role="group" aria-label="Delivery frequency"><button aria-pressed="false" data-f="w">Weekly</button><button aria-pressed="true" data-f="f">Fortnightly</button><button aria-pressed="false" data-f="m">Monthly</button></div></div>
+  <div class="sgrid" id="sgrid"></div>
+  <p class="sample">Sample plans and prices in AUD. Pause or cancel any time before your next delivery.</p>
+</section>
+
+<style>
+/* ---------- events ---------- */
+.events { padding-bottom: var(--sec); }
+.egrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ev { position: relative; border-radius: var(--r); aspect-ratio: 4 / 5; overflow: hidden; display: flex; align-items: flex-end; padding: 12px; }
+.ev .glass { position: relative; width: 100%; padding: 16px 18px; border-radius: var(--r-in); background: rgb(251 248 239 / 0.78); border: 1px solid rgb(255 255 255 / 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.ev h3 { font-size: 19px; } .ev p { font-size: 14.5px; color: var(--ink-2); margin-top: 4px; }
+.ecta { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 20px 20px 20px 26px; border-radius: var(--r); background: var(--card); box-shadow: var(--sh); }
+.ecta p { color: var(--ink-2); max-width: 60ch; } .ecta p b { color: var(--ink); font-weight: 600; }
+@media (max-width: 900px) { .egrid { grid-template-columns: 1fr; } .ev { aspect-ratio: 16 / 10; } }
+</style>
+<section class="wrap events" id="events" aria-labelledby="e-h">
+  <div class="shead"><div><p class="label">Weddings and events</p><h2 id="e-h">Flowers for the big days</h2></div><p class="lede">From a single bridal bouquet to a full venue fit-out. We take a small number of weddings each month so every one gets our full attention.</p></div>
+  <div class="egrid">
+    <article class="ev slot" style="--c1:#E8D7C2;--c2:#8C7A5E" role="img" aria-label="Photo slot: bridal bouquet"><span class="slot-label">Photo: bridal bouquet held at waist height</span><div class="glass"><h3>Weddings</h3><p>Bouquets, buttonholes, arbours and tables.</p></div></article>
+    <article class="ev slot" style="--c1:#C9CBA9;--c2:#4C5A3E;--lx:60%" role="img" aria-label="Photo slot: long dinner table with low arrangements"><span class="slot-label">Photo: long table with low arrangements</span><div class="glass"><h3>Dinners and parties</h3><p>Low table pieces that people can talk over.</p></div></article>
+    <article class="ev slot" style="--c1:#D8C6C9;--c2:#6E5560;--lx:50%" role="img" aria-label="Photo slot: large arrangement in a hotel lobby"><span class="slot-label">Photo: large arrangement in a lobby</span><div class="glass"><h3>Offices and venues</h3><p>Weekly flowers for lobbies and shops.</p></div></article>
+  </div>
+  <div class="ecta"><p>Planning something? Tell us the date, the venue and roughly how many guests, and we’ll reply within two working days with ideas and a quote.</p><a class="btn btn-dark" href="mailto:events@larkspur.example">Email events@larkspur.example <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+</section>
+
+<style>
+/* ---------- reviews ---------- */
+.reviews { padding-bottom: var(--sec); }
+.rgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rev { background: var(--card); border-radius: var(--r); padding: clamp(20px, 2vw, 28px); box-shadow: var(--sh); display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.stars { display: flex; gap: 3px; } .stars svg { width: 16px; height: 16px; fill: var(--ink); }
+.rev blockquote { font-size: 17px; line-height: 1.5; flex: 1; }
+.rev figcaption { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+.av { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-l); display: grid; place-items: center; font-weight: 600; flex: none; }
+.rev figcaption b { display: block; font-weight: 600; font-size: 15px; } .rev figcaption span { color: var(--ink-2); }
+@media (max-width: 900px) { .rgrid { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap reviews" id="reviews" aria-labelledby="r-h">
+  <div class="shead"><div><p class="label">Reviews</p><h2 id="r-h">From people who sent flowers</h2></div></div>
+  <div class="rgrid" id="rgrid"></div>
+  <p class="sample">Sample reviews written for this template, not from real customers.</p>
+</section>
+
+<style>
+/* ---------- footer ---------- */
+.foot { margin: 0 10px 10px; border-radius: var(--r-big); background: var(--green); color: var(--on-dark); }
+.foot .wrap { padding-block: clamp(48px, 6vw, 80px) 28px; }
+.fgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+.foot .logo i { background: var(--on-dark); color: var(--green); }
+.fbrand p { color: var(--on-dark-2); margin-top: 16px; max-width: 30ch; }
+.nl { margin-top: 20px; display: flex; gap: 6px; padding: 5px 5px 5px 16px; border-radius: var(--r-pill); background: var(--green-2); box-shadow: inset 0 0 0 1px var(--line-dark); max-width: 380px; }
+.nl input { flex: 1; background: none; border: 0; outline: none; color: var(--on-dark); font-size: 15px; }
+.nl input::placeholder { color: rgb(185 188 168 / 0.75); }
+.nl button { height: 40px; padding: 0 16px; border-radius: var(--r-pill); background: var(--on-dark); color: var(--ink); font-weight: 600; font-size: 14px; }
+.nl-msg { font-size: 13.5px; color: var(--on-dark-2); margin-top: 8px; min-height: 20px; }
+.foot h3 { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--on-dark-2); margin-bottom: 14px; }
+.foot ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+@media (hover: hover) { .foot ul a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.hrs li { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; } .hrs li span:first-child { color: var(--on-dark-2); }
+.fbottom { margin-top: clamp(40px, 5vw, 64px); padding-top: 22px; border-top: 1px solid var(--line-dark); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13.5px; color: var(--on-dark-2); }
+@media (max-width: 900px) { .fgrid { grid-template-columns: 1fr 1fr; } .fbrand { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .fgrid { grid-template-columns: 1fr; } }
+</style>
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><a class="logo" href="#top" aria-label="Larkspur Flowers home"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 21V10M12 10c0-3 2-5.5 5-6-.3 3.2-2 5.6-5 6zM12 13c0-2.6-1.8-4.6-4.5-5 .3 2.8 1.8 4.6 4.5 5z"/></svg></i>larkspur</a><p>Seasonal flowers from Brunswick, delivered across Melbourne’s inner north.</p>
+        <form class="nl" id="nl" novalidate><label for="nlin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email for the market notes</label><input id="nlin" type="email" autocomplete="email" placeholder="Email for our weekly market notes"><button type="submit">Sign up</button></form><p class="nl-msg" id="nlmsg" role="status"></p></div>
+      <div><h3>Studio</h3><ul><li>12 Tallow Lane</li><li>Brunswick VIC 3056</li><li>hello@larkspur.example</li><li>Pick-up from 11am</li></ul></div>
+      <div><h3>Hours</h3><ul class="hrs"><li><span>Mon–Fri</span><span>8am–5pm</span></li><li><span>Saturday</span><span>8am–3pm</span></li><li><span>Sunday</span><span>Closed</span></li></ul></div>
+      <div><h3>Shop</h3><ul><li><a href="#shop">Bouquets</a></li><li><a href="#build">Build your own</a></li><li><a href="#subs">Subscriptions</a></li><li><a href="#events">Weddings</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Larkspur Flowers, a made-up florist for this template</span><span>Address and email are placeholders</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = n => '$' + n.toFixed(n % 1 ? 2 : 0);
+  const TICK = '<svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const ARROW = '<svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); };
+
+  /* ---------- Melbourne time + same-day cut-off ---------- */
+  const melNow = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Melbourne', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, mi: +p.minute, s: +p.second }; };
+  const CUT = 13; // 1pm
+  const N0 = melNow();
+  const DAYS = Array.from({ length: 8 }, (_, k) => { const dt = new Date(Date.UTC(N0.y, N0.m - 1, N0.d + k, 12)); const wd = dt.getUTCDay();
+    return { k, wd, short: dt.toLocaleDateString('en-AU', { weekday: 'short', timeZone: 'UTC' }), dnum: dt.getUTCDate(), mon: dt.toLocaleDateString('en-AU', { month: 'short', timeZone: 'UTC' }), sunday: wd === 0 }; });
+  const canDeliver = k => !DAYS[k].sunday && !(k === 0 && (N0.h + N0.mi / 60) >= CUT);
+  const dayName = k => k === 0 ? 'today' : k === 1 ? 'tomorrow' : `${DAYS[k].short} ${DAYS[k].dnum} ${DAYS[k].mon}`;
+  function tick() {
+    const n = melNow(), t = n.h * 3600 + n.mi * 60 + n.s, left = CUT * 3600 - t, el = $('#cutoff');
+    const sunday = new Date(Date.UTC(n.y, n.m - 1, n.d)).getUTCDay() === 0;
+    if (!sunday && left > 0) { const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60; el.textContent = `Same-day delivery · order in ${h}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`; el.classList.remove('off'); }
+    else { const next = DAYS.findIndex((d, i) => i > 0 && !d.sunday); el.textContent = `Cut-off passed · next delivery ${dayName(next)}`; el.classList.add('off'); }
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- delivery zones + postcode check ---------- */
+  const ZONES = [
+    { name: 'Zone 1', fee: 12, note: 'Brunswick, Brunswick East, Brunswick West, Coburg, Carlton North, Fitzroy North, Northcote, Thornbury', pcs: { 3056: 'Brunswick', 3057: 'Brunswick East', 3055: 'Brunswick West', 3058: 'Coburg', 3054: 'Carlton North', 3068: 'Fitzroy North', 3070: 'Northcote', 3071: 'Thornbury' } },
+    { name: 'Zone 2', fee: 18, note: 'Carlton, Fitzroy, Collingwood, Melbourne CBD, Parkville, North Melbourne, Pascoe Vale, Preston', pcs: { 3053: 'Carlton', 3065: 'Fitzroy', 3066: 'Collingwood', 3000: 'Melbourne', 3052: 'Parkville', 3051: 'North Melbourne', 3044: 'Pascoe Vale', 3072: 'Preston' } },
+    { name: 'Zone 3', fee: 25, note: 'Richmond, Abbotsford, Fairfield, Ascot Vale, Moonee Ponds, Reservoir, Southbank, South Yarra', pcs: { 3121: 'Richmond', 3067: 'Abbotsford', 3078: 'Fairfield', 3032: 'Ascot Vale', 3039: 'Moonee Ponds', 3073: 'Reservoir', 3006: 'Southbank', 3141: 'South Yarra' } }
+  ];
+  let zone = null, place = '';
+  $('#subs-list').innerHTML = ZONES.flatMap(z => Object.entries(z.pcs).map(([pc, s]) => `<option value="${s} ${pc}"></option>`)).join('');
+  $('#zgrid').innerHTML = ZONES.map((z, i) => `<article class="zone" id="zone${i}"><div class="zt"><h3>${z.name}</h3><span class="yours" hidden>Your area</span></div><p class="fee">${money(z.fee)}<small> per delivery</small></p><p>${esc(z.note)}</p></article>`).join('');
+  function lookup(q) { q = q.trim().toLowerCase(); if (!q) return null; const pc = (q.match(/\b3\d{3}\b/) || [])[0];
+    for (const z of ZONES) for (const [code, sub] of Object.entries(z.pcs)) if (code === pc || sub.toLowerCase() === q.replace(/\s*3\d{3}\s*/, '').trim()) return { z, code, sub };
+    return { miss: true }; }
+  $('#pcform').addEventListener('submit', e => {
+    e.preventDefault(); const r = lookup($('#pcin').value), out = $('#pcres');
+    out.className = 'pc-res';
+    if (!r) { out.textContent = 'Type a postcode or suburb to check.'; $('#pcin').focus(); return; }
+    if (r.miss) { zone = null; place = ''; out.classList.add('no'); out.textContent = 'We don’t deliver there yet. Pick-up from the studio in Brunswick is free.'; }
+    else { zone = r.z; place = r.sub; out.classList.add('ok'); const first = DAYS.findIndex((d, i) => canDeliver(i));
+      out.innerHTML = `Yes, we deliver to <b>${esc(r.sub)}</b> <b class="z">${r.z.name} · ${money(r.z.fee)}</b> Earliest: ${esc(dayName(first))}`; }
+    ZONES.forEach((z, i) => { const hit = z === zone; $('#zone' + i).classList.toggle('hit', hit); $('#zone' + i + ' .yours').hidden = !hit; });
+    renderReceipt();
+  });
+
+  /* ---------- order (bag) ---------- */
+  const order = [];
+  function renderBag() {
+    const n = order.length, sum = order.reduce((a, o) => a + o.price, 0);
+    $('#bagn').textContent = n; $('#bagn').classList.toggle('has', n > 0); $('#bag').setAttribute('aria-label', `Your order, ${n} ${n === 1 ? 'item' : 'items'}`);
+    $('#popbody').innerHTML = n ? `<ul>${order.map((o, i) => `<li><span>${esc(o.name)}<small>${esc(o.detail)}</small></span><b>${money(o.price)}</b><button class="rm" data-i="${i}" aria-label="Remove ${esc(o.name)}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`).join('')}</ul><div class="tot"><span>Subtotal</span><span>${money(sum)}</span></div><p class="note">${zone ? `Delivery to ${esc(place)} adds ${money(zone.fee)} per address.` : 'Delivery is added at checkout.'} Checkout isn’t connected in this template.</p>`
+      : '<p class="empty">Nothing here yet. Add a bouquet from the shop or build your own.</p>';
+  }
+  const addToOrder = o => { order.push(o); renderBag(); toast(`Added ${o.name}. ${order.length} in your order.`); };
+  const bag = $('#bag'), pop = $('#pop');
+  const setPop = open => { pop.hidden = !open; bag.setAttribute('aria-expanded', open); };
+  bag.addEventListener('click', e => { e.stopPropagation(); setPop(pop.hidden); setMenu(false); });
+  pop.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('.rm'); if (b) { const [o] = order.splice(+b.dataset.i, 1); renderBag(); toast(`Removed ${o.name}.`); } });
+  const mb = $('#menu-btn'), mm = $('#mmenu');
+  const setMenu = open => { mm.hidden = !open; mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  mb.addEventListener('click', e => { e.stopPropagation(); setMenu(mm.hidden); setPop(false); });
+  mm.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', () => { setPop(false); setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!pop.hidden) { setPop(false); bag.focus(); } if (!mm.hidden) { setMenu(false); mb.focus(); } } });
+  renderBag();
+
+  /* ---------- shop ---------- */
+  const OCC = ['All', 'Birthday', 'Thank you', 'Sympathy', 'Just because'];
+  const PRODUCTS = [
+    ['The Lygon', 'Garden roses, stock and soft greenery', 85, 125, ['Birthday', 'Just because'], ['#E6C4B3', '#8B5D50'], 'Best seller'],
+    ['Sydney Road', 'Bright ranunculus, tulips and craspedia', 75, 110, ['Birthday', 'Thank you'], ['#EBC97A', '#A0612E'], ''],
+    ['Merri Creek', 'Native banksia, eucalyptus and grevillea', 90, 130, ['Thank you', 'Just because'], ['#B8B98C', '#4E5A3A'], 'Native'],
+    ['Quiet Hours', 'White lisianthus, lilies and olive', 95, 140, ['Sympathy'], ['#E4E1D4', '#7C7D6A'], ''],
+    ['Barkly Square', 'Peonies and sweet pea, in season', 110, 160, ['Birthday', 'Thank you'], ['#E9B9C2', '#8E4F5E'], 'Seasonal'],
+    ['Edward Street', 'Moody dahlias, plum foliage and scabiosa', 85, 125, ['Just because'], ['#B88A8F', '#4B2C36'], ''],
+    ['Small Kindness', 'A little posy of what’s best today', 55, 80, ['Thank you', 'Sympathy', 'Just because'], ['#D9CFA6', '#6F7450'], ''],
+    ['Tallow Lane', 'Tall stems of delphinium and larkspur', 100, 145, ['Birthday', 'Sympathy'], ['#B9C3E6', '#4A5690'], 'Our namesake']
+  ];
+  let occ = 'All'; const size = {};
+  $('#occ').innerHTML = OCC.map(o => `<button aria-pressed="${o === occ}" data-o="${o}">${o}</button>`).join('');
+  function renderShop() {
+    const list = PRODUCTS.map((p, i) => [p, i]).filter(([p]) => occ === 'All' || p[4].includes(occ));
+    $('#pgrid').innerHTML = list.length ? list.map(([p, i]) => { const g = size[i] === 'g', price = g ? p[3] : p[2];
+      return `<article class="prod"><div class="slot" style="--c1:${p[5][0]};--c2:${p[5][1]};--lx:${30 + i * 6}%" role="img" aria-label="Photo slot: ${esc(p[0])} bouquet"><span class="slot-label">Photo: ${esc(p[0])}, on a plain wall</span>${p[6] ? `<span class="tag">${esc(p[6])}</span>` : ''}</div>
+        <div class="pb"><div class="row"><h3>${esc(p[0])}</h3><span class="price" id="pp${i}">${money(price)}</span></div><p>${esc(p[1])}</p>
+        <div class="act"><div class="seg" role="group" aria-label="Size for ${esc(p[0])}"><button aria-pressed="${!g}" data-i="${i}" data-s="c">Classic</button><button aria-pressed="${g}" data-i="${i}" data-s="g">Grand</button></div><button class="add" data-add="${i}" aria-label="Add ${esc(p[0])} to order">Add</button></div></div></article>`; }).join('')
+      : '<p class="p-empty">Nothing for this occasion this week. Try “Build your own”.</p>';
+  }
+  $('#occ').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; occ = b.dataset.o; $$('#occ button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderShop(); });
+  $('#pgrid').addEventListener('click', e => {
+    const s = e.target.closest('[data-s]'); if (s) { const i = +s.dataset.i; size[i] = s.dataset.s; s.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === s)); const p = PRODUCTS[i]; $('#pp' + i).textContent = money(size[i] === 'g' ? p[3] : p[2]); return; }
+    const a = e.target.closest('[data-add]'); if (!a) return; const i = +a.dataset.add, p = PRODUCTS[i], g = size[i] === 'g';
+    addToOrder({ name: p[0], detail: g ? 'Grand' : 'Classic', price: g ? p[3] : p[2] });
+    a.classList.add('done'); a.innerHTML = `${TICK} Added`; setTimeout(() => { a.classList.remove('done'); a.textContent = 'Add'; }, 1600);
+  });
+  renderShop();
+
+  /* ---------- builder ---------- */
+  const SIZES = [['posy', 'Posy', 65, 'About 12 stems'], ['classic', 'Classic', 95, 'About 20 stems'], ['grand', 'Grand', 145, 'About 35 stems']];
+  const PALS = [['blush', 'Soft blush', ['#F1D3CF', '#E6A9A9', '#FBF1EA'], ['#E6C4B3', '#8B5D50']], ['sunset', 'Warm sunset', ['#F2B66D', '#E07B4A', '#C9493A'], ['#EBC97A', '#A0612E']], ['white', 'Whites and greens', ['#F4F2EA', '#C9D2B5', '#7D8C6A'], ['#E4E1D4', '#7C7D6A']], ['choice', 'Florist’s choice', ['#B9C3E6', '#E9B9C2', '#EBC97A'], ['#C9C3A0', '#4F5B40']]];
+  const B = { size: 'classic', pal: 'blush', vase: false, day: DAYS.findIndex((d, i) => canDeliver(i)) };
+  $('#sizes').innerHTML = SIZES.map(([k, n, p, d]) => `<label class="opt"><input type="radio" name="size" value="${k}" ${k === B.size ? 'checked' : ''}><span><b>${n}</b><small>${money(p)} · ${d}</small></span></label>`).join('');
+  $('#palettes').innerHTML = PALS.map(([k, n, sw]) => `<label class="opt"><input type="radio" name="pal" value="${k}" ${k === B.pal ? 'checked' : ''}><span><em class="sw" aria-hidden="true">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</em><b>${n}</b></span></label>`).join('');
+  $('#bdays').innerHTML = DAYS.slice(0, 7).map(d => { const ok = canDeliver(d.k); return `<label class="opt"><input type="radio" name="bday" value="${d.k}" ${d.k === B.day ? 'checked' : ''} ${ok ? '' : 'disabled'} aria-label="${esc(dayName(d.k))}${ok ? '' : ', no delivery'}"><span><b>${d.k === 0 ? 'Today' : d.short}</b><small>${ok ? d.dnum + ' ' + d.mon : d.sunday ? 'Closed' : 'Cut-off passed'}</small></span></label>`; }).join('');
+  function renderReceipt() {
+    const s = SIZES.find(x => x[0] === B.size), p = PALS.find(x => x[0] === B.pal);
+    const total = s[2] + (B.vase ? 30 : 0) + (zone ? zone.fee : 0);
+    $('#r-title').textContent = `${s[1]} bouquet, ${p[1].toLowerCase()}`;
+    $('#r-b').textContent = money(s[2]); $('#r-v').textContent = B.vase ? '$30' : 'None';
+    $('#r-d').textContent = zone ? `${money(zone.fee)} to ${place}` : 'Check your postcode';
+    $('#r-day').textContent = dayName(B.day).replace(/^./, c => c.toUpperCase());
+    $('#r-t').textContent = money(total);
+    $('#r-note').textContent = zone ? 'Arrives between 10am and 5pm. We text a photo when it’s delivered.' : 'Delivery is added once you check your postcode at the top of the page.';
+    const prev = $('#prev'); prev.style.setProperty('--c1', p[3][0]); prev.style.setProperty('--c2', p[3][1]); $('#prevl').textContent = `Photo: example bouquet, ${p[1].toLowerCase()}`;
+  }
+  $('#bform').addEventListener('change', e => { const t = e.target; if (t.name === 'size') B.size = t.value; if (t.name === 'pal') B.pal = t.value; if (t.name === 'bday') B.day = +t.value; renderReceipt(); });
+  $('#vase').addEventListener('click', e => { B.vase = !B.vase; e.currentTarget.setAttribute('aria-checked', B.vase); renderReceipt(); });
+  $('#vase-row').addEventListener('click', e => { if (e.target.closest('#vase')) return; $('#vase').click(); });
+  $('#msg').addEventListener('input', e => { const n = e.target.value.length, c = $('#msgn'); c.textContent = `${n} / 160`; c.classList.toggle('over', n > 160); });
+  $('#badd').addEventListener('click', () => {
+    const n = $('#msg').value.length; if (n > 160) { $('#msg').focus(); toast('Card messages fit 160 characters.'); return; }
+    const s = SIZES.find(x => x[0] === B.size), p = PALS.find(x => x[0] === B.pal);
+    addToOrder({ name: `${s[1]} bouquet`, detail: `${p[1]}${B.vase ? ', with vase' : ''}, ${dayName(B.day)}`, price: s[2] + (B.vase ? 30 : 0) });
+  });
+  renderReceipt();
+
+  /* ---------- subscriptions ---------- */
+  const FREQ = { w: ['week', 1], f: ['fortnight', 1.08], m: ['month', 1.18] };
+  const PLANS = [['Bench', 49, 'A small jar of stems for a desk', ['Florist’s choice each time', 'Glass jar with the first delivery', 'Skip or pause any time']], ['Kitchen table', 79, 'A generous bouquet for the room everyone uses', ['Florist’s choice each time', 'Free delivery in zone 1', 'Care card with each bunch'], 'Most popular'], ['Statement', 129, 'Big, tall stems for a hallway, office or shop', ['Florist’s choice each time', 'Free delivery in zones 1 and 2', 'Vase swap on request']]];
+  let f = 'f';
+  function renderSubs() { const [unit, mult] = FREQ[f];
+    $('#sgrid').innerHTML = PLANS.map(([n, base, d, feats, badge]) => `<article class="plan ${badge ? 'pop2' : ''}"><div class="pt"><h3>${n}</h3>${badge ? `<span class="badge">${badge}</span>` : ''}</div><div><p class="pr">${money(Math.round(base * mult))}<small> / ${unit}</small></p><p class="muted">${esc(d)}</p></div><ul>${feats.map(x => `<li>${TICK}<span>${esc(x)}</span></li>`).join('')}</ul><a class="btn ${badge ? 'btn-light' : 'btn-dark'}" href="mailto:hello@larkspur.example">Start ${esc(n.toLowerCase())} <span class="chip">${ARROW}</span></a></article>`).join(''); }
+  $('#freq').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; f = b.dataset.f; $$('#freq button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderSubs(); });
+  renderSubs();
+
+  /* ---------- reviews ---------- */
+  const star = '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+  const REV = [['Priya', 'Sent to Northcote', 'Ordered at 11am for my mum’s birthday and they arrived before lunch, with a photo text when they were dropped off.'], ['Tom', 'Kitchen table subscription', 'The fortnightly bunch is the best thing in our house. It’s different every time and lasts the full two weeks.'], ['Mel', 'Wedding, March', 'They listened to a very vague brief and made it look exactly like what I had in my head. Calm on the day, too.']];
+  $('#rgrid').innerHTML = REV.map(([n, c, q]) => `<figure class="rev"><div class="stars" role="img" aria-label="5 out of 5 stars">${star.repeat(5)}</div><blockquote>${esc(q)}</blockquote><figcaption><span class="av" aria-hidden="true">${n[0]}</span><span><b>${esc(n)}</b><span>${esc(c)}</span></span></figcaption></figure>`).join('');
+
+  /* ---------- newsletter ---------- */
+  $('#nl').addEventListener('submit', e => { e.preventDefault(); const v = $('#nlin').value.trim(), m = $('#nlmsg');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.textContent = 'Add an email like name@example.com.'; $('#nlin').setAttribute('aria-invalid', 'true'); $('#nlin').focus(); return; }
+    $('#nlin').removeAttribute('aria-invalid'); m.textContent = 'Thanks. This template doesn’t send email, so connect your mailing list to collect sign-ups.'; e.target.reset(); });
+
+  /* ---------- nav state ---------- */
+  const links = $$('#pillnav a');
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.getAttribute('href') === '#' + en.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), { rootMargin: '-45% 0px -50% 0px' });
+  ['shop', 'build', 'delivery', 'subs', 'events'].forEach(id => io.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>

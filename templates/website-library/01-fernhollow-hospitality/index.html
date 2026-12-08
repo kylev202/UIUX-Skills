@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernhollow cabins</title>
+<meta name="claude:search" content="A landing page for a fictional forest cabin retreat in the Great Otway, Victoria. Visitors search dates and guests, filter cabins in a bento grid, browse experiences and reviews, and book. Muted sage and sand palette with a lime accent, pill navigation, frosted glass cards and labelled photo slots, like a modern hotel or Airbnb-style booking site.">
+<style>
+/* VOICE: calm, warm, unhurried; a weekend away, not a sales pitch
+   IDEA: a cabin booking site in the Dec 2026 style (rounded frame, glass over photo, bento, pills)
+   PICTURE: full-bleed hero photo slot with a notched search bar; photo slots throughout
+   COLOUR+TYPE: off-white and sand, moss dark cards, one lime accent; Inter Tight, two-tone headlines
+   LAYOUT: framed page, hero, statement, cabins bento, experiences, reviews, dark CTA band, footer */
+@font-face { font-family: "Inter Tight"; src: url("fonts/inter-tight-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --page: #D9DAD1; --bg: #F3F1EC; --surface: #FFFFFF; --sand: #E7E2D8; --sage: #8A9A80; --moss: #2F3A2D; --moss-2: #46553F;
+  --ink: #1C1F1A; --ink-2: #6B6F64; --ink-3: #9A9D93; --on-dark: #F3F1EC; --on-dark-2: #B9C2AE;
+  --accent: #C9F25A; --line: rgb(28 31 26 / 0.1);
+  --glass: rgb(255 255 255 / 0.16); --glass-line: rgb(255 255 255 / 0.32);
+  --r-frame: 32px; --r-card: 24px; --r-inner: 16px; --r-pill: 999px;
+  --shadow: 0 1px 2px rgb(28 31 26 / 0.06), 0 12px 32px -12px rgb(28 31 26 / 0.18);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --fs-xs: 0.8125rem; --fs-sm: 0.9375rem; --fs-md: 1.0625rem; --fs-lg: clamp(1.5rem, 1rem + 1.6vw, 2.25rem); --fs-xl: clamp(2.6rem, 1.2rem + 4.6vw, 5.4rem);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { background: var(--page); color: var(--ink); font: 400 var(--fs-md)/1.55 "Inter Tight", system-ui, sans-serif; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 10px; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.frame { max-width: 1440px; margin: 12px auto; background: var(--bg); border-radius: var(--r-frame); overflow: clip; }
+@media (min-width: 900px) { .frame { margin: 16px auto; width: calc(100% - 32px); } }
+@media (max-width: 899px) { .frame { margin: 8px; } }
+.wrap { padding-inline: clamp(16px, 3.6vw, 56px); }
+h1, h2, h3 { font-weight: 560; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: var(--fs-lg); letter-spacing: -0.03em; line-height: 1.08; }
+.mute { color: var(--ink-3); }
+.sample { font-size: var(--fs-xs); color: var(--ink-3); }
+
+/* shared components */
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 6px 6px 22px; border-radius: var(--r-pill); font-weight: 560; font-size: var(--fs-sm); white-space: nowrap; transition: transform 160ms var(--ease), background-color 200ms var(--ease); }
+.btn .chip { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; transition: transform 240ms var(--ease); }
+.btn:active { transform: scale(0.97); }
+.btn-dark { background: var(--ink); color: var(--on-dark); } .btn-dark .chip { background: var(--accent); color: var(--ink); }
+.btn-light { background: var(--surface); color: var(--ink); } .btn-light .chip { background: var(--ink); color: var(--on-dark); }
+.btn-ghost { padding: 0 20px; border: 1px solid var(--line); background: transparent; }
+@media (hover: hover) { .btn:hover .chip { transform: translateX(3px) rotate(-45deg); } .btn-ghost:hover { background: var(--surface); } }
+.round { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); transition: transform 200ms var(--ease), background-color 200ms var(--ease); flex: none; }
+@media (hover: hover) { .round:hover { transform: translateY(-2px); } }
+.round.glass { background: var(--glass); color: #fff; box-shadow: inset 0 0 0 1px var(--glass-line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 500; background: var(--sand); white-space: nowrap; }
+.glass-panel { background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); color: #fff; box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.45); }
+
+/* photo slots: labelled stand-ins until real photos arrive */
+.slot { position: relative; overflow: hidden; background:
+  radial-gradient(120% 90% at var(--lx, 70%) var(--ly, 20%), rgb(255 247 225 / 0.55), transparent 55%),
+  linear-gradient(var(--ang, 160deg), var(--c1, #9AA88F), var(--c2, #46553F)); }
+.slot::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06); border-radius: inherit; pointer-events: none; }
+.slot-label { position: absolute; left: 12px; bottom: 12px; display: inline-flex; gap: 6px; align-items: center; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 10px; font-size: 0.75rem; line-height: 1.3; color: #fff; background: rgb(28 31 26 / 0.38); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.slot-label svg.i { width: 14px; height: 14px; }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<div class="frame">
+
+<style>
+.hero { position: relative; z-index: 2; overflow: visible; margin: 10px; border-radius: calc(var(--r-frame) - 10px); min-height: min(820px, calc(100svh - 52px)); display: flex; flex-direction: column; color: #fff; --c1: #A7B39B; --c2: #2F3A2D; --ang: 175deg; --lx: 78%; --ly: 8%; }
+.hero::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgb(20 24 18 / 0.32), transparent 22%), linear-gradient(90deg, rgb(20 24 18 / 0.5), transparent 60%), linear-gradient(0deg, rgb(20 24 18 / 0.35), transparent 40%); pointer-events: none; }
+.hero > * { position: relative; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 18px 0 24px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 620; font-size: 1.125rem; letter-spacing: -0.02em; }
+.logo-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: var(--ink); display: grid; place-items: center; }
+.pillnav { display: flex; gap: 2px; padding: 5px; border-radius: var(--r-pill); }
+.pillnav a { padding: 9px 16px; border-radius: var(--r-pill); font-size: var(--fs-sm); color: rgb(255 255 255 / 0.85); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.pillnav a[aria-current] { background: #fff; color: var(--ink); font-weight: 560; }
+@media (hover: hover) { .pillnav a:not([aria-current]):hover { background: rgb(255 255 255 / 0.14); color: #fff; } }
+.menu-btn { display: none; }
+.hero-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 32px; padding: 48px 24px 132px; }
+.hero h1 { font-size: var(--fs-xl); max-width: 12ch; }
+.hero h1 span { color: rgb(255 255 255 / 0.62); }
+.hero-sub { margin-top: 20px; max-width: 40ch; color: rgb(255 255 255 / 0.84); text-wrap: pretty; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.hero-cta .btn-ghost { border-color: var(--glass-line); color: #fff; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.proof { display: flex; align-items: center; gap: 12px; margin-top: 28px; font-size: var(--fs-xs); color: rgb(255 255 255 / 0.85); }
+.avatars { display: flex; } .avatars i { width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgb(255 255 255 / 0.9); margin-left: -8px; background: linear-gradient(140deg, var(--sand), var(--sage)); } .avatars i:first-child { margin-left: 0; }
+.avatars i:nth-child(2) { background: linear-gradient(140deg, #d9c7ae, #8f7a62); } .avatars i:nth-child(3) { background: linear-gradient(140deg, #c8d1bd, #5e6d55); }
+.feature { justify-self: end; width: min(100%, 380px); border-radius: var(--r-card); padding: 10px; }
+.feature .slot { aspect-ratio: 16 / 10; border-radius: var(--r-inner); --c1: #CDBFA6; --c2: #6E5B45; --lx: 30%; --ly: 30%; }
+.feature-body { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 8px 6px; }
+.feature-body h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
+.feature-body p { grid-column: 1; font-size: var(--fs-xs); color: rgb(255 255 255 / 0.78); }
+.feature-body .round { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.feature-meta { display: flex; justify-content: space-between; align-items: center; margin: 10px 8px 4px; padding-top: 12px; border-top: 1px solid var(--glass-line); font-size: var(--fs-xs); }
+.feature-meta b { font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dots { display: flex; gap: 6px; } .dots i { width: 6px; height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.4); } .dots i.on { width: 18px; background: #fff; }
+
+/* notched search bar */
+.notch { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(880px, calc(100% - 48px)); background: var(--bg); border-radius: 28px 28px 0 0; padding: 12px 12px 0; color: var(--ink); }
+.notch::before, .notch::after { content: ""; position: absolute; bottom: 0; width: 28px; height: 28px; background: radial-gradient(circle at 0 0, transparent 27.5px, var(--bg) 28px); }
+.notch::before { left: -28px; background: radial-gradient(circle at 0 0, transparent 27.5px, var(--bg) 28px); }
+.notch::after { right: -28px; background: radial-gradient(circle at 100% 0, transparent 27.5px, var(--bg) 28px); }
+.search { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr auto; align-items: center; gap: 4px; background: var(--surface); border-radius: 22px; padding: 6px; box-shadow: var(--shadow); }
+.field { position: relative; }
+.field > button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; text-align: left; transition: background-color 160ms var(--ease); }
+@media (hover: hover) { .field > button:hover { background: var(--bg); } }
+.field > button[aria-expanded="true"] { background: var(--bg); }
+.field small { display: block; font-size: 0.75rem; color: var(--ink-2); }
+.field strong { display: block; font-size: var(--fs-sm); font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.field + .field::before { content: ""; position: absolute; left: -2px; top: 14px; bottom: 14px; width: 1px; background: var(--line); }
+.go { display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 22px; border-radius: 18px; background: var(--ink); color: var(--on-dark); font-weight: 560; font-size: var(--fs-sm); transition: transform 160ms var(--ease); }
+.go:active { transform: scale(0.97); }
+.go[aria-busy="true"] { opacity: 0.8; cursor: progress; }
+.spin { width: 16px; height: 16px; border: 2px solid rgb(255 255 255 / 0.35); border-top-color: #fff; border-radius: 50%; animation: spin 700ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pop { position: absolute; top: calc(100% + 10px); left: 0; z-index: 10; min-width: 300px; padding: 8px; border-radius: 18px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -16px rgb(28 31 26 / 0.3); transform-origin: top left; transition: opacity 160ms var(--ease), transform 160ms var(--ease); }
+.pop[hidden] { display: block; opacity: 0; transform: translateY(-4px) scale(0.98); pointer-events: none; visibility: hidden; }
+.opt { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px 12px; border-radius: 12px; font-size: var(--fs-sm); text-align: left; }
+.opt[aria-selected="true"] { background: var(--bg); font-weight: 560; }
+@media (hover: hover) { .opt:hover { background: var(--bg); } }
+.stepper { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; font-size: var(--fs-sm); }
+.stepper { gap: 16px; } .stepper span { display: block; font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
+.step { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.step button { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); display: grid; place-items: center; }
+.step button:disabled { opacity: 0.35; cursor: not-allowed; }
+.result { min-height: 22px; padding: 8px 6px 10px; font-size: var(--fs-xs); color: var(--ink-2); text-align: center; }
+@media (max-width: 1000px) {
+  .hero-body { grid-template-columns: 1fr; padding-bottom: 32px; }
+  .feature { justify-self: start; }
+  .notch { position: relative; left: auto; transform: none; width: auto; margin: 0 10px; border-radius: 24px 24px 0 0; }
+  .notch::before, .notch::after { display: none; }
+}
+@media (max-width: 760px) {
+  .pillnav, .top .btn { display: none; }
+  .menu-btn { display: grid; }
+  .hero { min-height: auto; }
+  .hero-body { padding: 40px 16px 24px; }
+  .search { grid-template-columns: 1fr; border-radius: 20px; }
+  .field + .field::before { display: none; }
+  .go { justify-content: center; width: 100%; }
+}
+</style>
+<header class="hero slot reveal in" id="top">
+  <div class="top">
+    <a class="logo" href="#top" aria-label="Fernhollow home"><span class="logo-mark"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 5 14h4l-3 5h12l-3-5h4z"/><path d="M12 19v2"/></svg></span>Fernhollow</a>
+    <nav class="pillnav glass-panel" aria-label="Main">
+      <a href="#top" aria-current="page">Home</a><a href="#cabins">Cabins</a><a href="#experiences">Experiences</a><a href="#reviews">Reviews</a><a href="#book">Contact</a>
+    </nav>
+    <a class="btn btn-light" href="#book">Book a stay <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <button class="round glass menu-btn" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+
+  <div class="hero-body">
+    <div>
+      <h1>Slow weekends <span>in the tall forest.</span></h1>
+      <p class="hero-sub">Six timber cabins under mountain ash in the Great Otway. A wood fire in each, a creek below, and no screens unless you bring them.</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#cabins">Find your cabin <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="btn btn-ghost" href="#experiences">What to do here</a>
+      </div>
+      <div class="proof"><span class="avatars" aria-hidden="true"><i></i><i></i><i></i></span><span>Rated 4.9 by 1,200 guests</span></div>
+    </div>
+    <article class="feature glass-panel" aria-label="Featured cabin">
+      <div class="slot"><span class="slot-label"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo: Lookout cabin deck at dusk, warm window light</span></div>
+      <div class="feature-body"><h3>The Lookout</h3><p>2 guests · wood fire · outdoor bath</p><a class="round glass" href="#cabins" aria-label="See the Lookout cabin"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      <div class="feature-meta"><span>From <b>$420</b> / night</span><span class="dots" aria-label="Slide 1 of 3"><i class="on"></i><i></i><i></i></span></div>
+    </article>
+  </div>
+
+  <div class="notch" id="search">
+    <form class="search" aria-label="Check availability">
+      <div class="field">
+        <button type="button" aria-haspopup="listbox" aria-expanded="false" data-pop="p-cabin"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Cabin</small><strong id="v-cabin">Any cabin</strong></span></button>
+        <div class="pop" id="p-cabin" role="listbox" hidden></div>
+      </div>
+      <div class="field">
+        <button type="button" aria-haspopup="listbox" aria-expanded="false" data-pop="p-dates"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><small>Dates</small><strong id="v-dates">Fri 16 – Sun 18 Jan</strong></span></button>
+        <div class="pop" id="p-dates" role="listbox" hidden></div>
+      </div>
+      <div class="field">
+        <button type="button" aria-haspopup="dialog" aria-expanded="false" data-pop="p-guests"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.9 3 6"/></svg><span><small>Guests</small><strong id="v-guests">2 adults</strong></span></button>
+        <div class="pop" id="p-guests" role="dialog" aria-label="Guests" hidden>
+          <div class="stepper"><div>Adults<span>13 and over</span></div><div class="step"><button type="button" data-k="a" data-d="-1" aria-label="Fewer adults"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="n-a">2</b><button type="button" data-k="a" data-d="1" aria-label="More adults"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+          <div class="stepper"><div>Children<span>2 to 12</span></div><div class="step"><button type="button" data-k="c" data-d="-1" aria-label="Fewer children"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="n-c">0</b><button type="button" data-k="c" data-d="1" aria-label="More children"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+          <div class="stepper"><div>Dogs<span>Two cabins welcome them</span></div><div class="step"><button type="button" data-k="d" data-d="-1" aria-label="Fewer dogs"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="n-d">0</b><button type="button" data-k="d" data-d="1" aria-label="More dogs"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+        </div>
+      </div>
+      <button class="go" type="submit" id="go"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Search</span></button>
+    </form>
+    <p class="result" id="result" role="status">Sample content: Fernhollow is a made-up retreat for this demo.</p>
+  </div>
+</header>
+
+<style>
+.statement { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding-block: clamp(56px, 7vw, 104px); align-items: start; }
+.statement .lede { font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; text-wrap: pretty; }
+.statement .lede span { color: var(--ink-3); }
+.host { display: flex; flex-direction: column; gap: 20px; }
+.host-card { display: flex; align-items: center; gap: 12px; }
+.host-card .slot { width: 56px; height: 56px; border-radius: 50%; --c1: #D9C7AE; --c2: #8F7A62; }
+.host-card .slot .slot-label { display: none; }
+.host-card b { display: block; font-weight: 560; } .host-card span { font-size: var(--fs-xs); color: var(--ink-2); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.statement-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.stats { display: flex; gap: clamp(24px, 4vw, 56px); }
+.stats b { display: block; font-size: 2rem; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stats b sup { font-size: 0.8rem; color: var(--ink-2); font-weight: 500; letter-spacing: 0; margin-left: 2px; }
+.stats span { font-size: var(--fs-xs); color: var(--ink-2); }
+@media (max-width: 860px) { .statement { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap statement reveal" aria-labelledby="about-h">
+  <div class="host">
+    <h2 id="about-h" class="tag" style="font-size:var(--fs-xs);letter-spacing:0;font-weight:500;align-self:start">About the land</h2>
+    <div class="host-card"><div class="slot"><span class="slot-label">Portrait of host</span></div><div><b>Mara and Tom</b><span>Your hosts since 2019</span></div></div>
+  </div>
+  <div>
+    <p class="lede">Forty hectares of mountain ash and tree ferns, two hours from Melbourne. <span>We built six cabins far enough apart that you’ll hear the creek before you hear the neighbours.</span></p>
+    <div class="facts">
+      <span class="tag"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>Wood fire in every cabin</span>
+      <span class="tag"><svg class="i" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/></svg>No wifi in bedrooms</span>
+      <span class="tag"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 6 13h4l-3 5h10l-3-5h4z"/></svg>Bushwalks from your door</span>
+      <span class="tag"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Breakfast hamper on request</span>
+    </div>
+    <div class="statement-foot">
+      <div class="stats"><div><b>6</b><span>Cabins</span></div><div><b>40<sup>ha</sup></b><span>Of forest</span></div><div><b>2<sup>hrs</sup></b><span>From Melbourne</span></div></div>
+      <a class="btn btn-ghost" href="#experiences">Read our story</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.cabins { padding-bottom: clamp(56px, 7vw, 104px); }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter { height: 40px; padding: 0 16px; border-radius: var(--r-pill); font-size: var(--fs-sm); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--on-dark); box-shadow: none; }
+@media (hover: hover) { .filter[aria-pressed="false"]:hover { background: var(--surface); } }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 260px; gap: 12px; }
+.card { position: relative; border-radius: var(--r-card); overflow: hidden; transition: transform 260ms var(--ease), box-shadow 260ms var(--ease), opacity 260ms var(--ease); }
+@media (hover: hover) { .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); } }
+.card.big { grid-column: span 2; grid-row: span 2; }
+.card.wide { grid-column: span 2; }
+.card .slot { position: absolute; inset: 0; }
+.card .slot .slot-label { top: 12px; bottom: auto; }
+.card-info { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; border-radius: var(--r-inner); }
+.card-info h3 { font-size: 1.125rem; letter-spacing: -0.02em; }
+.card-info p { font-size: var(--fs-xs); color: rgb(255 255 255 / 0.8); }
+.card-info .price { font-size: var(--fs-xs); white-space: nowrap; } .card-info .price b { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.like { position: absolute; top: 12px; right: 12px; }
+.like[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); }
+.card.dark { background: var(--moss); color: var(--on-dark); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.card.dark p { color: var(--on-dark-2); font-size: var(--fs-sm); max-width: 30ch; }
+.card.dark h3 { font-size: 1.75rem; letter-spacing: -0.03em; }
+.card.dark h3 em { font-style: normal; color: var(--accent); }
+.card.stat { background: var(--surface); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 0 0 1px var(--line); }
+.ring { --p: 82; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--moss-2) calc(var(--p) * 1%), var(--sand) 0); }
+.ring b { width: 76px; height: 76px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-size: 1.375rem; font-weight: 560; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.card.stat p { font-size: var(--fs-sm); color: var(--ink-2); }
+.card.stat p b { color: var(--ink); font-weight: 560; display: block; font-size: var(--fs-md); }
+.card.hide { display: none; }
+.empty { display: none; grid-column: 1 / -1; padding: 40px; border-radius: var(--r-card); text-align: center; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+@media (max-width: 1000px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .bento { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -16px; padding: 0 16px 4px; scroll-padding-inline: 16px; } .bento::-webkit-scrollbar { display: none; } .card, .card.big, .card.wide { flex: 0 0 82%; height: 340px; scroll-snap-align: start; } .empty { flex: 0 0 100%; } }
+</style>
+<section class="wrap cabins reveal" id="cabins" aria-labelledby="cabins-h">
+  <div class="sec-head">
+    <h2 id="cabins-h">Six cabins, <span class="mute">each with its own view.</span></h2>
+    <div class="filters" role="group" aria-label="Filter cabins">
+      <button class="filter" aria-pressed="true" data-f="all">All</button>
+      <button class="filter" aria-pressed="false" data-f="couple">Couples</button>
+      <button class="filter" aria-pressed="false" data-f="family">Families</button>
+      <button class="filter" aria-pressed="false" data-f="dog">Dog-friendly</button>
+    </div>
+  </div>
+  <div class="bento" id="bento">
+    <article class="card big" data-t="couple">
+      <div class="slot" style="--c1:#B9A88C;--c2:#3E4A3A;--lx:65%;--ly:25%"><span class="slot-label"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo: Lookout cabin from below, ferns in front</span></div>
+      <button class="round glass like" aria-pressed="false" aria-label="Save the Lookout"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      <div class="card-info glass-panel"><div><h3>The Lookout</h3><p>2 guests · outdoor bath</p></div><span class="price"><b>$420</b> / night</span></div>
+    </article>
+    <article class="card" data-t="family dog">
+      <div class="slot" style="--c1:#A3AE96;--c2:#55634C;--lx:20%"><span class="slot-label">Photo: Creekside cabin, kids on deck</span></div>
+      <button class="round glass like" aria-pressed="false" aria-label="Save Creekside"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      <div class="card-info glass-panel"><div><h3>Creekside</h3><p>5 guests · dogs ok</p></div><span class="price"><b>$510</b></span></div>
+    </article>
+    <article class="card stat" data-t="all-only">
+      <div class="ring" style="--p:82"><b>82%</b></div>
+      <p><b>January is filling up</b>Most weekends book out about six weeks ahead.</p>
+    </article>
+    <article class="card" data-t="couple">
+      <div class="slot" style="--c1:#CDBFA6;--c2:#7A6650;--lx:80%;--ly:60%"><span class="slot-label">Photo: Fern Loft interior, fire lit</span></div>
+      <button class="round glass like" aria-pressed="false" aria-label="Save Fern Loft"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      <div class="card-info glass-panel"><div><h3>Fern Loft</h3><p>2 guests · loft bed</p></div><span class="price"><b>$380</b></span></div>
+    </article>
+    <article class="card dark" data-t="all-only">
+      <span class="tag" style="background:rgb(255 255 255 / .1);color:var(--on-dark);align-self:start">Midweek</span>
+      <div><h3>Stay 3 nights, <em>pay for 2.</em></h3><p>Sunday to Thursday, any cabin, until the end of March.</p></div>
+      <a class="btn btn-light" href="#book" style="align-self:start">See dates <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </article>
+    <article class="card wide" data-t="family dog">
+      <div class="slot" style="--c1:#9AA88F;--c2:#2F3A2D;--ang:120deg;--lx:85%;--ly:15%"><span class="slot-label">Photo: Ridge House wide shot in morning mist</span></div>
+      <button class="round glass like" aria-pressed="false" aria-label="Save Ridge House"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      <div class="card-info glass-panel"><div><h3>Ridge House</h3><p>6 guests · 3 bedrooms · dogs ok</p></div><span class="price"><b>$690</b> / night</span></div>
+    </article>
+    <article class="card" data-t="couple">
+      <div class="slot" style="--c1:#C2B49B;--c2:#4B4236;--lx:50%;--ly:10%"><span class="slot-label">Photo: The Burrow, round window and quilt</span></div>
+      <button class="round glass like" aria-pressed="false" aria-label="Save The Burrow"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      <div class="card-info glass-panel"><div><h3>The Burrow</h3><p>2 guests · bath with a view</p></div><span class="price"><b>$360</b></span></div>
+    </article>
+    <article class="card" data-t="family">
+      <div class="slot" style="--c1:#A9B59C;--c2:#46553F;--lx:75%;--ly:35%"><span class="slot-label">Photo: Tall Timber, family at the long table</span></div>
+      <button class="round glass like" aria-pressed="false" aria-label="Save Tall Timber"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      <div class="card-info glass-panel"><div><h3>Tall Timber</h3><p>4 guests · bunk room</p></div><span class="price"><b>$470</b></span></div>
+    </article>
+    <p class="empty" id="empty">No cabins match that filter. <button class="filter" data-f="all" style="margin-left:8px">Show all</button></p>
+  </div>
+</section>
+
+<style>
+.exp { background: var(--sand); border-radius: var(--r-frame); margin: 0 10px; padding-block: clamp(48px, 6vw, 88px); }
+.exp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.exp-list { list-style: none; padding: 0; margin-top: 28px; }
+.exp-list button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 4px; border-top: 1px solid var(--line); text-align: left; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; color: var(--ink-3); transition: color 200ms var(--ease); }
+.exp-list button span { margin-left: auto; font-size: var(--fs-xs); font-weight: 400; letter-spacing: 0; color: var(--ink-2); white-space: nowrap; }
+.exp-list button[aria-selected="true"] { color: var(--ink); }
+.exp-list button svg { opacity: 0; transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
+.exp-list button[aria-selected="true"] svg { opacity: 1; transform: translateX(2px); }
+@media (hover: hover) { .exp-list button:hover { color: var(--ink); } }
+.exp-view { position: relative; border-radius: var(--r-card); aspect-ratio: 4 / 3; overflow: hidden; }
+.exp-view .slot { position: absolute; inset: 0; transition: opacity 400ms var(--ease); }
+.exp-note { position: absolute; right: 12px; bottom: 12px; width: min(300px, calc(100% - 24px)); padding: 16px; border-radius: var(--r-inner); }
+.exp-note b { display: block; font-weight: 560; } .exp-note p { font-size: var(--fs-xs); color: rgb(255 255 255 / 0.82); margin-top: 4px; }
+.marquee { overflow: hidden; margin-top: clamp(40px, 5vw, 72px); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { display: flex; gap: 40px; width: max-content; animation: slide 40s linear infinite; font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); font-weight: 500; letter-spacing: -0.03em; color: var(--ink-2); white-space: nowrap; }
+.marquee-track span { display: inline-flex; align-items: center; gap: 40px; } .marquee-track span::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--sage); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (max-width: 860px) { .exp-grid { grid-template-columns: 1fr; } }
+</style>
+<section class="exp reveal" id="experiences" aria-labelledby="exp-h">
+  <div class="wrap exp-grid">
+    <div>
+      <h2 id="exp-h">Things to do <span class="mute">when you’re ready to leave the fire.</span></h2>
+      <ul class="exp-list" role="tablist" aria-label="Experiences">
+        <li><button role="tab" aria-selected="true" data-x="0">Glow-worm night walk <span>45 min</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+        <li><button role="tab" aria-selected="false" data-x="1">Wood-fired sauna <span>On site</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+        <li><button role="tab" aria-selected="false" data-x="2">Waterfall circuit <span>2.5 hrs</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+        <li><button role="tab" aria-selected="false" data-x="3">Farm-gate breakfast <span>Sat & Sun</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+      </ul>
+    </div>
+    <div class="exp-view" role="tabpanel" aria-live="polite">
+      <div class="slot" id="exp-slot" style="--c1:#55634C;--c2:#1E261C;--lx:40%;--ly:70%"><span class="slot-label" id="exp-label" style="top:12px;bottom:auto">Photo: glow-worms along the creek bank at night</span></div>
+      <div class="exp-note glass-panel"><b id="exp-t">Glow-worm night walk</b><p id="exp-d">A guided loop down to the creek after dark. Torches with red filters provided.</p></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Mountain ash</span><span>Tree ferns</span><span>Creek sounds</span><span>Wood smoke</span><span>Slow mornings</span><span>Mountain ash</span><span>Tree ferns</span><span>Creek sounds</span><span>Wood smoke</span><span>Slow mornings</span></div></div>
+</section>
+
+<style>
+.reviews { padding-block: clamp(56px, 7vw, 104px); }
+.rev-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.rev-row::-webkit-scrollbar { display: none; }
+.rev { flex: 0 0 min(420px, 86%); scroll-snap-align: start; background: var(--surface); border-radius: var(--r-card); padding: 28px; display: flex; flex-direction: column; gap: 24px; justify-content: space-between; box-shadow: 0 0 0 1px var(--line); }
+.stars { display: flex; gap: 2px; color: var(--moss-2); } .stars svg { fill: currentColor; stroke: none; width: 16px; height: 16px; }
+.rev q { font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.35; quotes: "“" "”"; }
+.who { display: flex; align-items: center; gap: 12px; font-size: var(--fs-sm); } .who i { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, var(--sand), var(--sage)); } .who span { display: block; font-size: var(--fs-xs); color: var(--ink-2); }
+.rev-nav { display: flex; align-items: center; gap: 12px; }
+.count { font-variant-numeric: tabular-nums; font-size: var(--fs-sm); color: var(--ink-2); } .count b { color: var(--ink); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; }
+</style>
+<section class="wrap reviews reveal" id="reviews" aria-labelledby="rev-h">
+  <div class="sec-head">
+    <h2 id="rev-h">Guests on <span class="mute">their weekend.</span></h2>
+    <div class="rev-nav"><span class="count"><b id="rev-n">01</b> / 04</span><button class="round" id="rev-prev" aria-label="Previous review"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="round" id="rev-next" aria-label="Next review"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="rev-row" id="rev-row"></div>
+  <p class="sample" style="margin-top:12px">Sample reviews written for this demo.</p>
+</section>
+
+<style>
+.cta { position: relative; margin: 0 10px; border-radius: var(--r-frame); background: var(--moss); color: var(--on-dark); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.cta-copy { padding: clamp(32px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.cta h2 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.5rem); }
+.cta h2 span { color: var(--on-dark-2); }
+.cta p { color: var(--on-dark-2); max-width: 42ch; }
+.cta .slot { min-height: 340px; margin: 10px; border-radius: calc(var(--r-frame) - 10px); --c1: #CDBFA6; --c2: #5E4C3A; --lx: 30%; --ly: 40%; }
+.cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.cta .btn-ghost { color: var(--on-dark); border-color: rgb(255 255 255 / 0.2); }
+.contact { font-size: var(--fs-sm); color: var(--on-dark-2); }
+@media (max-width: 860px) { .cta { grid-template-columns: 1fr; } .cta .slot { min-height: 240px; } }
+</style>
+<section class="cta reveal" id="book" aria-labelledby="cta-h">
+  <div class="cta-copy">
+    <h2 id="cta-h">Your weekend <span>is already waiting.</span></h2>
+    <p>Pick a cabin and two nights. We’ll send directions, the gate code and a list of what’s in the pantry.</p>
+    <div class="cta-actions">
+      <a class="btn btn-light" href="#search">Check availability <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn btn-ghost" href="#footer">Ask a question</a>
+    </div>
+    <p class="contact">Or call Mara on 03 5200 0000</p>
+  </div>
+  <div class="slot"><span class="slot-label"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo: two mugs on the deck rail, forest behind</span></div>
+</section>
+
+<style>
+.foot { padding-block: clamp(48px, 6vw, 80px) 28px; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+.foot h3 { font-size: var(--fs-sm); font-weight: 560; letter-spacing: 0; margin-bottom: 12px; }
+.foot ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: var(--fs-sm); color: var(--ink-2); }
+.foot ul a { padding: 4px 0; display: inline-block; } @media (hover: hover) { .foot ul a:hover { color: var(--ink); } }
+.news { margin-top: 16px; }
+.news label { font-size: var(--fs-sm); color: var(--ink-2); display: block; margin-bottom: 8px; }
+.news-row { display: flex; gap: 6px; padding: 6px; border-radius: var(--r-pill); background: var(--surface); box-shadow: 0 0 0 1px var(--line); max-width: 420px; }
+.news input { flex: 1; border: 0; background: transparent; padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink); outline: none; min-height: 44px; }
+.news-row:focus-within { box-shadow: 0 0 0 2px var(--ink); }
+.news-row.bad { box-shadow: 0 0 0 2px #B3412E; }
+.news-msg { min-height: 20px; margin-top: 8px; font-size: var(--fs-xs); color: var(--ink-2); }
+.news-msg.err { color: #9C3826; }
+.legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--ink-2); }
+@media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > :first-child { grid-column: 1 / -1; } }
+</style>
+<footer class="wrap foot" id="footer">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 5 14h4l-3 5h12l-3-5h4z"/><path d="M12 19v2"/></svg></span>Fernhollow</a>
+      <form class="news" id="news" novalidate>
+        <label for="email">Quiet-season dates, about four emails a year</label>
+        <div class="news-row" id="news-row"><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-describedby="news-msg"><button class="btn btn-dark" type="submit">Subscribe <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+        <p class="news-msg" id="news-msg" role="status"></p>
+      </form>
+    </div>
+    <div><h3>Stay</h3><ul><li><a href="#cabins">Cabins</a></li><li><a href="#search">Availability</a></li><li><a href="#book">Midweek offer</a></li><li><a href="#footer">Gift vouchers</a></li></ul></div>
+    <div><h3>Explore</h3><ul><li><a href="#experiences">Experiences</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#footer">Getting here</a></li><li><a href="#footer">FAQ</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li>03 5200 0000</li><li>stay@fernhollow.example</li><li>Great Otway, VIC</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Fernhollow (a made-up retreat for this demo)</span><span>We acknowledge the Gadubanud people, Traditional Owners of this land.</span></div>
+</footer>
+</div>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) $$('.reveal').forEach(el => el.classList.add('in'));
+  else $$('.reveal:not(.in)').forEach(el => io.observe(el));
+
+  /* search popovers */
+  const cabins = ['Any cabin', 'The Lookout', 'Creekside', 'Fern Loft', 'Ridge House', 'Tall Timber', 'The Burrow'];
+  const dates = ['Fri 16 – Sun 18 Jan', 'Fri 23 – Mon 26 Jan', 'Fri 30 Jan – Sun 1 Feb', 'Sun 1 – Thu 5 Feb (midweek)'];
+  const fill = (id, list, out) => { const p = $('#' + id); p.innerHTML = list.map((t, i) => `<button type="button" class="opt" role="option" aria-selected="${i === 0}">${t}</button>`).join('');
+    p.addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return; $$('.opt', p).forEach(x => x.setAttribute('aria-selected', x === o)); $(out).textContent = o.textContent; close(); }); };
+  fill('p-cabin', cabins, '#v-cabin'); fill('p-dates', dates, '#v-dates');
+  let openBtn = null;
+  function close() { if (!openBtn) return; openBtn.setAttribute('aria-expanded', 'false'); $('#' + openBtn.dataset.pop).hidden = true; openBtn = null; }
+  $$('[data-pop]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const was = openBtn === b; close(); if (!was) { b.setAttribute('aria-expanded', 'true'); $('#' + b.dataset.pop).hidden = false; openBtn = b; } }));
+  $$('.pop').forEach(p => p.addEventListener('click', e => e.stopPropagation()));
+  document.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && openBtn) { const b = openBtn; close(); b.focus(); } });
+
+  /* guests stepper */
+  const n = { a: 2, c: 0, d: 0 }, lim = { a: [1, 6], c: [0, 4], d: [0, 2] };
+  const plural = (k, w) => k + ' ' + w + (k === 1 ? '' : (w === 'child' ? 'ren' : 's'));
+  function guests() {
+    for (const k in n) { $('#n-' + k).textContent = n[k]; $$(`[data-k="${k}"]`).forEach(b => b.disabled = (b.dataset.d < 0 ? n[k] <= lim[k][0] : n[k] >= lim[k][1])); }
+    const parts = [plural(n.a, 'adult')]; if (n.c) parts.push(plural(n.c, 'child')); if (n.d) parts.push(plural(n.d, 'dog'));
+    $('#v-guests').textContent = parts.join(', ');
+  }
+  $$('[data-k]').forEach(b => b.addEventListener('click', () => { n[b.dataset.k] += +b.dataset.d; guests(); }));
+  guests();
+
+  /* search: loading then a result */
+  $('.search').addEventListener('submit', e => {
+    e.preventDefault(); close();
+    const go = $('#go'); if (go.getAttribute('aria-busy') === 'true') return;
+    go.setAttribute('aria-busy', 'true'); go.innerHTML = '<span class="spin" aria-hidden="true"></span><span>Searching</span>';
+    $('#result').textContent = 'Checking those dates…';
+    setTimeout(() => {
+      go.removeAttribute('aria-busy'); go.innerHTML = '<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Search</span>';
+      const big = n.a + n.c > 2, dog = n.d > 0;
+      const free = dog ? 'Creekside and Ridge House' : big ? 'Creekside, Ridge House and Tall Timber' : 'The Lookout, Fern Loft and The Burrow';
+      $('#result').textContent = `${free} are free for ${$('#v-dates').textContent} (sample results).`;
+    }, 900);
+  });
+
+  /* cabin filters */
+  $('#cabins').addEventListener('click', e => {
+    const f = e.target.closest('[data-f]'); if (!f) return;
+    $$('.filters .filter').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f.dataset.f));
+    let shown = 0;
+    $$('#bento .card').forEach(c => { const t = c.dataset.t; const ok = f.dataset.f === 'all' || (t !== 'all-only' && t.split(' ').includes(f.dataset.f)); c.classList.toggle('hide', !ok); if (ok) shown++; });
+    $('#empty').style.display = shown ? 'none' : 'block';
+  });
+  $$('.like').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+
+  /* experiences tabs */
+  const exps = [
+    ['Glow-worm night walk', 'A guided loop down to the creek after dark. Torches with red filters provided.', 'Photo: glow-worms along the creek bank at night', '#55634C', '#1E261C'],
+    ['Wood-fired sauna', 'A cedar sauna by the dam. Book an hour, then jump in if you dare.', 'Photo: sauna steam against the trees', '#B9A88C', '#5E4C3A'],
+    ['Waterfall circuit', 'Leaves from the gate, past two falls and back along the ridge.', 'Photo: waterfall through tree ferns', '#9AA88F', '#3E4A3A'],
+    ['Farm-gate breakfast', 'Eggs, sourdough and berries from the farm next door, left at your door.', 'Photo: breakfast hamper on a timber table', '#E0D3BC', '#8F7A62']
+  ];
+  $$('.exp-list [role=tab]').forEach(b => b.addEventListener('click', () => {
+    $$('.exp-list [role=tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+    const [t, d, l, c1, c2] = exps[+b.dataset.x];
+    $('#exp-t').textContent = t; $('#exp-d').textContent = d; $('#exp-label').textContent = l;
+    const s = $('#exp-slot'); s.style.setProperty('--c1', c1); s.style.setProperty('--c2', c2);
+  }));
+
+  /* reviews slider */
+  const revs = [
+    ['We came for two nights and stayed for four. The fire, the quiet, the outdoor bath under the ferns.', 'Priya S.', 'The Lookout, June'],
+    ['The kids found glow-worms on the first night and talked about nothing else for a week.', 'Daniel and Jess', 'Creekside, April'],
+    ['Exactly what the photos promise. Bring a book, leave the laptop in the car.', 'Hannah W.', 'Fern Loft, August'],
+    ['Our dog had the best weekend of his life. So did we.', 'Marco R.', 'Ridge House, May']
+  ];
+  const star = '<svg class="i" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+  const row = $('#rev-row');
+  row.innerHTML = revs.map(([q, w, c]) => `<figure class="rev"><div class="stars" aria-label="5 out of 5">${star.repeat(5)}</div><q></q><figcaption class="who"><i aria-hidden="true"></i><div><b></b><span></span></div></figcaption></figure>`).join('');
+  $$('.rev', row).forEach((el, i) => { $('q', el).textContent = revs[i][0]; $('b', el).textContent = revs[i][1]; $('span', el).textContent = revs[i][2]; });
+  const cardsR = $$('.rev', row);
+  let cur = 0;
+  const show = i => { cur = Math.max(0, Math.min(cardsR.length - 1, i)); row.scrollTo({ left: cardsR[cur].offsetLeft - row.offsetLeft, behavior: 'smooth' }); };
+  $('#rev-prev').addEventListener('click', () => show(cur - 1));
+  $('#rev-next').addEventListener('click', () => show(cur + 1));
+  row.addEventListener('scroll', () => { const i = Math.round(row.scrollLeft / (cardsR[0].offsetWidth + 12)); cur = i; $('#rev-n').textContent = String(i + 1).padStart(2, '0'); }, { passive: true });
+  row.tabIndex = 0; row.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+
+  /* newsletter validation */
+  $('#news').addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = $('#email'), msg = $('#news-msg'), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim());
+    $('#news-row').classList.toggle('bad', !ok); inp.setAttribute('aria-invalid', !ok);
+    msg.classList.toggle('err', !ok);
+    msg.textContent = ok ? 'Thanks. You’re on the list for quiet-season dates (demo only, nothing was sent).' : 'That email doesn’t look right. Check it and try again.';
+    if (!ok) inp.focus(); else inp.value = '';
+  });
+}
+</script>
+</body>
+</html>

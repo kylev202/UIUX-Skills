@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arden property listings</title>
+<meta name="claude:search" content="A real estate template for a made-up agency called Arden. Buyers search by suburb, type and price, filter a grid of homes by price and bedrooms, add up to three to a compare bar, open a quick-view popup, and work out repayments in a mortgage calculator. Cool white, navy and sky blue with a glass search bar over a large house photo slot, like a modern property portal.">
+<style>
+/* VOICE: clear, trustworthy, a little aspirational; helping people choose a home
+   IDEA: a property portal: big home photo, a search bar you use, listings you can compare
+   PICTURE: full-width house photo slot in a rounded frame with the search bar notched in
+   COLOUR+TYPE: cool white, navy ink, sky panels; Urbanist only
+   LAYOUT: nav, hero + search, listings with filters and compare bar, featured home split, calculator, agents, CTA, footer */
+@font-face { font-family: "Urbanist"; src: url("fonts/urbanist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #F4F6F9; --card: #FFFFFF; --navy: #0F1B2D; --ink-2: #5C6778; --ink-3: #98A1AE; --sky: #D6E4F5; --sky-2: #EAF1FA; --line: rgb(15 27 45 / 0.1); --link: #2D5BD7;
+  --r-big: 32px; --r: 22px; --r-sm: 14px; --r-pill: 999px; --ease: cubic-bezier(.2,.7,.2,1);
+  --shadow: 0 1px 2px rgb(15 27 45 / 0.05), 0 14px 34px -16px rgb(15 27 45 / 0.25);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--bg); color: var(--navy); font: 450 16px/1.55 "Urbanist", system-ui, sans-serif; overflow-x: clip; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 8px; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-inline: clamp(16px, 3.4vw, 48px); }
+h1, h2, h3 { font-weight: 650; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3.2rem); }
+.num { font-variant-numeric: tabular-nums; }
+.label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 14px; }
+.label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--navy); }
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 6px 6px 6px 22px; border-radius: var(--r-pill); font-weight: 650; font-size: 15px; white-space: nowrap; transition: transform 160ms var(--ease); }
+.btn .chip { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; transition: transform 240ms var(--ease); }
+.btn:active { transform: scale(0.97); }
+.btn-navy { background: var(--navy); color: #fff; } .btn-navy .chip { background: #fff; color: var(--navy); }
+.btn-white { background: #fff; color: var(--navy); } .btn-white .chip { background: var(--navy); color: #fff; }
+.btn-line { padding: 0 22px; box-shadow: inset 0 0 0 1px var(--line); background: var(--card); }
+@media (hover: hover) { .btn:hover .chip { transform: rotate(-45deg); } }
+.round { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 1px var(--line); flex: none; transition: transform 180ms var(--ease); }
+@media (hover: hover) { .round:hover { transform: translateY(-1px); } }
+.slot { position: relative; overflow: hidden; background: radial-gradient(110% 80% at var(--lx, 70%) var(--ly, 15%), rgb(255 255 255 / 0.7), transparent 55%), linear-gradient(var(--ang, 175deg), var(--c1, #BFD3EA), var(--c2, #5D7590)); }
+.slot-label { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.3; color: #fff; background: rgb(15 27 45 / 0.4); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sample { font-size: 13px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+
+<style>
+.nav { position: sticky; top: 0; z-index: 30; background: rgb(244 246 249 / 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; font-size: 21px; letter-spacing: -0.04em; }
+.brand i { width: 36px; height: 36px; border-radius: 11px; background: var(--navy); color: #fff; display: grid; place-items: center; }
+.links { display: flex; gap: 4px; padding: 5px; border-radius: var(--r-pill); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+.links a { padding: 9px 16px; border-radius: var(--r-pill); font-size: 15px; font-weight: 600; color: var(--ink-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.links a[aria-current] { background: var(--navy); color: #fff; }
+@media (hover: hover) { .links a:not([aria-current]):hover { color: var(--navy); background: var(--sky-2); } }
+.nav-r { display: flex; gap: 8px; align-items: center; }
+@media (max-width: 900px) { .links { display: none; } }
+@media (max-width: 560px) { .nav-r .btn { display: none; } }
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Arden home"><i><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></i>Arden</a>
+    <nav class="links" aria-label="Main"><a href="#listings" aria-current="page">Buy</a><a href="#listings">Rent</a><a href="#calc">Home loans</a><a href="#agents">Agents</a></nav>
+    <div class="nav-r"><button class="round" aria-label="Saved homes"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><a class="btn btn-navy" href="#contact">Book a viewing <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+  </div>
+</header>
+
+<style>
+.hero { position: relative; margin: 6px clamp(8px, 1.4vw, 20px) 0; border-radius: var(--r-big); min-height: min(760px, calc(100svh - 96px)); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 3vw, 44px); padding-top: 120px; --c1: #CFE0F2; --c2: #31475F; --lx: 80%; --ly: 10%; }
+.hero::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(0deg, rgb(15 27 45 / 0.55), transparent 55%); pointer-events: none; }
+.hero > * { position: relative; }
+.search { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(860px, calc(100% - 32px)); background: var(--bg); border-radius: 0 0 28px 28px; padding: 0 12px 12px; color: var(--navy); z-index: 3; }
+.search::before, .search::after { content: ""; position: absolute; top: 0; width: 28px; height: 28px; }
+.search::before { left: -28px; background: radial-gradient(circle at 0 100%, transparent 27.5px, var(--bg) 28px); }
+.search::after { right: -28px; background: radial-gradient(circle at 100% 100%, transparent 27.5px, var(--bg) 28px); }
+.sform { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 4px; background: var(--card); border-radius: 22px; padding: 6px; box-shadow: var(--shadow); }
+.sf { display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 16px; position: relative; }
+.sf + .sf::before { content: ""; position: absolute; left: -2px; top: 12px; bottom: 12px; width: 1px; background: var(--line); }
+.sf label { display: block; font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.sf select { display: block; width: 100%; border: 0; background: transparent; font-weight: 650; font-size: 15px; appearance: none; cursor: pointer; padding: 2px 0; outline: none; }
+.sf:focus-within { background: var(--sky-2); }
+.sgo { display: inline-flex; align-items: center; gap: 8px; height: 54px; padding: 0 22px; border-radius: 16px; background: var(--navy); color: #fff; font-weight: 650; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: end; }
+.hero h1 { font-size: clamp(3rem, 1.4rem + 5vw, 6.2rem); letter-spacing: -0.05em; max-width: 11ch; }
+.hero h1 span { color: rgb(255 255 255 / 0.62); }
+.hero p { margin-top: 16px; max-width: 40ch; color: rgb(255 255 255 / 0.86); font-size: 17px; }
+.glass { background: rgb(255 255 255 / 0.16); border: 1px solid rgb(255 255 255 / 0.3); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: var(--r); }
+.hstats { justify-self: end; display: grid; grid-template-columns: repeat(3, auto); gap: 0; padding: 18px 8px; width: fit-content; }
+.hstats div { padding: 0 20px; } .hstats div + div { border-left: 1px solid rgb(255 255 255 / 0.25); }
+.hstats b { display: block; font-size: 30px; font-weight: 650; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.hstats span { font-size: 13px; color: rgb(255 255 255 / 0.8); }
+.hero > .slot-label { position: absolute; left: auto; right: 20px; top: 112px; }
+@media (max-width: 900px) { .hero > .slot-label { top: 16px; } }
+@media (max-width: 900px) {
+  .search { position: relative; left: auto; transform: none; width: auto; margin: 24px 0 0; padding: 0; background: none; order: 2; } .hero-grid { order: 1; }
+  .search::before, .search::after { display: none; }
+  .sform { grid-template-columns: 1fr 1fr; } .sf:nth-child(3)::before { display: none; } .sgo { grid-column: 1 / -1; justify-content: center; }
+  .hero-grid { grid-template-columns: 1fr; } .hstats { justify-self: start; }
+}
+@media (max-width: 520px) { .sform { grid-template-columns: 1fr; } .sf + .sf::before { display: none; } .hstats b { font-size: 24px; } .hstats div { padding: 0 12px; } }
+</style>
+<section class="hero slot" id="top" aria-labelledby="hero-h">
+  <div class="search">
+    <form class="sform" id="sform" aria-label="Search homes">
+      <div class="sf"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div style="flex:1"><label for="s-sub">Suburb</label><select id="s-sub"><option>Any suburb</option><option>Brighton</option><option>Kew</option><option>Northcote</option><option>Williamstown</option></select></div></div>
+      <div class="sf"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/></svg><div style="flex:1"><label for="s-type">Type</label><select id="s-type"><option>Any type</option><option>House</option><option>Townhouse</option><option>Apartment</option></select></div></div>
+      <div class="sf"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-.9-1.4-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.6-2.5-1.5M12 6.5V8M12 16v1.5"/></svg><div style="flex:1"><label for="s-max">Max price</label><select id="s-max"><option value="9e9">No limit</option><option value="900000">$900k</option><option value="1500000">$1.5m</option><option value="2500000">$2.5m</option></select></div></div>
+      <button class="sgo" type="submit"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Search</button>
+    </form>
+  </div>
+  <span class="slot-label">Photo: modern white house at dusk, lawn and pool</span>
+  <div class="hero-grid">
+    <div><h1 id="hero-h">Find the home <span>that fits your life.</span></h1><p>Hand-picked homes across Melbourne, with honest prices, real floor plans and agents who answer the phone.</p></div>
+    <div class="hstats glass"><div><b>480+</b><span>Homes listed</span></div><div><b>12</b><span>Suburbs</span></div><div><b>4.9</b><span>Agent rating</span></div></div>
+  </div>
+</section>
+
+<style>
+.listings { padding-block: clamp(56px, 7vw, 104px); }
+.lhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+.filters { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; padding: 12px; border-radius: var(--r); background: var(--card); box-shadow: 0 0 0 1px var(--line); margin-bottom: 20px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chipb { height: 40px; padding: 0 16px; border-radius: var(--r-pill); font-size: 14.5px; font-weight: 650; box-shadow: inset 0 0 0 1px var(--line); transition: background-color 160ms var(--ease); }
+.chipb[aria-pressed="true"] { background: var(--navy); color: #fff; box-shadow: none; }
+@media (hover: hover) { .chipb[aria-pressed="false"]:hover { background: var(--sky-2); } }
+.range { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
+.range output { color: var(--navy); min-width: 64px; font-variant-numeric: tabular-nums; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 180px; height: 24px; background: transparent; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--navy) var(--p, 100%), var(--sky) var(--p, 100%)); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--navy), 0 2px 6px rgb(0 0 0 / 0.2); }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--sky); } input[type="range"]::-moz-range-progress { height: 4px; background: var(--navy); border-radius: 2px; }
+input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 2px solid var(--navy); border-radius: 50%; background: #fff; }
+.beds { display: inline-flex; padding: 4px; border-radius: var(--r-pill); background: var(--sky-2); }
+.beds button { height: 32px; min-width: 40px; padding: 0 10px; border-radius: var(--r-pill); font-size: 14px; font-weight: 650; color: var(--ink-2); }
+.beds button[aria-pressed="true"] { background: #fff; color: var(--navy); box-shadow: var(--shadow); }
+.lgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.home { background: var(--card); border-radius: var(--r); padding: 8px; box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; transition: transform 240ms var(--ease), box-shadow 240ms var(--ease); }
+@media (hover: hover) { .home:hover { transform: translateY(-3px); box-shadow: var(--shadow); } }
+.himg { position: relative; aspect-ratio: 16 / 11; border-radius: var(--r-sm); }
+.himg .status { position: absolute; left: 10px; bottom: 10px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: #fff; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; }
+.himg .fav { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; background: rgb(255 255 255 / 0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: none; }
+.himg .fav[aria-pressed="true"] svg { fill: var(--navy); }
+.hbody { padding: 14px 10px 8px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.hprice { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.hprice b { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.hprice span { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.hbody h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2); }
+.feats { display: flex; gap: 14px; font-size: 14px; font-weight: 600; flex-wrap: wrap; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+.feats span { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.feats svg.i { width: 16px; height: 16px; color: var(--ink-2); }
+.hact { display: flex; gap: 8px; padding: 8px 10px 4px; }
+.hact .btn-line { min-height: 40px; font-size: 14px; flex: 1; justify-content: center; padding: 0 12px; }
+.cmp { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: var(--r-pill); font-size: 14px; font-weight: 650; box-shadow: inset 0 0 0 1px var(--line); }
+.cmp i { width: 18px; height: 18px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--ink-3); display: grid; place-items: center; }
+.cmp[aria-pressed="true"] { background: var(--sky-2); box-shadow: inset 0 0 0 1px var(--navy); } .cmp[aria-pressed="true"] i { background: var(--navy); box-shadow: none; color: #fff; }
+.cmp i svg { width: 12px; height: 12px; opacity: 0; } .cmp[aria-pressed="true"] i svg { opacity: 1; }
+.empty { grid-column: 1 / -1; text-align: center; padding: 48px; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); }
+.cbar { position: fixed; left: 50%; bottom: 16px; z-index: 40; transform: translate(-50%, 140%); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; border-radius: var(--r-pill); background: var(--navy); color: #fff; box-shadow: 0 20px 40px -14px rgb(0 0 0 / 0.45); transition: transform 300ms var(--ease), visibility 0s 300ms; max-width: calc(100% - 24px); visibility: hidden; }
+.cbar.on { transform: translate(-50%, 0); visibility: visible; transition: transform 300ms var(--ease); }
+.cbar .thumbs { display: flex; } .cbar .thumbs i { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--navy); margin-left: -8px; } .cbar .thumbs i:first-child { margin-left: 0; }
+.cbar span { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.cbar .btn-white { min-height: 42px; }
+@media (max-width: 1000px) { .lgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .lgrid { grid-template-columns: 1fr; } input[type="range"] { width: 140px; } .cbar span.txt { display: none; } }
+</style>
+<section class="wrap listings" id="listings" aria-labelledby="l-h">
+  <div class="lhead"><div><p class="label">For sale</p><h2 id="l-h">Homes you can visit this week</h2></div><span class="num" id="lcount" role="status" style="color:var(--ink-2);font-weight:600"></span></div>
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Property type" id="types"></div>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <label class="range">Up to <input type="range" id="price" min="600000" max="3000000" step="50000" value="3000000" aria-label="Maximum price"><output id="pout" for="price">$3m</output></label>
+      <div class="beds" role="group" aria-label="Minimum bedrooms" id="beds"><button aria-pressed="true" data-b="0">Any</button><button aria-pressed="false" data-b="2">2+</button><button aria-pressed="false" data-b="3">3+</button><button aria-pressed="false" data-b="4">4+</button></div>
+    </div>
+  </div>
+  <div class="lgrid" id="lgrid"></div>
+  <p class="sample" style="margin-top:16px">Sample listings. Arden, its homes and prices are made up for this template.</p>
+</section>
+<div class="cbar" id="cbar" role="region" aria-label="Compare homes"><span class="thumbs" id="cthumbs"></span><span class="txt" id="ctxt">0 homes to compare</span><button class="btn btn-white" id="cgo">Compare <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="round" id="cclear" aria-label="Clear compare" style="background:rgb(255 255 255 / .1);box-shadow:none;color:#fff"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+
+<style>
+.calc { padding-bottom: clamp(56px, 7vw, 104px); }
+.calc-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.calc-in { background: var(--card); border-radius: var(--r-big); padding: clamp(24px, 3vw, 40px); box-shadow: 0 0 0 1px var(--line); display: grid; gap: 22px; }
+.cf label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.cf label output { color: var(--navy); font-variant-numeric: tabular-nums; }
+.cf input[type="range"] { width: 100%; }
+.cf .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.calc-out { background: var(--navy); color: #fff; border-radius: var(--r-big); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.calc-out .lbl { color: rgb(255 255 255 / 0.7); font-size: 14px; font-weight: 600; }
+.calc-out .big { font-size: clamp(3rem, 2rem + 3vw, 5rem); font-weight: 650; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.calc-out .big small { font-size: 0.32em; letter-spacing: 0; color: rgb(255 255 255 / 0.7); font-weight: 600; }
+.split { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: rgb(255 255 255 / 0.15); }
+.split i { display: block; background: var(--sky); transition: width 300ms var(--ease); }
+.leg { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: rgb(255 255 255 / 0.8); margin-top: 10px; flex-wrap: wrap; }
+.leg b { color: #fff; font-variant-numeric: tabular-nums; }
+.calc-out .note { font-size: 13px; color: rgb(255 255 255 / 0.6); }
+@media (max-width: 900px) { .calc-box { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap calc" id="calc" aria-labelledby="c-h">
+  <p class="label">Home loans</p><h2 id="c-h" style="margin-bottom:24px">What would it cost each month?</h2>
+  <div class="calc-box">
+    <form class="calc-in" id="cform" onsubmit="return false">
+      <div class="cf"><label for="cp">Home price <output id="cp-o" for="cp">$1,200,000</output></label><input type="range" id="cp" min="400000" max="3000000" step="10000" value="1200000"></div>
+      <div class="cf"><label for="cd">Deposit <output id="cd-o" for="cd">20%</output></label><input type="range" id="cd" min="5" max="50" step="1" value="20"></div>
+      <div class="cf"><label for="cr">Interest rate <output id="cr-o" for="cr">6.1%</output></label><input type="range" id="cr" min="3" max="9" step="0.05" value="6.1"></div>
+      <div class="cf"><label>Loan term</label><div class="seg chips" id="term"><button type="button" class="chipb" aria-pressed="false" data-t="20">20 yrs</button><button type="button" class="chipb" aria-pressed="false" data-t="25">25 yrs</button><button type="button" class="chipb" aria-pressed="true" data-t="30">30 yrs</button></div></div>
+    </form>
+    <div class="calc-out" role="status" aria-live="polite">
+      <div><p class="lbl">Estimated repayment</p><p class="big" id="pm">$5,817<small> / month</small></p></div>
+      <div><div class="split" aria-hidden="true"><i id="split-i" style="width:50%"></i></div><div class="leg"><span>Principal <b id="lp">$960,000</b></span><span>Total interest <b id="li">$1,134,000</b></span></div></div>
+      <p class="note">An estimate only, not financial advice. Rates and fees vary by lender.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.agents { padding-bottom: clamp(56px, 7vw, 104px); }
+.agrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.agent { background: var(--card); border-radius: var(--r); padding: 8px; box-shadow: 0 0 0 1px var(--line); }
+.agent .slot { aspect-ratio: 1; border-radius: var(--r-sm); --c1: #DCE4EE; --c2: #8A9AAE; }
+.agent .slot-label { top: auto; bottom: 10px; }
+.agent-b { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 8px 6px; }
+.agent-b b { display: block; font-weight: 650; } .agent-b span { font-size: 13.5px; color: var(--ink-2); }
+.cta { margin: 0 clamp(8px, 1.4vw, 20px); border-radius: var(--r-big); background: var(--sky); padding: clamp(32px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.cta p { color: var(--ink-2); margin-top: 12px; max-width: 42ch; }
+.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.foot { padding-block: clamp(48px, 6vw, 80px) 28px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
+.foot h3 { font-size: 14px; letter-spacing: 0; margin-bottom: 12px; }
+.foot ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: 15px; color: var(--ink-2); }
+.foot p { color: var(--ink-2); margin-top: 14px; max-width: 30ch; font-size: 15px; }
+.legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+@media (max-width: 1000px) { .agrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cta { grid-template-columns: 1fr; } .cta-actions { justify-content: flex-start; } }
+@media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > :first-child { grid-column: 1 / -1; } }
+/* quick view dialog */
+dialog { margin: auto; border: 0; padding: 0; border-radius: 28px; width: min(880px, calc(100% - 24px)); max-height: calc(100svh - 24px); background: var(--bg); color: var(--navy); box-shadow: 0 40px 100px -20px rgb(0 0 0 / 0.5); }
+dialog::backdrop { background: rgb(15 27 45 / 0.45); backdrop-filter: blur(4px); }
+.qv { display: grid; grid-template-columns: 1.2fr 1fr; }
+.qv-media { padding: 10px; display: grid; gap: 8px; }
+.qv-main { aspect-ratio: 4 / 3; border-radius: 20px; }
+.qv-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.qv-thumbs button { aspect-ratio: 4 / 3; border-radius: 12px; }
+.qv-thumbs button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--navy); }
+.qv-body { padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+.qv-body .close { position: absolute; top: 16px; right: 16px; }
+.qv-body p { color: var(--ink-2); font-size: 15px; }
+@media (max-width: 760px) { .qv { grid-template-columns: 1fr; } .qv-body { padding-top: 8px; } }
+</style>
+<section class="wrap agents" id="agents" aria-labelledby="a-h">
+  <p class="label">Our team</p><h2 id="a-h">Agents who know the street</h2>
+  <div class="agrid" id="agrid"></div>
+</section>
+<section class="cta" id="contact" aria-labelledby="cta-h">
+  <div><h2 id="cta-h">Thinking of selling?</h2><p>Get a free appraisal from a local agent within 48 hours, with recent sales on your street and an honest price range.</p></div>
+  <div class="cta-actions"><a class="btn btn-navy" href="#contact">Get an appraisal <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="btn btn-line" href="#agents">Talk to an agent</a></div>
+</section>
+<footer class="wrap foot">
+  <div class="foot-grid">
+    <div><a class="brand" href="#top"><i><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></i>Arden</a><p>Independent property agency across Melbourne’s inner and bayside suburbs.</p></div>
+    <div><h3>Property</h3><ul><li><a href="#listings">Buy</a></li><li><a href="#listings">Rent</a></li><li><a href="#contact">Sell</a></li></ul></div>
+    <div><h3>Tools</h3><ul><li><a href="#calc">Repayment calculator</a></li><li><a href="#contact">Free appraisal</a></li><li><a href="#listings">Saved homes</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li>03 9000 0000</li><li>hello@arden.example</li><li>Mon to Sat, 9 to 5</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Arden (a made-up agency for this template)</span><span>Licensed estate agent placeholder</span></div>
+</footer>
+
+<dialog id="qv" aria-labelledby="qv-h"><div class="qv"><div class="qv-media"><div class="qv-main slot" id="qv-main" role="img" aria-label="Photo slot"><span class="slot-label" id="qv-lbl"></span></div><div class="qv-thumbs" id="qv-thumbs"></div></div>
+  <div class="qv-body" style="position:relative"><button class="round close" id="qv-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="label" id="qv-sub" style="margin:0"></span><h2 id="qv-h" style="font-size:30px"></h2><b class="num" id="qv-price" style="font-size:26px;letter-spacing:-.03em"></b><p id="qv-desc"></p><div class="feats" id="qv-feats"></div><a class="btn btn-navy" href="#contact" id="qv-book" style="align-self:flex-start;margin-top:8px">Book a viewing <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div></div></dialog>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = v => '$' + Math.round(v).toLocaleString('en-AU');
+  const short = v => v >= 1e6 ? '$' + (+(v / 1e6).toFixed(2)) + 'm' : '$' + Math.round(v / 1000) + 'k';
+  const homes = [
+    { id: 1, t: 'House', sub: 'Brighton', st: '14 Laurel Grove', p: 2450000, b: 4, ba: 3, car: 2, m2: 640, s: 'New', c: ['#D7E4F2', '#4E6680'], d: 'A light-filled family home with a north-facing garden, a pool and a study off the main bedroom.' },
+    { id: 2, t: 'Apartment', sub: 'Northcote', st: '7/22 Rowan Lane', p: 690000, b: 2, ba: 1, car: 1, m2: 0, s: 'Open Sat', c: ['#E4E9EF', '#7C8EA3'], d: 'Corner apartment above a quiet street, with a big balcony and a short walk to the train.' },
+    { id: 3, t: 'Townhouse', sub: 'Kew', st: '3/41 Elm Court', p: 1480000, b: 3, ba: 2, car: 2, m2: 260, s: 'Auction', c: ['#CCDAE9', '#405871'], d: 'Architect-designed townhouse with polished concrete floors and a private courtyard.' },
+    { id: 4, t: 'House', sub: 'Williamstown', st: '9 Harbour Street', p: 1890000, b: 4, ba: 2, car: 1, m2: 520, s: 'New', c: ['#DCE6EF', '#5C7189'], d: 'Restored weatherboard by the water, with a modern rear extension and a vegetable garden.' },
+    { id: 5, t: 'Apartment', sub: 'Brighton', st: '12/5 Bay Road', p: 1150000, b: 3, ba: 2, car: 2, m2: 0, s: 'Open Sun', c: ['#E2EAF3', '#6A819A'], d: 'Bayside apartment with sea glimpses, a lift and two car spaces.' },
+    { id: 6, t: 'House', sub: 'Northcote', st: '28 Wattle Avenue', p: 1320000, b: 3, ba: 1, car: 1, m2: 380, s: 'Price drop', c: ['#D3DFEB', '#4A617A'], d: 'Classic brick bungalow with high ceilings and room to extend at the back.' }
+  ];
+  const ico = { b: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>', ba: '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/>', car: '<path d="M5 16V11l2-5h10l2 5v5M5 16h14M7 16v2M17 16v2"/><circle cx="8" cy="13" r=".5"/><circle cx="16" cy="13" r=".5"/>', m2: '<path d="M4 4h16v16H4zM4 9h5V4"/>' };
+  const feats = h => `<span><svg class="i" viewBox="0 0 24 24">${ico.b}</svg>${h.b} bed</span><span><svg class="i" viewBox="0 0 24 24">${ico.ba}</svg>${h.ba} bath</span><span><svg class="i" viewBox="0 0 24 24">${ico.car}</svg>${h.car} car</span>${h.m2 ? `<span><svg class="i" viewBox="0 0 24 24">${ico.m2}</svg>${h.m2} m²</span>` : ''}`;
+  let type = 'All', maxP = 3000000, minB = 0; const cmp = new Set(), fav = new Set();
+  function renderTypes() { $('#types').innerHTML = ['All', 'House', 'Townhouse', 'Apartment'].map(t => `<button class="chipb" aria-pressed="${t === type}" data-t="${t}">${t}</button>`).join(''); }
+  function render() {
+    const list = homes.filter(h => (type === 'All' || h.t === type) && h.p <= maxP && h.b >= minB);
+    $('#lcount').textContent = `${list.length} of ${homes.length} homes`;
+    $('#lgrid').innerHTML = list.length ? list.map(h => `<article class="home"><div class="himg slot" style="--c1:${h.c[0]};--c2:${h.c[1]};--lx:${20 + h.id * 11}%" role="img" aria-label="Photo slot, ${esc(h.st)}"><span class="slot-label">Photo: ${esc(h.t.toLowerCase())} front, ${esc(h.sub)}</span><span class="status">${esc(h.s)}</span><button class="round fav" data-fav="${h.id}" aria-pressed="${fav.has(h.id)}" aria-label="Save ${esc(h.st)}"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+      <div class="hbody"><div class="hprice"><b>${money(h.p)}</b><span>${esc(h.t)}</span></div><h3>${esc(h.st)}, ${esc(h.sub)}</h3><div class="feats">${feats(h)}</div></div>
+      <div class="hact"><button class="btn btn-line" data-qv="${h.id}">Quick view</button><button class="cmp" data-cmp="${h.id}" aria-pressed="${cmp.has(h.id)}"><i><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>Compare</button></div></article>`).join('')
+      : '<div class="empty">No homes match those filters. <button class="chipb" id="reset" style="margin-left:8px">Reset filters</button></div>';
+  }
+  function renderCmp() {
+    const ids = [...cmp]; $('#cbar').classList.toggle('on', ids.length > 0);
+    $('#cthumbs').innerHTML = ids.map(id => { const h = homes.find(x => x.id === id); return `<i style="background:linear-gradient(160deg,${h.c[0]},${h.c[1]})"></i>`; }).join('');
+    $('#ctxt').textContent = ids.length === 3 ? '3 homes (max) to compare' : `${ids.length} home${ids.length === 1 ? '' : 's'} to compare`;
+  }
+  renderTypes(); render();
+  $('#types').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { type = b.dataset.t; renderTypes(); render(); } });
+  const pr = $('#price'); pr.addEventListener('input', () => { maxP = +pr.value; $('#pout').textContent = maxP >= 3e6 ? '$3m+' : short(maxP); pr.style.setProperty('--p', ((maxP - 6e5) / 2.4e6 * 100) + '%'); render(); });
+  $('#beds').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; minB = +b.dataset.b; $$('#beds button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+  $('#lgrid').addEventListener('click', e => {
+    if (e.target.id === 'reset') { type = 'All'; maxP = 3e6; minB = 0; pr.value = 3e6; pr.dispatchEvent(new Event('input')); $$('#beds button').forEach((x, i) => x.setAttribute('aria-pressed', i === 0)); renderTypes(); render(); return; }
+    const f = e.target.closest('[data-fav]'); if (f) { const id = +f.dataset.fav; fav.has(id) ? fav.delete(id) : fav.add(id); f.setAttribute('aria-pressed', fav.has(id)); return; }
+    const c = e.target.closest('[data-cmp]'); if (c) { const id = +c.dataset.cmp; if (cmp.has(id)) cmp.delete(id); else if (cmp.size < 3) cmp.add(id); else { $('#ctxt').textContent = 'You can compare up to 3 homes'; return; } c.setAttribute('aria-pressed', cmp.has(id)); renderCmp(); return; }
+    const q = e.target.closest('[data-qv]'); if (q) openQV(+q.dataset.qv);
+  });
+  $('#cclear').addEventListener('click', () => { cmp.clear(); render(); renderCmp(); });
+  $('#cgo').addEventListener('click', () => { const ids = [...cmp]; if (ids.length < 2) { $('#ctxt').textContent = 'Pick at least 2 homes'; return; } $('#ctxt').textContent = ids.map(id => short(homes.find(h => h.id === id).p)).join(' vs '); });
+
+  /* quick view */
+  const dlg = $('#qv'); let lastBtn = null;
+  function openQV(id) {
+    const h = homes.find(x => x.id === id); lastBtn = document.activeElement;
+    $('#qv-sub').textContent = `${h.t} in ${h.sub}`; $('#qv-h').textContent = h.st; $('#qv-price').textContent = money(h.p); $('#qv-desc').textContent = h.d; $('#qv-feats').innerHTML = feats(h);
+    const shots = ['Front of house', 'Living room', 'Kitchen', 'Garden'];
+    const setShot = i => { const m = $('#qv-main'); m.style.setProperty('--c1', h.c[0]); m.style.setProperty('--c2', h.c[1]); m.style.setProperty('--lx', (25 + i * 20) + '%'); $('#qv-lbl').textContent = 'Photo: ' + shots[i]; $$('#qv-thumbs button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
+    $('#qv-thumbs').innerHTML = shots.map((s, i) => `<button class="slot" style="--c1:${h.c[0]};--c2:${h.c[1]};--lx:${25 + i * 20}%" aria-label="Show ${s}" aria-pressed="false"></button>`).join('');
+    $$('#qv-thumbs button').forEach((b, i) => b.addEventListener('click', () => setShot(i))); setShot(0);
+    dlg.showModal();
+  }
+  $('#qv-close').addEventListener('click', () => dlg.close());
+  $('#qv-book').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => lastBtn && lastBtn.focus());
+
+  /* hero search drives the listing filters */
+  $('#sform').addEventListener('submit', e => { e.preventDefault(); const t = $('#s-type').value; type = t === 'Any type' ? 'All' : t; maxP = Math.min(3e6, +$('#s-max').value); pr.value = maxP; pr.dispatchEvent(new Event('input')); renderTypes(); render(); document.getElementById('listings').scrollIntoView({ behavior: 'smooth' }); });
+
+  /* calculator */
+  let term = 30;
+  function calc() {
+    const P = +$('#cp').value, dep = +$('#cd').value, rate = +$('#cr').value;
+    const loan = P * (1 - dep / 100), r = rate / 100 / 12, n = term * 12, m = loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1), interest = m * n - loan;
+    $('#cp-o').textContent = money(P); $('#cd-o').textContent = dep + '% (' + short(P * dep / 100) + ')'; $('#cr-o').textContent = rate.toFixed(2) + '%';
+    $('#pm').innerHTML = `${money(m)}<small> / month</small>`; $('#lp').textContent = money(loan); $('#li').textContent = money(interest);
+    $('#split-i').style.width = (loan / (loan + interest) * 100) + '%';
+    [['#cp', 400000, 3000000], ['#cd', 5, 50], ['#cr', 3, 9]].forEach(([s, a, b]) => $(s).style.setProperty('--p', ((+$(s).value - a) / (b - a) * 100) + '%'));
+  }
+  ['#cp', '#cd', '#cr'].forEach(s => $(s).addEventListener('input', calc));
+  $('#term').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; term = +b.dataset.t; $$('#term button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); });
+  calc();
+
+  /* agents */
+  $('#agrid').innerHTML = [['Priya Nair', 'Bayside'], ['Tom Becker', 'Inner north'], ['Grace Liu', 'Kew and Hawthorn'], ['Sam Okafor', 'Inner west']].map(([n, a]) => `<article class="agent"><div class="slot" role="img" aria-label="Portrait slot"><span class="slot-label">Portrait: ${esc(n.split(' ')[0])}</span></div><div class="agent-b"><div><b>${esc(n)}</b><span>${esc(a)}</span></div><a class="round" href="#contact" aria-label="Contact ${esc(n)}"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></a></div></article>`).join('');
+}
+</script>
+</body>
+</html>

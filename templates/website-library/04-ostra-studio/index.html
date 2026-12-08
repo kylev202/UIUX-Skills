@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostra studio site</title>
+<meta name="claude:search" content="A website template for a made-up digital design studio called Ostra. Visitors read the studio pitch, filter a grid of case studies, open a services accordion, follow a four-step process, and send a project enquiry with project-type chips and a budget slider. Black and warm white with an editorial serif and italics and labelled photo slots, like an agency or portfolio site.">
+<style>
+/* VOICE: quiet confidence; a studio that lets the work talk
+   IDEA: an agency site set like a design monograph: serif headlines, generous white, black bands
+   PICTURE: tall interior photo slot beside the headline, case-study slots in a filtered grid
+   COLOUR+TYPE: warm white and ink, grey only for the second half of the hero line; Geist throughout
+   LAYOUT: nav, split hero, dark proof band, work grid, services, process, quote, enquiry form, footer */
+@font-face { font-family: "Geist"; src: url("fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #F7F6F3; --card: #FFFFFF; --ink: #0E0E0E; --ink-2: #66645F; --ink-3: #A3A09A; --line: rgb(14 14 14 / 0.12); --taupe: #8C7B66; --stone: #E9E6E0;
+  --dark: #0E0E0E; --on-dark: #F7F6F3; --on-dark-2: #A9A6A0;
+  --sans: "Geist", system-ui, sans-serif;
+  --r: 20px; --r-sm: 12px; --r-pill: 999px; --ease: cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); overflow-x: clip; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-inline: clamp(16px, 3.6vw, 56px); }
+.serif { font-weight: 500; letter-spacing: -0.045em; line-height: 1; text-wrap: balance; }
+.serif em { font-style: normal; color: var(--ink-3); }
+h2.serif { font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.6rem); }
+.sec-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); margin-bottom: 18px; }
+.sec-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+.label { font-size: 13px; color: var(--ink-2); }
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 6px 6px 6px 22px; border-radius: var(--r-pill); font-weight: 600; font-size: 15px; white-space: nowrap; transition: transform 160ms var(--ease), background-color 200ms var(--ease); }
+.btn .chip { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; transition: transform 240ms var(--ease); }
+.btn:active { transform: scale(0.97); }
+.btn-ink { background: var(--ink); color: var(--bg); } .btn-ink .chip { background: var(--bg); color: var(--ink); }
+.btn-light { background: var(--bg); color: var(--ink); } .btn-light .chip { background: var(--ink); color: var(--bg); }
+.btn-text { padding: 0; gap: 10px; min-height: 44px; }
+.btn-text .chip { box-shadow: inset 0 0 0 1px var(--line); width: 40px; height: 40px; }
+@media (hover: hover) { .btn:hover .chip { transform: rotate(-45deg); } }
+.slot { position: relative; overflow: hidden; background: radial-gradient(110% 80% at var(--lx, 60%) var(--ly, 25%), rgb(255 252 244 / 0.7), transparent 55%), linear-gradient(var(--ang, 165deg), var(--c1, #D7D2C8), var(--c2, #8A8378)); }
+.slot-label { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.3; color: #fff; background: rgb(14 14 14 / 0.42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sample { font-size: 12.5px; color: var(--ink-3); }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<style>
+.nav { position: sticky; top: 0; z-index: 30; background: rgb(247 246 243 / 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color 200ms var(--ease); }
+.nav.scrolled { border-color: var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; }
+.logo { font-size: 24px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+.menu { display: flex; gap: 28px; font-size: 15px; }
+.menu a { position: relative; padding: 8px 0; color: var(--ink-2); transition: color 160ms var(--ease); }
+.menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease); }
+.menu a[aria-current] { color: var(--ink); } .menu a[aria-current]::after { transform: scaleX(1); }
+@media (hover: hover) { .menu a:hover { color: var(--ink); } .menu a:hover::after { transform: scaleX(1); } }
+.nav-r { display: flex; gap: 8px; align-items: center; }
+.burger { display: none; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--bg); place-items: center; }
+.drawer { position: fixed; inset: 76px 0 auto 0; z-index: 29; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px 20px; display: none; }
+.drawer.on { display: block; }
+.drawer a { display: block; padding: 14px 4px; font-size: 28px; font-weight: 500; letter-spacing: -0.03em; border-bottom: 1px solid var(--line); }
+@media (max-width: 860px) { .menu, .nav-r .btn { display: none; } .burger { display: grid; } }
+</style>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Ostra.</a>
+    <nav class="menu" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+    <div class="nav-r">
+      <a class="btn btn-ink" href="#contact">Start a project <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+
+<style>
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); padding-block: clamp(32px, 5vw, 72px) clamp(56px, 7vw, 96px); align-items: stretch; }
+.hero-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.hero h1 { font-size: clamp(3rem, 1.4rem + 4.4vw, 5.8rem); margin-top: 18px; }
+.hero-sub { margin-top: 28px; max-width: 38ch; color: var(--ink-2); font-size: 17px; text-wrap: pretty; }
+.hero-cta { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 36px; }
+.clients p { margin-bottom: 14px; }
+.logos { display: flex; gap: clamp(20px, 3vw, 40px); align-items: center; flex-wrap: wrap; color: var(--ink-2); }
+.logos span { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink-3); }
+.hero-img { position: relative; border-radius: var(--r); min-height: 620px; --c1: #CFC7B9; --c2: #4B4640; --lx: 70%; --ly: 15%; }
+.stamp { position: absolute; top: 20px; right: 20px; width: 112px; height: 112px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; }
+.stamp svg.ring { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); animation: rot 24s linear infinite; }
+.stamp b { font-size: 20px; font-weight: 500; letter-spacing: -0.04em; line-height: 0.95; text-align: center; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.booking { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 14px 18px; border-radius: 16px; background: rgb(255 255 255 / 0.18); border: 1px solid rgb(255 255 255 / 0.32); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #fff; }
+.booking b { display: block; font-weight: 600; } .booking span { font-size: 13px; color: rgb(255 255 255 / 0.82); }
+.booking .live { width: 8px; height: 8px; border-radius: 50%; background: #9EE09A; display: inline-block; margin-right: 8px; box-shadow: 0 0 0 4px rgb(158 224 154 / 0.25); }
+.booking a { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; flex: none; }
+.hero-img .slot-label { top: 20px; left: 20px; bottom: auto; right: 150px; }
+@media (max-width: 960px) { .hero { grid-template-columns: 1fr; } .hero-img { min-height: 460px; } }
+</style>
+<section class="wrap hero" id="top" aria-labelledby="hero-h">
+  <div class="hero-copy">
+    <div>
+      <p class="label">Digital design studio, Melbourne</p>
+      <h1 class="serif" id="hero-h">Websites that <em>feel considered.</em></h1>
+      <p class="hero-sub">We design and build sites for brands that care about the details: clear structure, honest copy and interfaces that are a pleasure to use.</p>
+      <div class="hero-cta">
+        <a class="btn btn-ink" href="#work">See our work <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="btn btn-text" href="#process">How we work <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+    <div class="clients"><p class="label">Recent partners (sample)</p><div class="logos" aria-label="Sample client names"><span class="s1">Halcyon</span><span class="s2">NORTHE</span><span class="s3">Mira &amp; Co</span><span class="s4">KESTREL</span><span>fieldnote</span></div></div>
+  </div>
+  <div class="hero-img slot" role="img" aria-label="Photo slot, calm studio interior">
+    <span class="slot-label">Photo: studio interior, concrete wall, olive tree, low sun</span>
+    <div class="stamp" aria-hidden="true"><svg class="ring" viewBox="0 0 100 100"><defs><path id="cp" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs><text font-size="8.6" font-family="Geist" font-weight="600" letter-spacing="2.2" fill="#0E0E0E" textLength="248" lengthAdjust="spacing"><textPath href="#cp">DESIGNED WITH PURPOSE · SINCE 2016 ·</textPath></text></svg><b>20<br>26</b></div>
+    <div class="booking"><div><b><span class="live" aria-hidden="true"></span>Now booking February</b><span>Two project spots left this quarter</span></div><a href="#contact" aria-label="Book a call"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+  </div>
+</section>
+
+<style>
+.band { background: var(--dark); color: var(--on-dark); }
+.band .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0; }
+.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: clamp(40px, 5vw, 72px); border-right: 1px solid rgb(255 255 255 / 0.12); }
+.figs div { padding-right: 24px; }
+.figs div + div { padding-left: 24px; border-left: 1px solid rgb(255 255 255 / 0.12); }
+.figs { align-content: center; } .figs b { display: block; font-weight: 300; font-size: clamp(2.6rem, 1.8rem + 2.2vw, 4rem); line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.figs span { display: block; margin-top: 12px; font-size: 14px; color: var(--on-dark-2); max-width: 22ch; }
+.featured { display: grid; grid-template-columns: 1fr 120px; gap: 20px; align-items: center; padding: clamp(28px, 4vw, 48px) 0 clamp(28px, 4vw, 48px) clamp(24px, 3vw, 48px); }
+.featured p.label { color: var(--on-dark-2); }
+.featured h3 { font-weight: 500; font-size: 30px; letter-spacing: -0.04em; line-height: 1.05; margin: 10px 0; }
+.featured p { color: var(--on-dark-2); font-size: 14.5px; }
+.featured .btn-text { color: var(--on-dark); margin-top: 16px; } .featured .btn-text .chip { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25); }
+.phone { aspect-ratio: 9 / 18; border-radius: 22px; border: 5px solid #2A2A2A; --c1: #E7E1D6; --c2: #9D9283; }
+.phone .slot-label { font-size: 10px; left: 6px; bottom: 6px; max-width: calc(100% - 12px); }
+@media (max-width: 1000px) { .band .wrap { grid-template-columns: 1fr; } .figs { border-right: 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); } .featured { padding-left: 0; } }
+@media (max-width: 560px) { .figs { grid-template-columns: 1fr; gap: 24px; } .figs div, .figs div + div { padding: 0; border: 0; } .featured { grid-template-columns: 1fr 110px; } .featured h3 { font-size: 32px; } }
+</style>
+<section class="band reveal" aria-label="Studio in numbers">
+  <div class="wrap">
+    <div class="figs"><div><b>120+</b><span>Sites and products shipped since 2016</span></div><div><b>9 yrs</b><span>Working with small, ambitious teams</span></div><div><b>94%</b><span>Clients who come back for more</span></div></div>
+    <article class="featured">
+      <div><p class="label">Featured project</p><h3>Halcyon Skin</h3><p>A calmer shop for a botanical skincare brand, built to sell slowly and well.</p><a class="btn btn-text" href="#work">View project <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+      <div class="phone slot" role="img" aria-label="Phone screenshot slot"><span class="slot-label">Screen: Halcyon mobile home</span></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.work { padding-block: clamp(64px, 8vw, 120px); }
+.work-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { height: 42px; padding: 0 18px; border-radius: var(--r-pill); font-size: 14.5px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.tab[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+@media (hover: hover) { .tab[aria-pressed="false"]:hover { background: var(--card); } }
+.cases { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.case { grid-column: span 6; display: flex; flex-direction: column; gap: 14px; }
+.case .slot { border-radius: var(--r); aspect-ratio: 16 / 11; transition: transform 400ms var(--ease); }
+.case-img { position: relative; overflow: hidden; border-radius: var(--r); }
+.case .view { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 16px; border-radius: var(--r-pill); background: var(--bg); font-size: 14px; font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity 220ms var(--ease), transform 220ms var(--ease); }
+.case .view i { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-style: normal; }
+@media (hover: hover) { .case:hover .slot { transform: scale(1.03); } .case:hover .view, .case:focus-within .view { opacity: 1; transform: none; } }
+@media (hover: none) { .case .view { opacity: 1; transform: none; } }
+.case-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.case-row h3 { font-weight: 500; font-size: 22px; line-height: 1.15; letter-spacing: -0.03em; }
+.case-row span { font-size: 14px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.case-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.case-tags span { font-size: 12.5px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--stone); }
+.case.hide { display: none; }
+@media (max-width: 760px) { .case, .case:nth-child(n) { grid-column: 1 / -1; } }
+</style>
+<section class="wrap work" id="work" aria-labelledby="work-h">
+  <div class="work-head">
+    <div><p class="sec-label">Portfolio</p><h2 class="serif" id="work-h">Selected work</h2></div>
+    <div class="tabs" role="group" aria-label="Filter projects"><button class="tab" aria-pressed="true" data-t="all">All</button><button class="tab" aria-pressed="false" data-t="web">Websites</button><button class="tab" aria-pressed="false" data-t="brand">Brand</button><button class="tab" aria-pressed="false" data-t="product">Product</button></div>
+  </div>
+  <div class="cases" id="cases"></div>
+  <p class="sample" style="margin-top:20px">Sample projects. Ostra and its clients are made up for this template.</p>
+</section>
+
+<style>
+.services { border-top: 1px solid var(--line); padding-block: clamp(64px, 8vw, 120px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(24px, 4vw, 64px); }
+.services aside p { color: var(--ink-2); max-width: 32ch; margin-top: 18px; }
+.acc { border-top: 1px solid var(--line); }
+.acc-item { border-bottom: 1px solid var(--line); }
+.acc-item h3 { margin: 0; }
+.acc-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; text-align: left; font-weight: 500; font-size: clamp(1.4rem, 1rem + 1vw, 1.9rem); line-height: 1.1; letter-spacing: -0.035em; transition: color 200ms var(--ease); }
+.acc-btn .pm { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; flex: none; transition: transform 300ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease); }
+.acc-btn[aria-expanded="true"] .pm { transform: rotate(45deg); background: var(--ink); color: var(--bg); box-shadow: none; }
+@media (hover: hover) { .acc-btn:hover .pm { box-shadow: inset 0 0 0 1px var(--ink); } }
+.acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 360ms var(--ease); }
+.acc-panel > div { overflow: hidden; }
+.acc-item.open .acc-panel { grid-template-rows: 1fr; }
+.acc-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; padding-bottom: 28px; color: var(--ink-2); }
+.acc-inner ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-content: start; }
+.acc-inner li { font-size: 13px; padding: 5px 12px; border-radius: var(--r-pill); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
+@media (max-width: 860px) { .services { grid-template-columns: 1fr; } .acc-inner { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap services reveal" id="services" aria-labelledby="sv-h">
+  <aside><p class="sec-label">Services</p><h2 class="serif" id="sv-h">What we do</h2><p>A small senior team with no hand-offs. The people you meet design and build your site.</p></aside>
+  <div class="acc" id="acc"></div>
+</section>
+
+<style>
+.process { padding-bottom: clamp(64px, 8vw, 120px); }
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 36px; counter-reset: s; }
+.step { position: relative; background: var(--card); border-radius: var(--r); padding: 24px; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 0 0 1px var(--line); transition: background-color 300ms var(--ease), color 300ms var(--ease); }
+.step .wk { font-size: 13px; color: var(--ink-2); }
+.step h3 { font-weight: 500; font-size: 24px; letter-spacing: -0.035em; line-height: 1.1; margin-top: 40px; }
+.step p { font-size: 14.5px; color: var(--ink-2); margin-top: 10px; }
+.step.on { background: var(--ink); color: var(--bg); } .step.on p, .step.on .wk { color: var(--on-dark-2); }
+.track { height: 2px; background: var(--line); border-radius: 1px; margin-top: 24px; overflow: hidden; }
+.track i { display: block; height: 100%; width: 25%; background: var(--ink); transition: width 500ms var(--ease); }
+.quote { padding-block: clamp(48px, 6vw, 96px); border-top: 1px solid var(--line); display: grid; grid-template-columns: 120px 1fr; gap: 32px; align-items: start; }
+.quote .slot { width: 120px; height: 120px; border-radius: 50%; --c1: #D9CFC2; --c2: #7D7266; }
+.quote blockquote { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem); font-weight: 500; line-height: 1.18; letter-spacing: -0.035em; text-wrap: balance; }
+.quote figcaption { margin-top: 20px; font-size: 14.5px; color: var(--ink-2); }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .step { min-height: 0; } .step h3 { margin-top: 20px; } .quote { grid-template-columns: 1fr; } .quote .slot { width: 80px; height: 80px; } }
+</style>
+<section class="wrap process reveal" id="process" aria-labelledby="pr-h">
+  <p class="sec-label">Process</p><h2 class="serif" id="pr-h">Six weeks from start to launch</h2>
+  <ol class="steps" id="steps">
+    <li class="step on"><span class="wk">Week 1</span><div><h3>Listen</h3><p>Workshops with your team, a look at analytics and the customers you want more of.</p></div></li>
+    <li class="step"><span class="wk">Week 2</span><div><h3>Shape</h3><p>Site map, content plan and the voice the site will speak in.</p></div></li>
+    <li class="step"><span class="wk">Weeks 3–4</span><div><h3>Design</h3><p>Two directions, one chosen, every page and state designed.</p></div></li>
+    <li class="step"><span class="wk">Weeks 5–6</span><div><h3>Build</h3><p>Fast, accessible code, a CMS your team can use, then launch.</p></div></li>
+  </ol>
+  <div class="track" aria-hidden="true"><i id="track"></i></div>
+</section>
+<section class="wrap reveal" aria-label="Client quote">
+  <figure class="quote"><div class="slot" role="img" aria-label="Portrait slot"></div><div><blockquote>“They asked better questions than we did about our own business. The site sold more in its first month than the old one did all year.”</blockquote><figcaption>Lena Ortiz, founder of Halcyon Skin (sample quote)</figcaption></div></figure>
+</section>
+
+<style>
+.contact { background: var(--dark); color: var(--on-dark); border-radius: 32px; margin: 0 clamp(8px, 1.4vw, 20px); }
+.contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 80px); padding-block: clamp(48px, 7vw, 104px); }
+.contact .sec-label::before { background: var(--on-dark); }
+.contact aside p { color: var(--on-dark-2); margin-top: 20px; max-width: 34ch; }
+.contact aside .direct { margin-top: 32px; display: grid; gap: 6px; font-size: 15px; }
+.contact aside .direct span { color: var(--on-dark-2); font-size: 13px; }
+form.enq { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.f { display: flex; flex-direction: column; gap: 8px; }
+.f.full { grid-column: 1 / -1; }
+.f label, .f legend { font-size: 13.5px; color: var(--on-dark-2); }
+.f input, .f textarea, .f select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgb(255 255 255 / 0.25); padding: 10px 0; font-size: 17px; color: var(--on-dark); outline: none; border-radius: 0; transition: border-color 160ms var(--ease); }
+.f select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23F7F6F3' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 2px center; cursor: pointer; }
+.f select option { color: var(--ink); }
+.f textarea { resize: vertical; min-height: 96px; }
+.f input:focus, .f textarea:focus, .f select:focus { border-bottom-color: var(--on-dark); }
+.f input[aria-invalid="true"], .f textarea[aria-invalid="true"] { border-bottom-color: #E8A08C; }
+.err { font-size: 13px; color: #F0B4A4; min-height: 18px; }
+fieldset { border: 0; padding: 0; margin: 0; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.chips button { height: 40px; padding: 0 16px; border-radius: var(--r-pill); font-size: 14px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25); color: var(--on-dark); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.chips button[aria-pressed="true"] { background: var(--on-dark); color: var(--ink); box-shadow: none; }
+.range-row { display: flex; justify-content: space-between; align-items: baseline; }
+.range-row output { font-size: 22px; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 28px; border: 0; padding: 0; background: transparent; }
+input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--on-dark) var(--p, 30%), rgb(255 255 255 / 0.2) var(--p, 30%)); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: var(--on-dark); box-shadow: 0 0 0 6px rgb(255 255 255 / 0.12); }
+input[type="range"]::-moz-range-track { height: 2px; background: rgb(255 255 255 / 0.2); } input[type="range"]::-moz-range-progress { height: 2px; background: var(--on-dark); }
+input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--on-dark); }
+.submit-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 8px; }
+.submit-row .note { font-size: 13px; color: var(--on-dark-2); }
+.done { grid-column: 1 / -1; padding: 32px; border-radius: var(--r); background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+.done h3 { font-weight: 500; font-size: 30px; letter-spacing: -0.04em; line-height: 1.05; }
+.done p { color: var(--on-dark-2); margin-top: 10px; }
+@media (max-width: 900px) { .contact .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { form.enq { grid-template-columns: 1fr; } }
+</style>
+<section class="contact reveal" id="contact" aria-labelledby="ct-h">
+  <div class="wrap">
+    <aside>
+      <p class="sec-label" style="color:var(--on-dark-2)">Contact</p><h2 class="serif" id="ct-h">Tell us about your project</h2>
+      <p>A few details help us come back with useful questions, a rough timeline and an honest price range, usually within two working days.</p>
+      <div class="direct"><span>Or email us directly</span><a href="#contact">hello@ostra.example</a><span style="margin-top:12px">Studio</span>Level 2, 18 Ridge Lane, Fitzroy VIC</div>
+    </aside>
+    <form class="enq" id="enq" novalidate>
+      <div class="f"><label for="nm">Your name</label><input id="nm" autocomplete="name" aria-describedby="e-nm"><span class="err" id="e-nm"></span></div>
+      <div class="f"><label for="ml">Email</label><input id="ml" type="email" inputmode="email" autocomplete="email" aria-describedby="e-ml"><span class="err" id="e-ml"></span></div>
+      <fieldset class="f full"><legend>What do you need? Pick any</legend><div class="chips" id="types"><button type="button" aria-pressed="false">Website</button><button type="button" aria-pressed="false">Online shop</button><button type="button" aria-pressed="false">Brand identity</button><button type="button" aria-pressed="false">Product design</button><button type="button" aria-pressed="false">Not sure yet</button></div><span class="err" id="e-ty"></span></fieldset>
+      <div class="f"><div class="range-row"><label for="bud">Budget, AUD</label><output id="bud-out" for="bud">$20k</output></div><input id="bud" type="range" min="5" max="100" step="5" value="20"></div>
+      <div class="f"><label for="tl">When do you want to launch?</label><select id="tl"><option>In 1 to 2 months</option><option selected>In 3 to 4 months</option><option>Later this year</option><option>Flexible</option></select></div>
+      <div class="f full"><label for="msg">Anything else we should know?</label><textarea id="msg" rows="3" placeholder="Your goals, a site you love, a deadline…"></textarea></div>
+      <div class="submit-row"><button class="btn btn-light" type="submit" id="send">Send enquiry <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><span class="note">We reply within two working days.</span></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.foot { padding-block: clamp(48px, 6vw, 80px) 28px; }
+.foot-top { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.foot-links { display: flex; gap: clamp(32px, 6vw, 96px); }
+.foot-links ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: 15px; color: var(--ink-2); }
+.foot-links h3 { font-size: 13px; font-weight: 600; margin-bottom: 12px; color: var(--ink); }
+.foot-word { font-size: clamp(5rem, 1rem + 17vw, 18rem); font-weight: 600; line-height: 0.8; letter-spacing: -0.07em; margin-top: 48px; user-select: none; }
+.legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+</style>
+<footer class="wrap foot">
+  <div class="foot-top">
+    <p style="max-width:30ch;color:var(--ink-2)">A small design studio in Fitzroy, making websites that feel considered.</p>
+    <div class="foot-links"><div><h3>Studio</h3><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li></ul></div><div><h3>Follow</h3><ul><li><a href="#top">Instagram</a></li><li><a href="#top">LinkedIn</a></li><li><a href="#top">Dribbble</a></li></ul></div></div>
+  </div>
+  <p class="foot-word" aria-hidden="true">Ostra.</p>
+  <div class="legal"><span>© 2026 Ostra (a made-up studio for this template)</span><span>Made in Melbourne</span></div>
+</footer>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* nav */
+  addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY > 8), { passive: true });
+  $('#burger').addEventListener('click', () => { const on = $('#drawer').classList.toggle('on'); $('#burger').setAttribute('aria-expanded', on); });
+  $$('#drawer a').forEach(a => a.addEventListener('click', () => { $('#drawer').classList.remove('on'); $('#burger').setAttribute('aria-expanded', 'false'); }));
+  const secs = ['work', 'services', 'process', 'contact'].map(id => document.getElementById(id));
+  const navIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('.menu a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => navIO.observe(s));
+
+  /* reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) $$('.reveal').forEach(el => el.classList.add('in')); else $$('.reveal').forEach(el => io.observe(el));
+
+  /* work */
+  const cases = [
+    ['Halcyon Skin', 'web', ['Website', 'Shopify'], '2026', 'Photo: Halcyon shop on a laptop, stone background', '#DCD3C6', '#8A7E6F'],
+    ['Northe Coffee', 'brand', ['Brand', 'Packaging'], '2025', 'Photo: coffee bags on a timber shelf', '#C9BBA6', '#5A4C3D'],
+    ['Kestrel Health', 'product', ['App', 'Design system'], '2025', 'Photo: booking app screens on two phones', '#D3D6D2', '#6D746F'],
+    ['Fieldnote Journal', 'web', ['Website', 'Editorial'], '2024', 'Photo: magazine-style article pages', '#E2DED6', '#9B958A'],
+    ['Mira & Co', 'brand', ['Identity', 'Signage'], '2024', 'Photo: shopfront sign in morning light', '#CEC4B5', '#6E6355'],
+    ['Tidewell Bank', 'product', ['Dashboard', 'Research'], '2023', 'Photo: dashboard on a large monitor', '#D0D2D4', '#5F6368']
+  ];
+  function renderCases(t) {
+    $('#cases').innerHTML = cases.filter(c => t === 'all' || c[1] === t).map(c => `<article class="case"><a class="case-img" href="#work" aria-label="View ${esc(c[0])} case study"><div class="slot" style="--c1:${c[5]};--c2:${c[6]}" role="img" aria-label="Photo slot"><span class="slot-label">${esc(c[4])}</span></div><span class="view">View case <i><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></span></a>
+      <div class="case-row"><h3>${esc(c[0])}</h3><span>${c[3]}</span></div><div class="case-tags">${c[2].map(x => `<span>${esc(x)}</span>`).join('')}</div></article>`).join('');
+  }
+  renderCases('all');
+  $$('.tab').forEach(b => b.addEventListener('click', () => { $$('.tab').forEach(x => x.setAttribute('aria-pressed', x === b)); renderCases(b.dataset.t); }));
+
+  /* services accordion */
+  const svc = [
+    ['Websites', 'Marketing sites and online shops, designed and built together so nothing gets lost between design and code.', ['Strategy', 'UX and UI', 'Webflow', 'Shopify', 'Next.js']],
+    ['Brand identity', 'Names, logos, type and colour systems that hold up on a sign, a box and a phone screen.', ['Naming', 'Logo', 'Type system', 'Guidelines']],
+    ['Product design', 'Apps and dashboards that people understand on the first try, with a design system your developers will like.', ['Research', 'Prototyping', 'Design systems']],
+    ['Content and copy', 'Clear words for every page, written with you and tested with real customers.', ['Voice', 'Copywriting', 'SEO basics']],
+    ['Care and growth', 'Monthly design and development time after launch, so the site keeps getting better.', ['Retainer', 'Analytics', 'A/B tests']]
+  ];
+  $('#acc').innerHTML = svc.map((s, i) => `<div class="acc-item${i === 0 ? ' open' : ''}"><h3><button class="acc-btn" aria-expanded="${i === 0}" aria-controls="ap${i}" id="ab${i}">${esc(s[0])}<span class="pm"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+    <div class="acc-panel" id="ap${i}" role="region" aria-labelledby="ab${i}"><div><div class="acc-inner"><p>${esc(s[1])}</p><ul>${s[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div></div>`).join('');
+  $('#acc').addEventListener('click', e => { const b = e.target.closest('.acc-btn'); if (!b) return; const open = b.getAttribute('aria-expanded') === 'true'; $$('.acc-btn').forEach(x => { x.setAttribute('aria-expanded', 'false'); x.closest('.acc-item').classList.remove('open'); }); b.setAttribute('aria-expanded', !open); b.closest('.acc-item').classList.toggle('open', !open); });
+
+  /* process: hover or tap a step */
+  const steps = $$('.step');
+  const setStep = i => { steps.forEach((s, k) => s.classList.toggle('on', k === i)); $('#track').style.width = ((i + 1) / steps.length * 100) + '%'; };
+  steps.forEach((s, i) => { s.tabIndex = 0; s.addEventListener('mouseenter', () => setStep(i)); s.addEventListener('focus', () => setStep(i)); s.addEventListener('click', () => setStep(i)); });
+
+  /* enquiry form */
+  $('#types').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); $('#e-ty').textContent = ''; } });
+  const bud = $('#bud'), upd = () => { const v = +bud.value; $('#bud-out').textContent = v >= 100 ? '$100k+' : '$' + v + 'k'; bud.style.setProperty('--p', ((v - 5) / 95 * 100) + '%'); };
+  bud.addEventListener('input', upd); upd();
+  $('#enq').addEventListener('submit', e => {
+    e.preventDefault();
+    const nm = $('#nm'), ml = $('#ml'), types = $$('#types [aria-pressed="true"]').map(b => b.textContent);
+    const errs = [];
+    const check = (el, ok, msgEl, msg) => { el.setAttribute('aria-invalid', !ok); $(msgEl).textContent = ok ? '' : msg; if (!ok) errs.push(el); };
+    check(nm, nm.value.trim().length > 1, '#e-nm', 'Please add your name.');
+    check(ml, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ml.value.trim()), '#e-ml', 'That email doesn’t look right.');
+    if (!types.length) { $('#e-ty').textContent = 'Pick at least one, or “Not sure yet”.'; errs.push($('#types button')); }
+    if (errs.length) { errs[0].focus(); return; }
+    const btn = $('#send'); btn.disabled = true; btn.firstChild.textContent = 'Sending ';
+    setTimeout(() => {
+      const first = nm.value.trim().split(' ')[0];
+      $('#enq').innerHTML = `<div class="done" role="status" tabindex="-1"><h3>Thanks, ${esc(first)}.</h3><p>We’ve noted ${esc(types.join(', ').toLowerCase())}, a budget around ${esc($('#bud-out').textContent)} and a launch ${esc($('#tl').value.toLowerCase())}. This is a template, so nothing was sent. Connect your form service to receive enquiries.</p></div>`;
+      $('#enq .done').focus();
+    }, 800);
+  });
+}
+</script>
+</body>
+</html>

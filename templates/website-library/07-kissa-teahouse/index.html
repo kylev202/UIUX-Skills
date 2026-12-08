@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kissa tea house</title>
+<meta name="claude:search" content="A website template for a made-up tea house and cafe called Kissa. Visitors see live opening hours, browse a tabbed menu of tea, food and sweets with a vegan filter, book a table by picking a date, time slot and party size, and scroll a photo gallery. Espresso brown and cream with a matcha green accent and labelled photo slots, like a modern cafe, restaurant or bakery site.">
+<style>
+/* VOICE: unhurried, warm, precise about tea; a neighbourhood place with standards
+   IDEA: a cafe site that answers the three real questions: are you open, what do you serve, can I get a table
+   PICTURE: tea being poured, full-bleed in a rounded frame, with a live "open now" chip
+   COLOUR+TYPE: cream page, espresso ink and bands, matcha for tags and the booking state; Albert Sans only
+   LAYOUT: hero, promise strip, menu with tabs, booking, hours and location, gallery, footer */
+@font-face { font-family: "Albert Sans"; src: url("fonts/albert-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #EFE7DA; --card: #F8F3EA; --ink: #221B16; --ink-2: #6E6358; --ink-3: #A3978A; --line: rgb(34 27 22 / 0.12);
+  --matcha: #5E6B43; --matcha-l: #C7D3A8; --dark: #221B16; --on-dark: #EFE7DA; --on-dark-2: #B5A898;
+  --r-big: 30px; --r: 20px; --r-sm: 14px; --r-pill: 999px; --ease: cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { background: var(--bg); color: var(--ink); font: 400 16.5px/1.6 "Albert Sans", system-ui, sans-serif; overflow-x: clip; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(16px, 3.4vw, 48px); }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3.2rem); }
+.label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
+.label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--matcha); }
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 6px 6px 6px 22px; border-radius: var(--r-pill); font-weight: 600; font-size: 15px; white-space: nowrap; transition: transform 160ms var(--ease); }
+.btn .chip { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; transition: transform 240ms var(--ease); }
+.btn:active { transform: scale(0.97); }
+.btn-dark { background: var(--ink); color: var(--on-dark); } .btn-dark .chip { background: var(--on-dark); color: var(--ink); }
+.btn-cream { background: var(--on-dark); color: var(--ink); } .btn-cream .chip { background: var(--ink); color: var(--on-dark); }
+.btn-ghost { padding: 0 22px; box-shadow: inset 0 0 0 1px rgb(239 231 218 / 0.4); color: var(--on-dark); background: rgb(239 231 218 / 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+@media (hover: hover) { .btn:hover .chip { transform: rotate(-45deg); } }
+.round { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); flex: none; transition: background-color 160ms var(--ease); }
+@media (hover: hover) { .round:hover { background: var(--card); } }
+.slot { position: relative; overflow: hidden; background: radial-gradient(80% 70% at var(--lx, 55%) var(--ly, 30%), rgb(255 226 180 / 0.45), transparent 60%), linear-gradient(var(--ang, 170deg), var(--c1, #8C735C), var(--c2, #2E241D)); }
+.slot-label { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.3; color: #fff; background: rgb(0 0 0 / 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sample { font-size: 13px; color: var(--ink-3); }
+.num { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<style>
+.hero { position: relative; margin: 10px; border-radius: var(--r-big); min-height: min(800px, calc(100svh - 20px)); color: var(--on-dark); display: flex; flex-direction: column; padding: 18px clamp(18px, 3vw, 40px) clamp(24px, 4vw, 48px); --c1: #7A6350; --c2: #1E1712; --lx: 62%; --ly: 22%; }
+.hero::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgb(20 15 12 / 0.6), transparent 65%), linear-gradient(0deg, rgb(20 15 12 / 0.4), transparent 40%); pointer-events: none; }
+.hero > * { position: relative; }
+.hero > .slot-label { position: absolute; top: 88px; left: auto; right: 20px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { font-size: 26px; font-weight: 700; letter-spacing: -0.05em; display: inline-flex; align-items: center; gap: 10px; }
+.logo i { width: 34px; height: 34px; border-radius: 50%; background: var(--matcha-l); color: var(--ink); display: grid; place-items: center; }
+.menu { display: flex; gap: 28px; font-size: 15px; }
+.menu a { padding: 8px 0; color: rgb(239 231 218 / 0.82); position: relative; }
+.menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease); }
+@media (hover: hover) { .menu a:hover { color: var(--on-dark); } .menu a:hover::after { transform: scaleX(1); } }
+.hero-body { margin-top: auto; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: end; }
+.hero h1 { font-size: clamp(3rem, 1.3rem + 5vw, 6rem); letter-spacing: -0.05em; max-width: 10ch; }
+.hero h1 span { color: rgb(239 231 218 / 0.6); }
+.hero p { margin-top: 18px; max-width: 38ch; color: rgb(239 231 218 / 0.85); }
+.hero-cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.status-card { justify-self: end; width: min(100%, 340px); padding: 18px; border-radius: var(--r); background: rgb(239 231 218 / 0.14); border: 1px solid rgb(239 231 218 / 0.28); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.open { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; background: var(--matcha-l); color: var(--ink); }
+.open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--matcha); }
+.open.closed { background: rgb(239 231 218 / 0.85); } .open.closed::before { background: #A0503C; }
+.status-card .open { display: inline-flex; color: var(--ink); font-size: 13px; }
+.status-card b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-top: 14px; }
+.status-card span { display: block; font-size: 14px; color: rgb(239 231 218 / 0.8); }
+.status-card .row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgb(239 231 218 / 0.22); font-size: 14px; }
+.status-card .row a { width: 40px; height: 40px; border-radius: 50%; background: var(--on-dark); color: var(--ink); display: grid; place-items: center; }
+@media (max-width: 860px) { .menu { display: none; } .top .btn { min-height: 44px; font-size: 14px; padding-left: 16px; } .top .btn .chip { width: 32px; height: 32px; } .hero-body { grid-template-columns: 1fr; } .status-card { justify-self: start; } .hero { min-height: auto; padding-top: 18px; } .hero-body { margin-top: 120px; } }
+</style>
+<header class="hero slot" id="top">
+  <span class="slot-label">Photo: tea poured from a clay pot into small cups, side light</span>
+  <div class="top">
+    <a class="logo" href="#top" aria-label="Kissa home"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 10h12v4a6 6 0 0 1-12 0z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></i>kissa</a>
+    <nav class="menu" aria-label="Main"><a href="#menu">Menu</a><a href="#book">Book</a><a href="#visit">Visit</a><a href="#gallery">Gallery</a></nav>
+    <a class="btn btn-cream" href="#book">Book a table <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </div>
+  <div class="hero-body">
+    <div>
+      <h1>Slow tea, <span>made properly.</span></h1>
+      <p>Loose-leaf tea from small farms, brewed by hand, with food from our own kitchen. A quiet corner of Collingwood since 2019.</p>
+      <div class="hero-cta"><a class="btn btn-cream" href="#menu">See the menu <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="btn btn-ghost" href="#book">Book a table</a></div>
+    </div>
+    <div class="status-card" role="status" aria-live="polite">
+      <span class="open" id="open">Open now</span>
+      <b id="today-hours">Today 8am – 5pm</b>
+      <span>48 Rivet Street, Collingwood</span>
+      <div class="row"><span>Walk-ins welcome</span><a href="#visit" aria-label="Directions"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-block: 20px clamp(56px, 7vw, 96px); }
+.pr { display: flex; gap: 14px; align-items: start; padding: 20px; border-radius: var(--r); background: var(--card); }
+.pr i { width: 44px; height: 44px; border-radius: 14px; background: var(--matcha-l); display: grid; place-items: center; flex: none; }
+.pr b { display: block; font-weight: 600; } .pr span { font-size: 14.5px; color: var(--ink-2); }
+@media (max-width: 860px) { .promise { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap promise" aria-label="What we care about">
+  <div class="pr"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7"/></svg></i><div><b>Loose leaf only</b><span>Twelve teas from farms we buy from directly</span></div></div>
+  <div class="pr"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6h1V7a4 4 0 0 1 4-4zM7 14v5h10v-5"/></svg></i><div><b>Baked in house</b><span>Bread and sweets made every morning</span></div></div>
+  <div class="pr"><i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><div><b>Brewed to time</b><span>Every pot timed and served at the right heat</span></div></div>
+</section>
+
+<style>
+.menu-sec { padding-bottom: clamp(56px, 7vw, 104px); }
+.mhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+.mtools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.tabs { display: inline-flex; padding: 4px; border-radius: var(--r-pill); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.tabs button { height: 40px; padding: 0 18px; border-radius: var(--r-pill); font-size: 15px; font-weight: 600; color: var(--ink-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--on-dark); }
+.vg { display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); }
+.switch { position: relative; width: 48px; height: 28px; border-radius: 14px; background: rgb(34 27 22 / 0.18); transition: background-color 200ms var(--ease); }
+.switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform 200ms var(--ease); box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); }
+.switch[aria-checked="true"] { background: var(--matcha); } .switch[aria-checked="true"]::after { transform: translateX(20px); }
+.mgrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; }
+.items { background: var(--card); border-radius: var(--r-big); padding: clamp(20px, 3vw, 36px); display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; align-content: start; }
+.item { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.item-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.item-top b { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+.item-top span { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.item p { font-size: 14.5px; color: var(--ink-2); margin-top: 4px; }
+.diet { display: flex; gap: 6px; margin-top: 8px; }
+.diet span { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: var(--r-pill); background: var(--matcha-l); color: var(--ink); }
+.diet span.gf { background: rgb(34 27 22 / 0.08); }
+.none { grid-column: 1 / -1; padding: 32px 0; color: var(--ink-2); text-align: center; }
+.special { border-radius: var(--r-big); overflow: hidden; display: flex; flex-direction: column; background: var(--dark); color: var(--on-dark); }
+.special .slot { flex: 1; min-height: 300px; --c1: #A08A5E; --c2: #3A3020; --lx: 50%; --ly: 40%; }
+.special-b { padding: 22px 24px 24px; display: grid; gap: 8px; }
+.special-b .tag { justify-self: start; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: var(--r-pill); background: var(--matcha-l); color: var(--ink); }
+.special-b h3 { font-size: 24px; } .special-b p { color: var(--on-dark-2); font-size: 14.5px; }
+@media (max-width: 960px) { .mgrid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .items { grid-template-columns: 1fr; } }
+</style>
+<section class="wrap menu-sec" id="menu" aria-labelledby="m-h">
+  <div class="mhead"><div><p class="label">Menu</p><h2 id="m-h">Brewed and baked today</h2></div>
+    <div class="mtools"><div class="tabs" role="tablist" aria-label="Menu section" id="tabs"><button role="tab" aria-selected="true" data-k="tea">Tea</button><button role="tab" aria-selected="false" data-k="food">Food</button><button role="tab" aria-selected="false" data-k="sweet">Sweets</button></div>
+    <span class="vg">Vegan only <button class="switch" role="switch" aria-checked="false" id="vegan" aria-label="Show vegan items only"></button></span></div></div>
+  <div class="mgrid">
+    <div class="items" id="items" role="tabpanel" aria-live="polite"></div>
+    <article class="special"><div class="slot" role="img" aria-label="Photo slot, hojicha latte"><span class="slot-label">Photo: hojicha latte on a stone table</span></div><div class="special-b"><span class="tag">Seasonal</span><h3>Roasted hojicha latte</h3><p>Toasty, low in caffeine and made with oat milk unless you ask otherwise. Until the end of winter.</p></div></article>
+  </div>
+  <p class="sample" style="margin-top:14px">Sample menu and prices in AUD for this template.</p>
+</section>
+
+<style>
+.book { background: var(--dark); color: var(--on-dark); border-radius: var(--r-big); margin: 0 10px; }
+.book .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 64px); padding-block: clamp(48px, 6vw, 88px); }
+.book .label { color: var(--on-dark-2); } .book .label::before { background: var(--matcha-l); }
+.book aside p { color: var(--on-dark-2); margin-top: 16px; max-width: 34ch; }
+.summary { margin-top: 28px; padding: 18px; border-radius: var(--r); background: rgb(239 231 218 / 0.06); box-shadow: inset 0 0 0 1px rgb(239 231 218 / 0.14); display: grid; gap: 10px; font-size: 15px; }
+.summary div { display: flex; justify-content: space-between; gap: 12px; } .summary span { color: var(--on-dark-2); } .summary b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.bform { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: start; }
+.bf { display: flex; flex-direction: column; gap: 8px; } .bf.full { grid-column: 1 / -1; }
+.bf label, .bf legend { font-size: 14px; color: var(--on-dark-2); }
+fieldset { border: 0; padding: 0; margin: 0; }
+.bf input, .bf textarea { width: 100%; background: rgb(239 231 218 / 0.06); border: 1px solid rgb(239 231 218 / 0.18); border-radius: var(--r-sm); padding: 12px 14px; font-size: 16px; color: var(--on-dark); outline: none; color-scheme: dark; transition: border-color 160ms var(--ease); }
+.bf input:focus, .bf textarea:focus { border-color: var(--on-dark); }
+.bf input[aria-invalid="true"] { border-color: #E4A08E; }
+.err { font-size: 13px; color: #F0B8A8; min-height: 18px; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.slots button { height: 44px; border-radius: var(--r-sm); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px rgb(239 231 218 / 0.22); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.slots button[aria-pressed="true"] { background: var(--matcha-l); color: var(--ink); box-shadow: none; }
+.slots button:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+@media (hover: hover) { .slots button:not(:disabled):not([aria-pressed="true"]):hover { background: rgb(239 231 218 / 0.08); } }
+.party { display: flex; align-items: center; gap: 14px; }
+.party button { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(239 231 218 / 0.25); display: grid; place-items: center; }
+.party button:disabled { opacity: 0.35; cursor: not-allowed; }
+.party output { font-size: 24px; font-weight: 600; min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+.bsub { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.bsub .note { font-size: 13.5px; color: var(--on-dark-2); }
+.ok { grid-column: 1 / -1; padding: 28px; border-radius: var(--r); background: var(--matcha-l); color: var(--ink); }
+.ok h3 { font-size: 28px; } .ok p { margin-top: 8px; color: rgb(34 27 22 / 0.75); }
+@media (max-width: 900px) { .book .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .bform { grid-template-columns: 1fr; } }
+</style>
+<section class="book" id="book" aria-labelledby="b-h">
+  <div class="wrap">
+    <aside>
+      <p class="label">Book a table</p><h2 id="b-h">Save a seat by the window</h2>
+      <p>Tables are held for 15 minutes. For groups larger than eight, call us and we’ll set up the long table.</p>
+      <div class="summary" aria-live="polite"><div><span>Date</span><b id="s-date">–</b></div><div><span>Time</span><b id="s-time">Pick a time</b></div><div><span>Guests</span><b id="s-party">2 people</b></div></div>
+    </aside>
+    <form class="bform" id="bform" novalidate>
+      <div class="bf"><label for="bdate">Date</label><input type="date" id="bdate" aria-describedby="e-date"><span class="err" id="e-date"></span></div>
+      <div class="bf"><label id="party-l">Guests</label><div class="party" role="group" aria-labelledby="party-l"><button type="button" id="pminus" aria-label="Fewer guests"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><output id="pcount">2</output><button type="button" id="pplus" aria-label="More guests"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+      <fieldset class="bf full"><legend>Time</legend><div class="slots" id="slots"></div><span class="err" id="e-time"></span></fieldset>
+      <div class="bf"><label for="bname">Name</label><input id="bname" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+      <div class="bf"><label for="bphone">Mobile</label><input id="bphone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
+      <div class="bf full"><label for="bnote">Anything we should know? (optional)</label><textarea id="bnote" rows="2" placeholder="Allergies, a pram, a birthday…"></textarea></div>
+      <div class="bsub"><button class="btn btn-cream" type="submit" id="bgo">Confirm booking <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><span class="note">You’ll get a text to confirm.</span></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; padding-block: clamp(56px, 7vw, 104px); }
+.hours { background: var(--card); border-radius: var(--r-big); padding: clamp(22px, 3vw, 36px); }
+.hours table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15.5px; }
+.hours td { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hours tr.today td { font-weight: 700; } .hours tr.today td:first-child::after { content: "Today"; margin-left: 8px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: var(--r-pill); background: var(--matcha-l); }
+.addr { margin-top: 22px; display: grid; gap: 4px; font-size: 15px; color: var(--ink-2); }
+.addr b { color: var(--ink); font-weight: 600; }
+.map { position: relative; border-radius: var(--r-big); min-height: 420px; --c1: #D8CDBB; --c2: #A69680; --ang: 135deg; }
+.pin { position: absolute; left: 52%; top: 48%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pin span { padding: 8px 14px; border-radius: var(--r-pill); background: var(--ink); color: var(--on-dark); font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5); }
+.pin i { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 8px rgb(34 27 22 / 0.18); }
+.map .btn { position: absolute; right: 16px; bottom: 16px; }
+@media (max-width: 900px) { .visit { grid-template-columns: 1fr; } .map { min-height: 320px; } }
+.gallery { padding-bottom: clamp(56px, 7vw, 104px); }
+.ghead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+.gnav { display: flex; gap: 8px; }
+.gtrack { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.gtrack::-webkit-scrollbar { display: none; }
+.gtrack .slot { flex: 0 0 min(360px, 80%); aspect-ratio: 4 / 5; border-radius: var(--r); scroll-snap-align: start; }
+.foot { border-top: 1px solid var(--line); padding-block: 36px 28px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); }
+.foot ul { list-style: none; padding: 0; display: flex; gap: 22px; flex-wrap: wrap; }
+</style>
+<section class="wrap visit" id="visit" aria-labelledby="v-h">
+  <div class="hours"><p class="label">Visit</p><h2 id="v-h">Hours and address</h2>
+    <table><tbody id="hours"></tbody></table>
+    <div class="addr"><b>48 Rivet Street, Collingwood VIC</b><span>Five minutes from Smith Street trams. Bike rack out front, step-free entry.</span><span>hello@kissa.example</span></div></div>
+  <div class="map slot" role="img" aria-label="Map slot showing the tea house location"><span class="slot-label">Map: embed or static map image here</span><div class="pin"><span>Kissa</span><i></i></div><a class="btn btn-dark" href="#visit">Get directions <span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+</section>
+<section class="wrap gallery" id="gallery" aria-labelledby="g-h">
+  <div class="ghead"><div><p class="label">Gallery</p><h2 id="g-h">Inside Kissa</h2></div><div class="gnav"><button class="round" id="gprev" aria-label="Previous photos"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="round" id="gnext" aria-label="Next photos"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+  <div class="gtrack" id="gtrack" tabindex="0" aria-label="Photo gallery"></div>
+</section>
+<footer class="wrap foot"><span>© 2026 Kissa (a made-up tea house for this template)</span><ul><li><a href="#menu">Menu</a></li><li><a href="#book">Book</a></li><li><a href="#visit">Visit</a></li><li><a href="#top">Instagram</a></li></ul></footer>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* hours, computed in Melbourne time */
+  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const hours = { Monday: null, Tuesday: [8, 17], Wednesday: [8, 17], Thursday: [8, 17], Friday: [8, 18], Saturday: [9, 18], Sunday: [9, 16] };
+  const fmt = h => (h > 12 ? h - 12 : h) + (h >= 12 ? 'pm' : 'am');
+  const mel = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Melbourne', weekday: 'long', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+  const day = mel.find(p => p.type === 'weekday').value, hr = +mel.find(p => p.type === 'hour').value % 24, mn = +mel.find(p => p.type === 'minute').value, t = hr + mn / 60;
+  $('#hours').innerHTML = days.map(d => `<tr class="${d === day ? 'today' : ''}"><td>${d}</td><td>${hours[d] ? fmt(hours[d][0]) + ' – ' + fmt(hours[d][1]) : 'Closed'}</td></tr>`).join('');
+  const h = hours[day], open = h && t >= h[0] && t < h[1];
+  let nextOpen = ''; if (!open) { for (let k = 0; k < 7; k++) { const d = days[(days.indexOf(day) + k) % 7], hh = hours[d]; if (hh && (k > 0 || t < hh[0])) { nextOpen = (k === 0 ? 'today' : k === 1 ? 'tomorrow' : d) + ' at ' + fmt(hh[0]); break; } } }
+  $('#open').textContent = open ? 'Open now' : 'Closed now'; $('#open').classList.toggle('closed', !open);
+  $('#today-hours').textContent = open ? `Open until ${fmt(h[1])}` : `Opens ${nextOpen}`;
+
+  /* menu */
+  const M = {
+    tea: [['Sencha, first flush', 'Grassy and bright, Shizuoka', 8, ['V', 'GF']], ['Roasted hojicha', 'Toasty, low caffeine', 7.5, ['V', 'GF']], ['Ceremonial matcha', 'Whisked to order, served thick or thin', 9, ['V', 'GF']], ['Oolong, high mountain', 'Floral, steeped three times at your table', 10, ['V', 'GF']], ['Genmaicha', 'Green tea with toasted rice', 7, ['V', 'GF']], ['Iced yuzu green', 'Cold brewed, a little sweet', 8.5, ['V', 'GF']]],
+    food: [['Onigiri set', 'Two rice balls, pickles, miso soup', 16, ['V', 'GF']], ['Tamago sando', 'Soft egg, house milk bread', 14, []], ['Miso mushroom toast', 'Sourdough, chives, sesame', 17, ['V']], ['Salmon rice bowl', 'Cured salmon, greens, soy egg', 22, ['GF']], ['Seasonal soup', 'Ask what’s on today', 13, ['V']]],
+    sweet: [['Matcha basque cheesecake', 'Burnt top, soft centre', 12, ['GF']], ['Black sesame cookie', 'Chewy, sea salt', 5, ['V']], ['Hojicha pudding', 'Silky, with brown sugar syrup', 9, ['GF']], ['Yuzu shortbread', 'Two pieces', 6, []]]
+  };
+  let tab = 'tea', vegan = false;
+  function renderMenu() { const list = M[tab].filter(i => !vegan || i[3].includes('V'));
+    $('#items').innerHTML = list.length ? list.map(([n, d, p, tags]) => `<div class="item"><div class="item-top"><b>${esc(n)}</b><span>$${p.toFixed(p % 1 ? 2 : 0)}</span></div><p>${esc(d)}</p>${tags.length ? `<div class="diet">${tags.map(x => `<span class="${x === 'GF' ? 'gf' : ''}">${x === 'V' ? 'Vegan' : 'Gluten free'}</span>`).join('')}</div>` : ''}</div>`).join('') : '<p class="none">No vegan options in this section today. Ask us, we can usually adapt.</p>'; }
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; tab = b.dataset.k; $$('#tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); renderMenu(); });
+  $('#vegan').addEventListener('click', e => { vegan = !vegan; e.currentTarget.setAttribute('aria-checked', vegan); renderMenu(); });
+  renderMenu();
+
+  /* booking */
+  const di = $('#bdate'), pad = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const today = new Date(); di.min = iso(today); const max = new Date(today); max.setDate(max.getDate() + 60); di.max = iso(max);
+  const nowH = today.getHours() + today.getMinutes() / 60;
+  let next = new Date(today); const lateToday = () => { const n = days[(next.getDay() + 6) % 7]; return !hours[n] || (iso(next) === iso(today) && nowH >= hours[n][1] - 1); };
+  while (lateToday()) next.setDate(next.getDate() + 1); di.value = iso(next);
+  let party = 2, time = '';
+  function slotsFor(dateStr) { const d = new Date(dateStr + 'T12:00'), name = days[(d.getDay() + 6) % 7], hh = hours[name]; if (!hh) return null;
+    const out = []; for (let x = hh[0]; x < hh[1] - 0.5; x += 0.5) out.push(x); return out; }
+  function renderSlots() {
+    const s = slotsFor(di.value); time = '';
+    if (!s) { $('#slots').innerHTML = ''; $('#e-time').textContent = 'We’re closed on Mondays. Pick another day.'; summary(); return; }
+    $('#e-time').textContent = '';
+    const seed = di.value.split('-').reduce((a, b) => a + +b, 0);
+    $('#slots').innerHTML = s.map((x, i) => { const past = di.value === iso(today) && x <= nowH; const full = past || (i * 7 + seed) % 5 === 0 || (party > 4 && i % 3 === 0); const lbl = `${Math.floor(x) > 12 ? Math.floor(x) - 12 : Math.floor(x)}:${x % 1 ? '30' : '00'}`;
+      return `<button type="button" aria-pressed="false" data-t="${lbl}${x >= 12 ? 'pm' : 'am'}" ${full ? 'disabled aria-label="' + lbl + (past ? ', passed' : ', full') + '"' : ''}>${lbl}</button>`; }).join('');
+    summary();
+  }
+  function summary() { const d = di.value ? new Date(di.value + 'T12:00') : null; $('#s-date').textContent = d ? d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }) : '–';
+    $('#s-time').textContent = time || 'Pick a time'; $('#s-party').textContent = party + (party === 1 ? ' person' : ' people'); $('#pcount').textContent = party; $('#pminus').disabled = party <= 1; $('#pplus').disabled = party >= 8; }
+  di.addEventListener('change', () => { $('#e-date').textContent = ''; di.removeAttribute('aria-invalid'); renderSlots(); });
+  $('#slots').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b || b.disabled) return; $$('#slots button').forEach(x => x.setAttribute('aria-pressed', x === b)); time = b.dataset.t; $('#e-time').textContent = ''; summary(); });
+  $('#pminus').addEventListener('click', () => { party = Math.max(1, party - 1); renderSlots(); });
+  $('#pplus').addEventListener('click', () => { party = Math.min(8, party + 1); renderSlots(); });
+  renderSlots();
+  $('#bform').addEventListener('submit', e => {
+    e.preventDefault(); const errs = [];
+    const set = (el, ok, id, msg) => { if (el) el.setAttribute('aria-invalid', !ok); $(id).textContent = ok ? '' : msg; if (!ok) errs.push(el || $('#slots button:not(:disabled)')); };
+    set(di, !!di.value && !!slotsFor(di.value), '#e-date', di.value ? 'We’re closed that day.' : 'Pick a date.');
+    if (!time && slotsFor(di.value)) set(null, false, '#e-time', 'Pick a time.');
+    set($('#bname'), $('#bname').value.trim().length > 1, '#e-name', 'Please add your name.');
+    set($('#bphone'), /^[\d\s+()-]{8,}$/.test($('#bphone').value.trim()), '#e-phone', 'Add a mobile number so we can confirm.');
+    if (errs.length) { errs[0] && errs[0].focus(); return; }
+    const b = $('#bgo'); b.disabled = true; b.firstChild.textContent = 'Booking ';
+    setTimeout(() => { const first = $('#bname').value.trim().split(' ')[0];
+      $('#bform').innerHTML = `<div class="ok" role="status" tabindex="-1"><h3>See you soon, ${esc(first)}.</h3><p>Table for ${party} on ${esc($('#s-date').textContent)} at ${esc(time)}. This is a template, so no booking was made. Connect your booking system to take real reservations.</p></div>`; $('#bform .ok').focus(); }, 800);
+  });
+
+  /* gallery */
+  const shots = [['Counter and tea tins', '#9A8064', '#3A2E24'], ['Pouring at the bar', '#7A6350', '#241C16'], ['Window seats, morning', '#B9A68C', '#5E4E3E'], ['Matcha being whisked', '#8E9A6B', '#2E3420'], ['Cheesecake slice', '#C9B293', '#6E5843'], ['Garden courtyard', '#A3AE86', '#4A5236']];
+  $('#gtrack').innerHTML = shots.map(([l, a, b], i) => `<div class="slot" style="--c1:${a};--c2:${b};--lx:${30 + i * 8}%" role="img" aria-label="Photo slot, ${esc(l)}"><span class="slot-label">Photo: ${esc(l)}</span></div>`).join('');
+  const tr = $('#gtrack'), step = () => tr.firstElementChild.offsetWidth + 12;
+  $('#gprev').addEventListener('click', () => tr.scrollBy({ left: -step(), behavior: 'smooth' }));
+  $('#gnext').addEventListener('click', () => tr.scrollBy({ left: step(), behavior: 'smooth' }));
+  tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') tr.scrollBy({ left: step(), behavior: 'smooth' }); if (e.key === 'ArrowLeft') tr.scrollBy({ left: -step(), behavior: 'smooth' }); });
+}
+</script>
+</body>
+</html>

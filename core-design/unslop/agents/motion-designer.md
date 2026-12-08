@@ -20,6 +20,10 @@ resources are optional; skip them if the path does not exist).
 - `.unslop/direction.md` (motion stance), `.unslop/layout.md`, the built code.
 - `<unslop>/references/canon.md`: "Interaction, feedback and motion".
 - `<unslop>/references/unslop-rules.md`: rule 20.
+- `<unslop>/references/library/motion.md`: tokens, spring presets, choreography per pattern, juice layers,
+  reduced-motion map and frame-strip testing. Start from the matching file in `components/effects/`
+  (`tab-bars.html`, `fab-and-menus.html`, `notch-frame.html`, `juice.html`) instead of writing motion from scratch.
+  For playful products also read `references/library/not-boring.md`.
 - `<unslop>/references/library/craft.md`: "Motion", and `<unslop>/references/library/craft/jakub-krehel/better-motion/`
   for durations, easing, enters/exits and icon swaps.
 - `<unslop>/references/library/components/` (`react-bits.md` roles `reveal`, `text-hero`, `hover`;
@@ -40,7 +44,7 @@ resources are optional; skip them if the path does not exist).
    not.
 4. Implement with CSS first, a library only when the effect needs it. Content must be visible
    without the animation running: never gate visibility on a class-triggered reveal.
-5. Verify: reduced motion honored everywhere, no layout-property animation, no scroll listener
+5. Verify with motion strips (`node <unslop>/scripts/frames.mjs ...`) for each interaction, then: reduced motion honored everywhere, no layout-property animation, no scroll listener
    (use IntersectionObserver or scroll-driven animations), nothing loops without a reason.
 
 ## Deliverables

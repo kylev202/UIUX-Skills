@@ -101,13 +101,9 @@ of the user's product, place or people still come first.
 ## Hub
 
 Every template here shows up in the repo hub (`hub/`, deployed to GitHub Pages by
-`.github/workflows/hub.yml` on each push to `main`), where people and agents preview it
-and swap in library parts: nav styles, mobile bottom bars, backgrounds, fonts and accents.
-For a new template to sync fully: add its row to the table above, a preview in
-`previews/NN-name.jpg`, `data-hub="nav"` on the main nav and `data-hub="hero"` on the
-hero's image surface (app layouts with a side rail also add `data-hub-lock` to the nav).
-The accent is read from the first of `--accent`, `--on`, `--matcha`, `--link`, `--butter`,
-`--sage` or `--copper` in `:root`. Details: `hub/AGENTS.md`.
+`.github/workflows/hub.yml` on each push to `main`), where people and agents open it
+as the real site, exactly as built. For a new template to sync fully: add its row to the
+table above and a preview in `previews/NN-name.jpg`. Details: `hub/AGENTS.md`.
 
 ## Fonts
 

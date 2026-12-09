@@ -70,27 +70,19 @@ const WL = join(ROOT, 'templates/website-library');
 const wlSkill = existsSync(join(WL, 'SKILL.md')) ? read(join(WL, 'SKILL.md')) : '';
 const rows = {};
 for (const line of wlSkill.split('\n')) { const m = line.match(/^\|\s*(\d+)\s*\|\s*`([^`]+)`\s*\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|/); if (m) rows[m[2]] = { type: m[3].trim(), look: m[4].trim(), features: m[5].trim() }; }
-const websites = [], fonts = [], accents = [];
+const websites = [];
 for (const f of (isDir(WL) ? readdirSync(WL) : []).sort()) {
   const dir = join(WL, f); if (!/^\d{2}-/.test(f) || !existsSync(join(dir, 'index.html'))) continue;
   const html = read(join(dir, 'index.html')); const meta = rows[f] || {};
   if (!rows[f]) warn.push(`website ${f}: no row in website-library/SKILL.md table (add one for type, look and features)`);
   const title = (html.match(/<title>([^<]+)<\/title>/) || [])[1] || titleCase(f.slice(3));
   const brand = titleCase(f.split('-')[1] || f);
-  const root = (html.match(/:root\s*{([^}]*)}/) || [])[1] || '';
-  const vars = Object.fromEntries([...root.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
-  const accentVar = ['--accent', '--on', '--matcha', '--link', '--butter', '--sage', '--copper'].find(v => vars[v] && /^#|rgb|oklch|hsl/.test(vars[v])) || null;
-  const hooks = { nav: /data-hub="nav"/.test(html), hero: /data-hub="hero"/.test(html) };
-  if (!hooks.nav) warn.push(`website ${f}: no data-hub="nav" hook (nav styles and the mobile bar fall back to nav[aria-label="Main"])`);
-  const fontFiles = isDir(join(dir, 'fonts')) ? readdirSync(join(dir, 'fonts')).filter(x => x.endsWith('.woff2')) : [];
   const family = (html.match(/font-family:\s*"([^"]+)"/) || [])[1] || null;
-  if (fontFiles[0] && family && !fonts.some(x => x.family === family)) fonts.push({ id: family.toLowerCase().replace(/\s+/g, '-'), family, url: rel(join(dir, 'fonts', fontFiles[0])), from: f });
-  if (accentVar) accents.push({ hex: vars[accentVar], from: brand });
   const preview = ['jpg', 'png', 'webp'].map(e => join(WL, 'previews', `${f.slice(0, 2)}-${f.split('-')[1]}.${e}`)).find(existsSync)
     || (isDir(join(WL, 'previews')) ? readdirSync(join(WL, 'previews')).map(x => join(WL, 'previews', x)).find(x => basename(x).startsWith(f.slice(0, 3))) : null);
   websites.push({ id: `website:${f}`, group: 'Websites', category: meta.type || 'Website', title: `${f.slice(0, 2)} ${brand}`, subtitle: title,
     description: clip(meta.features || ''), look: meta.look || '', path: rel(dir), entry: rel(join(dir, 'index.html')), skill: rel(join(WL, 'SKILL.md')),
-    thumb: preview ? rel(preview) : null, number: f.slice(0, 2), accentVar, accent: accentVar ? vars[accentVar] : null, font: family, hooks,
+    thumb: preview ? rel(preview) : null, number: f.slice(0, 2), font: family,
     tags: [meta.type, meta.look, family].filter(Boolean).join(' ') });
 }
 
@@ -127,24 +119,16 @@ const backgrounds = bgCatalog.map(b => ({ id: `background:${b.id}`, group: 'Back
   description: clip(`${b.mood.join(', ').replace(/^./, c => c.toUpperCase())}. Suits ${b.suits.join(', ')}. ${b.notes}`), path: rel(join(WL, 'backgrounds', b.file)), entry: null, image: rel(join(WL, 'backgrounds', b.file)),
   skill: rel(join(WL, 'backgrounds/README.md')), thumb: rel(join(WL, 'backgrounds', b.file)), tags: [b.kind, b.tone, ...b.mood, ...b.suits].join(' '), data: b }));
 
-/* ---------- options the customizer can pull from the library ---------- */
-const options = {
-  nav: [['default', 'Template default'], ['glass', 'Glass pill'], ['underline', 'Underline'], ['dark', 'Solid pill']].map(([id, label]) => ({ id, label })),
-  bar: [['none', 'None'], ['pill', 'Sliding pill'], ['label', 'Expanding label'], ['line', 'Icon line']].map(([id, label]) => ({ id, label, source: 'core-design/unslop/references/library/components/effects/tab-bars.html' })),
-  fonts, accents: accents.filter((a, i, s) => s.findIndex(x => x.hex.toLowerCase() === a.hex.toLowerCase()) === i),
-  backgrounds: bgCatalog.map(b => ({ id: b.id, url: rel(join(WL, 'backgrounds', b.file)), scrim: b.scrim && !b.scrim.startsWith('none') ? b.scrim : null, ink: b.ink, focal: b.focal, tone: b.tone, kind: b.kind, pairs: b.pairsWithTemplates })),
-};
-
 const items = [...websites, ...templates, ...effects, ...backgrounds];
 const manifest = { name: 'UIUX Skills hub', repo: REPO, branch: BRANCH, site: SITE, generatedAt: new Date().toISOString(),
   counts: { websites: websites.length, templates: templates.length, effects: effects.length, backgrounds: backgrounds.length },
-  howToCustomize: 'Append hub/customize.js to a website template with a config, or open the hub viewer. See agents.md.', options, items };
+  items };
 
 /* ---------- write the site ---------- */
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 for (const p of ['templates', 'core-design/unslop/references/library/components/effects']) cpSync(join(ROOT, p), join(OUT, p), { recursive: true, filter: s => !/\/(\.unslop|node_modules)(\/|$)/.test(s) });
 mkdirSync(join(OUT, 'hub', 'thumbs'), { recursive: true });
-for (const f of ['index.html', 'customize.js', 'AGENTS.md']) copyFileSync(join(ROOT, 'hub', f), join(OUT, f === 'index.html' ? 'index.html' : f === 'AGENTS.md' ? 'agents.md' : join('hub', f)));
+copyFileSync(join(ROOT, 'hub', 'index.html'), join(OUT, 'index.html')); copyFileSync(join(ROOT, 'hub', 'AGENTS.md'), join(OUT, 'agents.md'));
 writeFileSync(join(OUT, '.nojekyll'), '');
 
 /* thumbnails */
@@ -170,11 +154,10 @@ writeFileSync(join(OUT, 'hub', 'manifest.js'), '// Generated by hub/build.mjs\nw
 const line = it => `- [${it.title}](${SITE}#/view/${encodeURIComponent(it.id)}) (${it.category}): ${it.description} Source: ${it.path}`;
 writeFileSync(join(OUT, 'llms.txt'), `# ${manifest.name}
 
-> Every design template in ${REPO}, previewable and customizable. Generated ${manifest.generatedAt.slice(0, 10)} from the repo, so it always matches main.
+> Every design template in ${REPO}, each previewable as the real page. Generated ${manifest.generatedAt.slice(0, 10)} from the repo, so it always matches main.
 
-- Machine-readable index: ${SITE}manifest.json (all items, paths, previews, and the customizer's options)
-- How agents should use and customize templates: ${SITE}agents.md
-- Customizer runtime: ${SITE}hub/customize.js
+- Machine-readable index: ${SITE}manifest.json (all items, paths and previews)
+- How agents should use the templates: ${SITE}agents.md
 - Repo: https://github.com/${REPO} (branch ${BRANCH}); raw files: https://raw.githubusercontent.com/${REPO}/${BRANCH}/<path>
 
 ## Websites (${websites.length})

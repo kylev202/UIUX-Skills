@@ -37,7 +37,6 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 | A committed aesthetic (brutalist) | `styles/industrial-brutalist-ui` (other aesthetics: `unslop`'s aesthetics library) |
 | Add or review animation/motion | `core-design/unslop/references/library/motion.md` (tokens, springs, choreography, frame-strip testing) and its `components/effects/` demos first; then `motion/gsap-*` (start `gsap-core`), `motion/emil-design-eng`, `motion/review-animations` |
 | Bottom navigation, action buttons, notched/framed layouts, or playful "game feel" UI (Not Boring style) | `core-design/unslop/references/library/style-board-2026-12.md`, `not-boring.md`, `motion.md`, with `components/effects/tab-bars.html`, `fab-and-menus.html`, `notch-frame.html`, `juice.html` |
-| A 3D object for a page (product, podium, brand object) and no model was supplied | `core-design/unslop/references/library/components/sculta.md` (model it as a `.glb` with `npx sculta-3d`), then `components/r3f.md` to show it |
 | Theme an artifact / build a design system / extract a brand | `design-systems/theme-factory` · `stitch-design-taste` · `brand-extract` |
 | "Design like Stripe/Apple/Notion…" or study a real system | `design-systems/brand-systems/<brand>/` (reference, not a skill) |
 | Generate images: art, brand identity, web/mobile mockups | `image-direction/*` |

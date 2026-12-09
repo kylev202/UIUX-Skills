@@ -517,6 +517,7 @@ function snapshotKpi() {
   return out;
 }
 function renderSpark() {
+  if (series.length < 2) return; /* unfilled template: SEED_SERIES still empty */
   const W=600,H=140,padL=24,padR=16,padT=10,padB=24;
   const max=Math.max(...series,1);
   const stepX=(W-padL-padR)/(series.length-1);
@@ -604,11 +605,11 @@ function showToast(msg) {
 function updateTimes() {
   $("updatedAt").textContent = "Last refreshed " + timeAgo(lastRefresh);
   $("footerTime").textContent = "Last sync · " + lastRefresh.toLocaleTimeString();
-  const stale = (Date.now() - lastRefresh.getTime()) > ({{stale_after_seconds}} * 1000);
+  const stale = (Date.now() - lastRefresh.getTime()) > ((Number('{{stale_after_seconds}}') || 300) * 1000);
   $("livePill").classList.toggle("stale", stale);
   $("liveText").textContent = stale ? ("Stale · " + timeAgo(lastRefresh)) : "Live · synced";
 }
-function startAuto() { stopAuto(); autoTimer = setInterval(()=>refresh({silent:true}), {{refresh_seconds}} * 1000); }
+function startAuto() { stopAuto(); autoTimer = setInterval(()=>refresh({silent:true}), (Number('{{refresh_seconds}}') || 60) * 1000); }
 function stopAuto()  { if (autoTimer) clearInterval(autoTimer); autoTimer = null; }
 
 // .ws / .side-search / .nav-item are styled as clickable rows but they

@@ -1,51 +1,76 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Open-Slide Canvas · 一句问题</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Open-Slide Canvas · One Question</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  body { font-family:'Inter Tight','Noto Sans SC',system-ui,sans-serif; background:#020306; margin:0; min-height:100vh; }
-  .slide-frame { width:1280px; height:720px; transform:scale(0.78); transform-origin: top left; }
-  .canvas { background:#0a0e1a; color:#f5f5f7; }
-  .accent { color:#5ac8fa; }
+  :root { --bg:#0a0e1a; --ink:#f5f5f7; --accent:#5ac8fa; --s:0.7; }
+  html, body { height:100%; }
+  /* the backdrop lives on body so the letterbox around the scaled canvas is seamless */
+  body { font-family:'Inter Tight',system-ui,sans-serif;
+    background:
+      radial-gradient(55vmax 50vmax at 8% 100%, rgba(90,200,250,0.13), transparent 62%),
+      radial-gradient(40vmax 40vmax at 94% 0%, rgba(124,92,255,0.10), transparent 60%),
+      var(--bg); color:var(--ink); margin:0; overflow:hidden; -webkit-font-smoothing:antialiased; }
+  .accent { color:var(--accent); }
   .mono { font-family:'JetBrains Mono',ui-monospace,monospace; }
-  /* hairline diag bg */
-  .grain {
-    background-image:
-      radial-gradient(circle at 20% 80%, rgba(90,200,250,0.10) 0%, transparent 50%),
-      radial-gradient(circle at 80% 30%, rgba(124,92,255,0.08) 0%, transparent 55%);
+  .serif { font-family:'Source Serif 4',Georgia,serif; font-style:italic; font-weight:500; }
+
+  /* 1920x1080 canvas, scaled to fit the viewport (JS sets --s; 0.7 if JS never runs) */
+  .slide {
+    position:absolute; left:50%; top:50%; width:1920px; height:1080px;
+    transform:translate(-50%,-50%) scale(var(--s));
+    overflow:hidden;
   }
+  .slide h1 { text-wrap:balance; }
+  /* hairline rings: one structured graphic, bottom-right */
+  .rings { position:absolute; right:-300px; top:100px; width:880px; height:880px; pointer-events:none; }
+  /* film grain over the whole viewport so the letterbox matches the canvas */
+  .grain { position:fixed; inset:0; pointer-events:none; opacity:.14; mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 </style>
 </head>
-<body class="p-10 overflow-hidden">
-<div class="slide-frame canvas grain relative">
-  <div class="absolute inset-0 p-32 flex flex-col justify-between">
-    <header class="flex items-baseline justify-between mono text-[11px] uppercase tracking-[0.18em] opacity-60">
-      <span>HTML-ANYTHING · DECK · OPEN-SLIDE CANVAS</span>
-      <span>SEA INDIGO</span>
-      <span>№05 / 12</span>
+<body>
+<section class="slide" data-slide-id="5">
+  <svg class="rings" viewBox="0 0 880 880" fill="none" stroke="#5ac8fa" aria-hidden="true">
+    <circle cx="440" cy="440" r="438" stroke-opacity=".10"/>
+    <circle cx="440" cy="440" r="336" stroke-opacity=".14"/>
+    <circle cx="440" cy="440" r="234" stroke-opacity=".18"/>
+    <circle cx="440" cy="440" r="132" stroke-opacity=".24"/>
+  </svg>
+
+  <div class="absolute inset-0 flex flex-col justify-between" style="padding:96px 128px">
+    <header class="flex items-baseline justify-between mono uppercase tracking-[0.18em] opacity-60" style="font-size:18px">
+      <span>HTML-Anything · Deck · Open-Slide Canvas</span>
+      <span>Sea Indigo</span>
+      <span>00 : 03 : 21</span>
     </header>
 
     <div>
-      <div class="mono text-[12px] uppercase tracking-[0.22em] accent">Question 03</div>
-      <h1 class="mt-6 font-black leading-[0.95] tracking-[-0.025em]" style="font-size:120px">
-        当生成内容的成本<br/>
-        逼近 <span class="accent">零</span>, 留下的<br/>
-        只有 <em class="not-italic" style="font-family:'Source Serif Pro',serif;font-style:italic;font-weight:500">品味</em>。
+      <div class="mono uppercase tracking-[0.22em] accent" style="font-size:22px">Question 03</div>
+      <h1 class="mt-8 font-black leading-[0.94] tracking-[-0.03em]" style="font-size:160px;max-width:1500px">
+        When content costs next to <span class="accent">nothing</span>, only <span class="serif tracking-[-0.01em]">taste</span> is left.
       </h1>
-      <p class="mt-10 text-[28px] opacity-70 max-w-[820px] leading-snug">
-        你打算在哪一帧上, 让读者停下来?
+      <p class="mt-12 opacity-70 leading-snug" style="font-size:36px;max-width:1100px">
+        So which frame will make your reader stop?
       </p>
     </div>
 
-    <footer class="flex items-baseline justify-between mono text-[11px] uppercase tracking-[0.18em] opacity-50">
-      <span>1920 × 1080 · CANVAS · KBD ← →</span>
-      <span class="accent">github.com/1weiho/open-slide</span>
-      <span>00 : 03 : 21</span>
+    <footer class="flex items-baseline justify-between mono uppercase tracking-[0.18em]" style="font-size:18px">
+      <span class="opacity-50">Open-Slide Canvas · 1920 × 1080</span>
+      <span class="accent opacity-80">github.com/1weiho/open-slide</span>
+      <span class="opacity-50">№05 / 12</span>
     </footer>
   </div>
-</div>
+</section>
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+  const fit = () => document.documentElement.style.setProperty('--s', Math.min(innerWidth / 1920, innerHeight / 1080));
+  fit(); addEventListener('resize', fit);
+</script>
 </body>
 </html>

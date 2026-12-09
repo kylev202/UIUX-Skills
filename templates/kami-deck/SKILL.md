@@ -1,13 +1,10 @@
 ---
 name: kami-deck
 en_name: "Turn a Study into a Lab Meeting Deck like a Senior Postdoc"
-zh_name: "像资深博士后一样做组会研究汇报"
 description: |
   A lab-meeting deck on gut-microbiome links to sleep quality — the design, the results, the caveats, and the next experiment. Built as a decision-grade academic research deck for lab group, PI.
 en_description: |
   A lab-meeting deck on gut-microbiome links to sleep quality — the design, the results, the caveats, and the next experiment. Built as a decision-grade academic research deck for lab group, PI.
-zh_description: |
-  像资深博士后一样做组会研究汇报——一份可商业交付的学术研究 Deck，围绕真实主题、证据链与决策目标组织。
 tags:
   - "academic-research"
   - "academic-review-deck"
@@ -21,7 +18,6 @@ triggers:
   - "academic-review-deck"
   - "academic-research"
   - "Turn a Study into a Lab Meeting Deck like a Senior Postdoc"
-  - "像资深博士后一样做组会研究汇报"
   - "research"
   - "grant"
   - "review"
@@ -78,7 +74,7 @@ example_prompt: |
 
 Sister skill to [`kami-landing`](../kami-landing/). Produces a single
 self-contained HTML file: a horizontal magazine-style swipe deck in
-the **kami (紙 / 纸)** design system — print rhythm, ink-blue accent,
+the **kami** (Japanese for "paper") design system — print rhythm, ink-blue accent,
 serif at one weight, no italic, no cool grays.
 
 The navigation model is intentionally borrowed from the

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Release Notes v2.3.1</title>
+  <title>Filebase 2.3.1 release notes</title>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-entered')},2000);</script>
   <style>
     :root {
       --bg: #fafaf7;
@@ -15,50 +16,72 @@
       --font-display: 'Iowan Old Style', 'Charter', Georgia, 'Times New Roman', serif;
       --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
       --font-mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+      --ease-out: cubic-bezier(.2, .7, .2, 1);
     }
     * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body { margin: 0; font: 16px/1.55 var(--font-body); color: var(--fg); background: var(--bg); }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
     .section { padding: 72px 0; }
     .section[data-od-id="hero"] { padding: 96px 0 84px; }
     .section + .section { border-top: 1px solid var(--border); }
     .topnav { position: sticky; top: 0; z-index: 10; background: color-mix(in oklch, var(--bg) 92%, transparent); border-bottom: 1px solid var(--border); backdrop-filter: blur(10px); }
-    .topnav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+    .topnav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; }
     .logo { font: 600 19px/1.1 var(--font-display); letter-spacing: -0.01em; }
     nav { display: flex; gap: 24px; }
     nav a { text-decoration: none; color: var(--muted); font-size: 14px; }
     nav a:hover { color: var(--fg); }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid transparent; border-radius: 10px; font: 500 15px/1 var(--font-body); cursor: pointer; }
-    .btn-primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
     .hero { text-align: center; max-width: 80ch; margin: 0 auto; }
     .eyebrow { margin: 0 0 14px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font: 12px/1.2 var(--font-mono); }
-    h1 { margin: 0 auto 20px; max-width: 16ch; font: 600 clamp(40px, 6vw, 66px)/1.05 var(--font-display); letter-spacing: -0.02em; }
-    .lead { margin: 0 auto; color: var(--muted); font-size: 19px; max-width: 40ch; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    h1 { margin: 0 auto 20px; max-width: 16ch; font: 600 clamp(48px, 7vw, 84px)/1.0 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+    .lead { margin: 0 auto; color: var(--muted); font-size: 19px; max-width: 48ch; }
+    .counts { display: inline-flex; gap: 20px; margin-top: 28px; font: 13px/1.4 var(--font-mono); color: var(--muted); }
+    .counts b { color: var(--fg); font-weight: 600; }
+    .row-between { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
     h2 { margin: 0; font: 600 clamp(30px, 4vw, 44px)/1.1 var(--font-display); letter-spacing: -0.015em; }
     .meta { color: var(--muted); font: 13px/1.4 var(--font-mono); }
     .log-row { display: grid; grid-template-columns: 120px 1fr 140px; gap: 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--border); }
     .log-row h3 { margin: 0; font-size: 19px; letter-spacing: -0.005em; }
-    .log-row p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .log-row p { margin: 5px 0 0; color: var(--muted); font-size: 14px; max-width: 64ch; }
+    .log-row code, .list code { font: 0.9em var(--font-mono); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
     .pull { text-align: right; }
-    .list { margin: 16px 0 0; padding: 0 0 0 18px; }
-    .list li { margin: 8px 0; }
-    .cta { text-align: center; max-width: 640px; margin: 0 auto; }
-    .cta p { color: var(--muted); margin: 14px 0 28px; }
+    .list { margin: 16px 0 0; padding: 0 0 0 20px; max-width: 70ch; }
+    .list li { margin: 10px 0; }
+    .list li::marker { color: var(--muted); font-family: var(--font-mono); font-size: 13px; }
+    .none { margin: 0; padding: 18px 0; border-top: 1px solid var(--border); color: var(--muted); }
     .pagefoot { border-top: 1px solid var(--border); padding: 28px 0; font-size: 13px; color: var(--muted); }
     .pagefoot .row-between { flex-wrap: wrap; }
     .num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
     @media (max-width: 920px) {
-      .log-row { grid-template-columns: 1fr; gap: 8px; }
+      .log-row { grid-template-columns: 1fr; gap: 6px; }
       .pull { text-align: left; }
       nav { display: none; }
+    }
+    @media (max-width: 600px) { .container, .topnav-inner { padding-inline: 20px; } .section { padding: 56px 0; } .counts { flex-wrap: wrap; justify-content: center; gap: 8px 16px; } }
+
+    /* ── motion layer (unslop effects: split-text, scroll-reveal; MIT) ──
+       The version number assembles character by character, then summary and counts fade up.
+       Each section's rows fade up in reading order as they scroll in. */
+    [data-split] { --stagger: 55ms; --dur: 650ms; --rise: 0.35em; }
+    .js [data-split] .s-unit { display: inline-block; white-space: pre; opacity: 0; transform: translateY(var(--rise)); filter: blur(6px); }
+    .is-entered [data-split] .s-unit { opacity: 1; transform: none; filter: none;
+      transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), filter var(--dur) ease-out;
+      transition-delay: calc(var(--i) * var(--stagger)); }
+    .js [data-enter] { opacity: 0; transform: translateY(12px); }
+    .is-entered [data-enter] { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) var(--d, 0ms), transform .6s var(--ease-out) var(--d, 0ms); }
+    [data-reveal].is-pending { opacity: 0; transform: translateY(16px); }
+    [data-reveal].is-pending.is-in { opacity: 1; transform: none; transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-split] .s-unit, .js [data-enter], [data-reveal].is-pending { opacity: 1; transform: none; filter: none; transition: none; }
     }
   </style>
 </head>
 <body>
   <header class="topnav" data-od-id="topnav">
-    <div class="container topnav-inner">
-      <span class="logo">Release notes</span>
+    <div class="topnav-inner" style="max-width: 1120px; margin: 0 auto;">
+      <span class="logo">Filebase</span>
       <nav>
         <a href="#added">Added</a>
         <a href="#fixed">Fixed</a>
@@ -70,87 +93,162 @@
   <main id="content">
     <section class="section" data-od-id="hero">
       <div class="container hero">
-        <p class="eyebrow">Release notes · Version: v2.3.1 · Date: —</p>
-        <h1>v2.3.1</h1>
-        <p class="lead">No summary provided.</p>
+        <p class="eyebrow" data-enter>Release notes · Version 2.3.1 · May 6, 2026</p>
+        <h1 data-split="chars">2.3.1</h1>
+        <p class="lead" data-enter style="--d: 420ms">A stability release for large media projects: resumable uploads survive sleep and network changes, and selective sync stops re-downloading folders you excluded.</p>
+        <p class="counts" data-enter style="--d: 520ms"><span><b>3</b> added</span><span><b>5</b> fixed</span><span><b>0</b> breaking</span><span><b>1</b> known issue</span></p>
       </div>
     </section>
 
     <section class="section" id="added" data-od-id="added">
       <div class="container">
-        <div class="row-between" style="margin-bottom: 24px;">
-          <h2>Added</h2>
-          <span class="meta">—</span>
-        </div>
-        <article class="log-row">
-          <span class="meta num">—</span>
+        <h2 style="margin-bottom: 24px;" data-reveal>Added</h2>
+        <article class="log-row" data-reveal>
+          <span class="meta num">#2214</span>
           <div>
-            <h3>No additions provided</h3>
+            <h3>Upload resume after sleep</h3>
+            <p>Interrupted uploads continue from the last confirmed block when your laptop wakes or switches networks, instead of restarting the file.</p>
           </div>
-          <span class="pull meta">—</span>
+          <span class="pull meta">Sync engine</span>
+        </article>
+        <article class="log-row" data-reveal data-reveal-delay="80">
+          <span class="meta num">#2230</span>
+          <div>
+            <h3>Bandwidth schedule</h3>
+            <p>Set a daytime upload cap and let Filebase run at full speed overnight. Find it under Settings → Network.</p>
+          </div>
+          <span class="pull meta">Desktop</span>
+        </article>
+        <article class="log-row" data-reveal data-reveal-delay="160">
+          <span class="meta num">#2241</span>
+          <div>
+            <h3>Audit log export to CSV</h3>
+            <p>Team admins can export up to 90 days of audit events from the admin console.</p>
+          </div>
+          <span class="pull meta">Team plan</span>
         </article>
       </div>
     </section>
 
     <section class="section" id="fixed" data-od-id="fixed">
       <div class="container">
-        <div class="row-between" style="margin-bottom: 24px;">
-          <h2>Fixed</h2>
-          <span class="meta">—</span>
-        </div>
-        <article class="log-row">
-          <span class="meta num">—</span>
+        <h2 style="margin-bottom: 24px;" data-reveal>Fixed</h2>
+        <article class="log-row" data-reveal>
+          <span class="meta num">#2198</span>
           <div>
-            <h3>No fixes provided</h3>
+            <h3>Excluded folders re-downloaded after restart</h3>
+            <p>Selective sync now keeps its exclusion list when the app restarts during an initial scan.</p>
           </div>
-          <span class="pull meta">—</span>
+          <span class="pull meta">Sync engine</span>
+        </article>
+        <article class="log-row" data-reveal data-reveal-delay="80">
+          <span class="meta num">#2203</span>
+          <div>
+            <h3>High CPU on Final Cut bundles</h3>
+            <p>Filesystem events inside <code>.fcpbundle</code> packages are batched, so idle CPU drops back to normal while a project is open.</p>
+          </div>
+          <span class="pull meta">macOS</span>
+        </article>
+        <article class="log-row" data-reveal data-reveal-delay="160">
+          <span class="meta num">#2219</span>
+          <div>
+            <h3>Long paths failed to sync on Windows</h3>
+            <p>Paths over 260 characters now sync when long path support is enabled in Windows.</p>
+          </div>
+          <span class="pull meta">Windows</span>
+        </article>
+        <article class="log-row" data-reveal data-reveal-delay="240">
+          <span class="meta num">#2226</span>
+          <div>
+            <h3>Wrong owner on shared-folder conflict copies</h3>
+            <p>Conflict copies now carry the name of the person whose edit conflicted, not the folder owner.</p>
+          </div>
+          <span class="pull meta">Sharing</span>
+        </article>
+        <article class="log-row" data-reveal data-reveal-delay="320">
+          <span class="meta num">#2237</span>
+          <div>
+            <h3>Tray icon stuck on "Syncing"</h3>
+            <p>The status icon returns to idle after a sync finishes while the machine is offline.</p>
+          </div>
+          <span class="pull meta">Desktop</span>
         </article>
       </div>
     </section>
 
     <section class="section" id="breaking-changes" data-od-id="breaking-changes">
       <div class="container">
-        <div class="row-between" style="margin-bottom: 24px;">
-          <h2>Breaking changes</h2>
-          <span class="meta">—</span>
-        </div>
-        <article class="log-row">
-          <span class="meta num">—</span>
-          <div>
-            <h3>None</h3>
-          </div>
-          <span class="pull meta">—</span>
-        </article>
+        <h2 style="margin-bottom: 24px;" data-reveal>Breaking changes</h2>
+        <p class="none" data-reveal>None</p>
       </div>
     </section>
 
     <section class="section" id="known-issues" data-od-id="known-issues">
       <div class="container">
-        <div class="row-between" style="margin-bottom: 16px;">
-          <h2>Known issues</h2>
-          <span class="meta">—</span>
-        </div>
-        <p class="meta">None reported</p>
+        <h2 style="margin-bottom: 24px;" data-reveal>Known issues</h2>
+        <article class="log-row" data-reveal>
+          <span class="meta num">#2249</span>
+          <div>
+            <h3>Bandwidth schedule ignores the cap on the first hour after install</h3>
+            <p>Workaround: restart Filebase once after setting a schedule. A fix is planned for 2.3.2.</p>
+          </div>
+          <span class="pull meta">Open</span>
+        </article>
       </div>
     </section>
 
     <section class="section" id="upgrade-note" data-od-id="upgrade-note">
       <div class="container">
-        <div class="row-between" style="margin-bottom: 16px;">
-          <h2>Upgrade note</h2>
-          <span class="meta">—</span>
-        </div>
-        <p class="meta">No upgrade actions required based on provided information.</p>
+        <h2 style="margin-bottom: 8px;" data-reveal>Upgrade note</h2>
+        <ol class="list" data-reveal>
+          <li>Update the desktop app from the menu bar: Filebase → Check for updates. Clients older than 2.2 update automatically.</li>
+          <li>Restart Filebase once if you use selective sync, so the corrected exclusion list is written to disk.</li>
+          <li>Windows only: enable long path support (<code>LongPathsEnabled</code>) if you sync deeply nested folders.</li>
+        </ol>
       </div>
     </section>
-
   </main>
 
   <footer class="pagefoot" data-od-id="footer">
     <div class="container row-between">
-      <span>© —</span>
-      <span class="meta">Release notes · v2.3.1</span>
+      <span>© 2026 Filebase</span>
+      <span class="meta">Release notes · 2.3.1</span>
     </div>
   </footer>
+
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // split-text: the version number assembles once (chars), longer headings would use words
+    document.querySelectorAll('[data-split]').forEach(el => {
+      const text = el.textContent.trim();
+      el.setAttribute('aria-label', text);
+      el.textContent = '';
+      const parts = el.dataset.split === 'chars' ? [...text] : text.split(/(\s+)/);
+      let i = 0;
+      for (const p of parts) {
+        if (/^\s+$/.test(p)) { el.append(p); continue; }
+        const s = document.createElement('span');
+        s.className = 's-unit'; s.textContent = p; s.setAttribute('aria-hidden', 'true');
+        s.style.setProperty('--i', i++);
+        el.append(s);
+      }
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-entered')));
+    if (reduce || !('IntersectionObserver' in window)) return;
+    // scroll-reveal: only content still below the fold at the first scroll is hidden, then revealed on entry
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) {
+        e.target.style.transitionDelay = (e.target.dataset.revealDelay || 0) + 'ms';
+        e.target.classList.add('is-in'); io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    addEventListener('scroll', () => {
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('is-pending'); io.observe(el); }
+      });
+    }, { once: true, passive: true });
+  })();
+  </script>
 </body>
 </html>

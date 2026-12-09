@@ -1,13 +1,10 @@
 ---
 name: magazine-web-ppt
 en_name: "Write a Brand-to-Revenue Story like a Growth Strategy Lead"
-zh_name: "像增长策略负责人一样写品牌到收入故事"
 description: |
   For marketing and gtm work: bind launches, campaigns, events, and brand plans to growth and pipeline outcomes. Built around the core query "annual-marketing-plan", with GTM strategy lead judgment, buyer-ready proof, and this outcome: approve launch plan, campaign budget, or GTM motion.
 en_description: |
   For marketing and gtm work: bind launches, campaigns, events, and brand plans to growth and pipeline outcomes. Built around the core query "annual-marketing-plan", with GTM strategy lead judgment, buyer-ready proof, and this outcome: approve launch plan, campaign budget, or GTM motion.
-zh_description: |
-  市场/增长/GTM场景：围绕 core query「annual-marketing-plan」把粗糙材料整理成“像增长策略负责人一样写品牌到收入故事”这类可购买、可复用的专业 Deck；突出受众、决策目标、证据链、风险取舍和评审标准。
 tags:
   - "marketing-gtm"
   - "annual-marketing-plan"
@@ -22,7 +19,6 @@ triggers:
   - "annual-marketing-plan"
   - "marketing-gtm"
   - "Write a Brand-to-Revenue Story like a Growth Strategy Lead"
-  - "像增长策略负责人一样写品牌到收入故事"
   - "launch"
   - "campaign"
   - "pipeline"
@@ -48,8 +44,8 @@ od:
 Generates a **single-file HTML** horizontal-swipe deck with a visual tone of:
 
 - A **electronic magazine + electronic ink** hybrid style
-- A **WebGL fluid / contour / dispersion background** (visible on hero pages)
-- **Serif headlines (Noto Serif SC + Playfair Display) + sans-serif body (Noto Sans SC + Inter) + monospace metadata (IBM Plex Mono)**
+- A **WebGL contour-line background** (crisp topographic lines at full pixel density, visible on hero pages)
+- **Serif headlines (Source Serif 4 + Playfair Display) + sans-serif body (Libre Franklin) + monospace metadata (IBM Plex Mono)**; Noto Serif SC / Noto Sans SC stay in the stacks as fallbacks for Chinese copy
 - **Lucide line icons** (no emoji)
 - **Horizontal left/right paging** (keyboard ← →, scroll wheel, touch swipe, bottom dots, ESC index)
 - **Smooth theme interpolation**: when you flip to a hero page, the colors and shader transition softly
@@ -87,7 +83,7 @@ Open `references/styles.md`, **copy the whole section over** to show the user th
 
 If the user says "I don't know, you recommend": **default to Monocle Editorial**, because it has the lowest failure probability. If the user mentions "AI / benchmark / technical launch": recommend WIRED; "reading / private / social circle": recommend Kinfolk; "design / architecture / portfolio": recommend Domus; "research / academic / methodology": recommend Lab.
 
-After picking a direction, create or update `项目记录.md` (Project Record) in the project folder, with the first line clearly stating direction + theme color + audience + duration (see the template at the end of `styles.md`). **Do not change direction at any point**: switching midway = everything before is wasted.
+After picking a direction, create or update `project-record.md` in the project folder, with the first line clearly stating direction + theme color + audience + duration (see the template at the end of `styles.md`). **Do not change direction at any point**: switching midway = everything before is wasted.
 
 ### Step 1 · Clarify intent (**do before starting**)
 
@@ -122,13 +118,13 @@ Takeaway   → 1-2 pages : a punchline / a suspenseful question / a call to acti
 
 Narrative arc + page-count plan + theme rhythm table (see `layouts.md`); **align all three tables** before moving to Step 2.
 
-It's best to save the outline as `项目记录.md` (Project Record) or `大纲-v1.md` (Outline v1) for later iteration.
+It's best to save the outline as `project-record.md` or `outline-v1.md` for later iteration.
 
 #### Image convention (tell the user)
 
 Make these clear to the user before starting:
 
-- **Folder location**: under `项目/XXX/ppt/images/` (sibling to `index.html`)
+- **Folder location**: under `projects/XXX/ppt/images/` (sibling to `index.html`)
 - **Naming convention**: `{page number}-{semantic}.{ext}`, e.g. `01-cover.jpg` / `03-figma.jpg` / `05-dashboard.png`
   - Pad the page number with zeros for easy sorting
   - Use English for the semantic part, short, specific, matching the content
@@ -141,24 +137,24 @@ Make these clear to the user before starting:
 
 ### Step 2 · Copy the template
 
-Copy `assets/template.html` to the target location (usually `项目/XXX/ppt/index.html`), and create an `images/` folder as a sibling, ready to receive images.
+Copy `assets/template.html` to the target location (usually `projects/XXX/ppt/index.html`), and create an `images/` folder as a sibling, ready to receive images.
 
 ```bash
-mkdir -p "项目/XXX/ppt/images"
-cp "<SKILL_ROOT>/assets/template.html" "项目/XXX/ppt/index.html"
+mkdir -p "projects/XXX/ppt/images"
+cp "<SKILL_ROOT>/assets/template.html" "projects/XXX/ppt/index.html"
 ```
 
-`template.html` is a **complete, runnable** file: CSS, WebGL shader, paging JS, font/icon CDNs are all preset; only inside `<main id="deck">` are there 3 example slides (cover, act divider, blank filler page).
+`template.html` is a **complete, runnable** file: CSS, WebGL shader, paging JS, font/icon CDNs are all preset; your slides go inside `<div id="deck">` at the `<!-- SLIDES_HERE -->` marker (opened with no slides, it shows one styled placeholder slide). `assets/example-slides.html` is a 9-slide sample you can paste there.
 
 #### 2.1 · Placeholders you must change (**easy to miss**)
 
-Right after copying, change the placeholders below, or the browser tab will show awkward text like "[必填] replace with the PPT title":
+Right after copying, change the placeholders below, or the browser tab will show awkward text like "[required] Replace with your deck title":
 
 | Location | Original | Change to |
 |------|------|--------|
-| `<title>` | `[必填] 替换为 PPT 标题 · Deck Title` | the actual deck title (e.g. `一种新的工作方式 · Luke Wroblewski`) |
+| `<title>` | `[required] Replace with your deck title · Deck Title` | the actual deck title (e.g. `A New Way of Working · Luke Wroblewski`) |
 
-The first thing to do every time you finish copying template.html: grep for "[必填]" to confirm everything is replaced.
+The first thing to do every time you finish copying template.html: grep for "[required]" to confirm everything is replaced.
 
 #### 2.2 · Choose the theme color (5 presets · no customization allowed)
 
@@ -258,7 +254,7 @@ A few items to watch especially:
 2. **In image grids use only `height:Nvh`, not `aspect-ratio`** (it breaks out)
 3. **Images must not pile up at the bottom of the page**: don't use `align-self:end`, use grid + `align-items:start` (see Step 3.2)
 4. **Images may only use standard ratios** (16:10 / 4:3 / 3:2 / 1:1 / 16:9), don't copy the source image's odd ratio
-5. **Chinese big titles ≤ 5 characters and `nowrap`** (avoid 1 character per line)
+5. **Big titles: one or two short words, and `nowrap`** (avoid one word per line)
 6. **Use Lucide, not emoji**
 7. **Serif for titles, sans-serif for body, mono for metadata**
 
@@ -267,7 +263,7 @@ A few items to watch especially:
 Just open `index.html` directly in the browser. On macOS:
 
 ```bash
-open "项目/XXX/ppt/index.html"
+open "projects/XXX/ppt/index.html"
 ```
 
 No local server needed. Images use the relative path `images/xxx.png`.
@@ -277,6 +273,15 @@ No local server needed. Images use the relative path `images/xxx.png`.
 Modify based on user feedback: the template's CSS is highly parameterized, and 90% of adjustments are changing inline styles (font size `font-size:Xvw` / height `height:Yvh` / spacing `gap:Zvh`).
 
 ---
+
+## Motion layer
+
+- **Background**: two WebGL canvases (`#bg-dark`, `#bg-light`) draw the same sine-warped flow field as crisp topographic contour lines over a fine static grain. Dark pages tint each contour a slightly different titanium hue; light pages use ink lines on paper. They cross-fade (1.2s) when the theme flips.
+- **Crispness**: canvases render at `devicePixelRatio` (capped at 2) and the lines are anti-aliased with `fwidth`, so never put `backdrop-filter: blur()` on the slide overlays; it smears the lines.
+- **Knobs** (in the `FS_DARK` / `FS_LIGHT` strings): `DENSITY` (contour spacing), the minor/major line alphas, the grain amount, and the line width passed to `contours()`. Overlay strength per page still comes from `.slide::before` (12-16% on hero pages, 78% on body pages).
+- **Pointer**: the cursor bunches the contours locally like a lens; there is no lens until the pointer moves, so light heroes keep no centre point.
+- **Performance / reduced motion**: only the visible canvas renders (both during a cross-fade); rendering pauses in hidden tabs. With `prefers-reduced-motion` each canvas draws one still frame, redrawn only on resize. Page slides still use the 0.9s transform.
+- **Empty template**: opened with no slides pasted in, `template.html` injects one styled placeholder slide instead of throwing.
 
 ## Resource file tour
 
@@ -312,7 +317,7 @@ magazine-web-ppt/
 3. **Content hierarchy is defined jointly by type size and typeface**: largest serif = main title, medium serif = subtitle, large sans = lead, small sans = body, mono = metadata
 4. **Images are first-class citizens**: images are cropped only at the bottom, keeping the top and sides intact; grids use a fixed `height:Nvh`, not `aspect-ratio` stretching
 5. **Rhythm relies on hero pages**: hero and non-hero alternate, so the eyes don't tire
-6. **Consistent terminology**: Skills is just Skills, don't mix Chinese-English translation
+6. **Consistent terminology**: Skills is just Skills, don't alternate synonyms or translations
 
 ## Reference works
 

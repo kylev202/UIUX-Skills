@@ -1,21 +1,19 @@
 ---
 name: frame-macos-notification
-zh_name: "macOS 通知横幅"
 en_name: "macOS Notification Banner"
 emoji: "🔔"
 description: "Realistic macOS notification banner with app icon, title, and body, suited to video overlays or product teasers."
-zh_description: "拟真 macOS 通知 banner + app icon + 标题正文, 适合 video overlay / 产品发布预告"
 en_description: "Realistic macOS notification banner with app icon, title, and body, suited to video overlays or product teasers."
 category: card
 scenario: video
-aspect_hint: "1920×1080 视频或 480×120 横幅"
+aspect_hint: "1920×1080 video or 480×120 banner"
 featured: 41
 tags: ["macos", "notification", "banner", "overlay", "frame"]
 example_id: sample-frame-macos-notification
-example_name: "macOS 通知 · 新功能发布"
+example_name: "macOS Notification · Conversion Complete"
 example_format: markdown
-example_tagline: "Big Sur 磨砂玻璃 banner"
-example_desc: "App icon + 标题 + 双行正文, 视频角落叠加用"
+example_tagline: "Frosted-glass banners on a crisp dune wallpaper"
+example_desc: "App icon, title and two-line body, stacked and springing in; built for a video corner overlay"
 example_source_url: "https://hyperframes.heygen.com/catalog"
 example_source_label: "hyperframes · macos-notification"
 od:
@@ -30,41 +28,49 @@ od:
   design_system:
     requires: false
   example_prompt: "Use the macOS Notification Banner template to turn my content into a realistic macOS notification banner for a video overlay or product teaser. Preserve the template's visual signature, use real content and data, and avoid lorem ipsum or placeholder images."
-  example_prompt_i18n:
-    zh-CN: "用「macOS 通知横幅」模板把我的内容做成一段「拟真 macOS 通知 banner + app icon + 标题正文, 适合 video overlay / 产品发布预告」。保持模板的视觉签名，使用真实内容和数据，避免 lorem ipsum 和占位图片。"
 ---
 
-【模板: macOS 通知横幅】
-【意图】把一段公告 / 消息 / 提示渲染成 macOS Big Sur+ 风格的通知横幅, 适合视频角落叠加、产品发布预告、社媒图。Inspired by hyperframes macos-notification。
+# Template: macOS Notification Banner
 
-【画布】两种用法:
-- 视频叠加 1920×1080, 通知放右上角, 周围透明。
-- 单独 banner 480×120, 居中输出。
+**Intent.** Render an announcement, message or alert as a macOS (Big Sur and later) notification banner, for a video corner overlay, a product launch teaser or a social image. Inspired by hyperframes macos-notification.
 
-【横幅结构】
-- 外框: 圆角 14px (macOS Big Sur 标准), 480×120 (或更长 480×180 含正文), 12-16px 内边距。
-- 背景: **frosted glass** 效果 — `background: rgba(245,245,247,0.78)` + `backdrop-filter: blur(40px) saturate(180%)`; 暗色版 `rgba(28,28,30,0.78)`。
-- 边框: 1px `rgba(0,0,0,0.06)` (light) / `rgba(255,255,255,0.08)` (dark); 顶部加 1px 亮 highlight `rgba(255,255,255,0.5)`。
-- 阴影: `0 10px 40px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.08)`。
+## Canvas (two uses)
+- Video overlay, 1920×1080: notifications sit top right under a menu bar, on a wallpaper or a transparent surround.
+- Standalone banner, 480×120, centred.
 
-【内容】
-- 左侧: **App icon** (44×44, 圆角 10px, CSS gradient + 1 个 emoji 或 monogram 字母, **不用外链图片**)。
-- 中间:
-  - 顶部 row: App 名 (SF Pro 13px, weight 600) + `now` 或具体时间 (12px, opacity 0.6) — 两端对齐。
-  - 标题 (15px, weight 600, 1 行截断)。
-  - 正文 (13px, weight 400, 1-2 行截断, line-height 1.35)。
-- 右侧 (可选): action button "Open" 或 "Reply" (capsule, 浅灰底)。
+## Banner structure
+- Frame: corner radius 14–18px (Big Sur standard), 480×120 (or 480×180 with a longer body), 12–16px padding.
+- Background: **frosted glass**, `background: rgba(245,245,247,0.78)` + `backdrop-filter: blur(40px) saturate(180%)`; dark version `rgba(28,28,30,0.7)`.
+- Border: 1px `rgba(0,0,0,0.06)` (light) / `rgba(255,255,255,0.08)` (dark), plus a 1px top highlight `rgba(255,255,255,0.5)` (light) or `0.12` (dark).
+- Shadow: `0 10px 40px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.08)`.
 
-【字体】
-- 主: `SF Pro Text` → fallback `Inter` / `system-ui`; 中文用 `PingFang SC` / `Noto Sans SC`。
+## Content
+- Left: **app icon** (38–44px, radius 9–10px, CSS gradient plus a monogram letter or a small inline SVG glyph; **no external images, no emoji**).
+- Middle:
+  - Top row: app name (SF Pro 13px, weight 600) and `now` or a time (12px, opacity 0.5), spread to both ends.
+  - Title (13–15px, weight 600, one line).
+  - Body (13px, weight 400, clamp to 2–3 lines, line-height 1.32).
+- Right (optional): a small thumbnail of the thing the notification is about (a slide, a screenshot), or an action capsule such as "Open" or "Reply".
 
-【可选附加】
-- 多条通知堆叠: 第一条在前, 后面 2 条向后向下递缩 (scale 0.96 + opacity 0.6 + translateY)。
-- 入场动效: 从屏幕外右侧滑入 `transform: translateX(110%)→0`, 200ms ease-out; 可被 `prefers-reduced-motion` 关闭。
-- 右上角控制 chip "Clear" (hover 显示, opacity 默认 0)。
+## Desktop behind it
+- The wallpaper must be **crisp**: layered hard-edged shapes (inline SVG paths, each with its own gradient and a thin crest highlight) plus an SVG grain overlay. Never a flat two-stop gradient or a `filter: blur()` smear; the frosted glass only reads as glass when there is sharp detail behind it.
+- A thin translucent menu bar (28px, app name, menus, Wi-Fi, battery, clock with `tabular-nums`) makes the frame believable.
 
-【设计细节】
-- light mode 背景白磨砂, dark mode (推荐 video) 几乎黑磨砂。
-- icon 不能用外链 emoji 图片, 用 unicode emoji 或 CSS 绘制几何。
-- 必须用用户提供的内容; 标题 + 正文清晰来自用户输入。
-- 单文件 HTML, 注意 `backdrop-filter` Safari 需要 `-webkit-` 前缀。
+## Fonts
+- `-apple-system` / `SF Pro Text`, falling back to `Inter` and `system-ui`.
+
+## Optional extras
+- Stacked notifications: newest on top, older ones below, slightly dimmer. Or the classic deck look: older cards tucked behind the first (scale 0.96, opacity 0.6, translateY).
+- A "Clear" chip in the corner (hidden until hover, inside `@media (hover: hover)`).
+
+## Motion layer
+- Older notifications slide in from the right first, staggered (150ms, 350ms); then the new one springs in at the top and pushes them down by exactly its own height plus the gap (`--push`, measured in JS, 92px fallback).
+- Easing is a real spring via CSS `linear()` (`--spring`, about 5% overshoot); browsers without `linear()` fall back to `ease`.
+- Knobs: delays on `.older:nth-of-type(n) .notif` and `.focus`, the `--spring` curve, slide distance in `@keyframes slide-in`.
+- Motion is opt-in through a `.js` class on `<html>` and lives inside `@media (prefers-reduced-motion: no-preference)`, so without JS or with reduced motion the final stack simply shows.
+
+## Design details
+- Light mode uses white frost; dark mode (recommended for video) uses near-black frost.
+- Icons are monograms, CSS geometry or inline SVG, never linked emoji images.
+- Title and body must come from the user's content.
+- Single-file HTML; `backdrop-filter` needs the `-webkit-` prefix for Safari.

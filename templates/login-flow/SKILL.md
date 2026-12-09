@@ -7,11 +7,6 @@ od:
 triggers:
   - login
   - sign in
-  - 注册登录
-  - 登录注册
-  - 手机号登录
-  - 验证码登录
-  - 密码登录
 ---
 
 # Login Flow Skill

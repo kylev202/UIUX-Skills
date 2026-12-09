@@ -10,7 +10,6 @@ triggers:
   - "guide"
   - "tutorial"
   - "api reference"
-  - "文档"
 od:
   mode: prototype
   platform: desktop
@@ -49,8 +48,8 @@ Produce a single, three-column documentation page in one HTML file.
 4. **Write** a single HTML document:
    - `<!doctype html>` through `</html>`, all CSS inline.
    - CSS Grid for the three columns; sticky positioning for the rails.
-   - Code blocks: monospace token, soft surface fill, copy-button affordance
-     (visual only — no JS needed).
+   - Code blocks: monospace token, soft surface fill, a copy button (see
+     Motion layer).
    - Anchor IDs on every H2/H3 so the TOC links work.
    - `data-od-id` on the nav, article, and TOC.
 5. **Prose**: write at least 350 words of believable docs. Include at least
@@ -65,6 +64,19 @@ Produce a single, three-column documentation page in one HTML file.
    - Use logical CSS (`margin-inline-start`, `border-inline-start`,
      `inset-inline-end`, `text-align: start`) on the rails and accent
      stripe so the layout flips correctly under `dir="rtl"`.
+
+## Motion layer
+
+Functional motion only, shipped in `example.html`:
+- **TOC active-section indicator:** a 2px accent bar glides between the "On this page" links
+  (vertical version of the gliding indicator in
+  `.claude/skills/unslop/references/library/components/effects/``scroll-stack-and-nav.html`, 350ms).
+  Scroll-spy uses an `IntersectionObserver` on the `h2[id]`s (current = last heading above 30% of the
+  viewport). The last link activates once the pager is fully in view. Links get `aria-current="location"`.
+- **Copy buttons:** JS adds one per `article pre`. Press scales to 0.96. The copy icon cross-fades to a check
+  (scale 0.25 to 1, blur 4px to 0) and the label reads "Copied" for 1.8s (`aria-live`).
+- **Rails:** the sidebar and TOC are `position: sticky`, and anchor jumps scroll smoothly (no-preference only).
+- **Safety:** no entrances, no hidden content. Reduced motion removes the glide, the icon transition and smooth scrolling.
 
 ## Output contract
 

@@ -6,7 +6,7 @@ description: |
   scribbled chart placeholders, hatched fills. Reads like a designer's
   whiteboard before any pixels are committed. Use when the brief asks for
   "wireframe", "sketch wireframe", "hand-drawn", "lo-fi", "whiteboard",
-  "草稿", or "手绘原型".
+  "draft", or "paper prototype".
 triggers:
   - "wireframe"
   - "sketch wireframe"
@@ -14,9 +14,8 @@ triggers:
   - "hand drawn"
   - "whiteboard sketch"
   - "low fidelity"
-  - "手绘原型"
-  - "草图"
-  - "线框图"
+  - "paper prototype"
+  - "rough sketch"
 od:
   mode: prototype
   platform: desktop
@@ -75,6 +74,12 @@ fills, dashed borders, slight rotations.
      Daughter" fonts via Google Fonts; otherwise fall back to italic serif.
    - Slight rotations everywhere (`transform: rotate(-0.6deg)`) to break
      the grid and feel hand-drawn.
+   - Write the sketch copy in the user's language (English by default) and
+     size headlines for it: English titles run long, so let the title row
+     wrap (`flex-wrap`, `text-wrap: balance`) and give the subtitle its own
+     row under the title instead of squeezing it into a narrow column.
+   - Sticky notes must not cover panel titles or data; park them over
+     empty space, and hide them below ~1000px wide.
    - `data-od-id` on header, tabs, sidebar, KPIs, chart, bar-chart,
      sticky notes.
 5. **Self-check**:

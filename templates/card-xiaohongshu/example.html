@@ -1,14 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>5 个让你的 AI 编辑用得更顺手的小习惯</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>5 tiny habits for a smoother AI editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
 <style>
-  body { margin:0; background:#f3eee5; font-family:'Noto Sans SC',sans-serif; padding:36px 0; -webkit-font-smoothing:antialiased; }
-  .deck { display:flex; flex-direction:column; align-items:center; gap:24px; }
-  .card { width:1080px; max-width:96vw; aspect-ratio:3/4; border-radius:32px; overflow:hidden; position:relative; padding:80px 64px; display:flex; flex-direction:column; box-shadow:0 24px 60px -20px rgba(0,0,0,0.18); }
+  /* Each card is designed at 1080×1440. Sizes are N × --u, where --u is 1/1080 of the
+     rendered card width, so the carousel scales down on narrow screens without reflowing. */
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3eee5; font-family:'Archivo',system-ui,sans-serif; padding:36px 16px; -webkit-font-smoothing:antialiased; }
+  .deck { width:min(1080px, 100%); margin:0 auto; container-type:inline-size; display:flex; flex-direction:column; gap:24px; }
+  .card { --u:calc(100cqw / 1080); width:100%; aspect-ratio:3/4; border-radius:calc(32 * var(--u)); overflow:hidden; position:relative; isolation:isolate; padding:calc(88 * var(--u)) calc(72 * var(--u)) calc(120 * var(--u)); display:flex; flex-direction:column; box-shadow:0 24px 60px -20px rgba(0,0,0,0.18); }
+  .card::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0.14; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .c7::after { mix-blend-mode:screen; opacity:0.1; }
   .c1 { background:linear-gradient(160deg,#f7d2c2 0%,#f3a98a 100%); color:#3a1d10; }
   .c2 { background:linear-gradient(160deg,#fff7e6 0%,#ffe4b8 100%); color:#3a2e10; }
   .c3 { background:linear-gradient(160deg,#e8f0e3 0%,#bcd6b3 100%); color:#1f3a1f; }
@@ -16,13 +24,20 @@
   .c5 { background:linear-gradient(160deg,#fce7f0 0%,#f5b3ce 100%); color:#4a1b34; }
   .c6 { background:linear-gradient(160deg,#fff8e1 0%,#f7c99b 100%); color:#3a2210; }
   .c7 { background:linear-gradient(160deg,#15140f 0%,#3a2620 100%); color:#fafaf7; }
-  .badge { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px; background:rgba(255,255,255,0.55); backdrop-filter:blur(8px); font-size:18px; font-weight:600; align-self:flex-start; }
-  .num { font-family:Georgia, serif; font-style:italic; font-size:120px; font-weight:700; line-height:0.9; opacity:0.85; margin-bottom:24px; }
-  h2 { font-size:64px; font-weight:900; line-height:1.1; letter-spacing:-0.01em; margin:0 0 32px; }
-  .body { font-size:30px; font-weight:500; line-height:1.55; opacity:0.85; max-width:24ch; }
-  .watermark { position:absolute; bottom:32px; right:36px; font-size:16px; opacity:0.55; font-weight:500; }
-  .pageno { position:absolute; top:36px; right:44px; font-family:'Inter',sans-serif; font-size:18px; font-weight:600; opacity:0.45; letter-spacing:0.08em; }
-  .hero { font-size:120px; font-weight:900; line-height:1.0; letter-spacing:-0.025em; margin:0; }
+  .badge { display:inline-flex; align-items:center; padding:calc(10 * var(--u)) calc(22 * var(--u)); border-radius:999px; background:rgba(255,255,255,0.6); font-size:calc(22 * var(--u)); font-weight:700; align-self:flex-start; }
+  .num { font-family:Georgia,serif; font-style:italic; font-size:calc(240 * var(--u)); font-weight:700; line-height:0.85; opacity:0.85; margin-bottom:auto; letter-spacing:-0.03em; }
+  .card h2 { font-size:calc(100 * var(--u)); font-weight:800; line-height:1; letter-spacing:-0.025em; margin:0 0 calc(40 * var(--u)); text-wrap:balance; max-width:12ch; }
+  .card .body { font-size:calc(42 * var(--u)); font-weight:500; line-height:1.4; opacity:0.88; max-width:24ch; margin:0; text-wrap:pretty; }
+  .card .body + .body { margin-top:calc(32 * var(--u)); }
+  .card .body strong { font-weight:800; }
+  .kicker { font-size:calc(28 * var(--u)); font-weight:700; opacity:0.72; margin-bottom:calc(24 * var(--u)); }
+  .card .hero { font-size:calc(132 * var(--u)); font-weight:900; line-height:0.96; letter-spacing:-0.035em; margin:0; max-width:none; text-wrap:balance; }
+  .swipe { font-size:calc(26 * var(--u)); font-weight:600; opacity:0.65; }
+  .watermark { position:absolute; bottom:calc(36 * var(--u)); right:calc(44 * var(--u)); font-size:calc(19 * var(--u)); opacity:0.55; font-weight:600; }
+  .pageno { position:absolute; top:calc(40 * var(--u)); right:calc(48 * var(--u)); font-size:calc(20 * var(--u)); font-weight:700; opacity:0.45; letter-spacing:0.08em; font-variant-numeric:tabular-nums; }
+  .ctas { display:flex; gap:calc(14 * var(--u)); font-size:calc(26 * var(--u)); font-weight:700; }
+  .ctas span { padding:calc(14 * var(--u)) calc(30 * var(--u)); border-radius:999px; background:rgba(255,255,255,0.12); color:#fafaf7; border:1px solid rgba(255,255,255,0.2); }
+  .ctas span:first-child { background:#e9b94a; color:#15140f; border-color:#e9b94a; }
 </style>
 </head>
 <body>
@@ -30,67 +45,67 @@
 
   <div class="card c1">
     <div class="pageno">01 / 07</div>
-    <div class="badge">⚡ 建议收藏 · 干货预警</div>
+    <div class="badge">Save this one · All signal, no fluff</div>
     <div style="margin:auto 0">
-      <div style="font-size:24px; font-weight:600; opacity:0.7; margin-bottom:18px">AI 工具党 · 必看</div>
-      <h2 class="hero">5 个让你的<br/>AI 编辑<br/>更顺手的<br/><span style="color:#9c2a25">小习惯</span></h2>
+      <div class="kicker">For anyone who lives in AI tools</div>
+      <h2 class="hero">5 <span style="color:#9c2a25">tiny habits</span> for a smoother AI editor</h2>
     </div>
-    <div style="font-size:22px; opacity:0.65; font-weight:500">滑动看 →</div>
-    <div class="watermark">@HTMLAnything · 5/11</div>
+    <div class="swipe">Swipe →</div>
+    <div class="watermark">@HTMLAnything · May 11</div>
   </div>
 
   <div class="card c2">
     <div class="pageno">02 / 07</div>
     <div class="num">01</div>
-    <h2>放弃<br/>完美 prompt</h2>
-    <p class="body">你写的 prompt 不可能一次完美。把它当 <strong>对话</strong>, 不是 SQL。</p>
+    <h2>Drop the perfect prompt</h2>
+    <p class="body">Your prompt won't be perfect on the first try. Treat it as a <strong>conversation</strong>, not a SQL query.</p>
     <div class="watermark">@HTMLAnything</div>
   </div>
 
   <div class="card c3">
     <div class="pageno">03 / 07</div>
     <div class="num">02</div>
-    <h2>让 AI 看见<br/>你的格式</h2>
-    <p class="body">贴 markdown / CSV 之前, 先告诉它 <strong>"我希望输出像 X 风格"</strong>。<br/><br/>给一个具体参考, 比 50 个形容词管用。</p>
+    <h2>Show the AI your format</h2>
+    <p class="body">Before you paste Markdown or CSV, tell it <strong>"I want the output to look like X."</strong></p>
+    <p class="body">One concrete reference beats 50 adjectives.</p>
     <div class="watermark">@HTMLAnything</div>
   </div>
 
   <div class="card c4">
     <div class="pageno">04 / 07</div>
     <div class="num">03</div>
-    <h2>用模板,<br/>别每次重写</h2>
-    <p class="body">把好用的提示词存成模板。HTML Anything 直接选模板就行 ——<br/><br/><strong>9 套世界级设计 system</strong> 现成的。</p>
+    <h2>Use templates, stop rewriting</h2>
+    <p class="body">Save the prompts that work as templates. In HTML Anything you just pick one:</p>
+    <p class="body"><strong>9 world-class design systems</strong>, ready to go.</p>
     <div class="watermark">@HTMLAnything</div>
   </div>
 
   <div class="card c5">
     <div class="pageno">05 / 07</div>
     <div class="num">04</div>
-    <h2>二次编辑<br/>跑 diff</h2>
-    <p class="body">重新生成不是从 0 开始。改完内容<strong>只发 diff</strong>, 让 AI 在已有 HTML 上微调 ——<br/><br/>省 80% token + 保持设计风格。</p>
+    <h2>Edit with diffs</h2>
+    <p class="body">Regenerating doesn't mean starting over. After you edit, <strong>send only the diff</strong> and let the AI adjust the HTML you already have.</p>
+    <p class="body">Saves 80% of tokens and keeps the design intact.</p>
     <div class="watermark">@HTMLAnything</div>
   </div>
 
   <div class="card c6">
     <div class="pageno">06 / 07</div>
     <div class="num">05</div>
-    <h2>复用<br/>本地 session</h2>
-    <p class="body">不用 API Key, 让本地 Claude / Cursor / Codex 跑。<br/><br/><strong>0 边际成本</strong>, 速度比远程 API 快得多。</p>
+    <h2>Reuse your local session</h2>
+    <p class="body">No API key needed. Let your local Claude, Cursor or Codex do the work.</p>
+    <p class="body"><strong>Zero marginal cost</strong>, and far faster than a remote API.</p>
     <div class="watermark">@HTMLAnything</div>
   </div>
 
   <div class="card c7">
     <div class="pageno">07 / 07</div>
     <div style="margin:auto 0">
-      <div style="font-size:24px; font-weight:600; color:#e9b94a; margin-bottom:24px">看完别走 ✨</div>
-      <h2 class="hero" style="color:#fafaf7">工具不是<br/>越多越好,<br/><span style="color:#e9b94a">流程顺</span><br/>才是真的好用。</h2>
+      <div class="kicker" style="color:#e9b94a; opacity:1">Before you go</div>
+      <h2 class="hero" style="color:#fafaf7; font-size:calc(112 * var(--u))">More tools won't fix it. A <span style="color:#e9b94a">smooth workflow</span> will.</h2>
     </div>
-    <div style="display:flex; gap:14px; font-size:22px; font-weight:600">
-      <span style="padding:10px 22px; background:#e9b94a; color:#15140f; border-radius:999px">关注</span>
-      <span style="padding:10px 22px; background:rgba(255,255,255,0.12); color:#fafaf7; border-radius:999px; border:1px solid rgba(255,255,255,0.2)">收藏</span>
-      <span style="padding:10px 22px; background:rgba(255,255,255,0.12); color:#fafaf7; border-radius:999px; border:1px solid rgba(255,255,255,0.2)">分享</span>
-    </div>
-    <div class="watermark" style="color:rgba(255,255,255,0.5)">@HTMLAnything · 每周 AI workflow 实战</div>
+    <div class="ctas"><span>Follow</span><span>Save</span><span>Share</span></div>
+    <div class="watermark" style="color:rgba(255,255,255,0.55); opacity:1">@HTMLAnything · AI workflow tips every week</div>
   </div>
 
 </div>

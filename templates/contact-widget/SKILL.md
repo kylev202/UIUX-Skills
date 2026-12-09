@@ -79,6 +79,20 @@ Clean, minimal SaaS aesthetic. Looks like a real product widget, not a toy demo:
 - **Spacing:** 16px internal padding, 12px gaps between elements
 - **States:** Hover darkens buttons ~5%, active scales bubble 0.95
 
+## Motion layer
+
+Shipped in `example.html`:
+- **Open/close:** the panel springs out of the bubble (`transform-origin: bottom right`, 460ms
+  `cubic-bezier(.2,1.2,.3,1)`, scale 0.92 + 14px + 4px blur). Closing is shorter and quieter (180ms ease-in).
+- **First paint:** the panel pops once (`.cw-enter`), then the welcome, status, actions and input rise in
+  80ms groups. Without JS the panel is simply open.
+- **Bubble icon:** chat and close icons cross-fade with a quarter turn (scale 0.25 to 1, blur 4px to 0).
+  `aria-expanded` and `aria-label` track the state.
+- **Messages:** a sent message springs up from the bottom right into `.cw-thread`. A three-dot typing
+  indicator (900ms) is then replaced by a local receipt from the agent. Wire your backend in
+  `sendMessage()`; the receipt is UI-only.
+- **Safety:** reduced motion keeps only short opacity fades.
+
 ## Inputs
 
 The skill accepts these parameters from the user:

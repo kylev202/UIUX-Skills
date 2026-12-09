@@ -1,10 +1,8 @@
 ---
 name: deck-open-slide-canvas
-zh_name: "1920 画布自由 Deck"
 en_name: "Open-Slide 1920 Canvas Deck"
 emoji: "🎨"
 description: "Locked 1920x1080 canvas deck with React component-level free composition, not bound to a fixed template."
-zh_description: "锁死 1920×1080 画布, React 组件级自由组合, 不绑模板"
 en_description: "Locked 1920x1080 canvas deck with React component-level free composition, not bound to a fixed template."
 category: slides
 scenario: design
@@ -13,10 +11,10 @@ featured: 35
 recommended: 9
 tags: ["canvas", "open-slide", "freeform", "1920", "react"]
 example_id: sample-deck-open-slide-canvas
-example_name: "1920 自由画布 · Sea Indigo"
+example_name: "1920 Free Canvas · Sea Indigo"
 example_format: markdown
-example_tagline: "锁死 1920×1080 + 自由组合"
-example_desc: "Sea Indigo 调色 + 一页大字 question + 角标"
+example_tagline: "Locked 1920×1080 + free composition"
+example_desc: "Sea Indigo palette + a single big-type question slide + corner marks"
 example_source_url: "https://github.com/1weiho/open-slide"
 example_source_label: "1weiho/open-slide"
 od:
@@ -32,39 +30,39 @@ od:
   design_system:
     requires: false
   example_prompt: "Use the Open-Slide 1920 Canvas Deck template to turn my content into a locked 1920x1080 free-composition deck with React component-level layout. Preserve the template's visual signature, use real content and data, and avoid lorem ipsum or placeholder images."
-  example_prompt_i18n:
-    zh-CN: "用「1920 画布自由 Deck」模板把我的内容做成一套「锁死 1920×1080 画布, React 组件级自由组合, 不绑模板」。保持模板的视觉签名，使用真实内容和数据，避免 lorem ipsum 和占位图片。"
 ---
 
-【模板: 1920 画布自由 Deck】
-【意图】不想被模板束缚的场景 (个人作品集、奇特演讲、艺术 / 设计课 deck)。给一个固定 1920×1080 画布 + 极强的类型 / 调色约束, 让 agent 像写 React 组件一样按内容自由排布每一页。Inspired by 1weiho/open-slide。
+[Template: Open-Slide 1920 Canvas Deck]
+[Intent] For decks that should not feel templated (personal portfolios, unusual talks, art or design course decks). Give a fixed 1920×1080 canvas plus very strong type and palette constraints, and let the agent lay out each slide freely from its content, the way you would compose a React component. Inspired by 1weiho/open-slide.
 
-【硬性技术规格】
-- 画布: 每页严格 `width: 1920px; height: 1080px;` 用 `transform: scale(...)` 适配视窗 (默认 `scale(0.7)` 居中)。
-- **绝对禁止 overflow**: 每页内容必须 fit in 1920×1080, 不许滚动条出现。
-- 字号 type scale (px): `2xs:18 · xs:22 · sm:28 · md:36 · lg:48 · xl:64 · 2xl:88 · 3xl:120 · 4xl:160 · 5xl:220`。
-- 边距 padding: 96 / 128 / 160 三档之一。
-- 每页有 `<section class="slide" data-slide-id="<n>">`。
+[Hard technical spec]
+- Canvas: every slide is exactly `width: 1920px; height: 1080px;` and is fitted to the viewport with `transform: scale(...)`. Compute the scale as `min(innerWidth / 1920, innerHeight / 1080)`, centre the slide, and keep a CSS fallback (`scale(0.7)`) so it still renders if JS never runs.
+- Put the palette's background (and any gradient wash or grain) on `body` as well as the canvas, so the letterbox around a scaled slide is seamless instead of a black void.
+- **No overflow, ever**: every slide's content must fit inside 1920×1080, and no scrollbar may appear.
+- Type scale (px): `2xs:18 · xs:22 · sm:28 · md:36 · lg:48 · xl:64 · 2xl:88 · 3xl:120 · 4xl:160 · 5xl:220`. Use `text-wrap: balance` on headlines.
+- Padding: one of three steps, 96 / 128 / 160.
+- Every slide is a `<section class="slide" data-slide-id="<n>">`.
 
-【调色板 — 每个 deck 选 1 套, 全程不改】
-- 🌫 **Ash & Lime** — bg `#f1efea`, ink `#161616`, accent `#c5e803`。
-- 🌌 **Sea Indigo** — bg `#0a0e1a`, ink `#f5f5f7`, accent `#5ac8fa`。
-- 🧉 **Mate Mocha** — bg `#1a1411`, ink `#f5e9d6`, accent `#d97757`。
-- 🌸 **Pearl Rose** — bg `#fdf6f3`, ink `#1a1015`, accent `#ff5d8f`。
+[Palettes: pick one per deck and keep it throughout]
+- **Ash & Lime**: bg `#f1efea`, ink `#161616`, accent `#c5e803`.
+- **Sea Indigo**: bg `#0a0e1a`, ink `#f5f5f7`, accent `#5ac8fa`.
+- **Mate Mocha**: bg `#1a1411`, ink `#f5e9d6`, accent `#d97757`.
+- **Pearl Rose**: bg `#fdf6f3`, ink `#1a1015`, accent `#ff5d8f`.
 
-【布局自由度 — 这是核心】
-- 不强制模板, 每页根据**内容性质**自选布局: cover / question / quote / image-text / 三列 / 五列 / 列表 / 数据卡 / 满版图。
-- 但每页**必须遵守一条规则**: 视觉重心 (visual hierarchy) 只有 1 个 — 一句金句、一个数字、一张图, 不要"什么都强调"。
-- 不许塞两段平等的文字; 真要并列就上 3 列等权重网格。
+[Layout freedom: this is the core]
+- No fixed template. Each slide picks its layout from the **nature of its content**: cover / question / quote / image-text / three columns / five columns / list / data card / full-bleed image.
+- But every slide **must follow one rule**: there is only one visual focal point. One line, one number or one image; never "emphasise everything".
+- Never set two equal blocks of text side by side; if items really are parallel, use a 3-column grid of equal weight.
 
-【字体】
-- 西文: `Inter Tight` (display) + `Inter` (body); 或 `Source Serif Pro` (editorial 风时)。
-- 中文: `Noto Sans SC` (sans 风) 或 `Noto Serif SC` (editorial 风); 不混 sans + serif。
-- mono: `JetBrains Mono` 给数据 / 时间戳。
+[Type]
+- Latin: `Inter Tight` (display) + `Inter` (body), or `Source Serif 4` for an editorial voice. A single serif italic word inside a sans headline is allowed as the one accent of voice.
+- Don't mix sans and serif as equal partners across a deck; pick one voice.
+- Mono: `JetBrains Mono` for data and timestamps.
 
-【设计细节】
-- 严禁 emoji 装饰 (内容里的允许); 严禁多色彩虹; accent 只用一个色。
-- 严禁 SVG icon 套用 lucide / feather 等通用库 (自己写 inline SVG)。
-- 加键盘 ← / → 切换 + hash 同步; 角标固定: 右下 `№N/M`, 左下 deck title。
-- 必须用用户的真实内容; 严禁 lorem ipsum。
-- 单文件 HTML; Tailwind CDN; 不要外链图片。
+[Design details]
+- No decorative emoji (emoji inside the user's content are fine); no multi-colour rainbows; one accent colour only.
+- No generic icon sets such as lucide or feather; write your own inline SVG.
+- Backgrounds stay crisp: sharp radial washes plus an SVG grain overlay, or a structured hairline graphic (rings, grid). No blurred smears.
+- Add ← / → keyboard navigation with hash sync; fixed corner marks: `№N/M` bottom-right, deck title bottom-left.
+- Always use the user's real content; never lorem ipsum.
+- Single-file HTML; Tailwind CDN; no external images.

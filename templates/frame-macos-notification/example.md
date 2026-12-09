@@ -1,8 +1,8 @@
 App: HTML Anything
-Title: 转换完成
-Body: 你的杂志风网页 PPT 已生成 · 31.2 KB · 视频中输出
+Title: Conversion complete
+Body: Magazine web deck ready: 12 slides, 31.2 KB, now in the preview pane. Click to copy for WeChat or X.
 Time: now
 
-二级通知 (堆叠):
-- Cursor · 同步完成 · 8 个文件已上传
-- Spotify · 现在播放 Lo-Fi Essentials
+Older notifications (stacked below):
+- Cursor · Sync complete · 8 files uploaded
+- Spotify · Now playing: Lo-Fi Essentials

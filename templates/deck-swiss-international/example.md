@@ -1,15 +1,15 @@
-# Open Design · 2026 路线图
+# Open Design · 2026 Roadmap
 
-> Klein Blue 主题, 双页预览: S01 Cover + S06 KPI Tower
+> Klein Blue theme, two-slide preview: S01 Cover + S06 KPI Tower
 
-## 一句话
-打造世界级 AI 写作 / 设计基础设施。
+## In one line
+Build world-class infrastructure for AI writing and design.
 
-## Q1-Q4 关键指标
+## Q1-Q4 key metrics
 
-| 维度 | 数字 |
+| Metric | Value |
 |---|---|
-| 模板数 | 75 → 200 |
-| 周活用户 | 12K → 80K |
-| Agent 适配 | 17 → 28 |
-| GitHub Stars | 4.2K → 25K |
+| Templates | 75 → 200 |
+| Weekly active users | 12K → 80K |
+| Agents supported | 17 → 28 |
+| GitHub stars | 4.2K → 25K |

@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>NYT Chart · AI Agent MAU 2018–2026</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  body { font-family:'IBM Plex Sans','Noto Sans SC',system-ui,sans-serif; background:#f7f5ee; color:#1a1a1a; margin:0; }
+  body { font-family:'IBM Plex Sans',system-ui,sans-serif; background:#f7f5ee; color:#1a1a1a; margin:0; }
   .serif { font-family:'Source Serif Pro',Georgia,serif; }
   .mono { font-family:'IBM Plex Mono',ui-monospace,monospace; }
   .nyt-red { color:#a91d1d; }
@@ -16,6 +17,8 @@
   .line { stroke-dasharray:1000; animation: draw 1.4s ease-out forwards; animation-delay: .4s; opacity:0; animation-fill-mode: forwards; }
   .line { animation: draw 1.4s ease-out .4s forwards, fadeIn .1s linear .4s forwards; }
   @keyframes fadeIn { to { opacity:1 } }
+  h1 { text-wrap:balance; }
+  @media (prefers-reduced-motion: reduce) { .line { animation:none; opacity:1; stroke-dasharray:none; } }
 </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-12">
@@ -25,9 +28,8 @@
       <div class="kicker opacity-60 mono">FRAME 04 · CHART</div>
     </header>
 
-    <h1 class="serif mt-3 leading-[1.05] font-medium" style="font-size:clamp(36px,4.4vw,68px)">
-      AI agent 月活在 <span class="nyt-red italic">2024 之后</span> 进入两段抛物线 ——<br/>
-      第一段由云端 Claude / GPT 推动, 第二段由本地 CLI agent 普及。
+    <h1 class="serif mt-3 leading-[1.08] font-medium" style="font-size:clamp(32px,3.9vw,58px)">
+      AI agent use took off after 2024 in <span class="nyt-red italic">two waves</span>: cloud assistants first, then local CLI agents.
     </h1>
 
     <!-- chart -->
@@ -47,35 +49,35 @@
         <text x="20" y="424">0</text>
       </g>
       <!-- area band -->
-      <path d="M 60 410 L 180 405 L 300 395 L 420 380 L 540 355 L 660 320 L 780 270 L 900 195 L 1020 90 L 1020 420 L 60 420 Z" fill="#a91d1d" opacity="0.06"/>
+      <path d="M 60 413 L 180 404 L 300 387 L 420 369 L 540 341 L 660 302 L 780 246 L 900 157 L 1020 60 L 1020 420 L 60 420 Z" fill="#a91d1d" opacity="0.06"/>
       <!-- main line -->
-      <polyline class="line" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
-        points="60,410 180,405 300,395 420,380 540,355 660,320 780,270 900,195 1020,90" />
+      <polyline class="line" pathLength="1000" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+        points="60,413 180,404 300,387 420,369 540,341 660,302 780,246 900,157 1020,60" />
       <!-- accent inflection -->
       <polyline fill="none" stroke="#a91d1d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"
-        points="780,270 900,195 1020,90" />
+        points="780,246 900,157 1020,60" />
       <!-- data points -->
       <g>
-        <circle cx="60" cy="410" r="4" fill="#1a1a1a"/>
-        <circle cx="180" cy="405" r="4" fill="#1a1a1a"/>
-        <circle cx="300" cy="395" r="4" fill="#1a1a1a"/>
-        <circle cx="420" cy="380" r="4" fill="#1a1a1a"/>
-        <circle cx="540" cy="355" r="4" fill="#1a1a1a"/>
-        <circle cx="660" cy="320" r="4" fill="#1a1a1a"/>
-        <circle cx="780" cy="270" r="6" class="nyt-red-fill"/>
-        <circle cx="900" cy="195" r="6" class="nyt-red-fill"/>
-        <circle cx="1020" cy="90" r="6" class="nyt-red-fill"/>
+        <circle cx="60" cy="413" r="4" fill="#1a1a1a"/>
+        <circle cx="180" cy="404" r="4" fill="#1a1a1a"/>
+        <circle cx="300" cy="387" r="4" fill="#1a1a1a"/>
+        <circle cx="420" cy="369" r="4" fill="#1a1a1a"/>
+        <circle cx="540" cy="341" r="4" fill="#1a1a1a"/>
+        <circle cx="660" cy="302" r="4" fill="#1a1a1a"/>
+        <circle cx="780" cy="246" r="6" class="nyt-red-fill"/>
+        <circle cx="900" cy="157" r="6" class="nyt-red-fill"/>
+        <circle cx="1020" cy="60" r="6" class="nyt-red-fill"/>
       </g>
       <!-- annotations -->
       <g class="mono" font-size="11" fill="#1a1a1a">
-        <text x="784" y="250">2024 · 310M</text>
-        <text x="894" y="175" class="nyt-red-fill">2025 · 468M</text>
-        <text x="1010" y="70" class="nyt-red-fill" text-anchor="end">2026 · 640M</text>
+        <text x="768" y="238" text-anchor="end">2024 · 310M</text>
+        <text x="888" y="150" class="nyt-red-fill" text-anchor="end">2025 · 468M</text>
+        <text x="1006" y="50" class="nyt-red-fill" text-anchor="end">2026 · 640M</text>
       </g>
       <!-- inflection callout -->
       <g class="serif" font-style="italic" fill="#a91d1d">
         <text x="800" y="380" font-size="14">⤴ Inflection point</text>
-        <text x="800" y="398" font-size="14">local CLI agents普及</text>
+        <text x="800" y="398" font-size="14">local CLI agents go mainstream</text>
       </g>
       <!-- x labels -->
       <g class="mono" font-size="11" fill="#1a1a1a" opacity="0.6">

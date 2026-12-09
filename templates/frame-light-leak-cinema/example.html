@@ -2,80 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Light Leak Cinema · REEL 03</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Source+Serif+Pro:ital,wght@0,400;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  body { font-family:'Source Serif Pro','Noto Serif SC',Georgia,serif; background:#000; margin:0; min-height:100vh; }
-  .frame {
-    position:relative; width:100%; max-width:1600px; aspect-ratio: 2.39 / 1; margin:0 auto;
-    background:#1a0d08;
-    overflow:hidden;
-  }
-  .scene {
-    position:absolute; inset:0;
+  :root { --cream: #f5e9d6; --amber: #ffb547; --orange: #ff7e3f; --rose: #d97757; --night: #1a0d08; }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { margin: 0; min-height: 100vh; background: #000; display: flex; align-items: center; justify-content: center; padding: 24px;
+    font-family: 'EB Garamond', Georgia, serif; color: var(--cream); }
+  .frame { position: relative; width: 100%; max-width: 1600px; aspect-ratio: 2.39 / 1; overflow: hidden; background: var(--night); isolation: isolate; }
+
+  /* dusk sky: defined bands, no smear */
+  .sky { position: absolute; inset: 0;
+    background: linear-gradient(180deg in oklab, #140905 0%, #2a130b 38%, #5a2614 66%, #8f3f1f 82%, #b8582a 100%); }
+
+  /* light leak: enters from the film edge on the right. A hot core, then amber, orange and rose falloff at set stops */
+  .leak { position: absolute; top: 0; bottom: 0; right: 0; width: 46%; mix-blend-mode: screen; pointer-events: none;
     background:
-      radial-gradient(ellipse at 78% 18%, #ffb547 0%, transparent 38%),
-      radial-gradient(ellipse at 90% 30%, #ff7e3f 0%, transparent 30%),
-      linear-gradient(180deg, transparent 60%, #d97757 110%),
-      radial-gradient(ellipse at 30% 60%, #2a1410 0%, transparent 60%),
-      linear-gradient(135deg, #1a0d08 0%, #28140c 50%, #0a0502 100%);
+      linear-gradient(270deg, rgba(255,246,226,.95) 0%, rgba(255,214,140,.9) 4%, rgba(255,181,71,.75) 12%, rgba(255,126,63,.45) 30%, rgba(217,119,87,.16) 55%, rgba(217,119,87,0) 80%);
+    -webkit-mask: linear-gradient(180deg, #000 0%, #000 45%, rgba(0,0,0,.35) 80%, rgba(0,0,0,.15) 100%);
+            mask: linear-gradient(180deg, #000 0%, #000 45%, rgba(0,0,0,.35) 80%, rgba(0,0,0,.15) 100%); }
+  .leak-2 { position: absolute; top: -10%; left: 52%; width: 9%; height: 120%; transform: skewX(-8deg); mix-blend-mode: screen; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,181,71,0), rgba(255,181,71,.28) 45%, rgba(255,230,190,.42) 50%, rgba(255,181,71,.28) 55%, rgba(255,181,71,0)); }
+  .edge-flash { position: absolute; top: 0; bottom: 0; right: 1.6%; width: 2px; background: #fff3dc; opacity: .7; mix-blend-mode: screen; }
+
+  .city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; }
+
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .scratch { position: absolute; width: 1px; background: var(--cream); opacity: .2; pointer-events: none; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%); }
+  /* sprocket holes along the top and bottom edges */
+  .perfs { position: absolute; left: 0; right: 0; height: 7px; opacity: .55; pointer-events: none;
+    background-image: repeating-linear-gradient(90deg, var(--cream) 0 10px, transparent 10px 28px); }
+  .perfs.top { top: 8px; } .perfs.bottom { bottom: 8px; }
+
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: clamp(9px, .72vw, 11px); letter-spacing: .22em; text-transform: uppercase; }
+  .row { position: absolute; left: 3%; right: 3%; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; z-index: 2; }
+  .row.top { top: 7%; opacity: .78; } .row.bottom { bottom: 7%; opacity: .6; }
+  .title { position: absolute; z-index: 2; left: 8%; bottom: 31%; max-width: 54%; }
+  .title h1 { margin: 12px 0 0; font-weight: 500; font-style: italic; line-height: 1.02; letter-spacing: -.01em;
+    font-size: clamp(36px, 5.6vw, 92px); text-wrap: balance; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+  .title p { margin: 14px 0 0; font-style: italic; font-size: clamp(16px, 1.5vw, 24px); opacity: .82; }
+
+  /* entrance: from underexposed to normal; the leak breathes slowly */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .frame { animation: expose 1.1s cubic-bezier(.2,.7,.2,1) both; }
+    .js .leak { animation: breathe 12s ease-in-out 1.1s infinite alternate; }
   }
-  .grain { position:absolute; inset:0; opacity:0.14; mix-blend-mode:overlay; pointer-events:none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  /* scratches */
-  .scratch { position:absolute; top:0; bottom:0; width:1px; background:#f5e9d6; opacity:0.18; }
-  .vignette { position:absolute; inset:0; background: radial-gradient(circle at center, transparent 50%, rgba(0,0,0,0.6) 100%); }
-  .perfs {
-    position:absolute; left:0; right:0; height:6px;
-    background-image: repeating-linear-gradient(90deg, #f5e9d6 0 8px, transparent 8px 24px);
-    opacity:0.5;
+  @keyframes expose { from { filter: brightness(.25) contrast(1.2); } to { filter: none; } }
+  @keyframes breathe { to { opacity: .78; transform: translateX(3%); } }
+
+  @media (max-width: 720px) {
+    body { padding: 16px; }
+    .row .mid { display: none; }
+    .frame { aspect-ratio: 16 / 9; }
+    .title { left: 6%; max-width: 84%; bottom: 28%; }
+    .title > .mono { display: none; }
+    .title h1 { font-size: 30px; }
+    .row.bottom span:not(:first-child) { display: none; }
+    .perfs { height: 5px; }
+    .city .windows { display: none; }
+    .title p { display: none; }
   }
-  .cream { color:#f5e9d6; }
-  .mono { font-family:'IBM Plex Mono',monospace; }
-  .display { font-family:'EB Garamond','Noto Serif SC',serif; }
-  .chip { font-size:10.5px; letter-spacing:0.22em; text-transform:uppercase; }
 </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-6" style="background:#000">
+<body>
   <div class="frame">
-    <div class="scene"></div>
+    <div class="sky"></div>
+    <div class="leak-2"></div>
+    <div class="leak"></div>
+    <svg class="city" viewBox="0 0 1600 670" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <!-- TV tower, backlit by the leak -->
+      <g fill="#120805">
+        <rect x="1251" y="70" width="3" height="120"/>
+        <rect x="1246" y="180" width="13" height="20"/>
+        <circle cx="1252.5" cy="246" r="34"/>
+        <rect x="1236" y="276" width="33" height="10" rx="2"/>
+        <path d="M1242 286 L1263 286 L1268 670 L1237 670 Z"/>
+      </g>
+      <path d="M0 670 L0 562 L64 562 L64 510 L136 510 L136 574 L176 574 L176 524 L296 524 L296 550 L336 550 L336 574 L424 574 L424 562 L512 562 L512 574 L552 574 L552 538 L624 538 L624 562 L664 562 L664 524 L704 524 L704 574 L776 574 L776 524 L896 524 L896 562 L936 562 L936 510 L1040 510 L1040 574 L1128 574 L1128 524 L1216 524 L1216 574 L1288 574 L1288 574 L1344 574 L1344 494 L1432 494 L1432 550 L1488 550 L1488 562 L1560 562 L1560 574 L1600 574 L1600 670 Z" fill="#120805"/>
+      <path d="M0 562 L64 562 L64 510 L136 510 L136 574 L176 574 L176 524 L296 524 L296 550 L336 550 L336 574 L424 574 L424 562 L512 562 L512 574 L552 574 L552 538 L624 538 L624 562 L664 562 L664 524 L704 524 L704 574 L776 574 L776 524 L896 524 L896 562 L936 562 L936 510 L1040 510 L1040 574 L1128 574 L1128 524 L1216 524 L1216 574 L1288 574 L1288 574 L1344 574 L1344 494 L1432 494 L1432 550 L1488 550 L1488 562 L1560 562 L1560 574 L1600 574 L1600 670" fill="none" stroke="#ffb547" stroke-opacity=".22" stroke-width="1.5"/>
+      <g class="windows" fill="#ffcf7a" fill-opacity=".85"><rect x="19" y="582" width="5" height="8"/><rect x="84" y="571" width="5" height="8"/><rect x="275" y="546" width="5" height="8"/><rect x="256" y="545" width="5" height="8"/><rect x="478" y="595" width="5" height="8"/><rect x="639" y="581" width="5" height="8"/><rect x="650" y="595" width="5" height="8"/><rect x="687" y="581" width="5" height="8"/><rect x="686" y="574" width="5" height="8"/><rect x="716" y="595" width="5" height="8"/><rect x="1176" y="581" width="5" height="8"/><rect x="1470" y="572" width="5" height="8"/></g>
+    </svg>
+    <div class="edge-flash"></div>
 
-    <!-- scratches -->
-    <div class="scratch" style="left:14%;height:38%"></div>
-    <div class="scratch" style="left:42%;height:60%;top:20%;opacity:0.12"></div>
-    <div class="scratch" style="left:71%;height:30%;top:55%"></div>
+    <div class="scratch" style="left:14%;top:0;height:38%"></div>
+    <div class="scratch" style="left:42%;top:20%;height:60%;opacity:.12"></div>
+    <div class="scratch" style="left:71%;top:55%;height:30%"></div>
 
-    <!-- letterbox bars - actually built into aspect ratio container; perfs on top -->
-
-    <!-- top caption -->
-    <header class="absolute top-6 left-10 right-10 flex items-baseline justify-between chip mono cream opacity-70 z-10">
-      <span>REEL 03 · CH I · MMXXVI</span>
-      <span>A Quiet Year in Berlin</span>
+    <header class="row top mono">
+      <span>Reel 03 · Ch I · MMXXVI</span>
+      <span class="mid">A Quiet Year in Berlin</span>
       <span>00:03:21</span>
     </header>
 
-    <!-- main text -->
-    <main class="absolute z-10 cream" style="left:8%; bottom:18%; max-width:60%">
-      <div class="chip mono opacity-70">Reel III · Title</div>
-      <h1 class="display mt-3 leading-[1.05] italic font-medium" style="font-size:clamp(40px,5.5vw,84px); color:#f5e9d6">
-        A Quiet Year<br/>
-        <span style="font-style:italic">in</span> Berlin.
-      </h1>
-      <p class="display mt-4 italic opacity-80 text-[22px]">
-        A short film about typesetting, in fourteen reels.
-      </p>
+    <main class="title">
+      <div class="mono" style="opacity:.72">Reel III · Title</div>
+      <h1>A Quiet Year in Berlin.</h1>
+      <p>A short film about typesetting, in fourteen reels.</p>
     </main>
 
-    <!-- bottom right meta -->
-    <footer class="absolute bottom-6 left-10 right-10 flex items-baseline justify-between chip mono cream opacity-50 z-10">
+    <footer class="row bottom mono">
       <span>52.5200° N · 13.4050° E</span>
-      <span>FILMED ON 35MM · PROXY 1080P</span>
-      <span>FRAME · LIGHT-LEAK-CINEMA</span>
+      <span class="mid">Filmed on 35mm · Proxy 1080p</span>
+      <span>Frame · Light-leak cinema</span>
     </footer>
 
+    <div class="perfs top"></div><div class="perfs bottom"></div>
     <div class="grain"></div>
     <div class="vignette"></div>
   </div>
+<script>document.documentElement.classList.add('js');</script>
 </body>
 </html>

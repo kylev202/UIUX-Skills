@@ -49,6 +49,15 @@ Distilled from [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) â
 - Stagger lists by `--index * 80ms`.
 - Animate only `transform` and `opacity`.
 
+## Motion layer
+
+Shipped in `example.html` (effects copied from `.claude/skills/unslop/references/library/components/effects/`). It is slow and typographic: type moves, boxes don't.
+- **Hero:** the headline words rise out of their own line box (`split-text.html`, masked variant: `.w` clips, `.wi` slides from `translateY(108%)`, 1100ms, 55ms stagger, `<em>` kept). The eyebrow, lede and actions follow as a group (`.hero-follow`, `--d`). It starts after `document.fonts.ready` (max 700ms).
+- **Scroll reveal** (`scroll-reveal.html`): `[data-reveal]` rises 12px over 700ms `cubic-bezier(0.16,1,0.3,1)`; bento cells and tiers stagger 80ms.
+- **Manifesto line:** the contrast heading (`[data-manifesto]`) brightens word by word as it scrolls through the viewport. It only brightens, never dims back. Dim colour: `.manifesto .mw`.
+- **Strike draw:** in "what it isn't", a 1px line is drawn through each refused feature as its cell arrives. Without JS, a plain `line-through` stays.
+- **Safety:** hidden states only exist under `.js`. Reduced motion shows everything in place, strikes drawn and the manifesto at full colour.
+
 ## Pre-flight
 
 - [ ] Serif display + grotesque body pairing present

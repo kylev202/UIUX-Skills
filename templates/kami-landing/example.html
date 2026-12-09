@@ -5,12 +5,13 @@
 <meta name='viewport' content='width=device-width, initial-scale=1' />
 <title>Open Design — Designing intelligence on warm paper.</title>
 <meta name='description' content='Open Design as a kami one-pager. Warm parchment canvas, ink-blue accent, serif at one weight, no italic, no cool grays.' />
+<script>document.documentElement.classList.add('js')</script>
 <link rel='preconnect' href='https://fonts.googleapis.com' />
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
 <link href='https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap' rel='stylesheet' />
 <style>
 /*
- * kami (紙 / 纸) — canonical one-pager stylesheet.
+ * kami (Japanese for "paper") — canonical one-pager stylesheet.
  *
  * SINGLE SOURCE OF TRUTH for the kami-landing skill's visual system.
  * Tokens, type rules, and the "ten invariants" are defined by
@@ -459,6 +460,32 @@ a:hover { color: var(--brand-light); }
 }
 .legal b { color: var(--near-black); font-weight: 500; }
 
+/* ---------- motion layer: restrained ink ----------
+ * Paper does not bounce. Words settle from a faint bleed into a sharp stroke, rules are drawn
+ * like a pen across the sheet, sections surface without travelling. Opacity, blur(<=4px), scale on
+ * hairlines only. Hidden states exist only under .js, so the page reads complete without script.
+ */
+:root { --ink-ease: cubic-bezier(0.2, 0.6, 0.2, 1); --pen-ease: cubic-bezier(0.65, 0, 0.25, 1); }
+/* hero headline (effects/split-text.html, ink variant: no rise, blur-to-sharp) */
+.js [data-ink] .w { opacity: 0; filter: blur(4px); transition: opacity 1200ms var(--ink-ease), filter 1200ms var(--ink-ease); transition-delay: calc(200ms + var(--i) * 80ms); }
+.js [data-ink].is-in .w { opacity: 1; filter: none; }
+.js .ink-follow { opacity: 0; transition: opacity 1000ms var(--ink-ease); transition-delay: var(--d, 0ms); }
+.js .is-in .ink-follow, .js .ink-follow.is-in { opacity: 1; }
+/* ruled lines drawn left to right: the eyebrow rule and the manifesto's ink-blue stroke */
+.js .eyebrow-row { position: relative; border-bottom-color: transparent; }
+.js .eyebrow-row::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--border); transform: scaleX(0); transform-origin: left; transition: transform 1400ms var(--pen-ease); }
+.js .eyebrow-row.is-in::after { transform: none; }
+.js .manifesto .body { position: relative; border-left-color: transparent; }
+.js .manifesto .body::before { content: ''; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: var(--brand); transform: scaleY(0); transform-origin: top; transition: transform 900ms var(--pen-ease); }
+.js .manifesto.is-in .body::before { transform: none; }
+/* sections surface in place (effects/scroll-reveal.html, no translate) */
+.js [data-surface] { opacity: 0; filter: blur(2px); transition: opacity 900ms var(--ink-ease), filter 900ms var(--ink-ease); transition-delay: var(--d, 0ms); }
+.js [data-surface].is-in, .js .is-in > [data-surface] { opacity: 1; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-ink] .w, .js .ink-follow, .js [data-surface] { opacity: 1; filter: none; transition: none; }
+  .js .eyebrow-row::after, .js .manifesto .body::before { transform: none; transition: none; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
   .shell { padding: 64px 48px 96px; }
@@ -468,12 +495,15 @@ a:hover { color: var(--brand-light); }
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .metric:nth-child(2n) { border-right: 0; }
   .metric:nth-child(-n+2) { border-bottom: 1px solid var(--border-soft); }
-  .chapter { grid-template-columns: 1fr; gap: 22px; }
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .footer { grid-template-columns: 1fr 1fr; gap: 36px; }
   .footer .kicker { font-size: 44px; }
 }
 @media (max-width: 640px) {
   .shell { padding: 48px 24px 72px; }
+  .eyebrow-row { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 56px; }
+  .eyebrow-row .meta { flex-wrap: wrap; gap: 6px 16px; }
+  .eyebrow-row .meta span { white-space: nowrap; }
   .hero-copy h1 { font-size: 46px; line-height: 1.08; letter-spacing: -0.6px; }
   .hero-copy .tagline { font-size: 17px; }
   .metrics { grid-template-columns: 1fr; }
@@ -491,11 +521,11 @@ a:hover { color: var(--brand-light); }
 <main class='shell'>
 
   <!-- ============ EYEBROW ROW ============ -->
-  <div class='eyebrow-row' data-od-id='eyebrow-row'>
+  <div class='eyebrow-row' data-hero data-od-id='eyebrow-row'>
     <div class='lang'>
       <a href='#' class='active'>EN</a>
-      <a href='#'>中文</a>
-      <a href='#'>日本語</a>
+      <a href='#'>ZH</a>
+      <a href='#'>JA</a>
     </div>
     <div class='meta'>
       <span><b>Vol. 01</b> · Issue Nº 26</span>
@@ -506,12 +536,12 @@ a:hover { color: var(--brand-light); }
   </div>
 
   <!-- ============ HERO ============ -->
-  <section class='hero' data-od-id='hero'>
+  <section class='hero' data-hero data-od-id='hero'>
     <div class='hero-copy'>
-      <h1>Designing intelligence on warm <span class='ink'>paper</span>.</h1>
-      <p class='tagline'>The open-source studio for editorial documents, white papers, and one-pagers — typeset by your own coding agent.</p>
+      <h1 data-ink>Designing intelligence on warm <span class='ink'>paper</span>.</h1>
+      <p class='tagline ink-follow' style='--d: 900ms'>The open-source studio for editorial documents, white papers, and one-pagers — typeset by your own coding agent.</p>
     </div>
-    <div class='hero-tokens'>
+    <div class='hero-tokens ink-follow' style='--d: 1150ms'>
       <span class='row'><b>31</b> <span>Skills</span></span>
       <span class='row'><b>72</b> <span>Systems</span></span>
       <span class='row'><b>12</b> <span>Agents · BYOK</span></span>
@@ -519,9 +549,9 @@ a:hover { color: var(--brand-light); }
   </section>
 
   <!-- ============ MANIFESTO ============ -->
-  <section class='manifesto' data-od-id='manifesto'>
-    <span class='label'>Manifesto · Nº 01</span>
-    <div>
+  <section class='manifesto' data-reveal data-od-id='manifesto'>
+    <span class='label' data-surface>Manifesto · Nº 01</span>
+    <div data-surface style='--d: 450ms'>
       <p class='body'>
         We treat your existing coding agent as a <strong>creative collaborator</strong>, not a black box. Open Design gives it 31 composable skills and 72 brand-grade design systems, then steps out of the way. The output is a real file — not a prompt — that you can hand to a client tomorrow.
       </p>
@@ -534,22 +564,22 @@ a:hover { color: var(--brand-light); }
 
   <!-- ============ METRICS ============ -->
   <section class='metrics' data-od-id='metrics'>
-    <div class='metric'>
+    <div class='metric' data-surface data-reveal>
       <div class='value'>31</div>
       <div class='label'>Skills</div>
       <div class='sub'>file-based, shippable today, drop-in compatible with Claude Code.</div>
     </div>
-    <div class='metric'>
+    <div class='metric' data-surface data-reveal>
       <div class='value'>72</div>
       <div class='label'>Design systems</div>
       <div class='sub'>portable DESIGN.md tokens — Linear, Vercel, Stripe, Apple, kami…</div>
     </div>
-    <div class='metric'>
+    <div class='metric' data-surface data-reveal>
       <div class='value'>12</div>
       <div class='label'>Agent CLIs</div>
       <div class='sub'>auto-detected on your $PATH; switch backends in one keystroke.</div>
     </div>
-    <div class='metric'>
+    <div class='metric' data-surface data-reveal>
       <div class='value'>3</div>
       <div class='label'>Commands</div>
       <div class='sub'>from <code>git clone</code> to first artifact, locally and offline.</div>
@@ -559,7 +589,7 @@ a:hover { color: var(--brand-light); }
   <!-- ============ CHAPTERS ============ -->
   <section class='chapters' data-od-id='chapters'>
 
-    <article class='chapter' data-od-id='chapter-01'>
+    <article class='chapter' data-surface data-reveal data-od-id='chapter-01'>
       <div class='head'>
         <p class='num'>01</p>
         <h2 class='title'>What it is</h2>
@@ -587,7 +617,7 @@ pnpm tools-dev</pre>
       </div>
     </article>
 
-    <article class='chapter' data-od-id='chapter-02'>
+    <article class='chapter' data-surface data-reveal data-od-id='chapter-02'>
       <div class='head'>
         <p class='num'>02</p>
         <h2 class='title'>How it feels</h2>
@@ -606,7 +636,7 @@ pnpm tools-dev</pre>
       </div>
     </article>
 
-    <article class='chapter' data-od-id='chapter-03'>
+    <article class='chapter' data-surface data-reveal data-od-id='chapter-03'>
       <div class='head'>
         <p class='num'>03</p>
         <h2 class='title'>What ships next</h2>
@@ -630,7 +660,7 @@ pnpm tools-dev</pre>
   </section>
 
   <!-- ============ FOOTER ============ -->
-  <footer class='footer' data-od-id='footer'>
+  <footer class='footer' data-surface data-reveal data-od-id='footer'>
     <div>
       <h2 class='kicker'>Open <span class='ink'>Design.</span></h2>
       <p class='colophon'>
@@ -663,11 +693,48 @@ pnpm tools-dev</pre>
     </div>
   </footer>
 
-  <div class='legal'>
+  <div class='legal' data-surface data-reveal>
     <span><b>Open Design</b> · Apache-2.0 · MMXXVI</span>
-    <span>Composed in kami · 紙 · 纸 · paper-first</span>
+    <span>Composed in kami · paper-first</span>
   </div>
 
 </main>
+<script>
+  // Motion layer (optional; the page is complete without it). Adapted from unslop effects
+  // split-text.html and scroll-reveal.html, restyled as ink on kami paper.
+  (() => {
+    // headline words, keeping the ink-blue <span> intact; original text stays in aria-label
+    document.querySelectorAll('[data-ink]').forEach(el => {
+      el.setAttribute('aria-label', el.textContent.trim().replace(/\s+/g, ' '));
+      let i = 0;
+      const walk = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType === 1) return walk(n);
+        if (n.nodeType !== 3) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) return frag.append(' ');
+          const w = document.createElement('span');
+          w.className = 'w'; w.setAttribute('aria-hidden', 'true'); w.textContent = p; w.style.setProperty('--i', i++);
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      });
+      walk(el);
+    });
+    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(() =>
+      document.querySelectorAll('[data-hero], [data-ink]').forEach(el => el.classList.add('is-in'))));
+
+    // metrics surface one after another
+    document.querySelectorAll('.metric[data-reveal]').forEach((el, i) => el.style.setProperty('--d', i * 110 + 'ms'));
+    // enter-on-view; anything above the item that entered is shown too, so fast scrolls leave no gaps
+    const items = [...document.querySelectorAll('[data-reveal]')];
+    const show = el => { el.classList.add('is-in'); io.unobserve(el); };
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) items.slice(0, items.indexOf(e.target) + 1).forEach(show);
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => io.observe(el));
+  })();
+</script>
 </body>
 </html>

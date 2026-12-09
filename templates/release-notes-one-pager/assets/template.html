@@ -17,6 +17,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>[REPLACE] Page title · brand</title>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-entered')},2000);</script>
   <style>
     /* ─── tokens ─────────────────────────────────────────────────────────
        Six variables. Bind them to the active DESIGN.md and stop.
@@ -58,6 +59,9 @@
 
       --radius: 10px;
       --radius-lg: 16px;
+
+      /* motion — one ease-out curve for every entrance and press */
+      --ease-out: cubic-bezier(.2, .7, .2, 1);
     }
 
     /* ─── reset & base ──────────────────────────────────────────────── */
@@ -146,9 +150,8 @@
       font-size: 15px;
       font-weight: 500;
       letter-spacing: -0.005em;
-      transition: transform 0.05s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.16s var(--ease-out), background 0.15s ease, border-color 0.15s ease;
     }
-    .btn:active { transform: translateY(1px); }
     .btn-primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
     .btn-primary:hover { background: color-mix(in oklch, var(--accent) 88%, black); }
     .btn-secondary { background: transparent; color: var(--fg); border-color: var(--border); }
@@ -281,7 +284,9 @@
 
     /* ─── hero variants used by layouts.md ──────────────────────────── */
     .hero          { padding-block: clamp(80px, 12vw, 160px); }
-    .hero-center   { text-align: center; max-width: 32ch; margin-inline: auto; }
+    .hero-center   { text-align: center; max-width: 880px; margin-inline: auto; }
+    .hero-center h1, .hero-center .lead { margin-inline: auto; }
+    .hero-center h1 { max-width: 16ch; }
     .hero h1       { margin-bottom: var(--gap-md); }
     .hero .lead    { margin-bottom: var(--gap-lg); }
     .hero-cta      { display: inline-flex; gap: var(--gap-sm); flex-wrap: wrap; }
@@ -298,6 +303,35 @@
     /* ─── list (unordered/ordered list with consistent spacing) ─────── */
     .list { margin: 16px 0 0; padding: 0 0 0 18px; }
     .list li { margin: 8px 0; color: var(--fg); font-size: var(--fs-body); }
+
+    /* ─── small screens: brand + one CTA in the nav (declared after .topnav nav so it wins) */
+    @media (max-width: 720px) {
+      .topnav nav { display: none; }
+      .topnav-inner { flex-wrap: nowrap; }
+      .topnav .btn { white-space: nowrap; }
+    }
+
+    /* ─── motion layer (unslop effects: split-text + scroll-reveal; MIT) ─
+       Applied automatically by the script at the end of <body>:
+       · first section = hero: h1 words rise in, then each following block fades up ~100ms apart
+       · later sections: blocks fade up as they scroll in (grid cells stagger 90ms)
+       Nothing is hidden unless JS runs; reduced motion shows everything at once.
+       Knobs: --stagger / --dur / --rise on [data-split]; data-reveal-delay="ms". */
+    [data-split] { --stagger: 50ms; --dur: 700ms; --rise: 0.45em; }
+    [data-split] .s-unit { max-width: 100%; overflow-wrap: anywhere; }
+    .js [data-split] .s-unit { display: inline-block; opacity: 0; transform: translateY(var(--rise)); filter: blur(6px); }
+    .is-entered [data-split] .s-unit { opacity: 1; transform: none; filter: none;
+      transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), filter var(--dur) ease-out;
+      transition-delay: calc(var(--i) * var(--stagger)); }
+    .js [data-enter] { opacity: 0; transform: translateY(12px); }
+    .is-entered [data-enter] { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) var(--d, 0ms), transform .6s var(--ease-out) var(--d, 0ms); }
+    [data-reveal].is-pending { opacity: 0; transform: translateY(16px); }
+    [data-reveal].is-pending.is-in { opacity: 1; transform: none; transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+    .btn:active { transform: scale(0.97); }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-split] .s-unit, .js [data-enter], [data-reveal].is-pending { opacity: 1; transform: none; filter: none; transition: none; }
+      .btn, .btn-arrow::after { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -338,5 +372,58 @@
       <span class="meta">[REPLACE] tagline · contact@example.com</span>
     </div>
   </footer>
+
+  <!-- motion layer: keep this script; it tags sections automatically (see the CSS note above) -->
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const split = el => {
+      const text = el.textContent.replace(/\s+/g, ' ').trim();
+      el.setAttribute('aria-label', text); el.setAttribute('data-split', '');
+      el.textContent = '';
+      let i = 0;
+      for (const p of text.split(/(\s+)/)) {
+        if (/^\s+$/.test(p)) { el.append(p); continue; }
+        const s = document.createElement('span');
+        s.className = 's-unit'; s.textContent = p; s.setAttribute('aria-hidden', 'true');
+        s.style.setProperty('--i', i++);
+        el.append(s);
+      }
+      return i;
+    };
+    const sections = [...document.querySelectorAll('main > section')];
+    const hero = sections[0];
+    if (hero) {
+      const box = hero.querySelector('.container') || hero;
+      const items = [];
+      for (const c of box.children) (c.tagName === 'DIV' && c.querySelector('h1')) ? items.push(...c.children) : items.push(c);
+      let d = 0;
+      for (const el of items) {
+        if (el.tagName === 'H1') { d = Math.max(d, split(el) * 50 + 120); continue; }
+        el.setAttribute('data-enter', ''); el.style.setProperty('--d', d + 'ms'); d += 100;
+      }
+    }
+    for (const sec of sections.slice(1)) {
+      for (const el of (sec.querySelector('.container') || sec).children) {
+        if (/\bgrid-/.test(el.className)) [...el.children].forEach((c, j) => { c.dataset.reveal = ''; c.dataset.revealDelay = Math.min(j, 3) * 90; });
+        else el.dataset.reveal = '';
+      }
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-entered')));
+    if (reduce || !('IntersectionObserver' in window)) return;
+    // only content still below the fold at the first scroll is hidden, then revealed on entry
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) {
+        e.target.style.transitionDelay = (e.target.dataset.revealDelay || 0) + 'ms';
+        e.target.classList.add('is-in'); io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    addEventListener('scroll', () => {
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('is-pending'); io.observe(el); }
+      });
+    }, { once: true, passive: true });
+  })();
+  </script>
 </body>
 </html>

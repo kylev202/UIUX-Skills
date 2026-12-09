@@ -11,8 +11,6 @@ triggers:
   - "help center"
   - "support page"
   - "Q&A"
-  - "常见问题"
-  - "帮助中心"
 od:
   mode: prototype
   platform: desktop
@@ -71,6 +69,20 @@ Produce a single FAQ page with collapsible accordion sections, search, and categ
    - Search is case-insensitive and filters by matching text.
    - Only one accordion item expanded at a time (optional, depends on UX preference).
    - Mobile-friendly (accordion headers are tappable, search is usable).
+
+## Motion layer
+
+Functional motion only, shipped in `example.html`:
+- **Accordion height:** answers animate their real height with `grid-template-rows: 0fr → 1fr` (320ms),
+  not `max-height`, so long answers never clip. Content fades in after the panel starts opening and is
+  `visibility: hidden` when closed (out of the tab order). The chevron turns in 280ms. The first answer
+  starts open in the preview.
+- **Category filter:** one blue indicator glides behind the active pill (gliding indicator from
+  `.claude/skills/unslop/references/library/components/effects/``scroll-stack-and-nav.html`, works across wrapped rows).
+  Pills get `aria-pressed`.
+- **Filter feedback:** items that remain after a search or filter re-enter with a 6px, 260ms stagger
+  (30ms, capped at 8). "No results" fades in.
+- **Safety:** without JS every answer is open. Reduced motion removes every transition and animation.
 
 ## Output contract
 

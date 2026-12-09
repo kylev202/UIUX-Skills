@@ -3,37 +3,56 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pricing — Filebase</title>
+  <title>Pricing · Filebase</title>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-entered')},2000);</script>
   <style>
     :root {
       --bg: #fafaf9; --fg: #1c1b1a; --muted: #6b6964; --border: #e6e4e0;
       --accent: #c96442; --surface: #ffffff;
+      --on-dark: #f4f2ee; --on-dark-muted: #b5b1aa; --dark-rule: rgba(255,255,255,0.12);
+      --ease-out: cubic-bezier(.2, .7, .2, 1);
     }
     * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    h1, h2, h3 { text-wrap: balance; }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 -apple-system, system-ui, sans-serif; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 32px 96px; }
     header { text-align: center; margin-bottom: 64px; }
-    header h1 { font-size: clamp(40px, 5vw, 60px); letter-spacing: -0.02em; margin: 0 0 14px; }
+    header h1 { font-size: clamp(40px, 5vw, 60px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 14px; }
     header p { font-size: 18px; color: var(--muted); margin: 0 auto; max-width: 50ch; }
-    .toggle { display: inline-flex; margin-top: 28px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); overflow: hidden; }
-    .toggle button { font: inherit; cursor: pointer; padding: 8px 18px; border: none; background: transparent; color: var(--muted); }
-    .toggle button.active { background: var(--fg); color: white; }
+    .toggle { position: relative; display: inline-flex; gap: 2px; padding: 3px; margin-top: 28px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+    .toggle button { position: relative; z-index: 1; font: inherit; cursor: pointer; padding: 7px 18px; border: none; border-radius: 999px; background: transparent; color: var(--muted); transition: color .2s ease; }
+    .toggle button[aria-pressed="true"] { color: white; background: var(--fg); }
+    .toggle__ind { position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 999px; background: var(--fg); transition: transform .35s var(--ease-out), width .35s var(--ease-out); }
+    .toggle.has-ind button[aria-pressed="true"] { background: transparent; }
     .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 64px; }
     @media (max-width: 800px) { .tiers { grid-template-columns: 1fr; } }
-    .tier { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 36px 32px; }
-    .tier.featured { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(201,100,66,0.08); }
+    .tier { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 36px 32px; display: flex; flex-direction: column; }
+    .tier ul { flex: 1; }
+    .tier.featured { background: var(--fg); color: var(--on-dark); border-color: var(--fg); box-shadow: 0 18px 40px -18px rgba(28,27,26,0.45); }
+    .tier.featured .desc, .tier.featured .price small, .tier.featured .billing { color: var(--on-dark-muted); }
+    .tier.featured ul li { color: var(--on-dark); border-top-color: var(--dark-rule); }
+    .tier.featured ul li:first-child { border-top: none; }
     .tier h2 { margin: 0 0 4px; font-size: 18px; letter-spacing: -0.01em; }
     .tier .desc { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
-    .tier .price { font-size: 48px; letter-spacing: -0.025em; line-height: 1; margin-bottom: 6px; }
+    .tier .price { font-size: 48px; letter-spacing: -0.025em; line-height: 1; margin-bottom: 6px; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 8px; }
+    .tier .billing { font-size: 13px; color: var(--muted); margin: 8px 0 0; min-height: 1.4em; }
+    /* odometer (unslop numbers.html) */
+    .odo { display: inline-flex; line-height: 1; }
+    .odo__d { display: inline-block; height: 1em; overflow: hidden; }
+    .odo__col { display: flex; flex-direction: column; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+    .odo__col span { height: 1em; }
     .tier .price small { font-size: 14px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
     .tier ul { list-style: none; padding: 0; margin: 24px 0 28px; font-size: 14px; }
     .tier ul li { padding: 8px 0; color: var(--fg); border-top: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-start; }
     .tier ul li::before { content: '✓'; color: var(--accent); flex-shrink: 0; }
     .tier ul li:first-child { border-top: none; }
-    button.cta { font: inherit; cursor: pointer; padding: 12px 18px; border-radius: 8px; width: 100%; font-weight: 500; }
+    button.cta { font: inherit; cursor: pointer; padding: 12px 18px; border-radius: 8px; width: 100%; font-weight: 500; transition: transform .16s var(--ease-out), background-color .15s ease, border-color .15s ease; }
+    button.cta:active { transform: scale(0.97); }
+    .cta-primary:hover { background: color-mix(in oklch, var(--accent) 88%, black); }
+    .cta-secondary:hover { border-color: var(--fg); }
     .cta-primary { background: var(--accent); color: white; border: 1px solid var(--accent); }
     .cta-secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
-    .featured-pill { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: white; margin-bottom: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
     .compare { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .compare h3 { padding: 24px 28px; margin: 0; font-size: 16px; border-bottom: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -46,24 +65,42 @@
     details { padding: 16px 0; border-top: 1px solid var(--border); }
     details summary { font-weight: 500; cursor: pointer; }
     details p { margin: 10px 0 0; color: var(--muted); }
+    @media (max-width: 600px) { .wrap { padding: 48px 20px 72px; } table { font-size: 13px; } th, td { padding: 10px 8px; } .compare h3 { padding: 20px 16px; } }
+
+    /* ── motion layer (unslop effects: split-text, scroll-reveal, numbers, gliding pills; MIT) ── */
+    [data-split] { --stagger: 55ms; --dur: 700ms; --rise: 0.45em; }
+    .js [data-split] .s-unit { display: inline-block; white-space: pre; opacity: 0; transform: translateY(var(--rise)); filter: blur(6px); }
+    .is-entered [data-split] .s-unit { opacity: 1; transform: none; filter: none;
+      transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), filter var(--dur) ease-out;
+      transition-delay: calc(var(--i) * var(--stagger)); }
+    .js [data-enter] { opacity: 0; transform: translateY(12px); }
+    .is-entered [data-enter] { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) var(--d, 0ms), transform .6s var(--ease-out) var(--d, 0ms); }
+    [data-reveal].is-pending { opacity: 0; transform: translateY(16px); }
+    [data-reveal].is-pending.is-in { opacity: 1; transform: none; transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-split] .s-unit, .js [data-enter], [data-reveal].is-pending { opacity: 1; transform: none; filter: none; transition: none; }
+      .odo__col, .toggle__ind, button.cta { transition: none; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header data-od-id="header">
-      <h1>One flat rate. No throttling.</h1>
-      <p>Start free. Pick a paid tier the day you outgrow it. Switch yearly billing for two months off.</p>
-      <div class="toggle">
-        <button class="active">Monthly</button>
-        <button>Yearly · save 17%</button>
+      <h1 data-split>One flat rate. No throttling.</h1>
+      <p data-enter style="--d: 300ms">Start free. Pick a paid tier the day you outgrow it. Switch to yearly billing for two months off.</p>
+      <div class="toggle" role="group" aria-label="Billing period" data-enter style="--d: 400ms">
+        <span class="toggle__ind" aria-hidden="true"></span>
+        <button type="button" aria-pressed="true" data-period="monthly">Monthly</button>
+        <button type="button" aria-pressed="false" data-period="yearly">Yearly · save 17%</button>
       </div>
     </header>
 
     <section class="tiers" data-od-id="tiers">
-      <div class="tier">
+      <div class="tier" data-od-id="tier-solo" data-enter style="--d: 500ms">
         <h2>Solo</h2>
         <p class="desc">For individuals.</p>
-        <div class="price">$8 <small>/ month</small></div>
+        <div class="price"><span class="odo" data-odometer data-monthly="8" data-yearly="6.67">$8</span><small data-unit>/ month</small></div>
+        <p class="billing" data-billing data-yearly-text="$80 billed once a year">Billed monthly</p>
         <ul>
           <li>1 TB storage</li>
           <li>Block-level sync</li>
@@ -72,11 +109,11 @@
         </ul>
         <button class="cta cta-secondary">Choose Solo</button>
       </div>
-      <div class="tier featured">
-        <span class="featured-pill">Recommended</span>
+      <div class="tier featured" data-od-id="tier-team" data-enter style="--d: 580ms">
         <h2>Team</h2>
         <p class="desc">For teams up to 50 people.</p>
-        <div class="price">$14 <small>/ seat / month</small></div>
+        <div class="price"><span class="odo" data-odometer data-monthly="14" data-yearly="11.67">$14</span><small data-unit>/ seat / month</small></div>
+        <p class="billing" data-billing data-yearly-text="$140 per seat, billed once a year">Billed monthly</p>
         <ul>
           <li>5 TB pooled storage</li>
           <li>Shared folders & granular roles</li>
@@ -86,10 +123,11 @@
         </ul>
         <button class="cta cta-primary">Choose Team</button>
       </div>
-      <div class="tier">
+      <div class="tier" data-od-id="tier-enterprise" data-enter style="--d: 660ms">
         <h2>Enterprise</h2>
         <p class="desc">SSO, on-prem keys, 99.99% SLA.</p>
         <div class="price">Custom</div>
+        <p class="billing">Annual contract</p>
         <ul>
           <li>Unlimited storage</li>
           <li>SAML / SCIM provisioning</li>
@@ -100,7 +138,7 @@
       </div>
     </section>
 
-    <section class="compare" data-od-id="compare">
+    <section class="compare" data-od-id="compare" data-reveal>
       <h3>Plan comparison</h3>
       <table>
         <thead><tr><th>Feature</th><th>Solo</th><th>Team</th><th>Enterprise</th></tr></thead>
@@ -117,11 +155,84 @@
     </section>
 
     <section class="faq" data-od-id="faq">
-      <h3>Common questions</h3>
-      <details><summary>Can I change tiers mid-month?</summary><p>Yes. Switching upward charges a prorated difference; downgrades take effect at the next billing cycle.</p></details>
-      <details><summary>Is there a free tier?</summary><p>14-day free trial on every paid tier. No credit card required.</p></details>
-      <details><summary>How does seat-based billing work for Team?</summary><p>You pay per active seat per month. Inactive seats automatically free up after 30 days; we'll prorate the credit.</p></details>
+      <h3 data-reveal>Common questions</h3>
+      <details data-reveal><summary>Can I change tiers mid-month?</summary><p>Yes. Switching upward charges a prorated difference; downgrades take effect at the next billing cycle.</p></details>
+      <details data-reveal><summary>Is there a free tier?</summary><p>14-day free trial on every paid tier. No credit card required.</p></details>
+      <details data-reveal><summary>How does seat-based billing work for Team?</summary><p>You pay per active seat per month. Inactive seats automatically free up after 30 days; we'll prorate the credit.</p></details>
     </section>
   </div>
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // split-text: headline words rise in once
+    document.querySelectorAll('[data-split]').forEach(el => {
+      const text = el.textContent.trim();
+      el.setAttribute('aria-label', text);
+      el.textContent = '';
+      let i = 0;
+      for (const p of text.split(/(\s+)/)) {
+        if (/^\s+$/.test(p)) { el.append(p); continue; }
+        const s = document.createElement('span');
+        s.className = 's-unit'; s.textContent = p; s.setAttribute('aria-hidden', 'true');
+        s.style.setProperty('--i', i++);
+        el.append(s);
+      }
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-entered')));
+
+    // odometer: each price digit rolls to its new value when the billing period changes
+    const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    function setOdometer(el, value) {
+      const str = fmt.format(value);
+      el.setAttribute('aria-label', str);
+      const cells = [...el.children];
+      const rebuild = cells.length !== str.length || [...str].some((c, i) => /\d/.test(c) !== cells[i].classList.contains('odo__d'));
+      if (rebuild) {
+        const prev = el.textContent.replace(/[^\d]/g, '');
+        el.innerHTML = [...str].map((c, i) => /\d/.test(c)
+          ? `<span class="odo__d" aria-hidden="true"><span class="odo__col" style="transform: translateY(-${prev[i] || 0}em)">${[...'0123456789'].map(n => `<span>${n}</span>`).join('')}</span></span>`
+          : `<span aria-hidden="true">${c}</span>`).join('');
+        el.offsetWidth; // commit the start position so the roll is visible
+      }
+      [...str].forEach((c, i) => { if (/\d/.test(c)) el.children[i].firstChild.style.transform = `translateY(${-c}em)`; });
+    }
+    const odos = [...document.querySelectorAll('[data-odometer]')];
+    odos.forEach(el => setOdometer(el, +el.dataset.monthly));
+
+    // billing toggle with a gliding indicator (unslop scroll-stack-and-nav.html pills)
+    const toggle = document.querySelector('.toggle');
+    const ind = toggle.querySelector('.toggle__ind');
+    const btns = [...toggle.querySelectorAll('button')];
+    const move = b => { ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; };
+    toggle.classList.add('has-ind');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      move(b);
+      const yearly = b.dataset.period === 'yearly';
+      odos.forEach(el => setOdometer(el, +(yearly ? el.dataset.yearly : el.dataset.monthly)));
+      document.querySelectorAll('[data-billing]').forEach(p => {
+        p.dataset.monthlyText ??= p.textContent;
+        p.textContent = yearly ? p.dataset.yearlyText : p.dataset.monthlyText;
+      });
+    }));
+    const init = () => move(toggle.querySelector('[aria-pressed="true"]'));
+    document.fonts?.ready.then(init); init();
+    addEventListener('resize', init);
+
+    if (reduce || !('IntersectionObserver' in window)) return;
+    // scroll-reveal: only content still below the fold at the first scroll is hidden, then revealed on entry
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) {
+        e.target.style.transitionDelay = (e.target.dataset.revealDelay || 0) + 'ms';
+        e.target.classList.add('is-in'); io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    addEventListener('scroll', () => {
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('is-pending'); io.observe(el); }
+      });
+    }, { once: true, passive: true });
+  })();
+  </script>
 </body>
 </html>

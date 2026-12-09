@@ -16,8 +16,8 @@
     .topbar input { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); width: 280px; font: inherit; background: var(--bg); }
     .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr) 220px; gap: 0; min-height: calc(100vh - 50px); }
     @media (max-width: 1024px) { .layout { grid-template-columns: 220px 1fr; } .toc { display: none; } }
-    @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } .sidebar { display: none; } }
-    .sidebar { padding: 24px 16px; border-right: 1px solid var(--border); overflow-y: auto; font-size: 14px; }
+    @media (max-width: 720px) { .layout { grid-template-columns: minmax(0, 1fr); } .sidebar { display: none; } .topbar { padding: 12px 20px; gap: 12px; } .topbar input { width: auto; min-width: 0; flex: 0 1 180px; } }
+    .sidebar { padding: 24px 16px; border-inline-end: 1px solid var(--border); overflow-y: auto; font-size: 14px; position: sticky; top: 0; align-self: start; height: 100vh; }
     .sidebar .group { margin-bottom: 22px; }
     .sidebar .group-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 0 8px 8px; }
     .sidebar a { display: block; color: var(--fg); text-decoration: none; padding: 5px 8px; border-radius: 6px; }
@@ -35,10 +35,37 @@
     pre code { background: transparent; padding: 0; }
     .callout { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 20px 0; font-size: 14px; }
     .callout .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 4px; }
-    .toc { padding: 40px 24px 24px; font-size: 13px; border-left: 1px solid var(--border); }
+    .toc { padding: 40px 24px 24px; font-size: 13px; border-inline-start: 1px solid var(--border); position: sticky; top: 0; align-self: start; min-height: 100vh; }
     .toc .toc-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 10px; }
-    .toc a { display: block; color: var(--muted); text-decoration: none; padding: 4px 0; }
+    .toc-links { position: relative; border-inline-start: 1px solid var(--border); }
+    .toc a { display: block; color: var(--muted); text-decoration: none; padding: 4px 0; padding-inline-start: 12px; transition: color 150ms ease-out; }
+    .toc a:hover { color: var(--fg); }
     .toc a.active { color: var(--accent); font-weight: 500; }
+    h2[id] { scroll-margin-top: 24px; }
+
+    /* ===== Motion layer: functional only ===== */
+    /* TOC active-section indicator: one bar that glides to the current link (effects/scroll-stack-and-nav.html, gliding indicator, vertical) */
+    .toc-ind { position: absolute; inset-inline-start: -1px; top: 0; width: 2px; height: 0; border-radius: 2px; background: var(--accent); opacity: 0;
+      transition: transform 350ms cubic-bezier(.3,.8,.3,1), height 350ms cubic-bezier(.3,.8,.3,1), opacity 150ms ease-out; }
+    .toc-links.has-ind a.active { font-weight: 500; }
+    /* copy button on code blocks: press scale + icon cross-fade (craft: icon swaps) */
+    pre { position: relative; }
+    .copy { position: absolute; top: 8px; inset-inline-end: 8px; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px;
+      font: 500 11.5px/1 -apple-system, system-ui, sans-serif; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+      transition: transform 160ms ease-out, color 150ms ease-out, border-color 150ms ease-out; }
+    .copy:hover { color: var(--fg); }
+    .copy:active { transform: scale(0.96); }
+    .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .copy .ic { position: relative; width: 13px; height: 13px; }
+    .copy svg { position: absolute; inset: 0; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+      transition: opacity 200ms ease-out, transform 200ms ease-out, filter 200ms ease-out; }
+    .copy .ok { opacity: 0; transform: scale(0.25); filter: blur(4px); }
+    .copy.done { color: var(--accent); border-color: var(--accent); }
+    .copy.done .ok { opacity: 1; transform: none; filter: none; }
+    .copy.done .cp { opacity: 0; transform: scale(0.25); filter: blur(4px); }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    @media (prefers-reduced-motion: reduce) { .toc-ind, .copy, .copy svg { transition: none; } }
+    @media (max-width: 720px) { article { padding: 28px 20px 64px; } }
     .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); }
     .pager a { flex: 1; text-decoration: none; color: var(--fg); padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
     .pager a small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
@@ -112,11 +139,61 @@ build/</code></pre>
     </article>
     <aside class="toc" data-od-id="toc">
       <div class="toc-label">On this page</div>
-      <a href="#install" class="active">1. Install the CLI</a>
-      <a href="#auth">2. Authenticate</a>
-      <a href="#sync">3. Sync a folder</a>
-      <a href="#next">4. Where to go next</a>
+      <nav class="toc-links" aria-label="On this page">
+        <a href="#install" class="active" aria-current="location">1. Install the CLI</a>
+        <a href="#auth">2. Authenticate</a>
+        <a href="#sync">3. Sync a folder</a>
+        <a href="#next">4. Where to go next</a>
+      </nav>
     </aside>
   </div>
+  <script>
+    // Motion layer: functional only. Gliding indicator adapted from unslop effects/scroll-stack-and-nav.html.
+    // 1) TOC scroll-spy with one indicator bar that glides between links
+    (() => {
+      const nav = document.querySelector('.toc-links'); if (!nav) return;
+      const links = [...nav.querySelectorAll('a')];
+      const heads = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      const ind = document.createElement('span'); ind.className = 'toc-ind'; ind.setAttribute('aria-hidden', 'true');
+      nav.prepend(ind); nav.classList.add('has-ind');
+      const move = a => { ind.style.height = a.offsetHeight + 'px'; ind.style.transform = `translateY(${a.offsetTop}px)`; ind.style.opacity = 1; };
+      const setActive = i => {
+        links.forEach((l, j) => { l.classList.toggle('active', i === j); if (i === j) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current'); });
+        move(links[i]);
+      };
+      let atEnd = false;
+      const pick = () => {
+        if (atEnd) return setActive(heads.length - 1);
+        const line = innerHeight * 0.3; let i = 0;
+        heads.forEach((h, j) => { if (h.getBoundingClientRect().top <= line) i = j; });
+        setActive(i);
+      };
+      const io = new IntersectionObserver(pick, { rootMargin: '0px 0px -70% 0px' });
+      heads.forEach(h => io.observe(h));
+      // short last section: once the pager is fully in view, the last link is current
+      const end = document.querySelector('.pager');
+      if (end) new IntersectionObserver(([e]) => { atEnd = e.intersectionRatio > 0.98; pick(); }, { threshold: [0, 0.98, 1] }).observe(end);
+      document.fonts?.ready.then(pick); addEventListener('resize', pick); pick();
+    })();
+
+    // 2) copy buttons on code blocks: icon cross-fades to a check, label confirms, then resets
+    document.querySelectorAll('article pre').forEach(pre => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'copy';
+      b.innerHTML = '<span class="ic" aria-hidden="true"><svg class="cp" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="ok" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="t" aria-live="polite">Copy</span>';
+      pre.append(b);
+      let timer;
+      b.addEventListener('click', async () => {
+        const text = pre.querySelector('code').innerText;
+        let ok = false;
+        try { await navigator.clipboard.writeText(text); ok = true; } catch {
+          const r = document.createRange(); r.selectNodeContents(pre.querySelector('code'));
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r); ok = document.execCommand?.('copy');
+        }
+        b.classList.toggle('done', !!ok); b.querySelector('.t').textContent = ok ? 'Copied' : 'Press Ctrl+C';
+        clearTimeout(timer); timer = setTimeout(() => { b.classList.remove('done'); b.querySelector('.t').textContent = 'Copy'; }, 1800);
+      });
+    });
+  </script>
 </body>
 </html>

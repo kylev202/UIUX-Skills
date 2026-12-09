@@ -1,21 +1,19 @@
 ---
 name: frame-light-leak-cinema
-zh_name: "胶片漏光电影帧"
 en_name: "Light-Leak Cinematic Frame"
 emoji: "🎞️"
 description: "Film light leaks, grain, 16:9 letterbox, and large serif type for cinematic openings or chapter cards."
-zh_description: "胶片漏光 + 颗粒噪点 + 16:9 letterbox + 衬线大字, 电影感开场 / 章节卡"
 en_description: "Film light leaks, grain, 16:9 letterbox, and large serif type for cinematic openings or chapter cards."
 category: video
 scenario: video
-aspect_hint: "2.39:1 letterbox (1920×800) 或 16:9 (1920×1080)"
+aspect_hint: "2.39:1 letterbox (1920×800) or 16:9 (1920×1080)"
 featured: 36
 tags: ["cinema", "film", "light-leak", "grain", "letterbox", "frame"]
 example_id: sample-frame-light-leak-cinema
-example_name: "胶片漏光 · REEL 03"
+example_name: "Light Leak · REEL 03"
 example_format: markdown
-example_tagline: "暖橙漏光 + 35mm 颗粒"
-example_desc: "2.39:1 letterbox + 衬线斜体大字 + 胶片齿孔"
+example_tagline: "Warm amber leak + 35mm grain"
+example_desc: "2.39:1 letterbox, big serif italic title, skyline silhouette and sprocket holes"
 example_source_url: "https://hyperframes.heygen.com/catalog"
 example_source_label: "hyperframes · light-leak"
 od:
@@ -30,37 +28,41 @@ od:
   design_system:
     requires: false
   example_prompt: "Use the Light-Leak Cinematic Frame template to turn my content into a cinematic opening or chapter card with film light leaks, grain, letterbox framing, and large serif type. Preserve the template's visual signature, use real content and data, and avoid lorem ipsum or placeholder images."
-  example_prompt_i18n:
-    zh-CN: "用「胶片漏光电影帧」模板把我的内容做成一段「胶片漏光 + 颗粒噪点 + 16:9 letterbox + 衬线大字, 电影感开场 / 章节卡」。保持模板的视觉签名，使用真实内容和数据，避免 lorem ipsum 和占位图片。"
 ---
 
-【模板: 胶片漏光电影帧】
-【意图】纪录片 / 个人短片 / 视频章节卡的开场单帧 —— 暖橙漏光 + 35mm 颗粒 + 衬线大字, 古典胶片质感。Inspired by hyperframes light-leak。
+# Template: Light-Leak Cinematic Frame
 
-【画布】
-- **2.39:1 letterbox** (推荐): 1920×800, 上下黑边各 140px (`#000`)。
-- 或 16:9: 1920×1080, 无 letterbox。
+**Intent.** A single opening frame for a documentary, a personal short or a video chapter card: warm amber light leak, 35mm grain and big serif type, with a classic film feel. Inspired by hyperframes light-leak.
 
-【背景】
-- 底层: 深暖色 (深红棕 `#1a0d08` / 墨绿 `#0a1410` / 蓝紫 `#0d0e1a`) 或场景描绘 (CSS gradient 模拟天空 / 室内 / 室外)。
-- **胶片漏光 (Light Leak)**: 2-3 个大 `radial-gradient(ellipse at top right, #ffb547 0%, transparent 50%)` + 1 个底部 `linear-gradient(to top, #d97757 0%, transparent 30%)`; 颜色取暖橙 / 桃 / 玫红 / 暗黄, **不要冷蓝**。
-- **35mm Grain**: 全屏覆盖 SVG turbulence noise 图层, opacity 14%, `mix-blend-mode: overlay`; 也可用 `background-image: url("data:image/svg+xml,...feTurbulence...")`。
-- 可选: 1 道 `feDisplacementMap` 模拟胶片摆动 (慎用)。
+## Canvas
+- **2.39:1 letterbox** (recommended): 1920×800, or a 2.39:1 frame centred on black.
+- Or 16:9: 1920×1080, no letterbox.
 
-【文字】
-- 中央或左下: 大字衬线 (Source Serif Pro / Playfair Display / EB Garamond) 5-8vw, weight 500 italic; 颜色暖白 `#f5e9d6` 或 cream。
-- 副标 (24-28px) 一行, opacity 0.7, 同样衬线。
-- 角落 caption (uppercase letterspace 0.18em, 10-11px, mono, opacity 0.5): "REEL 03 · CH I · 1985"。
-- 底部 timecode + 拍摄地 + 日期 (mono, opacity 0.4)。
+## Background
+- Base: a deep warm tone (red-brown `#1a0d08`, deep green `#0a1410`, blue-violet `#0d0e1a`) built as a **banded sky gradient** (several defined stops, `in oklab`), not a single soft blob.
+- **A crisp subject.** Give the frame one sharp graphic that belongs to the story: a skyline silhouette (inline SVG with a thin backlit crest line and a few lit windows), a horizon, a window frame, or a labelled image slot if a still will be dropped in. This is what keeps the frame from reading as soft mush.
+- **Light leak**: it enters from the film edge. Use a linear gradient from one side with set stops (hot cream core, then amber `#ffb547`, orange `#ff7e3f`, rose `#d97757`, then clear), masked so it fades down the frame, `mix-blend-mode: screen`. Add one skewed streak and a thin 2px edge flash. Warm colours only: amber, peach, rose, dark yellow, **never cold blue**. Place the leak under the silhouette so the subject stays solid against it.
+- **35mm grain**: a full-frame SVG `feTurbulence` (fractalNoise) layer, opacity 15–22%, `mix-blend-mode: overlay`.
+- Optional: one `feDisplacementMap` for gate weave (use sparingly).
 
-【可选附加】
-- "胶片划痕": 几条 1-2px 竖向白线, opacity 0.2, 不规则间距 (用 `box-shadow` 多重 inset 或多个 `<div>`)。
-- "胶片齿孔": letterbox 黑边内, 等距小白方块 (CSS repeating-linear-gradient)。
-- 入场动效: 整画面从 underexposed (brightness 0.3) → normal, 800ms 内; 漏光位置缓慢漂移 12s 一个周期。
+## Type
+- Centre or bottom left, on the calm part of the sky: a big serif (EB Garamond / Source Serif 4 / Playfair Display), 5–8vw, weight 500 italic, warm white `#f5e9d6`. `text-wrap: balance`.
+- Subtitle (16–24px), one line, opacity 0.8, same serif.
+- Corner captions (uppercase, letter-spacing 0.22em, 10–11px, mono, opacity 0.6–0.8): "REEL 03 · CH I · 1985".
+- Bottom row: coordinates, stock, frame name (mono, opacity 0.6).
 
-【设计细节】
-- 颜色绝不超过 4 个色相 (深背景 + 2 个暖漏光色 + 文字 cream)。
-- 严禁: 蓝紫漏光 (违反胶片质感)、emoji、霓虹色、几何 dashboard 装饰。
-- 中文: `Noto Serif SC` italic 不存在 → 用 `Noto Serif SC` regular + 字距加大。
-- 必须用用户提供的标题; 自动估算合理"年份 / 章节 / 地点" 元数据 (但来源用户内容)。
-- 单文件 HTML, 用 `prefers-reduced-motion` 关动效。
+## Optional extras
+- **Film scratches**: a few 1px vertical lines, opacity 0.2, irregular spacing.
+- **Sprocket holes**: evenly spaced cream squares along the top and bottom edges (`repeating-linear-gradient`).
+
+## Motion layer
+- Entrance: the whole frame goes from underexposed (`brightness(.25) contrast(1.2)`) to normal in 1.1s.
+- The leak then breathes slowly (opacity to 0.78, a 3% drift) on a 12s alternate loop.
+- Knobs: `@keyframes expose` duration and start brightness, `@keyframes breathe` period and drift.
+- Motion is opt-in via a `.js` class and sits inside `@media (prefers-reduced-motion: no-preference)`; without it the finished frame shows.
+
+## Design details
+- Never more than 4 hues (dark background, two warm leak colours, cream text).
+- Forbidden: blue or violet leaks (they break the film feel), emoji, neon, geometric dashboard ornaments, a blurred blob as the only texture.
+- Use the user's title; infer plausible year, chapter and place metadata from their content.
+- Single-file HTML; turn motion off with `prefers-reduced-motion`.

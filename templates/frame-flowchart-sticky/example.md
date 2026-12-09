@@ -1,13 +1,13 @@
-# 新用户上手流程 · HTML Anything
+# Getting Started · HTML Anything
 
-> 白板风便利贴流程图, 6 节点, 1 个分支
+> Whiteboard-style sticky-note flowchart, 6 nodes, 1 branch
 
-## 流程
-1. **打开 localhost:3456** — 浏览器进入主界面
-2. **自动识别本地 agent** — 扫描 PATH, 列出已登录的 CLI
-3. **选模板** — 75 个模板按场景分类
-4. **粘贴内容 / 上传文件** — Markdown / CSV / Excel 都支持
-5. **⌘+Enter 转换** — 流式调用 agent → SSE → 实时刷新预览
-6. **一键复制 / 下载** — 公众号 / 推特 / 知乎 / PNG / HTML
+## Flow
+1. **Open localhost:3456**: the browser opens the main screen
+2. **Detect local agents**: scans PATH and lists the CLIs you're signed in to
+3. **Pick a template**: 75 templates sorted by scenario
+4. **Paste content or upload a file**: Markdown, CSV and Excel all work
+5. **⌘+Enter to convert**: the agent streams over SSE and the preview refreshes live
+6. **Copy or download in one click**: WeChat, X, Zhihu, PNG or HTML
 
-分支: 若无本地 agent → 引导安装 (Claude / Cursor / Codex)
+Branch: no local agent found → guided install (Claude / Cursor / Codex), then rescan

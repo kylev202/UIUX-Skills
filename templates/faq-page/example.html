@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FAQ - Help Center</title>
+  <script>document.documentElement.classList.add('js')</script>
   <style>
     * {
       margin: 0;
@@ -34,6 +35,8 @@
       font-weight: 700;
       margin-bottom: 12px;
       color: #0a0a0a;
+      line-height: 1.15;
+      text-wrap: balance;
     }
 
     .subtitle {
@@ -86,8 +89,9 @@
       font-size: 0.9375rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 160ms ease-out;
     }
+    .category-btn:active { transform: scale(0.97); }
 
     .category-btn:hover {
       border-color: #0066ff;
@@ -146,18 +150,31 @@
       flex-shrink: 0;
       width: 20px;
       height: 20px;
-      transition: transform 0.3s;
+      transition: transform 280ms cubic-bezier(.2,.7,.2,1);
     }
 
     .faq-item.open .faq-icon {
       transform: rotate(180deg);
     }
 
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease-out;
+    /* Without JS every answer is simply open. With JS the panel animates its real height
+       (grid rows 0fr -> 1fr), so long answers never clip and there is no max-height lag. */
+    .js .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 320ms cubic-bezier(.2,.7,.2,1);
     }
+    .js .faq-answer > .faq-answer-content {
+      overflow: hidden;
+      min-height: 0;
+      opacity: 0;
+      visibility: hidden;
+      padding-bottom: 0; /* vertical padding would survive a 0fr row; the spacer below collapses with it */
+      transition: opacity 180ms ease-out, visibility 0s linear 320ms;
+    }
+    .js .faq-answer > .faq-answer-content::after { content: ''; display: block; height: 20px; }
+    .js .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+    .js .faq-item.open .faq-answer > .faq-answer-content { opacity: 1; visibility: visible; transition: opacity 260ms ease-out 60ms, visibility 0s; }
 
     .faq-answer-content {
       padding: 0 24px 20px;
@@ -166,9 +183,6 @@
       line-height: 1.7;
     }
 
-    .faq-item.open .faq-answer {
-      max-height: 500px;
-    }
 
     .footer-cta {
       margin-top: 64px;
@@ -214,6 +228,23 @@
 
     .no-results.show {
       display: block;
+      animation: faq-in 240ms ease-out both;
+    }
+
+    /* ===== Motion layer: functional only ===== */
+    /* category filter: one indicator glides to the active pill (effects/scroll-stack-and-nav.html, gliding indicator) */
+    .categories { position: relative; }
+    .cat-ind { position: absolute; top: 0; left: 0; border-radius: 24px; background: #0066ff; pointer-events: none;
+      transition: transform 350ms cubic-bezier(.3,.8,.3,1), width 350ms cubic-bezier(.3,.8,.3,1), height 350ms cubic-bezier(.3,.8,.3,1); }
+    .categories.has-ind .category-btn { position: relative; z-index: 1; }
+    .categories.has-ind .category-btn.active { background: transparent; }
+    /* filtered results re-enter in a short stagger so the list visibly changes */
+    .faq-item.entering { animation: faq-in 260ms ease-out both; animation-delay: calc(var(--n, 0) * 30ms); }
+    @keyframes faq-in { from { opacity: 0; transform: translateY(6px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .faq-answer, .js .faq-answer > .faq-answer-content, .faq-icon, .cat-ind, .category-btn { transition: none; }
+      .faq-item.entering, .no-results.show { animation: none; }
     }
   </style>
 </head>
@@ -385,7 +416,7 @@
         </button>
         <div class="faq-answer">
           <div class="faq-answer-content">
-            We're a comprehensive platform that helps teams collaborate more effectively. Our tools include project management, real-time communication, file sharing, and analytics—all in one place.
+            We're a comprehensive platform that helps teams collaborate more effectively. Our tools include project management, real-time communication, file sharing, and analytics, all in one place.
           </div>
         </div>
       </div>
@@ -454,6 +485,15 @@
       });
     });
 
+    // Filtered items that come back re-enter with a short stagger
+    function markEntering() {
+      let n = 0;
+      faqItems.forEach(item => {
+        item.classList.remove('entering');
+        if (!item.classList.contains('hidden')) { void item.offsetWidth; item.style.setProperty('--n', Math.min(n++, 8)); item.classList.add('entering'); }
+      });
+    }
+
     // Search functionality
     const searchInput = document.getElementById('searchInput');
     const noResults = document.getElementById('noResults');
@@ -510,8 +550,29 @@
         });
 
         noResults.classList.toggle('show', visibleCount === 0);
+        markEntering();
+        moveInd(btn);
       });
     });
+
+    // Gliding indicator behind the active category (adapted from unslop effects/scroll-stack-and-nav.html)
+    const cats = document.querySelector('.categories');
+    const ind = document.createElement('span');
+    ind.className = 'cat-ind'; ind.setAttribute('aria-hidden', 'true');
+    cats.prepend(ind); cats.classList.add('has-ind');
+    function moveInd(el) {
+      ind.style.width = el.offsetWidth + 'px'; ind.style.height = el.offsetHeight + 'px';
+      ind.style.transform = `translate(${el.offsetLeft}px, ${el.offsetTop}px)`;
+    }
+    const initInd = () => moveInd(cats.querySelector('.category-btn.active'));
+    document.fonts?.ready.then(initInd); initInd();
+    addEventListener('resize', initInd);
+    categoryBtns.forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active')));
+    categoryBtns.forEach(b => b.addEventListener('click', () => categoryBtns.forEach(x => x.setAttribute('aria-pressed', x === b))));
+
+    // Open the first answer so the preview shows the accordion's open state
+    faqItems[0].classList.add('open');
+    faqItems[0].querySelector('.faq-question').setAttribute('aria-expanded', 'true');
   </script>
 </body>
 </html>

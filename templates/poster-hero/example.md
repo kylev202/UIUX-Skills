@@ -1,13 +1,13 @@
-# HTML Anything 0.1 已发布
+# HTML Anything 0.1 is out
 
-## 一句话
-任何文档 → 世界级好看的 HTML, 用你本地的 AI agent
+## One line
+Any document → world-class HTML, made by your local AI agent
 
-## 特性
-- 9 套世界级模板
-- 8 个本地 agent 自动检测
-- 0 API Key, 复用本地登录 session
-- 一键复制到公众号 / 推特 / 知乎
+## Features
+- 9 world-class templates
+- Detects 8 local agents automatically
+- Zero API keys: reuses the session you're already signed in to
+- One-click copy to WeChat / X / Zhihu
 
 ## CTA
-github.com/your-org/html-anything · 一行命令跑起来
+github.com/your-org/html-anything · up and running with one command

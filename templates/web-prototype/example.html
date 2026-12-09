@@ -3,41 +3,106 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tomato — focused work timer</title>
+  <title>Tomato: focused work timer</title>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-entered')},2000);</script>
   <style>
     :root {
       --bg: #fafaf9; --fg: #1c1b1a; --muted: #6b6964; --border: #e6e4e0;
       --accent: #c96442; --surface: #ffffff;
+      --track: color-mix(in oklch, var(--fg) 8%, transparent);
+      --ease-out: cubic-bezier(.2, .7, .2, 1);
     }
     * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 -apple-system, system-ui, sans-serif; }
+    h1, h2, h3 { text-wrap: balance; }
     header, main, footer { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
     header { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; }
-    .logo { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+    .logo { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
+    .logo svg { width: 20px; height: 20px; }
     nav a { color: var(--fg); text-decoration: none; margin-left: 24px; font-size: 14px; }
     nav a:hover { color: var(--accent); }
     .hero { padding: 96px 0 80px; text-align: center; }
-    .hero h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 18ch; margin-inline: auto; }
-    .hero p { color: var(--muted); font-size: 19px; max-width: 52ch; margin: 0 auto 32px; }
-    .cta { display: inline-flex; gap: 12px; }
-    button { font: inherit; cursor: pointer; padding: 12px 22px; border-radius: 8px; }
+    .hero h1 { font-size: clamp(40px, 6vw, 76px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 18ch; margin-inline: auto; }
+    .hero p { color: var(--muted); font-size: 19px; max-width: 52ch; margin: 0 auto 32px; text-wrap: pretty; }
+    .cta { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    button { font: inherit; cursor: pointer; padding: 12px 22px; border-radius: 8px;
+      transition: transform .16s var(--ease-out), background-color .15s ease, border-color .15s ease; }
+    button:active { transform: scale(0.97); }
     .btn-primary { background: var(--accent); color: white; border: 1px solid var(--accent); font-weight: 500; }
+    .btn-primary:hover { background: color-mix(in oklch, var(--accent) 88%, black); }
     .btn-secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 56px 0 96px; }
-    @media (max-width: 720px) { .features { grid-template-columns: 1fr; } }
-    .feature { padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
-    .feature .icon { width: 36px; height: 36px; border-radius: 8px; background: var(--accent); margin-bottom: 16px; opacity: 0.12; }
+    .btn-secondary:hover { border-color: var(--fg); }
+
+    /* features: the timer is the product, so it gets the big cell */
+    .features { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; gap: 20px; padding: 40px 0 96px; }
+    .feature { padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
     .feature h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.01em; }
-    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 44ch; }
+    .feature-main { grid-row: span 2; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
+    .feature-main h3 { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .feature-main p { font-size: 16px; }
+    .feature-main .timer-actions { margin-top: 24px; display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 13px; }
+    .feature-main .timer-actions button { padding: 8px 16px; font-size: 14px; }
+    @media (max-width: 860px) {
+      .features { grid-template-columns: 1fr; }
+      .feature-main { grid-row: auto; grid-template-columns: 1fr; justify-items: start; }
+    }
+
+    /* live timer ring */
+    .timer { position: relative; width: 200px; height: 200px; }
+    .timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .timer circle { fill: none; stroke-width: 10; }
+    .timer .track { stroke: var(--track); }
+    .timer .left { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+    .timer .readout { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+    .timer .time { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .timer .phase { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+    /* weekly bars (sample data) */
+    .bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: end; height: 96px; margin-top: 20px; }
+    .bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: 100%; font-size: 11px; color: var(--muted); }
+    .bar i { display: block; width: 100%; max-width: 30px; border-radius: 4px 4px 2px 2px; background: color-mix(in oklch, var(--fg) 14%, transparent); height: calc(var(--v) * 9px); transform-origin: bottom; }
+    .bar.best i { background: var(--accent); }
+    .bars-note { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+    /* team status line */
+    .status { margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: var(--bg); box-shadow: 0 0 0 1px var(--border); font-size: 14px; }
+    .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+    .status b { font-weight: 600; }
+    .status .num { font-variant-numeric: tabular-nums; }
+
     .closing { padding: 64px 0 96px; text-align: center; border-top: 1px solid var(--border); }
-    .closing h2 { font-size: 32px; margin: 0 0 12px; letter-spacing: -0.01em; }
+    .closing h2 { font-size: 32px; margin: 0 0 12px; letter-spacing: -0.01em; line-height: 1.2; }
     .closing p { color: var(--muted); margin: 0 0 28px; }
     footer { padding: 32px; color: var(--muted); font-size: 13px; text-align: center; }
+    @media (max-width: 600px) { header, main, footer { padding-inline: 20px; } nav a:not(:last-child) { display: none; } .hero { padding: 64px 0 56px; } .closing h2 { font-size: 26px; } }
+
+    /* ── motion layer (unslop effects: split-text, scroll-reveal; MIT) ── */
+    [data-split] { --stagger: 50ms; --dur: 700ms; --rise: 0.45em; }
+    .js [data-split] .s-unit { display: inline-block; white-space: pre; opacity: 0; transform: translateY(var(--rise)); filter: blur(6px); }
+    .is-entered [data-split] .s-unit { opacity: 1; transform: none; filter: none;
+      transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), filter var(--dur) ease-out;
+      transition-delay: calc(var(--i) * var(--stagger)); }
+    .js [data-enter] { opacity: 0; transform: translateY(12px); }
+    .is-entered [data-enter] { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) var(--d, 0ms), transform .6s var(--ease-out) var(--d, 0ms); }
+    [data-reveal].is-pending { opacity: 0; transform: translateY(16px); }
+    [data-reveal].is-pending.is-in { opacity: 1; transform: none; transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+    .is-playing .bar i { animation: grow .7s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 150ms); }
+    @keyframes grow { from { transform: scaleY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-split] .s-unit, .js [data-enter], [data-reveal].is-pending { opacity: 1; transform: none; filter: none; transition: none; }
+      .bar i { animation: none !important; }
+      .timer .left, button { transition: none; }
+    }
   </style>
 </head>
 <body>
   <header data-od-id="topnav">
-    <span class="logo">🍅 Tomato</span>
+    <span class="logo">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11.5" r="7.5" fill="var(--accent)"/><path d="M10 4.2c-.4-1.4-1.4-2.2-2.8-2.4M10 4.2c1.2-1.2 2.8-1.5 4.2-.8" fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Tomato
+    </span>
     <nav>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
@@ -46,36 +111,122 @@
   </header>
   <main>
     <section class="hero" data-od-id="hero">
-      <h1>Twenty-five minutes at a time.</h1>
-      <p>The pomodoro timer that actually keeps your hands off Slack. Block notifications, log every cycle, ship more before lunch.</p>
-      <div class="cta">
-        <button class="btn-primary">Start a session</button>
+      <h1 data-split>Twenty-five minutes at a time.</h1>
+      <p data-enter style="--d: 300ms">The pomodoro timer that actually keeps your hands off Slack. Block notifications, log every cycle, ship more before lunch.</p>
+      <div class="cta" data-enter style="--d: 400ms">
+        <button class="btn-primary" data-timer-start>Start a session</button>
         <button class="btn-secondary">See how it works</button>
       </div>
     </section>
-    <section class="features" id="features">
-      <div class="feature" data-od-id="feature-block">
-        <div class="icon"></div>
-        <h3>Block on, not off</h3>
-        <p>Slack and email go quiet for 25 minutes. They come back loud at the break, with a digest.</p>
+    <section class="features" id="features" data-od-id="features">
+      <div class="feature feature-main" id="timer-card" data-od-id="feature-block" data-reveal>
+        <div>
+          <h3>Block on, not off</h3>
+          <p>Slack and email go quiet for 25 minutes. They come back loud at the break, with a digest.</p>
+          <div class="timer-actions">
+            <button class="btn-secondary" data-timer-toggle>Start</button>
+            <span data-timer-note>Notifications on</span>
+          </div>
+        </div>
+        <div class="timer" role="timer" aria-live="off" aria-label="Focus timer">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="track" cx="100" cy="100" r="88"/>
+            <circle class="left" cx="100" cy="100" r="88"/>
+          </svg>
+          <div class="readout">
+            <span class="time" data-timer-time>25:00</span>
+            <span class="phase">Focus · cycle 1 of 4</span>
+          </div>
+        </div>
       </div>
-      <div class="feature" data-od-id="feature-stats">
-        <div class="icon"></div>
+      <div class="feature" data-od-id="feature-stats" data-reveal data-reveal-delay="90">
         <h3>Stats that don't lie</h3>
         <p>Weekly review tells you which days you actually shipped versus which you only seemed busy.</p>
+        <div class="bars" data-play role="img" aria-label="Sample week of focus cycles: Monday 6, Tuesday 9, Wednesday 3, Thursday 7, Friday 5">
+          <div class="bar"><i style="--v: 6; --i: 0"></i>Mon</div>
+          <div class="bar best"><i style="--v: 9; --i: 1"></i>Tue</div>
+          <div class="bar"><i style="--v: 3; --i: 2"></i>Wed</div>
+          <div class="bar"><i style="--v: 7; --i: 3"></i>Thu</div>
+          <div class="bar"><i style="--v: 5; --i: 4"></i>Fri</div>
+        </div>
+        <div class="bars-note">Focus cycles per day, sample week</div>
       </div>
-      <div class="feature" data-od-id="feature-team">
-        <div class="icon"></div>
+      <div class="feature" data-od-id="feature-team" data-reveal data-reveal-delay="180">
         <h3>Team-friendly silences</h3>
         <p>Your status auto-updates so teammates know when to ask, when to wait, and when you're done.</p>
+        <div class="status"><span class="dot" aria-hidden="true"></span><span><b>Mira</b> is in focus · back at <span class="num">10:50</span></span></div>
       </div>
     </section>
     <section class="closing" data-od-id="closing">
-      <h2>Stop measuring meetings. Start measuring focus.</h2>
-      <p>Free for solo. $4/mo per teammate after that.</p>
-      <button class="btn-primary">Try Tomato free</button>
+      <div data-reveal>
+        <h2>Stop measuring meetings. Start measuring focus.</h2>
+        <p>Free for solo. $4/mo per teammate after that.</p>
+        <button class="btn-primary">Try Tomato free</button>
+      </div>
     </section>
   </main>
   <footer>© Tomato Labs · Made for people who'd rather be making.</footer>
+
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // split-text: hero headline words rise in once
+    document.querySelectorAll('[data-split]').forEach(el => {
+      const text = el.textContent.trim();
+      el.setAttribute('aria-label', text);
+      el.textContent = '';
+      let i = 0;
+      for (const p of text.split(/(\s+)/)) {
+        if (/^\s+$/.test(p)) { el.append(p); continue; }
+        const s = document.createElement('span');
+        s.className = 's-unit'; s.textContent = p; s.setAttribute('aria-hidden', 'true');
+        s.style.setProperty('--i', i++);
+        el.append(s);
+      }
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-entered')));
+
+    // live timer: the hero CTA and the card button really start a 25-minute session
+    const TOTAL = 25 * 60, C = 2 * Math.PI * 88;
+    const ring = document.querySelector('.timer .left'), out = document.querySelector('[data-timer-time]');
+    const toggle = document.querySelector('[data-timer-toggle]'), note = document.querySelector('[data-timer-note]');
+    ring.style.strokeDasharray = C; ring.style.strokeDashoffset = 0;
+    let left = TOTAL, tick = 0;
+    const render = () => {
+      out.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+      ring.style.strokeDashoffset = C * (1 - left / TOTAL);
+    };
+    const start = () => {
+      if (tick) return;
+      tick = setInterval(() => { left = Math.max(0, left - 1); render(); if (!left) stop(); }, 1000);
+      toggle.textContent = 'Pause'; note.textContent = 'Slack and email paused';
+    };
+    const stop = () => { clearInterval(tick); tick = 0; toggle.textContent = left ? 'Resume' : 'Start'; note.textContent = 'Notifications on'; };
+    toggle.addEventListener('click', () => (tick ? stop() : start()));
+    document.querySelector('[data-timer-start]').addEventListener('click', () => {
+      start();
+      document.getElementById('timer-card').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+
+    if (reduce || !('IntersectionObserver' in window)) return;
+    // scroll-reveal: only content still below the fold at the first scroll is hidden, then revealed on entry
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) {
+        e.target.style.transitionDelay = (e.target.dataset.revealDelay || 0) + 'ms';
+        e.target.classList.add('is-in'); io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    addEventListener('scroll', () => {
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('is-pending'); io.observe(el); }
+      });
+    }, { once: true, passive: true });
+    // bars grow once when visible; without JS they simply show the data
+    const playIO = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-playing'); playIO.unobserve(e.target); }
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-play]').forEach(el => playIO.observe(el));
+  })();
+  </script>
 </body>
 </html>

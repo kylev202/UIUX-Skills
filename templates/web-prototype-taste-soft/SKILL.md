@@ -51,6 +51,15 @@ Distilled from [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) â
 - Marquee: `transform: translateX(-50%)` over `30s linear` infinite, applied to a duplicated track.
 - Hero mesh blob: 24s+ keyframe drift, opacity-only or transform-only.
 
+## Motion layer
+
+Shipped in `example.html` (effects copied from `.claude/skills/unslop/references/library/components/effects/`).
+- **Hero:** one orchestrated spring lift (`.lift`: opacity, 18px `translate`, 6px blur; spring `--ease-spring`) in small groups 90ms apart: eyebrow, headline, lede, actions. Then the product card rises with `scale: 0.97 â†’ 1`. It starts after `document.fonts.ready` (max 700ms).
+- **Scroll reveal** (`scroll-reveal.html`): section heads, the six bento cards (80ms stagger per row), the marquee and the closing band lift the same way. Entrances use the individual `translate`/`scale` properties, so hover lifts and the tilt keep `transform`.
+- **Product card tilt + glare** (`pointer-cards.html`, `.tilt`): `data-tilt-max="5"`, mouse only, `soft-light` glare. This is the page's one pointer effect. The logo marquee is a required component of this skill and stays at 32s.
+- **Crisp ambient:** the drifting mesh blobs no longer use `filter: blur()`; a film-grain overlay (`grain-and-gradients.html`, `.grain`, opacity 0.12) covers the document.
+- **Safety:** hidden states only exist under `.js`. Reduced motion stops the lifts, tilt, mesh drift and marquee.
+
 ## Pre-flight
 
 - [ ] Floating pill nav with `backdrop-blur` + hairline ring

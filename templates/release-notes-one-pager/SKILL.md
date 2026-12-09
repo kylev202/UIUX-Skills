@@ -105,3 +105,13 @@ Wrap output as:
 ```
 
 One sentence before the artifact. Nothing after `</artifact>`.
+
+## Motion layer
+
+`example.html` (a filled Filebase 2.3.1 sample) and `assets/template.html` both carry a quiet motion layer (effects from unslop `references/library/components/effects/`, MIT):
+
+- **Hero entrance** (`split-text.html`): the version number assembles character by character (`data-split="chars"`), then summary and change counts fade up.
+- **Scroll reveal** (`scroll-reveal.html`): section headings and log rows fade up in reading order (`data-reveal-delay` steps of 80 ms).
+- In `assets/template.html` the script tags sections automatically: the first `<section>` in `<main>` gets the entrance, later sections' blocks get scroll reveal, so pasted layouts need no extra attributes.
+- No count-up, marquee or pointer effects: release notes are for scanning.
+- `prefers-reduced-motion: reduce` shows everything at once. Content is never hidden without JS: `.js` is added in `<head>`, a 2 s fallback adds `.is-entered`, and scroll-reveal only hides blocks that are still below the fold at the user's first scroll (so static and full-page screenshots show everything).

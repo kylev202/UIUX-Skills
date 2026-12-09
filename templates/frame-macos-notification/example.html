@@ -1,60 +1,193 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>macOS Notification · 转换完成</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>macOS Notification · Conversion complete</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
+  :root {
+    --ink: #f5f5f7;
+    --ink-2: rgba(245,245,247,0.72);
+    --ink-3: rgba(245,245,247,0.5);
+    --frost: rgba(32,32,38,0.66);
+    --frost-ring: rgba(255,255,255,0.10);
+    --accent: #ff7849;
+    /* spring: ~5% overshoot, settles in ~0.6s; browsers without linear() fall back to ease */
+    --spring: linear(0, 0.053, 0.162, 0.312, 0.456, 0.603, 0.723, 0.829, 0.905, 0.966, 1.004, 1.03, 1.043, 1.047, 1.046, 1.042, 1.035, 1.028, 1.021, 1.015, 1.01, 1.005, 1.002, 1, 0.999, 0.998, 0.998, 0.998, 0.998, 0.998, 0.999, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   body {
-    font-family: 'Inter','Noto Sans SC','PingFang SC',system-ui,sans-serif;
-    background:
-      linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%),
-      radial-gradient(circle at 80% 20%, rgba(255,200,150,0.3) 0%, transparent 50%);
-    background-blend-mode: screen;
-    min-height: 100vh;
+    margin: 0; min-height: 100vh; overflow: hidden; position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+    color: var(--ink); background: #0e1733;
   }
-  .frost {
-    background: rgba(28,28,30,0.78);
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
-    backdrop-filter: blur(40px) saturate(180%);
-    border: 1px solid rgba(255,255,255,0.08);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+
+  /* ---------- wallpaper: layered hard-edged dunes, no blur ---------- */
+  .wallpaper { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; opacity: 0.16; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  @keyframes slideIn { from { transform: translateX(120%); opacity:0 } to { transform: translateX(0); opacity:1 } }
-  .notif-1 { animation: slideIn .4s ease-out; }
-  .notif-2 { transform: translateY(-12px) scale(0.96); opacity: 0.7; }
-  .notif-3 { transform: translateY(-24px) scale(0.92); opacity: 0.4; }
+
+  /* ---------- menu bar ---------- */
+  .menubar {
+    position: fixed; top: 0; left: 0; right: 0; height: 28px; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+    font-size: 13px; font-weight: 500; letter-spacing: -0.005em;
+    background: rgba(14,20,44,0.30);
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,0.06);
+  }
+  .menubar .left, .menubar .right { display: flex; align-items: center; gap: 20px; }
+  .menubar .app { font-weight: 700; }
+  .menubar .muted { color: rgba(245,245,247,0.88); font-weight: 400; }
+  .menubar svg { display: block; }
+  .clock { font-variant-numeric: tabular-nums; }
+
+  /* ---------- notification stack ---------- */
+  .stack {
+    position: fixed; top: 44px; right: 16px; width: 392px; z-index: 4;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .notif {
+    display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px 12px 12px;
+    border-radius: 18px; background: var(--frost);
+    -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%);
+    box-shadow: 0 0 0 0.5px rgba(0,0,0,0.5), inset 0 0 0 1px var(--frost-ring), inset 0 1px 0 rgba(255,255,255,0.12), 0 12px 32px rgba(4,8,24,0.35), 0 2px 6px rgba(4,8,24,0.18);
+  }
+  .icon {
+    width: 38px; height: 38px; border-radius: 9px; flex: none; display: grid; place-items: center;
+    box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.18), 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .icon-h { background: linear-gradient(160deg, #ff8a5c, #e2603a); font: 700 19px/1 'Inter', sans-serif; color: #fff; letter-spacing: -0.02em; }
+  .icon-music { background: linear-gradient(160deg, #34d27b, #128a45); }
+  .icon-cursor { background: linear-gradient(160deg, #2b2b33, #121216); color: #e8e8ee; font: 600 18px/1 system-ui, sans-serif; }
+  .body { flex: 1; min-width: 0; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .title { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+  .time { font-size: 12px; color: var(--ink-3); flex: none; }
+  .text { font-size: 13px; line-height: 1.32; color: var(--ink-2); margin-top: 1px; }
+  .text.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .thumb {
+    width: 54px; height: 38px; flex: none; border-radius: 6px; overflow: hidden; position: relative; align-self: center;
+    background: #1f3fbf; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14);
+    padding: 6px 5px; display: flex; flex-direction: column; gap: 2px;
+  }
+  .thumb b { display: block; height: 3px; border-radius: 1px; background: #fff; }
+  .thumb i { position: absolute; left: 5px; right: 5px; bottom: 4px; height: 1px; background: rgba(255,255,255,0.5); }
+  .older { opacity: 0.94; }
+  .older .notif { background: rgba(32,32,38,0.58); }
+
+  /* ---------- motion: older two drop in, then the new one springs in on top and pushes them down ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .older { animation: push .7s var(--spring) 1.05s both; }
+    .js .older .notif { animation: slide-in .75s var(--spring) both; }
+    .js .older:nth-of-type(2) .notif { animation-delay: .15s; } /* Spotify arrived first */
+    .js .older:nth-of-type(1) .notif { animation-delay: .35s; } /* then Cursor */
+    .js .focus { animation: slide-in .8s var(--spring) 1.05s both; }
+    .js .focus .thumb { animation: pop .5s var(--spring) 1.45s both; }
+  }
+  @keyframes slide-in { from { transform: translateX(calc(100% + 32px)); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+  @keyframes push { from { transform: translateY(calc(var(--push, 92px) * -1)); } to { transform: none; } }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>
 </head>
-<body class="flex flex-col items-end justify-start gap-3 p-12 text-white">
-  <!-- top stacked notifs -->
-  <div class="frost rounded-2xl w-[420px] p-3 flex gap-3 items-center notif-3">
-    <div class="w-11 h-11 rounded-[10px] flex items-center justify-center text-xl" style="background:linear-gradient(135deg,#1DB954,#0d7a35)">🎵</div>
-    <div class="flex-1 min-w-0">
-      <div class="flex items-center justify-between"><span class="text-[13px] font-semibold">Spotify</span><span class="text-[11px] opacity-60">2m ago</span></div>
-      <div class="text-[12.5px] truncate opacity-80">Now Playing — Lo-Fi Essentials</div>
+<body>
+  <!-- Wallpaper: layered dune shapes with their own gradients, crest highlights and grain. Every edge is sharp. -->
+  <svg class="wallpaper" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0a1230"/><stop offset=".55" stop-color="#1c2d63"/><stop offset="1" stop-color="#3a4c8f"/>
+      </linearGradient>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#f0875c"/>
+      </linearGradient>
+      <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a6fb0"/><stop offset="1" stop-color="#2c3b78"/></linearGradient>
+      <linearGradient id="d2" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#d9727a"/><stop offset=".6" stop-color="#8e3f63"/><stop offset="1" stop-color="#5b2a55"/></linearGradient>
+      <linearGradient id="d3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb877"/><stop offset=".45" stop-color="#ee7b4f"/><stop offset="1" stop-color="#b2473f"/></linearGradient>
+      <linearGradient id="d4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2e6e"/><stop offset="1" stop-color="#1a1840"/></linearGradient>
+      <linearGradient id="d5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151b3d"/><stop offset="1" stop-color="#090c1f"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <circle cx="1130" cy="500" r="112" fill="url(#sun)"/>
+    <circle cx="1130" cy="500" r="150" fill="none" stroke="#ffd9a8" stroke-opacity=".14" stroke-width="1.2"/>
+    <!-- far ridge -->
+    <path d="M0 560 C 260 470 470 455 720 500 S 1210 560 1600 420 V1000 H0Z" fill="url(#d1)"/>
+    <path d="M0 560 C 260 470 470 455 720 500 S 1210 560 1600 420" fill="none" stroke="#a9b8ea" stroke-opacity=".35" stroke-width="1.5"/>
+    <!-- rose band -->
+    <path d="M0 650 C 220 560 520 540 780 600 S 1260 700 1600 560 V1000 H0Z" fill="url(#d2)"/>
+    <path d="M0 650 C 220 560 520 540 780 600 S 1260 700 1600 560" fill="none" stroke="#ffc2b8" stroke-opacity=".4" stroke-width="1.5"/>
+    <!-- amber sweep, crossing the other way -->
+    <path d="M0 860 C 300 820 560 700 900 690 S 1400 740 1600 660 V1000 H0Z" fill="url(#d3)"/>
+    <path d="M0 860 C 300 820 560 700 900 690 S 1400 740 1600 660" fill="none" stroke="#ffe2bf" stroke-opacity=".55" stroke-width="1.5"/>
+    <!-- violet shadow dune -->
+    <path d="M0 900 C 380 870 640 800 980 830 S 1420 900 1600 820 V1000 H0Z" fill="url(#d4)"/>
+    <path d="M0 900 C 380 870 640 800 980 830 S 1420 900 1600 820" fill="none" stroke="#c8b8ff" stroke-opacity=".22" stroke-width="1.2"/>
+    <!-- foreground -->
+    <path d="M0 960 C 420 930 820 905 1160 935 S 1500 960 1600 940 V1000 H0Z" fill="url(#d5)"/>
+    <rect y="500" width="1600" height="500" fill="url(#shade)"/>
+  </svg>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- menu bar -->
+  <header class="menubar">
+    <div class="left">
+      <span class="app">HTML Anything</span>
+      <span class="muted">File</span><span class="muted">Edit</span><span class="muted">View</span><span class="muted">Window</span><span class="muted">Help</span>
     </div>
-  </div>
-  <div class="frost rounded-2xl w-[420px] p-3 flex gap-3 items-center notif-2">
-    <div class="w-11 h-11 rounded-[10px] flex items-center justify-center text-xl" style="background:linear-gradient(135deg,#0f0f12,#2a2a35)">⌘</div>
-    <div class="flex-1 min-w-0">
-      <div class="flex items-center justify-between"><span class="text-[13px] font-semibold">Cursor</span><span class="text-[11px] opacity-60">1m ago</span></div>
-      <div class="text-[12.5px] truncate opacity-80">同步完成 · 8 个文件已上传</div>
+    <div class="right">
+      <svg width="17" height="12" viewBox="0 0 17 12" aria-label="Wi-Fi"><path d="M8.5 11.2 6.3 8.9a3.2 3.2 0 0 1 4.4 0Z M8.5 5.6a6 6 0 0 1 4.2 1.7l1.2-1.2a7.7 7.7 0 0 0-10.8 0l1.2 1.2a6 6 0 0 1 4.2-1.7Z M8.5 2a9.8 9.8 0 0 1 6.9 2.8l1.2-1.2A11.5 11.5 0 0 0 .4 3.6l1.2 1.2A9.8 9.8 0 0 1 8.5 2Z" fill="#f5f5f7"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12" aria-label="Battery 80%"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#f5f5f7" stroke-opacity=".55"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.5" fill="#f5f5f7"/><path d="M24 4v4a2 2 0 0 0 0-4Z" fill="#f5f5f7" fill-opacity=".55"/></svg>
+      <span class="clock">Wed 9 Dec&nbsp;&nbsp;9:41 AM</span>
     </div>
-  </div>
-  <!-- main, in-focus notif -->
-  <div class="frost rounded-2xl w-[420px] p-3 flex gap-3 items-center notif-1">
-    <div class="w-11 h-11 rounded-[10px] flex items-center justify-center text-xl shrink-0" style="background:linear-gradient(135deg,#ff7849,#d97757)">H</div>
-    <div class="flex-1 min-w-0">
-      <div class="flex items-center justify-between">
-        <span class="text-[13px] font-semibold">HTML Anything</span>
-        <span class="text-[11px] opacity-60">now</span>
+  </header>
+
+  <!-- stack: newest first -->
+  <section class="stack" aria-label="Notifications">
+    <article class="focus notif" role="status">
+      <div class="icon icon-h" aria-hidden="true">H</div>
+      <div class="body">
+        <div class="row"><span class="title">HTML Anything</span><span class="time">now</span></div>
+        <div class="title">Conversion complete</div>
+        <div class="text clamp">Magazine web deck ready: 12 slides, 31.2 KB, now in the preview pane. Click to copy for WeChat or X.</div>
       </div>
-      <div class="text-[14px] font-semibold leading-tight mt-0.5">转换完成 · 杂志风网页 PPT</div>
-      <div class="text-[12.5px] opacity-80 leading-snug mt-0.5">31.2 KB · 12 帧 · 已在右侧预览面板渲染。点击复制为公众号 / 推特格式。</div>
+      <div class="thumb" aria-hidden="true"><b style="width:86%"></b><b style="width:70%"></b><b style="width:52%"></b><i></i></div>
+    </article>
+
+    <div class="older">
+      <article class="notif">
+        <div class="icon icon-cursor" aria-hidden="true">⌘</div>
+        <div class="body">
+          <div class="row"><span class="title">Cursor</span><span class="time">1m ago</span></div>
+          <div class="text one">Sync complete · 8 files uploaded</div>
+        </div>
+      </article>
     </div>
-    <button class="text-[11px] font-semibold px-2.5 py-1 rounded-full ml-1 shrink-0" style="background:rgba(255,255,255,0.12)">Open</button>
-  </div>
+
+    <div class="older">
+      <article class="notif">
+        <div class="icon icon-music" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3.2 15 1.5v10.3a2.3 2.3 0 1 1-1.5-2.2V5L8.5 6.1v7.7A2.3 2.3 0 1 1 7 11.6Z" fill="#fff"/></svg>
+        </div>
+        <div class="body">
+          <div class="row"><span class="title">Spotify</span><span class="time">2m ago</span></div>
+          <div class="text one">Now playing: Lo-Fi Essentials</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+<script>
+  // Motion is opt-in: without JS every notification is simply visible.
+  document.documentElement.classList.add('js');
+  // The older cards start one slot higher and get pushed down by exactly the new card's height + gap.
+  const focus = document.querySelector('.focus');
+  const gap = parseFloat(getComputedStyle(document.querySelector('.stack')).rowGap) || 10;
+  document.querySelectorAll('.older').forEach(el => el.style.setProperty('--push', (focus.offsetHeight + gap) + 'px'));
+</script>
 </body>
 </html>

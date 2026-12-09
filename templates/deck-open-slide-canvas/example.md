@@ -1,6 +1,6 @@
-# 一句关键问题
+# One Key Question
 
-> Sea Indigo 调色, 单页 hero question 风格
+> Sea Indigo palette, single-slide hero question layout
 
-## 问题
-当生成内容的成本逼近零, 留下的只有品味 —— 你打算在哪一帧上, 让读者停下来?
+## Question
+When content costs next to nothing, only taste is left. So which frame will make your reader stop?

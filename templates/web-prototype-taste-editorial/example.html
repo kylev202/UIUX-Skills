@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Quartz — quiet workspace for technical writers</title>
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -63,7 +64,7 @@
     .nav .cta:active { transform: scale(0.98); }
 
     /* ============ HERO (asymmetric, eyebrow + serif display) ============ */
-    .hero { padding: 96px 0 80px; }
+    .hero { padding-block: 96px 80px; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
       font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
@@ -109,14 +110,14 @@
 
     /* ============ BENTO (uneven grid, hairline only) ============ */
     .bento {
-      padding: 72px 0;
+      padding-block: 72px;
       border-top: 1px solid var(--hairline);
     }
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       grid-auto-rows: minmax(180px, auto);
-      gap: 0;
+      gap: 1px;
       border: 1px solid var(--hairline);
       background: var(--hairline);
     }
@@ -125,8 +126,8 @@
       padding: 28px 30px;
     }
     .cell--hero { grid-column: span 4; grid-row: span 2; padding: 36px 40px; }
-    .cell--tall { grid-column: span 2; grid-row: span 2; }
-    .cell--wide { grid-column: span 4; }
+    .cell--tall { grid-column: span 2; grid-row: span 3; }
+    .cell--wide { grid-column: span 6; }
     .cell--small { grid-column: span 2; }
     .cell h3 { font-family: var(--display); font-size: 26px; font-weight: 400; letter-spacing: -0.02em; margin: 0 0 8px; line-height: 1.15; }
     .cell h4 { font-size: 14px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.005em; }
@@ -151,7 +152,7 @@
 
     /* ============ CONTRAST BLOCK (no card, hairline only) ============ */
     .contrast {
-      padding: 88px 0;
+      padding-block: 88px;
       border-top: 1px solid var(--hairline);
     }
     .contrast .columns {
@@ -164,14 +165,14 @@
     }
     .contrast .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--hairline); margin-top: 24px; }
     .contrast .pair > div { padding: 22px 0; border-bottom: 1px solid var(--hairline); }
-    .contrast .pair > div + div { border-left: 1px solid var(--hairline); padding-left: 22px; }
+    .contrast .pair > div:nth-child(even) { border-left: 1px solid var(--hairline); padding-left: 22px; }
     .contrast .pair > div:nth-child(odd) { padding-right: 22px; }
     .contrast .pair .label { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 8px; }
     .contrast .pair p { margin: 0; font-size: 14.5px; line-height: 1.55; }
     .contrast .pair .strike { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
 
     /* ============ PRICING band (no card overuse) ============ */
-    .pricing { padding: 88px 0; border-top: 1px solid var(--hairline); }
+    .pricing { padding-block: 88px; border-top: 1px solid var(--hairline); }
     .pricing-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 36px; }
     .pricing-head h2 { font-family: var(--display); font-size: clamp(32px, 4vw, 48px); margin: 0; font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; max-width: 18ch; }
     .pricing-head p { color: var(--muted); margin: 0; max-width: 38ch; font-size: 14.5px; }
@@ -210,6 +211,8 @@
     /* ============ RESPONSIVE ============ */
     @media (max-width: 880px) {
       .nav ul { display: none; }
+      .nav { margin-inline: 12px; }
+      .wrap { padding-inline: 20px; }
       .bento-grid { grid-template-columns: 1fr; }
       .cell--hero, .cell--tall, .cell--wide, .cell--small { grid-column: span 1; grid-row: auto; }
       .contrast .columns, .pricing-head, .tiers { grid-template-columns: 1fr; display: block; }
@@ -217,11 +220,39 @@
       .pricing-head p { margin-top: 12px; }
     }
 
-    /* ============ MOTION (entry, subtle) ============ */
-    .reveal { opacity: 0; transform: translateY(12px); transition: opacity 600ms cubic-bezier(0.16,1,0.3,1), transform 600ms cubic-bezier(0.16,1,0.3,1); }
-    .reveal.is-in { opacity: 1; transform: none; }
+    /* ============ MOTION LAYER: slow, typographic ============
+       Hidden states only exist under .js (set in <head>), so the page reads complete without JS. */
+    :root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* hero: headline words rise out of their own line box (effects/split-text.html, masked variant) */
+    [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.06em 0.14em 0; margin: 0 -0.06em -0.14em 0; }
+    [data-split] .wi { display: inline-block; }
+    .js [data-split] .wi { transform: translateY(108%); transition: transform 1100ms var(--ease-out); transition-delay: calc(120ms + var(--i) * 55ms); }
+    .js [data-split].is-in .wi { transform: none; }
+    .js .hero-follow { opacity: 0; transform: translateY(8px); transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: var(--d, 0ms); }
+    .js .hero.is-in .hero-follow { opacity: 1; transform: none; }
+
+    /* section content (effects/scroll-reveal.html): 12px rise, 600ms, stagger by --d */
+    .js [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--d, 0ms); }
+    .js [data-reveal].is-in { opacity: 1; transform: none; }
+    /* bento: the white cells and 1px dividers stay put; only their contents rise */
+    .js .bento-grid > [data-reveal] { opacity: 1; transform: none; }
+    .js .bento-grid > [data-reveal] > * { opacity: 0; transform: translateY(12px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--d, 0ms); }
+    .js .bento-grid > [data-reveal].is-in > * { opacity: 1; transform: none; }
+
+    /* "what it isn't": the strike is drawn through each refused feature as it arrives */
+    .js .contrast .strike { text-decoration: none; }
+    .js .contrast .strike span { background: linear-gradient(currentColor, currentColor) 0 56% / 0% 1px no-repeat; transition: background-size 900ms var(--ease-out); transition-delay: calc(var(--d, 0ms) + 350ms); }
+    .js .contrast .is-in .strike span { background-size: 100% 1px; }
+
+    /* manifesto line: words brighten as you read down the page (effects/scroll-reveal.html part 2) */
+    .manifesto .mw { color: #1A1A1933; transition: color 300ms linear; }
+    .manifesto .mw.on { color: inherit; }
+
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .js [data-split] .wi, .js .hero-follow, .js [data-reveal], .js .bento-grid > [data-reveal] > * { transform: none; opacity: 1; transition: none; }
+      .js .contrast .strike span { background-size: 100% 1px; transition: none; }
+      .manifesto .mw { color: inherit; }
     }
   </style>
 </head>
@@ -239,20 +270,20 @@
   </header>
 
   <main>
-    <section class="wrap hero reveal" data-od-id="hero">
-      <span class="eyebrow"><span class="dot"></span>Now in private beta · build 0.4.7</span>
-      <h1>A quiet place to write the <em>docs nobody read</em>, and have them read.</h1>
-      <p class="lede">Quartz is a workspace for technical writers who'd rather ship a clean changelog than win a Notion-template contest. Outline, draft, review, publish — without leaving the keyboard.</p>
-      <div class="actions">
+    <section class="wrap hero" data-od-id="hero">
+      <span class="eyebrow hero-follow"><span class="dot"></span>Now in private beta · build 0.4.7</span>
+      <h1 data-split>A quiet place to write the <em>docs nobody read</em>, and have them read.</h1>
+      <p class="lede hero-follow" style="--d: 900ms">Quartz is a workspace for technical writers who'd rather ship a clean changelog than win a Notion-template contest. Outline, draft, review, publish — without leaving the keyboard.</p>
+      <div class="actions hero-follow" style="--d: 1000ms">
         <button class="btn btn-primary">Request access</button>
         <button class="btn-link">Read the manual</button>
         <span class="keystroke">⌘ K</span>
       </div>
     </section>
 
-    <section class="wrap bento reveal" id="bento" data-od-id="bento">
+    <section class="wrap bento" id="bento" data-od-id="bento">
       <div class="bento-grid">
-        <div class="cell cell--hero">
+        <div class="cell cell--hero" data-reveal>
           <span class="num">01 / outline</span>
           <span class="chip chip--green">Editor</span>
           <h3>An outline that doubles as a typewriter.</h3>
@@ -263,24 +294,24 @@
             <b>↳</b> ⌘ ⏎     publish draft
           </div>
         </div>
-        <div class="cell cell--tall" data-od-id="bento-review">
+        <div class="cell cell--tall" data-reveal data-od-id="bento-review">
           <span class="num">02 / review</span>
           <span class="chip chip--blue">Review</span>
           <h4 style="margin-top: 14px;">Inline review, no Slack thread</h4>
           <p>Reviewers leave threaded comments anchored to a single line. Resolve to archive — never lose context to a "what was this about" two weeks later.</p>
         </div>
-        <div class="cell cell--small" data-od-id="bento-export">
+        <div class="cell cell--small" data-reveal data-od-id="bento-export">
           <span class="num">03 / export</span>
           <h4>Markdown out, always</h4>
           <p>Export round-trips: a doc opened in Quartz writes the same .md it read.</p>
         </div>
-        <div class="cell cell--small" data-od-id="bento-history">
+        <div class="cell cell--small" data-reveal data-od-id="bento-history">
           <span class="num">04 / history</span>
           <span class="chip chip--yellow">Audit</span>
           <h4 style="margin-top: 8px;">Git-grade history</h4>
           <p>Every save is a commit. Diff two revisions in three keystrokes.</p>
         </div>
-        <div class="cell cell--wide" data-od-id="bento-stack">
+        <div class="cell cell--wide" data-reveal data-od-id="bento-stack">
           <span class="num">05 / stack</span>
           <span class="chip chip--red">Integrations</span>
           <h4 style="margin-top: 14px;">Plays nicely with Linear, GitHub, and your CMS</h4>
@@ -289,32 +320,32 @@
       </div>
     </section>
 
-    <section class="wrap contrast reveal" id="contrast" data-od-id="contrast">
+    <section class="wrap contrast" id="contrast" data-od-id="contrast">
       <div class="columns">
-        <h2>Quartz isn't trying to be a wiki. Or a CMS. Or a second brain.</h2>
+        <h2 class="manifesto" data-manifesto>Quartz isn't trying to be a wiki. Or a CMS. Or a second brain.</h2>
         <div>
           <div class="pair">
-            <div>
+            <div data-reveal>
               <div class="label">Doesn't</div>
-              <p class="strike">Auto-generate three-column landing pages from your outline.</p>
+              <p class="strike"><span>Auto-generate three-column landing pages from your outline.</span></p>
             </div>
-            <div>
+            <div data-reveal>
               <div class="label">Does</div>
               <p>Publish what you wrote, in the structure you wrote it in.</p>
             </div>
-            <div>
+            <div data-reveal>
               <div class="label">Doesn't</div>
-              <p class="strike">Suggest emojis, AI summaries, "callout" blocks.</p>
+              <p class="strike"><span>Suggest emojis, AI summaries, "callout" blocks.</span></p>
             </div>
-            <div>
+            <div data-reveal>
               <div class="label">Does</div>
               <p>Honour the page break. Set the typography. Get out of the way.</p>
             </div>
-            <div>
+            <div data-reveal>
               <div class="label">Doesn't</div>
-              <p class="strike">Sync to a database, then pretend the database doesn't exist.</p>
+              <p class="strike"><span>Sync to a database, then pretend the database doesn't exist.</span></p>
             </div>
-            <div>
+            <div data-reveal>
               <div class="label">Does</div>
               <p>Write Markdown to disk. Read Markdown from disk. Done.</p>
             </div>
@@ -323,13 +354,13 @@
       </div>
     </section>
 
-    <section class="wrap pricing reveal" id="pricing" data-od-id="pricing">
-      <div class="pricing-head">
+    <section class="wrap pricing" id="pricing" data-od-id="pricing">
+      <div class="pricing-head" data-reveal>
         <h2>One plan for the writer. One for the team. The rest is sales calls.</h2>
         <p>Free for fourteen days. We don't ask for a card and we don't email you afterwards unless you write back first.</p>
       </div>
       <div class="tiers">
-        <div class="tier">
+        <div class="tier" data-reveal>
           <h3>Solo</h3>
           <p class="sub">For one writer with strong opinions.</p>
           <div class="price">$9<small>/ month</small></div>
@@ -341,7 +372,7 @@
           </ul>
           <button class="btn btn-ghost">Start solo</button>
         </div>
-        <div class="tier tier--highlight">
+        <div class="tier tier--highlight" data-reveal>
           <h3>Studio</h3>
           <p class="sub">For docs teams up to twelve.</p>
           <div class="price">$22<small>/ seat / month</small></div>
@@ -354,7 +385,7 @@
           </ul>
           <button class="btn btn-primary">Start studio</button>
         </div>
-        <div class="tier">
+        <div class="tier" data-reveal>
           <h3>Press</h3>
           <p class="sub">For publishers and large orgs.</p>
           <div class="price">Talk<small>/ to us</small></div>
@@ -380,13 +411,61 @@
   </footer>
 
   <script>
-    // Intersection-observer reveal — never window scroll listeners.
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      }
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    // Motion layer. Copied from unslop effects (split-text.html, scroll-reveal.html), restyled to Quartz tokens.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // split-text, words only, keeping inline <em> styling. Original text stays in aria-label.
+    document.querySelectorAll('[data-split]').forEach(el => {
+      el.setAttribute('aria-label', el.textContent.trim().replace(/\s+/g, ' '));
+      let i = 0;
+      const walk = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType === 1) return walk(n);
+        if (n.nodeType !== 3) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) return frag.append(' ');
+          const w = document.createElement('span'), wi = document.createElement('span');
+          w.className = 'w'; w.setAttribute('aria-hidden', 'true'); wi.className = 'wi'; wi.textContent = p;
+          wi.style.setProperty('--i', i++); w.append(wi); frag.append(w);
+        });
+        n.replaceWith(frag);
+      });
+      walk(el);
+    });
+    // start once the webfont is in (max 700ms) so the words rise in their real shapes
+    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))])
+      .then(() => requestAnimationFrame(() => document.querySelectorAll('.hero, [data-split]').forEach(el => el.classList.add('is-in'))));
+
+    // enter-on-view, staggered 80ms within each group
+    const groups = ['.bento-grid', '.pair', '.tiers'];
+    groups.forEach(g => document.querySelectorAll(g + ' > [data-reveal]').forEach((el, i) => el.style.setProperty('--d', (g === '.pair' ? (i >> 1) * 140 + (i & 1) * 70 : i * 80) + 'ms')));
+    // when an item enters, everything above it is shown too, so a fast fling never leaves gaps
+    const items = [...document.querySelectorAll('[data-reveal]')];
+    const show = el => { el.classList.add('is-in'); io.unobserve(el); };
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) items.slice(0, items.indexOf(e.target) + 1).forEach(show);
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach(el => io.observe(el));
+
+    // manifesto: words brighten as the line scrolls through the viewport
+    document.querySelectorAll('[data-manifesto]').forEach(p => {
+      const words = p.textContent.trim().split(/\s+/);
+      p.setAttribute('aria-label', words.join(' '));
+      p.innerHTML = words.map(w => `<span class="mw" aria-hidden="true">${w}</span>`).join(' ');
+      if (reduce) return;
+      const spans = [...p.querySelectorAll('.mw')];
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const r = p.getBoundingClientRect(), vh = innerHeight;
+        const prog = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.4)));
+        const n = Math.round(prog * spans.length);
+        spans.forEach((s, i) => { if (i < n) s.classList.add('on'); }); // one-way: read lines stay bright
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    });
   </script>
 </body>
 </html>

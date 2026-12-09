@@ -16,8 +16,6 @@ triggers:
   - "title card"
   - "hyperframes"
   - "kinetic typography"
-  - "动态设计"
-  - "动效"
 od:
   mode: prototype
   platform: desktop

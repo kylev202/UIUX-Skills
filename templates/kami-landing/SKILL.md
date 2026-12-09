@@ -1,17 +1,14 @@
 ---
 name: kami-landing
 description: >
-  Produce a print-grade single-page kami (紙 / 纸) document — warm
+  Produce a print-grade single-page kami (Japanese for "paper") document — warm
   parchment canvas, ink-blue accent, serif at one weight, no italic,
   no cool grays. The output reads like a professional white paper or
   studio one-pager, not an app UI. Multilingual by design (EN ·
   zh-CN · ja). One self-contained HTML file, zero dependencies.
 triggers:
   - kami
-  - 紙
-  - 纸
   - paper one-pager
-  - 白皮书
   - white paper
   - parchment landing
   - editorial document
@@ -67,7 +64,7 @@ parameters:
       resolves per-glyph fallback automatically.
 outputs:
   - path: <out>/index.html
-    description: Self-contained HTML, kami CSS inlined, zero JS, zero external dependencies beyond Google Fonts.
+    description: Self-contained HTML, kami CSS inlined, an optional inline motion script (the page reads complete without it), zero external dependencies beyond Google Fonts.
 capabilities_required:
   - file-write
 example_prompt: |
@@ -81,7 +78,7 @@ example_prompt: |
 
 # kami-landing
 
-Produce a single-page document in the **kami (紙 / 纸)** design system.
+Produce a single-page document in the **kami** ("paper" in Japanese) design system.
 The aesthetic borrows from editorial print, technical white papers,
 and old typewritten correspondence — the goal is *good content on
 good paper*, not *modern app UI*.
@@ -221,8 +218,27 @@ skills/kami-landing/
 - **Do not** use `rgba()` for tag fills — print renderers
   double-paint alpha tags. Use the pre-blended solid hex from the
   table in `design-systems/kami/DESIGN.md` §2.
-- **Do not** add JavaScript for animation. The page is paper, not
-  an app — motion belongs to the reader scrolling.
+- **Do not** add motion beyond the motion layer below. The page is
+  paper, not an app: no bounce, no travel, no loops, no pointer effects.
+
+## Motion layer
+
+`example.html` ships a small inline script (effects adapted from
+`.claude/skills/unslop/references/library/components/effects/`).
+Its stance is restrained ink.
+
+- **Hero:** the headline words settle from a faint bleed into a sharp
+  stroke (`[data-ink]`: opacity plus `blur(4px)` to none, 1200ms, 80ms
+  stagger, no movement). The tagline and hero tokens follow
+  (`.ink-follow`, `--d`). The eyebrow rule is drawn left to right
+  like a pen. It starts after `document.fonts.ready` (max 700ms).
+- **Manifesto:** its ink-blue rule is drawn top to bottom (900ms) as
+  it enters, then the paragraph surfaces.
+- **Sections** (`[data-surface][data-reveal]`): metrics (110ms
+  stagger), chapters, footer and legal strip surface in place (opacity
+  plus `blur(2px)`, no translate).
+- **Safety:** hidden states only exist under `.js`, so the page is
+  complete without script. Reduced motion shows everything at rest.
 
 ## See also
 

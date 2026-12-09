@@ -22,7 +22,7 @@ Read it through once before generating a deck; after generating, self-check item
 
 ### 1. Do not use emoji as icons
 
-**Symptom**: using emoji (🎯 💡 ✅) in a Chinese editorial-magazine style instantly ruins the tone.
+**Symptom**: using emoji (🎯 💡 ✅) in an editorial-magazine style instantly ruins the tone.
 
 **What to do**: use the Lucide icon library, referenced via CDN:
 
@@ -88,30 +88,30 @@ In the CSS, `.frame-img img` already presets `object-position:top`, so only the 
 
 ### 2c. chrome and kicker must not say the same thing
 
-**Symptom**: the top-left `.chrome` says "Design First · 设计先行" while the same page's `.kicker` says "Phase 01 · 设计阶段": a synonymous translation that reeks of AI.
+**Symptom**: the top-left `.chrome` says "Design First · Designing comes first" while the same page's `.kicker` says "Phase 01 · The design phase": a synonymous restatement that reeks of AI.
 
 **What to do**:
 - **chrome = magazine masthead / nav label**: it can stay the same across multiple pages (e.g. "Act II · Workflow", "Data · Result", "lukew.com · 2026.04").
-- **kicker = the one-of-a-kind lead-in for this page**: short, with a hook, the "small prefix" above the headline (e.g. "BUT", "一个人,做了什么。", "The Question").
-- One describes the section, the other describes this single page: never translate one into the other.
+- **kicker = the one-of-a-kind lead-in for this page**: short, with a hook, the "small prefix" above the headline (e.g. "BUT", "What one person shipped.", "The Question").
+- One describes the section, the other describes this single page: never restate one as the other.
 
 ### 3. Headline size must not exceed the screen width / character count
 
-**Symptom**: a Chinese headline set too large (say 13vw) ends up fitting only 1 character per line, forcing very ugly line breaks.
+**Symptom**: a headline set too large (say 13vw) ends up fitting only one word per line, forcing very ugly line breaks.
 
 **What to do**:
-- `h-hero` (largest): 10vw, **and the title must be ≤ 5 characters**
+- `h-hero` (largest): 10vw, **and the title must be one or two short words (about 14 characters at most)**
 - `h-xl` (next largest): 6vw–7vw
 - For long titles, break lines manually with `<br>`; do not rely on automatic wrapping
 - Add `white-space:nowrap` when needed
 
-**Example**: `我不是程序员。` (6 characters) uses `h-xl` at 7.2vw + nowrap, laid out on one line.
+**Example**: `Not a coder.` (12 characters) uses `h-xl` at 7.2vw + nowrap, laid out on one line.
 
 ### 4. Type division of labor: serif for headlines, sans-serif for body
 
 **What to do**:
-- Big headlines, key quotes, large numerals → **serif** (Noto Serif SC + Playfair Display + Source Serif)
-- Body, descriptions, pipeline step names → **sans-serif** (Noto Sans SC + Inter)
+- Big headlines, key quotes, large numerals → **serif** (Source Serif 4 + Playfair Display; Noto Serif SC as the CJK fallback)
+- Body, descriptions, pipeline step names → **sans-serif** (Libre Franklin; Noto Sans SC as the CJK fallback)
 - Metadata, code, labels → **monospace** (IBM Plex Mono + JetBrains Mono)
 
 All fonts are loaded via Google Fonts CDN, already preset in the template.
@@ -157,9 +157,9 @@ Hero Cover → Act Divider (hero) → 3-4 pages non-hero → Act Divider (hero)
 
 Big-number pages (big numbers / hero question) and dense pages (pipeline / image grid) should alternate so the audience's eyes don't tire.
 
-### 8. English/Chinese usage for the same concept must be consistent
+### 8. Terminology for the same concept must be consistent
 
-**Symptom**: sometimes you write "Skills", sometimes "技能", sometimes "薄承载厚技能": inconsistent throughout.
+**Symptom**: sometimes you write "Skills", sometimes "abilities", sometimes "thin harness, fat skills": inconsistent throughout.
 
 **What to do**:
 - Prefer the **English word** for terms (Skills / Harness / Pipeline / Workflow); these are familiar in-circle terms.
@@ -234,7 +234,7 @@ Pre-flight (before generating)
   □ Decided which Layout (1-10) each page uses
   □ Drew the "theme rhythm table": each page has a clear hero dark / hero light / light / dark
   □ The rhythm table meets the hard rules: no 3 consecutive same-theme pages / ≥1 hero dark + ≥1 hero light (8+ pages) / at least 1 dark body page
-  □ `<title>` updated to the actual deck title (grep "[必填]" should return nothing)
+  □ `<title>` updated to the actual deck title (grep "[required]" should return nothing)
 
 Content
   □ Each act has a reasonable page proportion (not top-heavy)

@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FIELD UNIT 04 // INSTRUMENT FOR THE LEGIBLE WEB</title>
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -47,15 +48,14 @@
       border-top: 1px solid var(--ink);
       border-bottom: 1px solid var(--ink);
       padding: 8px 22px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-      gap: 22px;
+      overflow: hidden;
       font-family: var(--mono);
       text-transform: uppercase;
       letter-spacing: 0.1em;
       font-size: 11px;
     }
-    .strip > div { display: flex; gap: 8px; align-items: baseline; white-space: nowrap; overflow: hidden; }
+    .strip__track { --gap: 56px; display: flex; flex-wrap: wrap; gap: 4px var(--gap); }
+    .strip__track > div { display: flex; gap: 8px; align-items: baseline; white-space: nowrap; }
     .strip b { color: var(--ink); }
     .strip span { color: var(--ink-soft); }
 
@@ -255,31 +255,70 @@
 
     /* ========= RESPONSIVE ========= */
     @media (max-width: 880px) {
-      .strip { grid-template-columns: 1fr 1fr; gap: 8px 22px; }
-      .strip > div:nth-child(n+5) { display: none; }
       .nav ul { display: none; }
-      .hero { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: minmax(0, 1fr); }
       .hero .num { font-size: 36vw; }
+      .hero .meta-col h2 { font-size: clamp(28px, 8.4vw, 38px); }
       .hero .meta-col { border-left: none; border-top: 1px solid var(--ink); }
-      .abstract { grid-template-columns: 1fr; }
-      .thesis { grid-template-columns: 6ch 1fr; }
+      .abstract { grid-template-columns: minmax(0, 1fr); }
+      .thesis { grid-template-columns: 6ch minmax(0, 1fr); gap: 18px; }
+      .spec-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .spec-row .stats { text-align: left; }
+      .spec-row .glyph { overflow-wrap: anywhere; }
+      .specimen-head, .index-head { flex-wrap: wrap; }
       .thesis .tag { display: none; }
-      .index-grid { grid-template-columns: 4ch 1fr 1fr; font-size: 10px; }
+      .index-grid { grid-template-columns: 4ch minmax(0, 1fr) minmax(0, 1fr); font-size: 10px; }
       .index-grid > div:nth-child(6n+4),
       .index-grid > div:nth-child(6n+5),
       .index-grid > div:nth-child(6n) { display: none; }
-      .alert { grid-template-columns: 1fr; }
-      .colophon { grid-template-columns: 1fr; }
+      .alert { grid-template-columns: minmax(0, 1fr); }
+      .colophon { grid-template-columns: minmax(0, 1fr); }
+      .colophon dl { grid-template-columns: 10ch minmax(0, 1fr); }
+      .colophon .credit { font-size: 30px; }
+    }
+
+    /* ========= MOTION LAYER: hard cuts, steps(), snappy offsets =========
+       Nothing fades or eases. Elements are set like type: absent, then present.
+       Hidden states exist only under .js (added in <head>), so the page reads complete without JS. */
+    @keyframes cut-in   { from { opacity: 0; transform: translateX(-14px); } 50% { opacity: 1; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+    @keyframes wipe-down { from { clip-path: inset(-20% -10% 100% -10%); } to { clip-path: inset(-20% -10% -20% -10%); } }
+    @keyframes scan     { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes flash    { 0%, 50% { background: transparent; color: var(--hazard); } 25%, 75% { background: var(--hazard); color: var(--paper); } 100% { background: transparent; color: var(--hazard); } }
+
+    /* hero: the numeral is struck in six hard steps, then the column sets line by line */
+    .js .hero .num { animation: wipe-down 420ms steps(6, end) 60ms both; }
+    .js [data-cut] { animation: cut-in 180ms steps(1, end) both; animation-delay: calc(440ms + var(--i, 0) * 70ms); }
+
+    /* scroll reveal (effects/scroll-reveal.html, restyled): hard cut instead of a fade */
+    .js [data-reveal] { opacity: 0; }
+    .js [data-reveal].is-in { opacity: 1; animation: cut-in 180ms steps(1, end) var(--d, 0ms) both; }
+    .js .index-grid[data-reveal].is-in { animation: scan 540ms steps(9, end) both; }   /* header + 8 rows print in 9 steps */
+    .js .alert .label[data-reveal].is-in { animation: flash 600ms steps(1, end) 200ms both; } /* two hazard flashes, once */
+
+    /* register strip ticker (effects/marquee.html): constant speed, no edge fade (no gradients in this system) */
+    .js .strip__track { flex-wrap: nowrap; width: max-content; animation: marquee 48s linear infinite; }
+    .strip:hover .strip__track, .strip:focus-within .strip__track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
+
+    /* press feedback: instant ink-to-hazard swap, no transition */
+    a:active { background: var(--hazard); color: var(--paper); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .hero .num, .js [data-cut], .js [data-reveal], .js [data-reveal].is-in { animation: none !important; opacity: 1 !important; clip-path: none !important; }
+      .js .strip__track { animation: none; flex-wrap: wrap; width: auto; }
+      .strip__track [aria-hidden="true"] { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="strip">
-    <div><b>VOL.</b><span>04 / FIELD UNIT</span></div>
-    <div><b>ISS.</b><span>2026 · MAY · QRTLY</span></div>
-    <div><b>LAT.</b><span>44.8404° N</span></div>
-    <div><b>LON.</b><span>−0.5805° W</span></div>
-    <div><b>STATUS</b><span class="red">⬤ TRANSMITTING</span></div>
+  <div class="strip" data-marquee>
+    <div class="strip__track">
+      <div><b>VOL.</b><span>04 / FIELD UNIT</span></div>
+      <div><b>ISS.</b><span>2026 · MAY · QRTLY</span></div>
+      <div><b>LAT.</b><span>44.8404° N</span></div>
+      <div><b>LON.</b><span>−0.5805° W</span></div>
+      <div><b>STATUS</b><span class="red">⬤ TRANSMITTING</span></div>
+    </div>
   </div>
 
   <header class="nav" data-od-id="topnav">
@@ -296,25 +335,25 @@
   <section class="hero" data-od-id="hero">
     <div class="num">04</div>
     <div class="meta-col">
-      <span class="ascii-frame">PRINTED MATTER · FOR THE WEB</span>
-      <h2>Instrument for the&nbsp;legible&nbsp;web<span class="red">.</span></h2>
-      <p>Field Unit 04 is a quarterly instrument: thirty-two pages of writing, type, infrastructure photography, and notes from the workshops of practitioners who would rather measure twice than ship a parallax. Issued in print &amp; on this surface — set in Archivo Black &amp; JetBrains Mono.</p>
+      <span class="ascii-frame" data-cut>PRINTED MATTER · FOR THE WEB</span>
+      <h2 data-cut>Instrument for the&nbsp;legible&nbsp;web<span class="red">.</span></h2>
+      <p data-cut>Field Unit 04 is a quarterly instrument: thirty-two pages of writing, type, infrastructure photography, and notes from the workshops of practitioners who would rather measure twice than ship a parallax. Issued in print &amp; on this surface — set in Archivo Black &amp; JetBrains Mono.</p>
       <div>
-        <div class="meta-row"><b>EDITOR</b><span>Q. ALBRECHT</span></div>
-        <div class="meta-row"><b>PRESS</b><span>ATELIER NORD-OUEST</span></div>
-        <div class="meta-row"><b>STOCK</b><span>FEDRIGONI ARENA · 120GSM</span></div>
-        <div class="meta-row"><b>BIND</b><span>SECTION-SEWN · OPEN SPINE</span></div>
-        <div class="meta-row"><b>EDITION</b><span>2,400 / NUMBERED</span></div>
+        <div class="meta-row" data-cut><b>EDITOR</b><span>Q. ALBRECHT</span></div>
+        <div class="meta-row" data-cut><b>PRESS</b><span>ATELIER NORD-OUEST</span></div>
+        <div class="meta-row" data-cut><b>STOCK</b><span>FEDRIGONI ARENA · 120GSM</span></div>
+        <div class="meta-row" data-cut><b>BIND</b><span>SECTION-SEWN · OPEN SPINE</span></div>
+        <div class="meta-row" data-cut><b>EDITION</b><span>2,400 / NUMBERED</span></div>
       </div>
     </div>
   </section>
 
   <section class="abstract" id="abstract" data-od-id="abstract">
-    <div class="label">[ ABSTRACT ]<br>///</div>
-    <div class="body">
+    <div class="label" data-reveal>[ ABSTRACT ]<br>///</div>
+    <div class="body" data-reveal data-reveal-delay="70">
       <span class="drop">T</span>he web has stopped reading like a document and started reading like a billboard. This issue is a small protest — practical, technical, and stubbornly print-shaped — collecting fourteen pieces by writers, typographers, and engineers who still believe a page can hold a line of thought without an animation tax.
     </div>
-    <div class="credits">
+    <div class="credits" data-reveal data-reveal-delay="140">
       <hr>
       <b>CONTRIBUTORS</b><br>
       Q. ALBRECHT (FR)<br>
@@ -331,9 +370,9 @@
   </section>
 
   <section class="manifest" id="manifest" data-od-id="manifest">
-    <h2>Six theses on a <em>quieter</em> web<span class="red">.</span></h2>
+    <h2 data-reveal>Six theses on a <em>quieter</em> web<span class="red">.</span></h2>
     <div class="thesis-list">
-      <div class="thesis">
+      <div class="thesis" data-reveal>
         <div class="num">01<small>/06</small></div>
         <div>
           <h3>The page is not a stage. It is a desk.</h3>
@@ -341,7 +380,7 @@
         </div>
         <div class="tag">>>> TYPOGRAPHY</div>
       </div>
-      <div class="thesis">
+      <div class="thesis" data-reveal>
         <div class="num">02<small>/06</small></div>
         <div>
           <h3>White space is not waste. It is the wage of attention.</h3>
@@ -349,7 +388,7 @@
         </div>
         <div class="tag">>>> RHYTHM</div>
       </div>
-      <div class="thesis">
+      <div class="thesis" data-reveal>
         <div class="num">03<small>/06</small></div>
         <div>
           <h3>If the type is not the strongest signal on the page, the page is wrong.</h3>
@@ -357,7 +396,7 @@
         </div>
         <div class="tag">>>> HIERARCHY</div>
       </div>
-      <div class="thesis">
+      <div class="thesis" data-reveal>
         <div class="num">04<small>/06</small></div>
         <div>
           <h3>A grid is a contract, not a costume.</h3>
@@ -365,7 +404,7 @@
         </div>
         <div class="tag">>>> STRUCTURE</div>
       </div>
-      <div class="thesis">
+      <div class="thesis" data-reveal>
         <div class="num">05<small>/06</small></div>
         <div>
           <h3>Motion is a citation, not a chorus.</h3>
@@ -373,7 +412,7 @@
         </div>
         <div class="tag">>>> MOTION</div>
       </div>
-      <div class="thesis">
+      <div class="thesis" data-reveal>
         <div class="num">06<small>/06</small></div>
         <div>
           <h3>The button is the only ornament you are allowed.</h3>
@@ -389,7 +428,7 @@
       <h2>Index of issue 04 <span class="red">///</span></h2>
       <span class="meta">14 ENTRIES · PP. 8 — 96</span>
     </div>
-    <div class="index-grid">
+    <div class="index-grid" data-reveal>
       <div class="header">№</div><div class="header">TITLE</div><div class="header">AUTHOR</div><div class="header">DEPT.</div><div class="header right">PP.</div><div class="header right">TIME</div>
 
       <div>01</div><div>SET IN COLD METAL</div><div>H. Naitō</div><div class="red">TYPE</div><div class="right">8 — 14</div><div class="right">12 MIN</div>
@@ -408,17 +447,17 @@
       <h2>Specimen ///</h2>
       <span class="meta">ARCHIVO BLACK · 1 STYLE · 1 WEIGHT</span>
     </div>
-    <div class="spec-row">
+    <div class="spec-row" data-reveal>
       <span class="label">36 / 64</span>
       <div class="glyph s1">A QUIET PAGE IS A LOUD ARGUMENT.</div>
       <div class="stats">tracking −0.04em<br>leading 0.95<br>case upper</div>
     </div>
-    <div class="spec-row">
+    <div class="spec-row" data-reveal>
       <span class="label">60 / 120</span>
       <div class="glyph s2">PRINT THE WEB.</div>
       <div class="stats">tracking −0.05em<br>leading 0.88<br>case upper</div>
     </div>
-    <div class="spec-row">
+    <div class="spec-row" data-reveal>
       <span class="label">120 / 220</span>
       <div class="glyph s3">04®</div>
       <div class="stats">tracking −0.06em<br>leading 0.78<br>register glyph</div>
@@ -426,7 +465,7 @@
   </section>
 
   <section class="alert" data-od-id="alert">
-    <div class="label">!! BUY<br>ISSUE 04</div>
+    <div class="label" data-reveal>!! BUY<br>ISSUE 04</div>
     <div class="body">
       Issue 04 ships from the bindery on <strong>14 JUNE 2026</strong>. Pre-order at <strong>€18 / shipped</strong>, or subscribe to the four-issue ring at <strong>€60 / year</strong>. Pre-orders include the loose folio insert printed risograph, a 600-mm fold-out specimen poster, and the digital edition of every back-issue rendered to the same column measure. <span class="red">>>> PRE-ORDER · SHIP 14.JUN</span>
     </div>
@@ -445,5 +484,30 @@
       <div class="credit">FIELD&nbsp;UNIT&nbsp;04<small>® / SET 2026 · BORDEAUX · FR / © FIELD UNIT EDITIONS</small></div>
     </div>
   </footer>
+
+  <script>
+    // Motion layer. Copied from unslop effects (marquee.html, scroll-reveal.html), restyled to hard cuts.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-cut]').forEach((el, i) => el.style.setProperty('--i', i));
+
+    // marquee: repeat the set until one half fills the strip, then duplicate that half (clones aria-hidden)
+    document.querySelectorAll('[data-marquee]').forEach(m => {
+      const track = m.querySelector('.strip__track');
+      const items = [...track.children];
+      let guard = 0;
+      while (track.scrollWidth < m.clientWidth * 1.1 && guard++ < 10) items.forEach(i => { const c = i.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.append(c); });
+      [...track.children].forEach(i => { const c = i.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.append(c); });
+    });
+
+    // enter-on-view: theses stagger by their order inside the list
+    document.querySelectorAll('.thesis[data-reveal]').forEach((el, i) => el.dataset.revealDelay = (i % 2) * 60);
+    // when an item enters, everything above it is set too, so a fast fling never leaves gaps
+    const items = [...document.querySelectorAll('[data-reveal]')];
+    const show = el => { if (el.classList.contains('is-in')) return; el.style.setProperty('--d', (el.dataset.revealDelay || 0) + 'ms'); el.classList.add('is-in'); io.unobserve(el); };
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) items.slice(0, items.indexOf(e.target) + 1).forEach(show);
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach(el => reduce ? el.classList.add('is-in') : io.observe(el));
+  </script>
 </body>
 </html>

@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Halcyon — calmer infrastructure for AI agents</title>
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -46,8 +47,8 @@
       overflow: hidden;
     }
     .mesh::before, .mesh::after {
-      content: ''; position: absolute; border-radius: 50%; filter: blur(90px);
-      opacity: 0.18; will-change: transform;
+      content: ''; position: absolute; border-radius: 50%;
+      opacity: 0.2; will-change: transform;
     }
     .mesh::before {
       width: 720px; height: 720px;
@@ -64,6 +65,10 @@
     @keyframes drift1 { from { transform: translate3d(0,0,0); } to { transform: translate3d(80px, 60px, 0); } }
     @keyframes drift2 { from { transform: translate3d(0,0,0); } to { transform: translate3d(-60px, 40px, 0); } }
     @media (prefers-reduced-motion: reduce) { .mesh::before, .mesh::after { animation: none; } }
+    /* film grain over the canvas (effects/grain-and-gradients.html) so the mesh never reads as a plastic smear */
+    body { position: relative; display: flow-root; }
+    .grain { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.12; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
     main, header, footer { position: relative; z-index: 1; }
 
@@ -125,7 +130,7 @@
     /* ============ HERO ============ */
     .hero {
       min-height: 100dvh;
-      padding: 96px 0 120px;
+      padding-block: 96px 120px;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 48px;
@@ -235,6 +240,7 @@
       margin: 16px 0 0;
       max-width: 14ch;
     }
+    .section-head .eyebrow { justify-self: start; align-self: end; }
     .section-head p { color: var(--muted); font-size: 16.5px; max-width: 46ch; margin: 0; line-height: 1.55; }
 
     /* ============ BENTO (double-bezel cards) ============ */
@@ -310,6 +316,7 @@
       will-change: transform;
     }
     .marquee:hover .marquee-track { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
     @keyframes track { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .marquee-item {
       font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--ink);
@@ -353,7 +360,8 @@
 
     /* ============ RESPONSIVE COLLAPSE ============ */
     @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr; padding-top: 64px; padding-bottom: 80px; }
+      .hero { grid-template-columns: minmax(0, 1fr); padding-top: 64px; padding-bottom: 80px; }
+      .wrap { padding-inline: 20px; }
       .nav ul { display: none; }
       .section-head { grid-template-columns: 1fr; gap: 18px; }
       .bento { grid-template-columns: 1fr; }
@@ -362,14 +370,33 @@
       .closing { margin: 28px 16px; padding: 80px 0; }
     }
 
-    /* ============ MOTION ENTRY ============ */
-    .reveal { opacity: 0; transform: translateY(18px); filter: blur(6px); transition: opacity 800ms var(--ease), transform 800ms var(--ease), filter 800ms var(--ease); }
-    .reveal.is-in { opacity: 1; transform: none; filter: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; filter: none; transition: none; } }
+    /* ============ MOTION LAYER: gentle springy lifts ============
+       Hidden states exist only under .js (set in <head>); without JS everything is simply there.
+       Entrances use the individual `translate`/`scale` properties so hover lifts and the tilt keep `transform`. */
+    .js .lift { opacity: 0; translate: 0 18px; filter: blur(6px);
+      transition: opacity 700ms var(--ease), translate 900ms var(--ease-spring), filter 700ms var(--ease); transition-delay: var(--d, 0ms); }
+    .js .is-in .lift, .js .lift.is-in { opacity: 1; translate: 0 0; filter: none; }
+    .js .hero-preview.lift { translate: 0 28px; scale: 0.97; transition-property: opacity, translate, scale, filter, transform; transition-duration: 700ms, 1100ms, 1100ms, 700ms, 700ms; transition-timing-function: var(--ease), var(--ease-spring), var(--ease-spring), var(--ease), var(--ease); }
+    .js .hero-preview.lift.is-active { transition-duration: 700ms, 1100ms, 1100ms, 700ms, 120ms; transition-delay: 0ms; }
+    .js .hero.is-in .hero-preview.lift { scale: 1; }
+
+    /* product card tilt + glare (effects/pointer-cards.html, .tilt), max 5deg, mouse only */
+    .tilt { transform-style: preserve-3d; transition: transform 700ms var(--ease); will-change: transform; }
+    .tilt.is-active { transition-duration: 120ms; }
+    .tilt .shine { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 400ms var(--ease);
+      background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgba(255,255,255,0.45), transparent 55%); mix-blend-mode: soft-light; }
+    .tilt.is-active .shine { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .lift, .js .hero-preview.lift { opacity: 1; translate: none; scale: none; filter: none; transition: none; }
+      .tilt { transform: none !important; }
+    }
+    @media (hover: none) { .tilt .shine { display: none; } }
   </style>
 </head>
 <body>
   <div class="mesh" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
   <div class="nav-shell" data-od-id="topnav">
     <header class="nav">
@@ -388,12 +415,12 @@
   </div>
 
   <main>
-    <section class="wrap hero reveal" data-od-id="hero">
+    <section class="wrap hero" data-od-id="hero">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span>Series A · 2026 · Bordeaux</span>
-        <h1>Calmer infrastructure for the agents <span class="soft">already running your business.</span></h1>
-        <p class="lede">Halcyon is a runtime for long-running AI agents that need stable identity, predictable cost, and an audit trail you can hand to legal. We replace the YAML scaffolding teams keep rebuilding from scratch.</p>
-        <div class="actions">
+        <span class="eyebrow lift"><span class="dot"></span>Series A · 2026 · Bordeaux</span>
+        <h1 class="lift" style="--d: 90ms">Calmer infrastructure for the agents <span class="soft">already running your business.</span></h1>
+        <p class="lede lift" style="--d: 180ms">Halcyon is a runtime for long-running AI agents that need stable identity, predictable cost, and an audit trail you can hand to legal. We replace the YAML scaffolding teams keep rebuilding from scratch.</p>
+        <div class="actions lift" style="--d: 270ms">
           <button class="pill">
             <span>Open the console</span>
             <span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span>
@@ -404,7 +431,8 @@
         </div>
       </div>
 
-      <aside class="hero-preview" data-od-id="hero-preview">
+      <aside class="hero-preview lift tilt" data-pointer data-tilt-max="5" style="--d: 320ms" data-od-id="hero-preview">
+        <div class="shine" aria-hidden="true"></div>
         <div class="core">
           <div class="preview-bar"><span></span><span></span><span></span></div>
           <div class="preview-grid">
@@ -437,19 +465,19 @@
       </aside>
     </section>
 
-    <section class="block reveal" id="bento">
+    <section class="block" id="bento">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head lift">
           <span class="eyebrow"><span class="dot"></span>02 · platform</span>
           <p>Five primitives. No agent framework lock-in. Bring your own model, your own tools, your own sandbox — keep the runtime, the policies, and the bill in one place.</p>
         </div>
-        <div class="section-head" style="margin-bottom: 56px;">
+        <div class="section-head lift" style="margin-bottom: 56px;">
           <h2>The runtime is the boring part. We're <em style="font-weight:500; color: var(--muted); font-style: normal;">obsessed</em> with the boring part.</h2>
           <span></span>
         </div>
 
         <div class="bento">
-          <div class="b-card span-3 row-2">
+          <div class="b-card lift span-3 row-2">
             <div class="core">
               <div class="meta">01 · identity</div>
               <h3>Stable identities, not session tokens.</h3>
@@ -464,7 +492,7 @@
               </div>
             </div>
           </div>
-          <div class="b-card span-3">
+          <div class="b-card lift span-3">
             <div class="core">
               <div class="meta">02 · spend</div>
               <h3>One bill. One cap. One alarm.</h3>
@@ -472,28 +500,28 @@
               <div class="stat"><span class="big">$0.018</span><span class="unit">avg / task</span></div>
             </div>
           </div>
-          <div class="b-card span-3 dark">
+          <div class="b-card lift span-3 dark">
             <div class="core">
               <div class="meta">03 · audit</div>
               <h3>An audit log shaped like an audit log.</h3>
               <p>Append-only. Cryptographically chained. Streams to your SIEM. Every tool call, every prompt, every model swap, every refund — in one place legal can actually subpoena.</p>
             </div>
           </div>
-          <div class="b-card span-2">
+          <div class="b-card lift span-2">
             <div class="core">
               <div class="meta">04 · sandbox</div>
               <h3>Real sandboxes.</h3>
               <p>Firecracker microVMs per task. Boots in 110ms.</p>
             </div>
           </div>
-          <div class="b-card span-2">
+          <div class="b-card lift span-2">
             <div class="core">
               <div class="meta">05 · routing</div>
               <h3>Model-agnostic routing.</h3>
               <p>Cheapest model that passes your eval. Updated prerelease.</p>
             </div>
           </div>
-          <div class="b-card span-2">
+          <div class="b-card lift span-2">
             <div class="core">
               <div class="meta">06 · ergonomics</div>
               <h3>Three SDKs. Two CLIs.</h3>
@@ -504,18 +532,18 @@
       </div>
     </section>
 
-    <section class="marquee reveal">
+    <section class="marquee lift">
       <div class="marquee-track">
         <span class="marquee-item">Anthropic<em>·</em>Stripe<em>·</em>Linear<em>·</em>Vercel<em>·</em>Cursor<em>·</em>Brex<em>·</em>Ramp<em>·</em>Replicate<em>·</em>Hex<em>·</em>Notion<em>·</em></span>
         <span class="marquee-item" aria-hidden="true">Anthropic<em>·</em>Stripe<em>·</em>Linear<em>·</em>Vercel<em>·</em>Cursor<em>·</em>Brex<em>·</em>Ramp<em>·</em>Replicate<em>·</em>Hex<em>·</em>Notion<em>·</em></span>
       </div>
     </section>
 
-    <section class="closing reveal" data-od-id="closing">
+    <section class="closing" data-od-id="closing">
       <div class="closing-inner">
-        <h2>Less duct tape between the model and the bill.</h2>
-        <p>14-day evaluation, then choose pay-as-you-go or annual. We'll send a real engineer for setup. No SDR funnel.</p>
-        <button class="pill">
+        <h2 class="lift">Less duct tape between the model and the bill.</h2>
+        <p class="lift" style="--d: 90ms">14-day evaluation, then choose pay-as-you-go or annual. We'll send a real engineer for setup. No SDR funnel.</p>
+        <button class="pill lift" style="--d: 180ms">
           <span>Talk to an engineer</span>
           <span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span>
         </button>
@@ -531,12 +559,41 @@
   </footer>
 
   <script>
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      }
-    }, { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    // Motion layer. Copied from unslop effects (scroll-reveal.html, pointer-cards.html), restyled to Halcyon tokens.
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // hero: one orchestrated lift on load
+    // (waits for the webfont, max 700ms, so the lift plays with the real type)
+    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))])
+      .then(() => requestAnimationFrame(() => document.querySelector('.hero').classList.add('is-in')));
+
+    // enter-on-view: bento cards stagger 80ms in reading order
+    document.querySelectorAll('.bento > .lift').forEach((el, i) => el.style.setProperty('--d', (i % 3) * 80 + 'ms'));
+    // when an item enters, everything above it in the page is shown too, so a fast fling never leaves gaps
+    const items = [...document.querySelectorAll('.lift')].filter(el => !el.closest('.hero'));
+    const show = el => { el.classList.add('is-in'); io.unobserve(el); };
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) items.slice(0, items.indexOf(e.target) + 1).forEach(show);
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach(el => io.observe(el));
+
+    // tilt + glare on the product card
+    document.querySelectorAll('[data-pointer]').forEach(el => {
+      const max = parseFloat(el.dataset.tiltMax || 0);
+      let raf = 0, px = 0, py = 0;
+      const apply = () => {
+        raf = 0;
+        const r = el.getBoundingClientRect();
+        const x = px - r.left, y = py - r.top;
+        el.style.setProperty('--x', x + 'px'); el.style.setProperty('--y', y + 'px');
+        if (max && !reduceMotion) {
+          const rx = ((y / r.height) - .5) * -2 * max, ry = ((x / r.width) - .5) * 2 * max;
+          el.style.transform = `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        }
+      };
+      el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; el.classList.add('is-active'); raf ||= requestAnimationFrame(apply); });
+      el.addEventListener('pointerleave', () => { el.classList.remove('is-active'); el.style.transform = ''; });
+    });
   </script>
 </body>
 </html>

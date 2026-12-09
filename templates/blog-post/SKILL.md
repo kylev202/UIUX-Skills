@@ -12,8 +12,6 @@ triggers:
   - "essay"
   - "case study"
   - "newsletter"
-  - "博客"
-  - "文章"
 od:
   mode: prototype
   platform: desktop
@@ -42,8 +40,10 @@ Produce a single long-form article page — editorial layout, no chrome.
    - **Masthead** — small wordmark + 4–6 nav links, plain.
    - **Article header** — category eyebrow, headline (display token, large),
      deck (1–2 sentence subhead), author name + role + date.
-   - **Hero image** — a 16:9 placeholder block using a DS-tinted gradient or
-     solid fill (no external images). Add a 1-line caption underneath.
+   - **Hero image** — an editorial graphic built from the article's own data
+     (an inline SVG chart or diagram, crisp, DS colours) or, if a photo is
+     needed, a labeled image slot saying what to shoot. Never a flat gradient
+     block. Add a 1-line caption underneath.
    - **Body** — alternating prose paragraphs with at least:
      - 1 pull quote (large display type, accent rule on the inline-start edge so the layout flips correctly under `dir="rtl"`).
      - 1 figure (image placeholder + caption).
@@ -78,3 +78,12 @@ Emit between `<artifact>` tags:
 ```
 
 One sentence before the artifact, nothing after.
+
+## Motion layer
+
+Long-form reading wants very little motion. `example.html` keeps it to (effects from unslop `references/library/components/effects/`, MIT):
+
+- **Header entrance**: eyebrow, headline, byline, deck and hero figure fade up in reading order (`data-enter` + `--d`, 80 to 120 ms apart). No per-word split on an article headline.
+- **Chart draw**: the hero chart's Go line draws first, then the drop to the Rust line, then the labels appear (`pathLength="1"` + `stroke-dashoffset`). It tells the post's story in two seconds.
+- **Scroll reveal + count-up** (`scroll-reveal.html`, `numbers.html`): only the pull quote and the numbers figure reveal; the latency figure counts down 38 to 4 when it scrolls in. Body paragraphs never animate.
+- `prefers-reduced-motion: reduce`: chart fully drawn, numbers final, nothing moves. Content is never hidden without JS: `.js` is added in `<head>`, a 2 s fallback adds `.is-entered`, and scroll-reveal only hides blocks that are still below the fold at the user's first scroll (so static and full-page screenshots show everything).

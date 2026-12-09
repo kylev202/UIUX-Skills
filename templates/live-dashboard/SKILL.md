@@ -13,8 +13,6 @@ triggers:
   - "live dashboard"
   - "ops dashboard"
   - "team workspace dashboard"
-  - "团队仪表盘"
-  - "Notion 仪表盘"
   - "Live Artifact dashboard"
 od:
   mode: prototype

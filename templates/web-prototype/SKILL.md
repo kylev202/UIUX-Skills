@@ -98,3 +98,13 @@ index.html
 Open Design derives the preview from the written project file. Do not also emit a source-code `<artifact>` block for the same generation turn.
 
 One short summary after writing the file. Nothing after.
+
+## Motion layer
+
+The seed `assets/template.html` includes a motion layer (effects from unslop `references/library/components/effects/`, MIT). Keep the script at the end of `<body>`; it needs no attributes:
+
+- **Hero entrance** (`split-text.html`): the first `<section>` in `<main>` is treated as the hero. Its `h1` is split into words that rise in (`--stagger`, `--dur`, `--rise`), then each following block (lead, CTAs, hero visual) fades up 100 ms apart.
+- **Scroll reveal** (`scroll-reveal.html`): direct children of each later section's `.container` reveal on entry; cells of `.grid-*` stagger 90 ms. Override with `data-reveal-delay="ms"`.
+- Buttons press to `scale(0.97)`; every motion uses the `--ease-out` token.
+- Add at most one extra effect per page (count-up, marquee, pointer spotlight or magnetic CTA) and only if it explains something. `example.html` uses its live 25-minute timer instead: the hero CTA really starts it.
+- `prefers-reduced-motion: reduce` shows everything at once. Content is never hidden without JS: `.js` is added in `<head>`, a 2 s fallback adds `.is-entered`, and scroll-reveal only hides blocks that are still below the fold at the user's first scroll (so static and full-page screenshots show everything).

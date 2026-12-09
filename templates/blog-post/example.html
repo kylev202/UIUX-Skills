@@ -3,78 +3,182 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why we rewrote our sync engine in Rust — Filebase</title>
+  <title>Why we rewrote our sync engine in Rust · Filebase</title>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-entered')},2400);</script>
   <style>
     :root {
       --bg: #fafaf9; --fg: #1c1b1a; --muted: #6b6964; --border: #e6e4e0;
       --accent: #c96442; --surface: #ffffff;
+      --grid: color-mix(in oklch, var(--fg) 8%, transparent);
+      --ease-out: cubic-bezier(.2, .7, .2, 1);
     }
     * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 18px/1.65 Georgia, 'Iowan Old Style', serif; }
+    h1, h2 { text-wrap: balance; }
     .wrap { max-width: 680px; margin: 0 auto; padding: 56px 28px 96px; }
     nav.top { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 56px; }
     nav.top a { color: inherit; text-decoration: none; }
     .eyebrow { font-family: -apple-system, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 14px; }
-    h1 { font-size: clamp(36px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 20px; }
+    h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 20px; }
     .byline { font-family: -apple-system, system-ui, sans-serif; font-size: 14px; color: var(--muted); margin: 0 0 40px; display: flex; align-items: center; gap: 12px; }
-    .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); opacity: 0.18; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center; background: color-mix(in oklch, var(--accent) 16%, var(--surface)); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
     .lede { font-size: 22px; line-height: 1.5; color: var(--fg); margin: 0 0 40px; font-style: italic; }
-    .hero-figure { aspect-ratio: 16/9; background: linear-gradient(135deg, var(--accent), #6b6964); border-radius: 8px; margin-bottom: 48px; opacity: 0.85; }
+
+    /* hero graphic: the story of the post in one chart */
+    .hero-figure { margin: 0 0 48px; }
+    .chart { display: block; width: 100%; height: auto; background: var(--surface); border-radius: 8px; box-shadow: 0 0 0 1px var(--border); font-family: -apple-system, system-ui, sans-serif; }
+    .chart .gridline { stroke: var(--grid); stroke-width: 1; }
+    .chart .tick { fill: var(--muted); font-size: 11px; }
+    .chart .title { fill: var(--fg); font-size: 13px; font-weight: 600; }
+    .chart .go { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .chart .rust { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .chart .ship { stroke: var(--fg); stroke-opacity: .35; stroke-dasharray: 3 4; }
+    .chart .label { font-size: 12px; font-weight: 600; }
+    .chart .label.go-l { fill: var(--muted); }
+    .chart .label.rust-l { fill: var(--accent); }
+    .chart .note { fill: var(--muted); font-size: 11px; }
+    .hero-figure figcaption, .caption { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
     p { margin: 24px 0; }
-    p:first-of-type::first-letter { float: left; font-size: 64px; line-height: 0.9; padding: 6px 10px 0 0; font-weight: 600; color: var(--accent); }
+    .first::first-letter { float: left; font-size: 64px; line-height: 0.9; padding: 6px 10px 0 0; font-weight: 600; color: var(--accent); }
     h2 { font-size: 28px; letter-spacing: -0.01em; margin: 56px 0 12px; line-height: 1.2; }
     blockquote { margin: 40px 0; padding: 0 32px; font-size: 24px; line-height: 1.4; color: var(--fg); border-left: 3px solid var(--accent); font-style: italic; }
     code { font-family: ui-monospace, monospace; background: var(--surface); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
-    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; overflow-x: auto; font: 14px/1.55 ui-monospace, monospace; }
     figure.numbers { font-family: -apple-system, system-ui, sans-serif; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 40px -24px; padding: 28px 24px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    figure.numbers .stat .value { font-family: Georgia, serif; font-size: 38px; letter-spacing: -0.01em; line-height: 1; }
+    figure.numbers .stat .value { font-family: Georgia, serif; font-size: clamp(28px, 4vw, 34px); white-space: nowrap; letter-spacing: -0.01em; line-height: 1.05; font-variant-numeric: tabular-nums lining-nums; }
     figure.numbers .stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; }
     .endnote { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); }
     .endnote a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 600px) {
+      .wrap { padding: 40px 20px 72px; }
+      figure.numbers { grid-template-columns: 1fr; margin-inline: 0; padding-inline: 0; gap: 20px; }
+      blockquote { padding: 0 20px; font-size: 21px; }
+      .lede { font-size: 20px; }
+      .chart .tick, .chart .note { font-size: 18px; }
+      .chart .title, .chart .label { font-size: 20px; }
+    }
+
+    /* ── motion layer (unslop effects: staggered entrance, scroll-reveal, count-up; MIT) ──
+       Header arrives in reading order; the chart draws Go's noisy line, then the drop to Rust. */
+    .js [data-enter] { opacity: 0; transform: translateY(12px); }
+    .is-entered [data-enter] { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) var(--d, 0ms), transform .6s var(--ease-out) var(--d, 0ms); }
+    .js .chart .go, .js .chart .rust { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .is-entered .chart .go { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1) .7s; }
+    .is-entered .chart .rust { stroke-dashoffset: 0; transition: stroke-dashoffset .8s var(--ease-out) 2.2s; }
+    .js .chart .late { opacity: 0; }
+    .is-entered .chart .late { opacity: 1; transition: opacity .4s ease-out var(--d, 2.2s); }
+    [data-reveal].is-pending { opacity: 0; transform: translateY(16px); }
+    [data-reveal].is-pending.is-in { opacity: 1; transform: none; transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-enter], [data-reveal].is-pending, .js .chart .late { opacity: 1; transform: none; transition: none; }
+      .js .chart .go, .js .chart .rust { stroke-dashoffset: 0; transition: none; }
+    }
   </style>
 </head>
 <body>
   <article class="wrap" data-od-id="article">
     <nav class="top"><a href="#">← Filebase blog</a></nav>
-    <div class="eyebrow">Engineering</div>
-    <h1>Why we rewrote our sync engine in Rust</h1>
-    <div class="byline">
-      <div class="avatar"></div>
+    <div class="eyebrow" data-enter>Engineering</div>
+    <h1 data-od-id="headline" data-enter style="--d: 80ms">Why we rewrote our sync engine in Rust</h1>
+    <div class="byline" data-enter style="--d: 200ms">
+      <div class="avatar" aria-hidden="true">MH</div>
       <span>By Mira Hassan · April 22, 2026 · 8 min read</span>
     </div>
-    <p class="lede">For two years our Go sync engine was good enough. Then video editors started joining the customer list, and the GC pauses we'd been politely ignoring turned into bug reports we couldn't ignore.</p>
-    <div class="hero-figure" data-od-id="hero-figure"></div>
+    <p class="lede" data-enter style="--d: 300ms">For two years our Go sync engine was good enough. Then video editors started joining the customer list, and the GC pauses we'd been politely ignoring turned into bug reports we couldn't ignore.</p>
 
-    <p>The decision wasn't sudden. We'd been watching the GC pause distribution shift for six months before we admitted what the data was telling us. P50 latency was great. P99 was a horror movie. Customers syncing 30 GB of <code>.psd</code> files in active editing sessions were the ones writing in.</p>
+    <figure class="hero-figure" data-od-id="hero-figure" data-enter style="--d: 420ms">
+      <svg class="chart" viewBox="0 0 680 320" role="img" aria-labelledby="chart-title chart-desc">
+        <title id="chart-title">P99 sync latency for heavy uploaders, November to April</title>
+        <desc id="chart-desc">The Go engine hovers between 33 and 51 milliseconds with regular spikes. After the Rust engine rollout in mid-February, latency drops to about 4 milliseconds and stays flat.</desc>
+        <text class="title" x="56" y="22">P99 sync latency, heavy uploaders (ms)</text>
+        <g>
+          <line class="gridline" x1="56" x2="656" y1="276" y2="276"/>
+          <line class="gridline" x1="56" x2="656" y1="196" y2="196"/>
+          <line class="gridline" x1="56" x2="656" y1="116" y2="116"/>
+          <line class="gridline" x1="56" x2="656" y1="36" y2="36"/>
+          <text class="tick" x="46" y="280" text-anchor="end">0</text>
+          <text class="tick" x="46" y="200" text-anchor="end">20</text>
+          <text class="tick" x="46" y="120" text-anchor="end">40</text>
+          <text class="tick" x="46" y="40" text-anchor="end">60</text>
+          <text class="tick" x="56" y="300">Nov</text>
+          <text class="tick" x="161" y="300">Dec</text>
+          <text class="tick" x="265" y="300">Jan</text>
+          <text class="tick" x="369" y="300">Feb</text>
+          <text class="tick" x="473" y="300">Mar</text>
+          <text class="tick" x="630" y="300">Apr</text>
+        </g>
+        <line class="ship late" style="--d: 2s" x1="447" x2="447" y1="44" y2="276"/>
+        <text class="note late" style="--d: 2s" x="455" y="56">Rust engine rollout</text>
+        <path class="go" pathLength="1" d="M56 137.8 L82 144.4 L108 121.4 L134 145.8 L160 88.4 L186 130.9 L213 143.4 L239 122.7 L265 142.4 L291 87.9 L317 138.9 L343 137.0 L369 72 L395 102.6 L421 132.6 L447 127.2"/>
+        <path class="rust" pathLength="1" d="M447 127.2 L473 258.2 L499 255.6 L526 258.6 L552 260.0 L578 255.4 L604 262.8 L630 256.3 L656 260.9"/>
+        <text class="label go-l late" style="--d: 1.6s" x="64" y="66">Go · 38 ms</text>
+        <text class="label rust-l late" style="--d: 2.8s" x="560" y="244">Rust · 4 ms</text>
+      </svg>
+      <figcaption>P99 sync latency for heavy uploaders, before and after the Rust engine rollout. Illustrative weekly series drawn from the 38 ms and 4 ms production figures below.</figcaption>
+    </figure>
+
+    <p class="first">The decision wasn't sudden. We'd been watching the GC pause distribution shift for six months before we admitted what the data was telling us. P50 latency was great. P99 was a horror movie. Customers syncing 30 GB of <code>.psd</code> files in active editing sessions were the ones writing in.</p>
 
     <p>Rewriting an entire sync engine sounds like the kind of project a startup is told never to do. We did it anyway. Here's how it went, what surprised us, and the parts I'd do differently.</p>
 
     <h2>The trigger: GC pauses we couldn't fix</h2>
-    <p>Go's garbage collector is brilliant. It is also, fundamentally, a tradeoff. Our hot path allocated short-lived buffer slices on every block diff — and at our scale, on a heavy uploader, the collector ran often enough that the P99 pause crept past 50ms.</p>
+    <p>Go's garbage collector is brilliant. It is also, fundamentally, a tradeoff. Our hot path allocated short-lived buffer slices on every block diff, and at our scale, on a heavy uploader, the collector ran often enough that the P99 pause crept past 50ms.</p>
 
     <p>We tried the usual fixes: pooling buffers with <code>sync.Pool</code>, tuning <code>GOGC</code>, reducing allocations in the merge path. They each helped a little. None of them got us under 20ms, and the customers we cared about needed under 5.</p>
 
-    <blockquote>"We can't fix this in Go. We can fix it in something without a GC."</blockquote>
+    <blockquote data-od-id="pull-quote" data-reveal>"We can't fix this in Go. We can fix it in something without a GC."</blockquote>
 
     <p>Our staff engineer Sasha said this in a meeting in October. He was right. The question wasn't whether to leave Go. It was what to leave it for, and how much we could keep.</p>
 
     <h2>What we kept; what we threw out</h2>
-    <p>The CLI stayed in Go. The control plane stayed in Go. The bit that does block-level diffing in a hot loop on a customer's laptop — that became Rust. The boundary became a single FFI surface with a small, opinionated protocol.</p>
+    <p>The CLI stayed in Go. The control plane stayed in Go. The bit that does block-level diffing in a hot loop on a customer's laptop became Rust. The boundary became a single FFI surface with a small, opinionated protocol.</p>
 
-    <figure class="numbers">
-      <div class="stat"><div class="value">38ms → 4ms</div><div class="label">P99 sync latency</div></div>
-      <div class="stat"><div class="value">62%</div><div class="label">Memory drop</div></div>
-      <div class="stat"><div class="value">11 weeks</div><div class="label">From RFC to ship</div></div>
+    <figure class="numbers" data-reveal>
+      <div class="stat"><div class="value">38ms → <span data-count-to="4">4</span>ms</div><div class="label">P99 sync latency</div></div>
+      <div class="stat"><div class="value"><span data-count-to="62">62</span>%</div><div class="label">Memory drop</div></div>
+      <div class="stat"><div class="value"><span data-count-to="11">11</span> weeks</div><div class="label">From RFC to ship</div></div>
     </figure>
 
     <p>The numbers above are real and from production. They are also misleading without context: the Rust port doesn't just remove the GC, it also removes a layer of abstraction we'd been carrying since the Go MVP.</p>
 
     <h2>What I'd do differently</h2>
-    <p>One thing: the FFI boundary. We chose <code>cgo</code> for symmetry — Go calling Rust feels right when you already have Go everywhere. But the binding ceremony is brittle, and we ate two production incidents from string lifetime mistakes before we wrote a wrapper layer that handled them once.</p>
+    <p>One thing: the FFI boundary. We chose <code>cgo</code> for symmetry. Go calling Rust feels right when you already have Go everywhere. But the binding ceremony is brittle, and we ate two production incidents from string lifetime mistakes before we wrote a wrapper layer that handled them once.</p>
 
-    <p>If I were starting today, I'd reach for <code>uniffi</code> or generate the bindings from a schema. The lessons isn't <em>don't use cgo</em>; it's <em>treat the boundary like an external API the moment you cross language families</em>.</p>
+    <p>If I were starting today, I'd reach for <code>uniffi</code> or generate the bindings from a schema. The lesson isn't <em>don't use cgo</em>; it's <em>treat the boundary like an external API the moment you cross language families</em>.</p>
 
     <div class="endnote">Filebase is hiring engineers who like writing this kind of post. <a href="#">See open roles →</a></div>
   </article>
+
+  <script>
+  (() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-entered')));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+    // count-up (unslop numbers.html): runs only when its figure scrolls in from below the fold
+    const countUp = el => {
+      const to = +el.dataset.countTo, dur = 1200, t0 = performance.now();
+      const from = el.closest('.stat').textContent.includes('→') ? 38 : 0;
+      const step = t => {
+        const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = Math.round(from + (to - from) * eased);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    // scroll-reveal: only content still below the fold at the first scroll is hidden, then revealed on entry
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) {
+        e.target.classList.add('is-in'); io.unobserve(e.target);
+        e.target.querySelectorAll('[data-count-to]').forEach(countUp);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    addEventListener('scroll', () => {
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('is-pending'); io.observe(el); }
+      });
+    }, { once: true, passive: true });
+  })();
+  </script>
 </body>
 </html>

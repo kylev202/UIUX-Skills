@@ -1,11 +1,11 @@
-# 全球 AI agent 月活 · 2018-2026
+# Global AI Agent Monthly Users · 2018-2026
 
-> NYT 风折线图, 一个结论 + 8 个数据点
+> NYT-style line chart: one conclusion + nine data points
 
-## 结论
-**AI agent 月活在 2024 之后呈两段抛物线增长** — 第一段由 Claude / GPT 工作流推动, 第二段由本地 CLI agent (Cursor / Codex / Aider) 普及推动。
+## Conclusion
+**AI agent use took off after 2024 in two waves**: the first driven by cloud Claude and GPT workflows, the second by local CLI agents (Cursor / Codex / Aider) going mainstream.
 
-## 数据 (CSV)
+## Data (CSV)
 year,MAU_millions
 2018,12
 2019,28

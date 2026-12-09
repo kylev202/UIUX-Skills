@@ -12,8 +12,8 @@ triggers:
   - "clip"
   - "shortform"
   - "reel"
-  - "短视频"
-  - "动效"
+  - "short video"
+  - "motion clip"
 od:
   mode: video
   surface: video
@@ -48,6 +48,20 @@ video-shortform/
 ├── SKILL.md
 └── example.html
 ```
+
+## Preview (`example.html`)
+
+The preview is a player card for the example prompt: a vector product still (ceramic mug on a paper
+sweep, warm key from camera left, sharp cast shadow, dust in the beam), SVG grain, a scrub bar, the
+title, and the Step 1 shotlist (subject, camera, lighting, motion). Keep the still crisp: vector
+shapes or a labelled image slot, never a blurred gradient blob standing in for the product.
+
+### Motion layer
+- The still pushes in slowly (`scale(1)` to `1.06` over 5s), dust motes drift on 5–8s loops, and the
+  scrub bar fills over 5s with the timecode kept in step by a tiny script.
+- Knobs: `@keyframes push` scale and `transform-origin` on `.shot`, mote durations, clip length (5s).
+- Motion is opt-in via a `.js` class and sits inside `@media (prefers-reduced-motion: no-preference)`;
+  otherwise the card shows a still frame at 00:03.
 
 ## Workflow
 

@@ -66,7 +66,7 @@ Before writing anything:
 
 Required sections, in order:
 1. **Hero** — logo-or-wordmark, headline (tagline input), subhead (1–2 sentences), primary CTA, secondary CTA. Use the hero_density parameter as vertical padding in px.
-2. **Features** — 3–6 feature tiles. Each: icon, short title, 1–2 sentence body.
+2. **Features** — 3–6 features, not identical tiles. Make the most important one dominant and show its mechanism (a small diagram or the real component), then give the rest a quieter row. Use real icons or no icons; never empty icon squares or `01 / 02 / 03` numbering.
 3. **Social proof** — `proof_count` logos or testimonials. If 0, skip this section.
 4. **Pricing** — 2–3 tiers. Include only if `has_pricing` is true.
 5. **Footer CTA** — large accent-colored band with one-button call to action.
@@ -85,7 +85,7 @@ Required sections, in order:
 Output a single self-contained `index.html` with:
 - All CSS inlined in a `<style>` block in `<head>`.
 - System font fallbacks if DESIGN.md fonts aren't loadable from Google Fonts etc.
-- No external JS.
+- No external JS (the inline motion script below is fine).
 - Semantic HTML (`<header>`, `<main>`, `<section>`, `<footer>`).
 - Each editable element tagged with `data-od-id="<unique-slug>"` so the host app's comment mode can target it.
 
@@ -122,3 +122,13 @@ Things to notice:
 - `data-od-id` tagging is how we wire elements to comment mode. Skills that want comment-mode compatibility must annotate their output.
 
 See [`../../docs/skills-protocol.md`](../../docs/skills-protocol.md) for the full protocol.
+
+## Motion layer
+
+`example.html` ships the reference motion layer (effects copied from unslop `references/library/components/effects/`, MIT). Keep it when you build from this skill and restyle it to the DESIGN.md tokens:
+
+- **Hero entrance** (`split-text.html`): headline words rise in once with a 45 ms stagger (`--stagger`, `--dur`, `--rise` on `[data-split]`); subhead and CTAs follow via `data-enter` + `--d` delays.
+- **Scroll reveal** (`scroll-reveal.html`): `data-reveal` on feature, proof, pricing and closing blocks; `data-reveal-delay="90"` staggers the pricing tiers.
+- **One narrative effect**: the block-diff diagram (`data-play`) scans the file's blocks, lights the edited one and sends only that block down the upload lane. It explains the product, so it is the page's single extra effect; don't add marquees or spotlights on top.
+- Buttons press to `scale(0.97)` in 160 ms. Every transition uses `--ease-out`.
+- `prefers-reduced-motion: reduce` shows the end state of everything with no transitions. Content is never hidden without JS: `.js` is added in `<head>`, a 2 s fallback adds `.is-entered`, and scroll-reveal only hides blocks that are still below the fold at the user's first scroll (so static and full-page screenshots show everything).

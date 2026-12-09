@@ -139,6 +139,7 @@ Pre-launch pages are your first handshake with future users. This skill builds a
    - `--deco-stroke` = `{{DECO_STROKE_EXPRESSION}}` (SVG strokes, typically muted with 12–15% opacity)
    - `--logo-shadow` = `{{LOGO_SHADOW_EXPRESSION}}` (logo container shadow, subtle foreground shade)
    - `--logo-fg` = `{{LOGO_FG_EXPRESSION}}` (contrasting text color for logo initials)
+3b. **Remove the preview defaults** — `assets/template.html` starts its `<style>` with a block of `@property --… { syntax: '<color>'; initial-value: … }` rules. They only exist so the raw seed renders styled in previews while the `{{…_EXPRESSION}}` tokens are unfilled (an unfilled token is not a valid colour, so the browser falls back to `initial-value`). After filling the tokens, delete that block and the `html { font-family: … }` line under it from `index.html`; leaving it would put hex values that are not in DESIGN.md into the output.
 4. **Responsive layout** — The template includes mobile-first scaling:
    - 375px: form stacks to single column, logo shrinks to 40px, decoration compresses, no horizontal scroll.
    - 768px: comfortable two-column breathing room.
@@ -226,3 +227,12 @@ Emit the artifact between tags:
 One line of description above the artifact; nothing below.
 
 **Post-emission:** If the user asks for changes, update the index.html in-place and re-run the P0 checklist gates before emitting the next version. Do not skip validation on iterations.
+
+## Motion layer
+
+Both `example.html` and `assets/template.html` carry the same motion layer (effects from unslop `.claude/skills/unslop/references/library/components/effects/`, MIT). Keep it:
+
+- **Hero entrance** (`split-text.html`, extended to keep the `<br>`): headline words rise in with a 60 ms stagger (`--stagger`, `--dur`, `--rise` on `[data-split]`), then tagline (`--d: 420ms`) and form (`--d: 520ms`) fade up, and the floor grid opens down from the horizon line.
+- **Ticker**: the existing COMING SOON marquee is the page's one looping effect; don't add another.
+- **Success feedback**: the confirmation line rises in when the form is accepted.
+- `prefers-reduced-motion: reduce`: no entrance, ticker stopped, everything visible at once. Content is never hidden without JS: `.js` is added in `<head>` and a 2 s fallback adds `.is-entered`.

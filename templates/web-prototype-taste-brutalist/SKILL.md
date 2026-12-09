@@ -46,10 +46,19 @@ Distilled from [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) �
 ## Motion
 
 This aesthetic is mechanical, not animated. Use motion only as a precision mechanism:
-- `IntersectionObserver` reveal: instant `opacity 0 → 1`, no translate/blur.
+- `IntersectionObserver` reveal: a hard cut, with instant `opacity 0 → 1` and at most a stepped snap offset. No easing, fades or blur.
 - Optional ticker/marquee for the top register strip at constant speed.
 - `:active` on links: invert ink/paper instantly. No transitions over `120ms`.
 - Never animate page-level layout properties.
+
+## Motion layer
+
+Shipped in `example.html` (effects copied from `.claude/skills/unslop/references/library/components/effects/`). Everything is a hard cut: `steps()` timing, no easing curves, no fades, no blur.
+- **Hero:** the `04` numeral is struck in with a 6-step `clip-path` wipe; the right column then sets line by line (`[data-cut]`, 70ms apart): each line appears 14px left of home and snaps in on the next step (`cut-in` keyframes, `steps(1, end)`, 180ms).
+- **Scroll reveal** (`scroll-reveal.html`, restyled): `[data-reveal]` elements use the same `cut-in`; the index grid prints in 9 steps (header + 8 rows, `scan`); the "!! BUY" label flashes hazard red twice, once.
+- **Register strip ticker** (`marquee.html`): the top strip loops at a constant 48s with no edge fade (gradients are banned here) and pauses on hover. Knob: `--gap`, the duration in `.js .strip__track`.
+- **Press feedback:** `a:active` swaps instantly to hazard red on paper. Nothing transitions longer than 120ms.
+- **Safety:** hidden states only exist under `.js` (set in `<head>`). Reduced motion turns off every animation and lets the strip wrap.
 
 ## Pre-flight
 

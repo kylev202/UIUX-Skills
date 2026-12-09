@@ -3,71 +3,134 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Filebase — sync that respects your bandwidth</title>
+  <title>Filebase: sync that respects your bandwidth</title>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-entered')},2000);</script>
   <style>
     :root {
       --bg: #fafaf9; --fg: #1c1b1a; --muted: #6b6964; --border: #e6e4e0;
       --accent: #c96442; --surface: #ffffff;
+      --accent-soft: color-mix(in oklch, var(--accent) 16%, var(--surface));
+      --ease-out: cubic-bezier(.2, .7, .2, 1);
     }
     * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 -apple-system, system-ui, sans-serif; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+    h1, h2, h3 { text-wrap: balance; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 32px; }
     header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
-    .logo { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+    .logo { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
+    .logo svg { width: 18px; height: 18px; color: var(--accent); }
+    nav { display: flex; align-items: center; }
     nav a { color: var(--fg); text-decoration: none; margin-left: 22px; font-size: 14px; }
-    button { font: inherit; cursor: pointer; padding: 11px 20px; border-radius: 8px; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    button { font: inherit; cursor: pointer; padding: 11px 20px; border-radius: 8px; font-weight: 500;
+      transition: transform .16s var(--ease-out), background-color .15s ease, border-color .15s ease; }
+    button:active { transform: scale(0.97); }
     .btn-primary { background: var(--accent); color: white; border: 1px solid var(--accent); }
+    .btn-primary:hover { background: color-mix(in oklch, var(--accent) 88%, black); }
     .btn-secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--fg); }
     .btn-link { background: transparent; border: none; color: var(--accent); padding: 11px 0; font-weight: 500; cursor: pointer; }
     section { padding: 80px 0; }
     .hero { padding: 100px 0; }
-    .hero h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.05; letter-spacing: -0.02em; max-width: 17ch; margin: 0 0 22px; }
-    .hero p { font-size: 19px; color: var(--muted); max-width: 56ch; margin: 0 0 36px; }
-    .hero .cta { display: flex; gap: 12px; }
-    .features { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    @media (max-width: 800px) { .feature-grid { grid-template-columns: 1fr; } }
+    .hero h1 { font-size: clamp(38px, 6vw, 76px); line-height: 1.05; letter-spacing: -0.02em; max-width: 17ch; margin: 0 0 22px; }
+    .hero p { font-size: 19px; color: var(--muted); max-width: 56ch; margin: 0 0 36px; text-wrap: pretty; }
+    .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* features: one lead feature with its mechanism drawn, two quieter ones */
+    .features { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 96px 0; }
+    .feature-lead { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+    .feature-lead h2 { font-size: clamp(28px, 3.2vw, 38px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; }
+    .feature-lead p { margin: 0; color: var(--muted); font-size: 17px; max-width: 40ch; text-wrap: pretty; }
+    .feature-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 72px; }
+    .feature { border-top: 1px solid var(--fg); padding-top: 20px; }
     .feature h3 { font-size: 18px; margin: 0 0 8px; letter-spacing: -0.01em; }
-    .feature .num { font-family: ui-monospace, monospace; color: var(--accent); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; display: block; }
-    .feature p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15px; max-width: 46ch; }
+    @media (max-width: 800px) { .feature-lead, .feature-pair { grid-template-columns: 1fr; gap: 32px; } .feature-pair { margin-top: 48px; } }
+
+    /* block-diff diagram */
+    .diff { margin: 0; padding: 24px; border-radius: 14px; background: var(--bg); box-shadow: 0 0 0 1px var(--border); font-size: 13px; }
+    .diff-head { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 12px; }
+    .diff-head b { color: var(--fg); font-weight: 600; }
+    .num { font-variant-numeric: tabular-nums; }
+    .blocks { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; }
+    .blocks i { aspect-ratio: 1; border-radius: 3px; background: color-mix(in oklch, var(--fg) 9%, transparent); }
+    .blocks i.hot { background: var(--accent); }
+    .lane-row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin-top: 20px; color: var(--muted); }
+    .lane { position: relative; height: 10px; border-radius: 5px; background: color-mix(in oklch, var(--fg) 6%, transparent); }
+    .lane i { position: absolute; top: 0; right: 0; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+    .lane-row .sent { color: var(--fg); font-weight: 600; }
+    .diff figcaption { margin-top: 16px; color: var(--muted); }
+
     .proof { text-align: center; }
     .proof h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0 0 28px; }
-    .logos { display: flex; justify-content: center; gap: 56px; flex-wrap: wrap; opacity: 0.6; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+    .logos { display: flex; justify-content: center; gap: 24px 56px; flex-wrap: wrap; color: color-mix(in oklch, var(--fg) 62%, var(--bg)); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+    .pricing { padding-top: 32px; }
     .pricing h2 { text-align: center; font-size: 36px; margin: 0 0 12px; letter-spacing: -0.02em; }
     .pricing .lede { text-align: center; color: var(--muted); margin: 0 0 48px; }
     .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     @media (max-width: 800px) { .tiers { grid-template-columns: 1fr; } }
-    .tier { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px; }
-    .tier.featured { border-color: var(--accent); position: relative; }
-    .tier.featured::before { content: 'Recommended'; position: absolute; top: -12px; left: 24px; background: var(--accent); color: white; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+    .tier { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; }
+    .tier.featured { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 12%, transparent); }
     .tier h3 { margin: 0 0 8px; font-size: 18px; }
-    .tier .price { font-size: 40px; letter-spacing: -0.02em; margin: 6px 0 16px; }
+    .tier .price { font-size: 40px; letter-spacing: -0.02em; margin: 6px 0 16px; font-variant-numeric: tabular-nums; }
     .tier .price small { font-size: 14px; color: var(--muted); font-weight: 400; }
-    .tier ul { list-style: none; padding: 0; margin: 16px 0 24px; color: var(--muted); font-size: 14px; }
+    .tier .for { color: var(--muted); margin: 0; }
+    .tier ul { list-style: none; padding: 0; margin: 16px 0 24px; color: var(--muted); font-size: 14px; flex: 1; }
     .tier ul li { padding: 5px 0; border-top: 1px solid var(--border); }
     .tier ul li:first-child { border-top: none; }
+    .tier button { width: 100%; }
     .closing { background: var(--accent); color: white; text-align: center; }
-    .closing h2 { font-size: 38px; letter-spacing: -0.02em; margin: 0 0 14px; }
-    .closing p { opacity: 0.85; margin: 0 0 28px; }
+    .closing h2 { font-size: 38px; letter-spacing: -0.02em; margin: 0 0 14px; line-height: 1.15; }
+    .closing p { opacity: 0.9; margin: 0 0 28px; }
     .closing button { background: white; color: var(--accent); border: none; }
     footer { padding: 28px 0; color: var(--muted); font-size: 13px; text-align: center; }
+    @media (max-width: 640px) { nav a { display: none; } .hero { padding: 64px 0 72px; } section { padding: 64px 0; } }
+
+    /* ── motion layer (unslop effects: split-text, scroll-reveal; MIT) ── */
+    [data-split] { --stagger: 45ms; --dur: 700ms; --rise: 0.45em; }
+    .js [data-split] .s-unit { display: inline-block; white-space: pre; opacity: 0; transform: translateY(var(--rise)); filter: blur(6px); }
+    .is-entered [data-split] .s-unit { opacity: 1; transform: none; filter: none;
+      transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), filter var(--dur) ease-out;
+      transition-delay: calc(var(--i) * var(--stagger)); }
+    .js [data-enter] { opacity: 0; transform: translateY(12px); }
+    .is-entered [data-enter] { opacity: 1; transform: none; transition: opacity .6s var(--ease-out) var(--d, 0ms), transform .6s var(--ease-out) var(--d, 0ms); }
+    [data-reveal].is-pending { opacity: 0; transform: translateY(16px); }
+    [data-reveal].is-pending.is-in { opacity: 1; transform: none; transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+    /* diagram: blocks scan, the edited block lights up, only it travels */
+    .diff.is-playing .blocks i { animation: scan .5s ease-out both; animation-delay: calc(var(--i) * 18ms); }
+    .diff.is-playing .blocks i.hot { animation: hot .5s var(--ease-out) 1s both; }
+    .diff.is-playing .lane i { animation: travel .9s var(--ease-out) 1.4s both; }
+    .diff.is-playing .lane-row .sent { animation: fade-in .3s ease-out 2.2s both; }
+    @keyframes scan { 0% { background: color-mix(in oklch, var(--fg) 9%, transparent); } 40% { background: color-mix(in oklch, var(--fg) 26%, transparent); } 100% { background: color-mix(in oklch, var(--fg) 9%, transparent); } }
+    @keyframes hot { from { background: color-mix(in oklch, var(--fg) 9%, transparent); transform: scale(.6); } to { background: var(--accent); transform: none; } }
+    @keyframes travel { from { right: calc(100% - 10px); opacity: 0; } 15% { opacity: 1; } to { right: 0; } }
+    @keyframes fade-in { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-split] .s-unit, .js [data-enter], [data-reveal].is-pending { opacity: 1; transform: none; filter: none; transition: none; }
+      .diff * { animation: none !important; }
+      button { transition: none; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header data-od-id="topnav">
-      <span class="logo">◰ Filebase</span>
+      <span class="logo">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M2.5 9h7V2.5"/></svg>
+        Filebase
+      </span>
       <nav>
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
         <a href="#docs">Docs</a>
-        <button class="btn-secondary" style="margin-left: 12px;">Sign in</button>
+        <button class="btn-secondary" style="margin-left: 16px;">Sign in</button>
       </nav>
     </header>
     <section class="hero" data-od-id="hero">
-      <h1>File sync that doesn't eat your bandwidth.</h1>
-      <p>Block-level deltas, end-to-end encryption, and a pricing model that doesn't punish you for working with video.</p>
-      <div class="cta">
+      <h1 data-split>File sync that doesn't eat your bandwidth.</h1>
+      <p data-enter style="--d: 380ms">Block-level deltas, end-to-end encryption, and a pricing model that doesn't punish you for working with video.</p>
+      <div class="cta" data-enter style="--d: 480ms">
         <button class="btn-primary">Get Filebase</button>
         <button class="btn-link">Read the whitepaper →</button>
       </div>
@@ -75,73 +138,88 @@
   </div>
 
   <section class="features" id="features" data-od-id="features">
-    <div class="wrap feature-grid">
-      <div class="feature">
-        <span class="num">01</span>
-        <h3>Block-level diffs</h3>
-        <p>Edit a 4 GB Final Cut project? We sync the 200 KB you changed. Not the whole file.</p>
+    <div class="wrap">
+      <div class="feature-lead">
+        <div data-reveal>
+          <h2>Edit a 4 GB project, upload 200 KB.</h2>
+          <p>Block-level diffs: Filebase splits every file into blocks and syncs only the ones you changed. Not the whole file, not the whole folder.</p>
+        </div>
+        <figure class="diff" data-reveal data-play aria-label="Diagram: a 4 GB Final Cut project split into blocks. One edited block, 200 KB, is the only thing uploaded.">
+          <div class="diff-head"><span><b>Edit-v12.fcpbundle</b> after one trim</span><span class="num">4 GB</span></div>
+          <div class="blocks" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hot"></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="lane-row" aria-hidden="true">
+            <span>Uploaded</span>
+            <div class="lane"><i></i></div>
+            <span class="sent num">200 KB</span>
+          </div>
+          <figcaption>Only the block you touched leaves your laptop.</figcaption>
+        </figure>
       </div>
-      <div class="feature">
-        <span class="num">02</span>
-        <h3>End-to-end encrypted</h3>
-        <p>Files are encrypted on your laptop before they leave. We can't read them. Neither can law enforcement, by design.</p>
-      </div>
-      <div class="feature">
-        <span class="num">03</span>
-        <h3>Honest pricing</h3>
-        <p>One flat rate for unlimited storage. No "fair use" clauses. No throttling at 90%.</p>
+      <div class="feature-pair">
+        <div class="feature" data-reveal>
+          <h3>End-to-end encrypted</h3>
+          <p>Files are encrypted on your laptop before they leave. We can't read them. Neither can law enforcement, by design.</p>
+        </div>
+        <div class="feature" data-reveal data-reveal-delay="90">
+          <h3>Honest pricing</h3>
+          <p>One flat rate for unlimited storage. No "fair use" clauses. No throttling at 90%.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="proof wrap" data-od-id="proof">
     <h2>Used by teams at</h2>
-    <div class="logos"><span>Anthropic</span><span>Stripe</span><span>Linear</span><span>Vercel</span><span>Cursor</span></div>
+    <div class="logos" data-reveal><span>Anthropic</span><span>Stripe</span><span>Linear</span><span>Vercel</span><span>Cursor</span></div>
   </section>
 
   <section class="pricing wrap" id="pricing" data-od-id="pricing">
-    <h2>Pricing</h2>
-    <p class="lede">Pick a tier. Switch or cancel any time.</p>
+    <h2 data-reveal>Pricing</h2>
+    <p class="lede" data-reveal>Pick a tier. Switch or cancel any time.</p>
     <div class="tiers">
-      <div class="tier">
+      <div class="tier" data-reveal>
         <h3>Solo</h3>
         <div class="price">$8<small>/mo</small></div>
-        <p style="color: var(--muted); margin: 0;">For individuals.</p>
+        <p class="for">For individuals.</p>
         <ul>
           <li>1 TB storage</li>
           <li>Block-level sync</li>
           <li>Email support</li>
         </ul>
-        <button class="btn-secondary" style="width: 100%;">Choose Solo</button>
+        <button class="btn-secondary">Choose Solo</button>
       </div>
-      <div class="tier featured">
+      <div class="tier featured" data-reveal data-reveal-delay="90">
         <h3>Team</h3>
         <div class="price">$14<small>/seat/mo</small></div>
-        <p style="color: var(--muted); margin: 0;">For teams up to 50.</p>
+        <p class="for">For teams up to 50.</p>
         <ul>
           <li>5 TB pooled storage</li>
-          <li>Shared folders & roles</li>
+          <li>Shared folders &amp; roles</li>
           <li>Priority support</li>
           <li>Audit log</li>
         </ul>
-        <button class="btn-primary" style="width: 100%;">Choose Team</button>
+        <button class="btn-primary">Choose Team</button>
       </div>
-      <div class="tier">
+      <div class="tier" data-reveal data-reveal-delay="180">
         <h3>Enterprise</h3>
         <div class="price">Custom</div>
-        <p style="color: var(--muted); margin: 0;">SSO, on-prem keys, SLA.</p>
+        <p class="for">SSO, on-prem keys, SLA.</p>
         <ul>
           <li>Unlimited storage</li>
           <li>SAML / SCIM</li>
           <li>Dedicated support</li>
         </ul>
-        <button class="btn-secondary" style="width: 100%;">Talk to sales</button>
+        <button class="btn-secondary">Talk to sales</button>
       </div>
     </div>
   </section>
 
   <section class="closing" data-od-id="closing">
-    <div class="wrap">
+    <div class="wrap" data-reveal>
       <h2>Sync less, ship more.</h2>
       <p>14-day free trial. No credit card needed.</p>
       <button>Get Filebase</button>
@@ -149,5 +227,47 @@
   </section>
 
   <footer class="wrap" data-od-id="footer">© Filebase · Privacy · Terms · Status</footer>
+
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // split-text: words of the hero headline rise in once
+    document.querySelectorAll('[data-split]').forEach(el => {
+      const text = el.textContent.trim();
+      el.setAttribute('aria-label', text);
+      el.textContent = '';
+      let i = 0;
+      for (const p of text.split(/(\s+)/)) {
+        if (/^\s+$/.test(p)) { el.append(p); continue; }
+        const s = document.createElement('span');
+        s.className = 's-unit'; s.textContent = p; s.setAttribute('aria-hidden', 'true');
+        s.style.setProperty('--i', i++);
+        el.append(s);
+      }
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-entered')));
+    document.querySelectorAll('.blocks').forEach(b => [...b.children].forEach((c, i) => c.style.setProperty('--i', i)));
+    if (reduce || !('IntersectionObserver' in window)) return;
+
+    // scroll-reveal: only content still below the fold at the first scroll is hidden, then revealed on entry
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) {
+        e.target.style.transitionDelay = (e.target.dataset.revealDelay || 0) + 'ms';
+        e.target.classList.add('is-in'); io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    addEventListener('scroll', () => {
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('is-pending'); io.observe(el); }
+      });
+    }, { once: true, passive: true });
+
+    // diagram plays its sequence once when mostly visible; without JS it shows the end state
+    const playIO = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-playing'); playIO.unobserve(e.target); }
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-play]').forEach(el => playIO.observe(el));
+  })();
+  </script>
 </body>
 </html>

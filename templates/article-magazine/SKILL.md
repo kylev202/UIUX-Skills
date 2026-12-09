@@ -1,21 +1,19 @@
 ---
 name: article-magazine
-zh_name: "杂志文章"
 en_name: "Magazine Article"
 emoji: "📖"
 description: "Huashu / huashu-md-html-inspired magazine article layout for turning Markdown or notes into a polished long-form HTML essay."
-zh_description: "Huashu / huashu-md-html 风格杂志文章版式, 将 Markdown 或笔记转成精排长文 HTML。"
 en_description: "Huashu / huashu-md-html-inspired magazine article layout for turning Markdown or notes into a polished long-form HTML essay."
 category: article
 scenario: marketing
-aspect_hint: "A4 / 长页面"
+aspect_hint: "A4 / long page"
 featured: 11
-tags: ["blog", "essay", "newsletter", "公众号", "博客", "文章"]
+tags: ["blog", "essay", "newsletter", "long-form", "editorial", "article"]
 example_id: sample-article-trq212-html
-example_name: "杂志文章 · HTML 取代 Markdown"
+example_name: "Magazine Article · HTML replaces Markdown"
 example_format: markdown
-example_tagline: "灵感来自 @trq212 的推文"
-example_desc: "围绕「AI 时代 HTML > Markdown」的延伸评论, 含原推附注与可点击链接"
+example_tagline: "Inspired by a post from @trq212"
+example_desc: "An extended commentary on \"HTML > Markdown in the AI era\", with a note on the original post and clickable links"
 example_source_url: "https://x.com/trq212/status/2052809885763747935"
 example_source_label: "@trq212 / x.com"
 od:
@@ -31,16 +29,15 @@ od:
   design_system:
     requires: false
   example_prompt: "Use the Magazine Article template to turn my content into a Huashu / huashu-md-html-inspired long-form HTML essay. Preserve the template's visual signature, use real content and data, and avoid lorem ipsum or placeholder images."
-  example_prompt_i18n:
-    zh-CN: "用「杂志文章」模板把我的内容做成一份「Huashu / huashu-md-html-inspired magazine article layout for turning Markdown or notes into a polished long-form HTML essay」。保持模板的视觉签名，使用真实内容和数据，避免 lorem ipsum 和占位图片。"
 ---
 
-【模板: 杂志文章】
-- 顶部 hero: 大标题 (text-5xl/6xl) + 可选副标题 + 作者 / 阅读时间 / 日期元数据。
-- 正文: 单栏, 最大宽度约 700px, 居中。段落 `text-lg leading-relaxed text-neutral-700 dark:text-neutral-300`。
-- H2 / H3 标题用 serif 字体, 让正文与标题有视觉对比。
-- 引用块使用左侧粗 accent 色边线 + 斜体。
-- 代码块: 圆角 + 深色背景 + 浅色文字, 显示语言标签。
-- 列表项使用自定义 bullet（小方块 / accent 圆点）。
-- 章节之间用 `<hr>` 分隔, 但样式做成中央居中的小 ornament。
-- 文末加一个简单的 "如果觉得有用，欢迎转发" 行动卡片。
+[Template: Magazine Article]
+- Hero at the top: a large headline (text-5xl/6xl, `text-wrap: balance`) + optional dek + author / reading time / date metadata.
+- Body: single column, max width about 700px, centered. Paragraphs `text-lg leading-relaxed text-neutral-700 dark:text-neutral-300`, measure around 65ch.
+- H2 / H3 in a serif face (example: Source Serif 4) so headings contrast with the sans body (example: Inter).
+- Optional drop cap on the first paragraph, in the serif and the accent color.
+- Blockquotes use a thick accent-colored left rule + italic serif.
+- Code blocks: rounded corners + dark background + light text, with a language label.
+- List items use a custom bullet (small square / accent dot).
+- Separate sections with `<hr>`, styled as a small centered ornament.
+- End with a simple action card ("Found this useful? Pass it on"). Use a line icon or no icon, not an emoji.

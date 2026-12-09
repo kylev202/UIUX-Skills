@@ -9,7 +9,7 @@ A [Claude Code / Claude Agent Skills](https://agentskills.io/) skill that genera
 ## What you get
 
 - 🖋 **Three-tier type system**: serif for headlines, sans-serif for body, mono for metadata
-- 🌊 **WebGL fluid / dispersion backgrounds** — visible on hero pages, restrained on body pages
+- 🌊 **Crisp WebGL contour-line backgrounds** — visible on hero pages, restrained on body pages
 - 📐 **Horizontal swipe navigation**: ← → arrows / scroll wheel / touch swipe / bottom dots / ESC for index
 - 🎨 **5 curated theme presets**: Ink Classic / Indigo Porcelain / Forest Ink / Kraft Paper / Dune
 - 🧩 **10 page layouts**: cover, act divider, big numbers, lead image + text, image grid, pipeline, hero question, big quote, before/after, image + text mix

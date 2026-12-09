@@ -10,8 +10,6 @@ triggers:
   - "plans"
   - "subscription"
   - "compare plans"
-  - "定价"
-  - "套餐"
 od:
   mode: prototype
   platform: desktop
@@ -43,8 +41,9 @@ Produce a single-screen pricing page that respects the active DESIGN.md.
       monthly/annual toggle.
    2. **Plan cards** — one card per tier. Each card: tier name, price (use the
       display font + larger scale for the number), 1-line positioning, 4–6
-      bullet features, primary CTA. Mark the recommended tier with the DS
-      accent border or a small badge.
+      bullet features, primary CTA. Mark the recommended tier structurally
+      (inverted surface or accent border, plus the one primary CTA). No
+      filler "Recommended" / "Popular" pill.
    3. **Comparison table** — feature rows × tier columns, ✓ / — / value cells.
       Group features into 2–3 logical sections (Core, Collaboration,
       Support, Security…). Sticky header.
@@ -77,3 +76,13 @@ Emit between `<artifact>` tags:
 ```
 
 One sentence before the artifact, nothing after.
+
+## Motion layer
+
+`example.html` ships the reference motion layer (effects from unslop `references/library/components/effects/`, MIT):
+
+- **Hero entrance** (`split-text.html`): headline words rise in, then subhead, billing toggle and the three tier cards fade up in order (`data-enter` with `--d` delays).
+- **Billing toggle** (`scroll-stack-and-nav.html`, gliding pills): one indicator glides to the active period; buttons carry `aria-pressed`.
+- **Price odometer** (`numbers.html`): switching Monthly/Yearly rolls each digit to the new per-month price (`data-monthly`, `data-yearly` on `[data-odometer]`), and the billing line underneath changes text. This is the page's one number effect: it shows the saving, so keep it.
+- **Scroll reveal** (`scroll-reveal.html`): comparison table and FAQ items.
+- `prefers-reduced-motion: reduce`: no entrance, no glide, digits jump straight to the value. Content is never hidden without JS: `.js` is added in `<head>`, a 2 s fallback adds `.is-entered`, and scroll-reveal only hides blocks that are still below the fold at the user's first scroll (so static and full-page screenshots show everything).

@@ -3,11 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{PRODUCT_NAME}} — Coming Soon</title>
+  <title>{{PRODUCT_NAME}} · Coming soon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family={{DISPLAY_FONT_URL}}:wght@700;800&family={{BODY_FONT_URL}}:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-entered')},2000);</script>
   <style>
+    /* Preview defaults. These @property rules exist only so this raw seed renders styled while the
+       placeholder tokens in :root are unfilled (an unfilled token is not a valid <color>, so the browser falls back
+       to initial-value). Filled tokens always win. Delete this block from index.html after filling. */
+    @property --bg { syntax: '<color>'; inherits: true; initial-value: #FDE8DF; }
+    @property --fg { syntax: '<color>'; inherits: true; initial-value: #1A1410; }
+    @property --accent { syntax: '<color>'; inherits: true; initial-value: #1A1410; }
+    @property --deco { syntax: '<color>'; inherits: true; initial-value: #E8835A; }
+    @property --deco-stripe { syntax: '<color>'; inherits: true; initial-value: #F5A623; }
+    @property --input-border { syntax: '<color>'; inherits: true; initial-value: rgba(196, 169, 154, 0.38); }
+    @property --success { syntax: '<color>'; inherits: true; initial-value: #2D6A4F; }
+    @property --btn-label { syntax: '<color>'; inherits: true; initial-value: #FDE8DF; }
+    @property --ticker-bg { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0.9); }
+    @property --ticker-fg { syntax: '<color>'; inherits: true; initial-value: rgba(255, 255, 255, 0.9); }
+    @property --deco-stroke { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0.12); }
+    @property --logo-shadow { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0.08); }
+    @property --logo-fg { syntax: '<color>'; inherits: true; initial-value: #FDE8DF; }
+    /* Unfilled font tokens fall back to this system stack. */
+    html { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
     :root {
       --bg: {{BG_EXPRESSION}};
       --fg: {{FG_EXPRESSION}};
@@ -327,6 +347,32 @@
         width: 100%;
       }
     }
+
+    .headline { overflow-wrap: anywhere; text-wrap: balance; }
+    @media (max-width: 600px) {
+      .upper { padding-top: 84px; }
+      .headline { font-size: clamp(40px, 12vw, 56px); }
+    }
+
+    /* ── motion layer (unslop effects: split-text + staggered entrance; MIT) ──
+       Headline words rise in, then tagline, form, and the floor grid opens from the horizon.
+       Content is only hidden once JS has added .js; reduced motion shows everything at once. */
+    [data-split] { --stagger: 60ms; --dur: 750ms; --rise: 0.4em; }
+    [data-split] .s-unit { max-width: 100%; overflow-wrap: anywhere; }
+    .js [data-split] .s-unit { display: inline-block; opacity: 0; transform: translateY(var(--rise)); filter: blur(6px); }
+    .is-entered [data-split] .s-unit { opacity: 1; transform: none; filter: none;
+      transition: opacity var(--dur) cubic-bezier(.2,.7,.2,1), transform var(--dur) cubic-bezier(.2,.7,.2,1), filter var(--dur) ease-out;
+      transition-delay: calc(var(--i) * var(--stagger)); }
+    .js [data-enter] { opacity: 0; transform: translateY(12px); }
+    .is-entered [data-enter] { opacity: 1; transform: none; transition: opacity .6s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .6s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+    .js .grid-svg { opacity: 0; transform: scaleY(0.55); transform-origin: 50% 0; }
+    .is-entered .grid-svg { opacity: 1; transform: none; transition: opacity .9s ease-out .55s, transform 1.1s cubic-bezier(.2,.7,.2,1) .55s; }
+    .success-msg.visible { animation: success-in .45s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes success-in { from { opacity: 0; transform: translateY(8px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-split] .s-unit, .js [data-enter], .js .grid-svg { opacity: 1; transform: none; filter: none; transition: none; }
+      .success-msg.visible { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -344,10 +390,10 @@
 
   <!-- Hero section -->
   <section class="upper">
-    <h1 class="headline" data-od-id="headline">{{PRODUCT_NAME}}<br>is launching</h1>
-    <p class="subtext" data-od-id="tagline">{{TAGLINE}}</p>
+    <h1 data-split class="headline" data-od-id="headline">{{PRODUCT_NAME}}<br>is launching</h1>
+    <p data-enter style="--d: 420ms" class="subtext" data-od-id="tagline">{{TAGLINE}}</p>
 
-    <form class="form-row" id="waitlist-form" data-od-id="form">
+    <form data-enter style="--d: 520ms" class="form-row" id="waitlist-form" data-od-id="form">
       <input type="text" name="firstname" placeholder="First name">
       <input type="email" name="email" placeholder="Work email" required>
       <button type="submit">Join Waitlist</button>
@@ -442,6 +488,25 @@
   </div>
 
   <script>
+    // split-text (unslop effects/split-text.html), extended to keep <br> line breaks
+    document.querySelectorAll('[data-split]').forEach(function (el) {
+      el.setAttribute('aria-label', el.innerText.replace(/\s+/g, ' ').trim());
+      var nodes = Array.prototype.slice.call(el.childNodes), i = 0;
+      el.textContent = '';
+      nodes.forEach(function (n) {
+        if (n.nodeType !== 3) { el.append(n); return; }
+        n.textContent.split(/(\s+)/).forEach(function (p) {
+          if (!p) return;
+          if (/^\s+$/.test(p)) { el.append(' '); return; }
+          var s = document.createElement('span');
+          s.className = 's-unit'; s.textContent = p; s.setAttribute('aria-hidden', 'true');
+          s.style.setProperty('--i', i++);
+          el.append(s);
+        });
+      });
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('is-entered'); }); });
+
     document.getElementById('waitlist-form').addEventListener('submit', function(e) {
       e.preventDefault();
       if (!this.checkValidity()) {

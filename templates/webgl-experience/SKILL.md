@@ -18,8 +18,6 @@ triggers:
   - "raymarch"
   - "particle field"
   - "interactive canvas"
-  - "着色器"
-  - "webgl 效果"
 od:
   mode: prototype
   platform: web

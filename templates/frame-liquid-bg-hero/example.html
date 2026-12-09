@@ -1,64 +1,152 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Liquid Hero · Aurora Violet</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&family=Source+Serif+Pro:ital,wght@1,400;1,600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Source+Serif+4:ital,opsz,wght@1,8..60,500;1,8..60,600&display=swap" rel="stylesheet" />
 <style>
-  body { font-family:'Inter Tight','Noto Sans SC',system-ui,sans-serif; background:#1e1b4b; margin:0; min-height:100vh; overflow:hidden; color:#fafaf8; position:relative; }
-  .blob { position:absolute; border-radius:50%; mix-blend-mode:screen; filter:blur(70px); will-change: transform; }
-  @keyframes float1 { 0%,100% { transform: translate(0,0) scale(1) } 50% { transform: translate(80px,-60px) scale(1.15) } }
-  @keyframes float2 { 0%,100% { transform: translate(0,0) scale(1.1) } 50% { transform: translate(-100px,40px) scale(0.9) } }
-  @keyframes float3 { 0%,100% { transform: translate(0,0) scale(0.95) } 50% { transform: translate(50px,80px) scale(1.2) } }
-  .b1 { width:600px; height:600px; background:#a78bfa; top:-100px; left:-100px; animation: float1 12s ease-in-out infinite; }
-  .b2 { width:520px; height:520px; background:#7c5cff; top:30%; right:-100px; animation: float2 10s ease-in-out infinite; }
-  .b3 { width:480px; height:480px; background:#ec4899; bottom:-100px; left:30%; animation: float3 14s ease-in-out infinite; }
-  .b4 { width:380px; height:380px; background:#06b6d4; top:60%; left:10%; animation: float1 16s ease-in-out infinite; opacity:0.6 }
-  .text-diff { mix-blend-mode: difference; color:#fafaf8; }
-  .chip { font-family:'Inter Tight',sans-serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; }
-  .serif-em { font-family:'Source Serif Pro',serif; font-style:italic; font-weight:600; }
-  /* faint grid overlay */
-  body::before {
-    content:''; position:absolute; inset:0; pointer-events:none;
-    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg,rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 64px 64px; z-index:1;
+  :root { --c1: #1e1b4b; --c2: #7c5cff; --c3: #a78bfa; --paper: #fafaf8; }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0; min-height: 100vh; overflow: hidden; position: relative; color: var(--paper);
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    display: flex; align-items: center; justify-content: center; padding: 64px;
+    /* no-WebGL fallback: crisp mesh (no blur filter) under the grain */
+    background:
+      radial-gradient(38% 52% at 18% 22%, #a78bfa 0%, rgba(167,139,250,0) 70%),
+      radial-gradient(34% 46% at 84% 64%, #7c5cff 0%, rgba(124,92,255,0) 70%),
+      radial-gradient(30% 40% at 48% 96%, #5b45d6 0%, rgba(91,69,214,0) 70%),
+      var(--c1);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .blob { animation: none }
+  canvas.liquid { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  /* faint 64px grid: structure on top of the liquid */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.14; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .chips {
+    position: fixed; left: 48px; right: 48px; z-index: 2;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250,250,248,0.72);
+  }
+  .chips.top { top: 44px; } .chips.bottom { bottom: 44px; color: rgba(250,250,248,0.6); }
+  main { position: relative; z-index: 2; text-align: center; max-width: 1180px; }
+  h1 {
+    margin: 0; font-weight: 900; line-height: 0.95; letter-spacing: -0.035em;
+    font-size: clamp(52px, 7.6vw, 136px); text-wrap: balance;
+    text-shadow: 0 2px 30px rgba(20,16,60,0.35);
+  }
+  h1 em { font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-weight: 600; letter-spacing: -0.02em; }
+  .sub { margin: 32px 0 0; font-size: clamp(18px, 1.6vw, 24px); font-weight: 500; color: rgba(250,250,248,0.84); text-wrap: pretty; }
+  .cta {
+    margin-top: 40px; display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(250,250,248,0.45);
+    font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    background: rgba(30,27,75,0.25);
+  }
+  .cta kbd { font: inherit; letter-spacing: 0; padding: 1px 6px; border-radius: 4px; background: rgba(250,250,248,0.16); }
+  @media (max-width: 720px) {
+    body { padding: 32px 16px; }
+    .chips { left: 16px; right: 16px; font-size: 10px; letter-spacing: 0.12em; }
+    .chips span:nth-child(2) { display: none; }
   }
 </style>
 </head>
-<body class="flex flex-col items-center justify-center p-16">
+<body>
+  <!-- Liquid: domain-warped fbm shader, rendered at device pixels (DPR capped at 2), with crisp band edges and in-shader grain -->
+  <canvas class="liquid" data-shader="liquid" data-colors="#1e1b4b,#7c5cff,#a78bfa" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
 
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
-  <div class="blob b4"></div>
-
-  <header class="absolute top-12 left-12 right-12 flex items-baseline justify-between chip opacity-70 z-10">
-    <span class="text-diff">HTML ANYTHING · FRAME · LIQUID HERO</span>
-    <span class="text-diff">AURORA VIOLET</span>
-    <span class="text-diff">2026 · 1920 × 1080</span>
+  <header class="chips top">
+    <span>HTML Anything · Frame · Liquid hero</span>
+    <span>Aurora Violet</span>
+    <span>2026 · 1920 × 1080</span>
   </header>
 
-  <main class="relative z-10 text-center max-w-[1100px]">
-    <h1 class="text-diff font-black leading-[0.95] tracking-[-0.03em]" style="font-size:clamp(48px,7.5vw,128px)">
-      最好的 HTML, <span class="serif-em">是</span><br/>
-      让读者忘了它是 HTML。
-    </h1>
-    <p class="mt-8 text-diff opacity-80 text-[24px] font-medium">
-      HTML Anything · 75 个世界级模板, 0 个 API key
-    </p>
-    <div class="mt-10 inline-flex items-center gap-3 text-[13px] font-semibold chip px-5 py-2 rounded-full text-diff" style="border:1px solid rgba(255,255,255,0.4)">
-      ⌘ Try at localhost:3456
-    </div>
+  <main>
+    <h1>The best HTML <em>makes you forget</em> it’s HTML.</h1>
+    <p class="sub">HTML Anything · 75 world-class templates, zero API keys</p>
+    <div class="cta"><kbd>⌘</kbd> Try it at localhost:3456</div>
   </main>
 
-  <footer class="absolute bottom-12 left-12 right-12 flex items-baseline justify-between chip opacity-60 z-10">
-    <span class="text-diff">FRAME-LIQUID-BG-HERO</span>
-    <span class="text-diff">PREFERS-REDUCED-MOTION SAFE</span>
-    <span class="text-diff">HTMLANYTHING.DEV</span>
+  <footer class="chips bottom">
+    <span>frame-liquid-bg-hero</span>
+    <span>Reduced-motion safe</span>
+    <span>htmlanything.dev</span>
   </footer>
+
+<script>
+/* Shader runner copied from unslop effects/shader-background.html (MIT); DPR cap raised to 2 for a sharp render. */
+const SHADERS = {
+liquid: `
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.-2.*f);
+    return mix(mix(hash(i), hash(i+vec2(1.,0.)), u.x), mix(hash(i+vec2(0.,1.)), hash(i+vec2(1.,1.)), u.x), u.y); }
+  float fbm(vec2 p){ float v = 0., a = .5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
+    for (int i = 0; i < 4; i++){ v += a*noise(p); p = m*p; a *= .5; } return v; }
+  void main(){
+    vec2 uv = gl_FragCoord.xy / u_res;
+    vec2 p = (gl_FragCoord.xy - .5*u_res) / u_res.y * .85;
+    float t = u_time * .045;
+    vec2 q = vec2(fbm(p + vec2(0., t)), fbm(p + vec2(5.2, 1.3) - t));
+    vec2 r = vec2(fbm(p + 2.2*q + vec2(1.7, 9.2) + t*1.3), fbm(p + 2.2*q + vec2(8.3, 2.8) - t));
+    float f = fbm(p + 2.0*r);
+    // stepped palette: narrow smoothsteps give the liquid defined, glossy edges instead of a smear
+    vec3 col = u_c1;
+    col = mix(col, mix(u_c1, u_c2, .5), smoothstep(.37, .384, f));
+    col = mix(col, u_c2, smoothstep(.475, .49, f));
+    col = mix(col, u_c3, smoothstep(.585, .598, f));
+    col = mix(col, mix(u_c3, vec3(1.), .5), smoothstep(.70, .71, f));
+    // one thin bright filament along the violet contour
+    col += mix(u_c3, vec3(1.), .6) * smoothstep(.007, 0., abs(f - .49)) * .4;
+    // calm the centre where the headline sits
+    float d = length((uv - .5) * vec2(1.5, 1.));
+    col *= mix(.42, 1., smoothstep(.05, .75, d));
+    // fine per-pixel grain
+    col += (hash(gl_FragCoord.xy + fract(u_time)*91.) - .5) * .045;
+    gl_FragColor = vec4(col, 1.);
+  }`
+};
+function hex(c){ const n = parseInt(c.replace('#',''), 16); return [(n>>16&255)/255, (n>>8&255)/255, (n&255)/255]; }
+function shaderBackground(canvas) {
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl) { canvas.remove(); return; }
+  const frag = 'precision highp float; uniform float u_time; uniform vec2 u_res; uniform vec2 u_mouse; uniform vec3 u_c1,u_c2,u_c3;\n' + SHADERS[canvas.dataset.shader];
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }'));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(prog, n);
+  const uT = U('u_time'), uR = U('u_res'), uM = U('u_mouse');
+  const cols = (canvas.dataset.colors || '#111111,#555555,#ffffff').split(',').map(hex);
+  ['u_c1','u_c2','u_c3'].forEach((n, i) => gl.uniform3fv(U(n), cols[i]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = true, raf = 0, t0 = performance.now() - 20000;
+  const resize = () => { const dpr = Math.min(devicePixelRatio || 1, 2); const r = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, r.width*dpr|0); canvas.height = Math.max(1, r.height*dpr|0); gl.viewport(0, 0, canvas.width, canvas.height); frame(performance.now()); };
+  function frame(now) {
+    raf = 0;
+    gl.uniform1f(uT, reduce ? 32. : (now - t0) / 1000); gl.uniform2f(uR, canvas.width, canvas.height); gl.uniform2f(uM, .5, .5);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!reduce && visible && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(canvas);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(frame); });
+  new ResizeObserver(resize).observe(canvas);
+}
+document.querySelectorAll('canvas[data-shader]').forEach(c => { try { shaderBackground(c); } catch (err) { console.error(err); c.remove(); } });
+</script>
 </body>
 </html>

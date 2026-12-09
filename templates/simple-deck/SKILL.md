@@ -1,13 +1,10 @@
 ---
 name: simple-deck
 en_name: "Write an Operating Review like a Disciplined COO"
-zh_name: "像克制的 COO 一样写经营复盘"
 description: |
   Open Design's operating review: growth, burn, and the concrete path to sustainability without losing the open ethos. Built as a decision-grade corporate strategy deck for leadership team.
 en_description: |
   Open Design's operating review: growth, burn, and the concrete path to sustainability without losing the open ethos. Built as a decision-grade corporate strategy deck for leadership team.
-zh_description: |
-  像克制的 COO 一样写经营复盘——一份可商业交付的企业战略 Deck，围绕真实主题、证据链与决策目标组织。
 tags:
   - "corporate-strategy"
   - "board-pre-read-deck"
@@ -21,7 +18,6 @@ triggers:
   - "board-pre-read-deck"
   - "corporate-strategy"
   - "Write an Operating Review like a Disciplined COO"
-  - "像克制的 COO 一样写经营复盘"
   - "board"
   - "strategy"
   - "business-review"

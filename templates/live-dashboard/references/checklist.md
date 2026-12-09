@@ -5,20 +5,21 @@ any P0 is unchecked.
 
 ## Visual integrity
 
-- [ ] **P0 — Display face**. Page title uses a system / Notion-leaning
-      sans (SF Pro / system-ui) or an editorial serif from the active
-      DESIGN.md. **Never Inter Display, never SF Pro Display at body
-      size, never Helvetica condensed.**
-- [ ] **P0 — Accent restraint**. The `--accent` token appears at most
-      twice in the body markup (one Refresh button + one sparkline
-      stroke is canonical). No accent on KPI numbers.
-- [ ] **P0 — No purple/pink gradient header**. The Notion idiom is
-      flat. Backgrounds are `#fff` or `var(--bg-soft)`.
+- [ ] **P0 — One font family**. One sans from the active DESIGN.md
+      (default Geist, system sans fallback) for everything, weights
+      300 (KPI numbers) to 600. **Never Inter Display, never a second
+      display face.**
+- [ ] **P0 — One accent, three jobs**. `--accent` marks only the Refresh
+      chip, today's sparkline bar and the new-activity marker. KPI
+      numbers are ink (the 700ms `.flash` is the only exception).
+- [ ] **P0 — No gradient header**. The cover is an image or a flat
+      fallback colour; the only frosted surface is the header panel
+      over it. No glass on KPI cards.
 - [ ] **P0 — Body contrast**. Body text vs. background ≥ 4.5:1.
       Secondary text ≥ 4.0:1.
-- [ ] **P0 — No emoji icon strip across the top**. Page-emoji is one,
-      semantically meaningful (`📊` for ops, `📓` for docs, `🚀` for
-      launch — never an emoji decoration row).
+- [ ] **P0 — One line-icon set, no emoji**. Every icon (sidebar, page
+      icon, KPI labels, feed badges, table rows) comes from the one
+      sprite via an icon key. No emoji anywhere in the UI.
 
 ## Honesty (the most-violated rule)
 
@@ -53,30 +54,34 @@ any P0 is unchecked.
 - [ ] **P0 — Sidebar collapses on `< 980px`**. The dashboard is
       mobile-readable; sidebar hides, KPI grid stacks 2-up, table
       drops `due` and `priority` columns.
-- [ ] **P0 — `prefers-reduced-motion`**. All tweens and pulses are
-      disabled when `(prefers-reduced-motion: reduce)`.
+- [ ] **P0 — `prefers-reduced-motion`**. All tweens, flashes and row
+      washes are disabled when `(prefers-reduced-motion: reduce)`.
+- [ ] **P0 — Usable controls**. Buttons and nav rows are at least 44px
+      tall, every control shows a 2px ink focus ring, and Refresh is the
+      only black-pill primary action on the page.
 - [ ] **P0 — `tabular-nums` on KPI values**. Numeric values shouldn't
       jitter horizontally during tween or auto-refresh.
 
 ## Polish (P1)
 
-- [ ] P1 — Refresh button shows a spinning ↻ for the duration of the
-      poll, then settles back. No layout shift.
-- [ ] P1 — Activity feed: newly-inserted row gets a left-edge accent
-      bullet (•) and a soft accent background for 2s, then fades.
+- [ ] P1 — The Refresh chip's icon spins for the duration of the poll
+      (`aria-busy` set), then settles back. No layout shift.
+- [ ] P1 — Activity feed: the newly inserted row gets an accent dot
+      before the name and a soft accent wash, then fades.
 - [ ] P1 — Database row that just changed flashes the row background
       with a 1.4s ease-out.
-- [ ] P1 — Live-pill states: green pulse (idle), blue solid
-      (syncing), amber solid (stale).
-- [ ] P1 — Sparkline grid lines are dashed, line-color from `--line`,
-      stroke-dasharray `2 3`. Dots are filled `--accent` r=3.
-- [ ] P1 — Toast bottom-center, dark `#1f1f1f`, 1800ms auto-dismiss.
+- [ ] P1 — Live-pill states: green (idle), accent (syncing), amber
+      (stale), grey (sample). Static dots, no infinite pulse.
+- [ ] P1 — Sparkline bars: seven rounded bars, value above and day
+      below, past days `--bg-soft`, today `--accent`. No gridlines.
+- [ ] P1 — Toast bottom centre, ink pill with a check icon, 1800ms
+      auto-dismiss.
 
 ## Content
 
-- [ ] P1 — Person chips: 18px round avatar, two-letter initials,
-      stable per-name color. No initials > 2 chars.
-- [ ] P1 — Status pill copy uses Notion canonical labels:
+- [ ] P1 — Person chips: 26px round muted-pastel avatar, two-letter ink
+      initials, stable per-name colour. No initials > 2 chars.
+- [ ] P1 — Status pill copy uses these labels:
       "Done", "In progress", "Blocked", "In review", "To do".
       Case matters: "In progress" not "In-Progress".
 - [ ] P1 — Footer attribution names the source platform and the

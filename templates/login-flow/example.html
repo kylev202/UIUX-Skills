@@ -2,361 +2,441 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Nova · Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Stillroom · Sign in</title>
+<!-- Image: templates/website-library/backgrounds/sage-arch-room.jpg. Licence unknown: fine for this internal
+     template, swap for the app's own licensed artwork before anything public. -->
+<!-- Font: Hanken Grotesk (OFL), variable woff2 from website-library/09. Icons: Lucide (ISC) paths, one set. -->
 <style>
-  :root {
-    --bg: #F7F8FA;
-    --surface: #FFFFFF;
-    --ink: #1A1A2E;
-    --muted: #6B7280;
-    --border: #E5E7EB;
-    --brand: #4F46E5;
-    --brand-hover: #4338CA;
-    --error: #DC2626;
-    --success: #059669;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: var(--bg);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-  .phone {
-    width: 375px;
-    background: var(--surface);
-    border-radius: 40px;
-    overflow: hidden;
-    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
-    display: flex;
-    flex-direction: column;
-  }
-  .statusbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 24px 4px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .statusbar .right {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-  }
-  .status-icon {
-    width: 16px;
-    height: 10px;
-    background: var(--ink);
-    border-radius: 2px;
-    position: relative;
-  }
-  .status-icon::after {
-    content: '';
-    position: absolute;
-    right: -3px;
-    top: 2px;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--ink);
-  }
+@font-face { font-family: "Hanken Grotesk"; src: url("../website-library/09-larkspur-florist/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ground: #DCDDD3; --frame: #F3F3EE; --surface: #FFFFFF; --field: #F4F4EF; --track: #E8E8E1;
+  --ink: #1D2219; --ink-2: #4B5145; --ink-3: #636A5C; --on-dark: #F4F4EE; --on-dark-2: #C9CDBF;
+  --line: rgb(29 34 25 / .10); --line-strong: rgb(29 34 25 / .22);
+  --accent: #F2A65A;            /* apricot: one accent, always a fill under ink */
+  --ok: #2F6A3E; --ok-bg: #E4EFE1; --err: #A3381F; --err-bg: #F8E6E0;
+  --r-frame: 32px; --r-sheet: 28px; --r-field: 16px; --r-pill: 999px;
+  --shadow: 0 0 0 1px rgb(29 34 25 / .06), 0 18px 40px -24px rgb(29 34 25 / .3);
+  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+  --ease: cubic-bezier(.23, 1, .32, 1); --t-fast: 160ms; --t-base: 240ms; --t-slow: 600ms;
+  font-family: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--ink); font-size: 16px; line-height: 1.45; padding: 16px; min-height: 100dvh; }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: none; box-shadow: var(--focus); }
 
-  .content {
-    flex: 1;
-    padding: 32px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .logo-area {
-    text-align: center;
-    padding: 8px 0 4px;
-  }
-  .logo {
-    width: 56px;
-    height: 56px;
-    background: var(--brand);
-    border-radius: 14px;
-    margin: 0 auto 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .logo svg { width: 32px; height: 32px; fill: white; }
-  .app-name {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-  }
+/* ---------- page frame ---------- */
+.frame { background: var(--frame); border-radius: var(--r-frame); padding: 48px; display: grid; grid-template-columns: minmax(0, 1fr) 375px; gap: 64px; align-items: center; max-width: 1240px; margin: 0 auto; box-shadow: 0 30px 60px -40px rgb(29 34 25 / .35); }
+.label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); margin: 0 0 14px; }
+.label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.intro h1 { margin: 0; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; max-width: 15ch; }
+.intro h1 .soft { color: #8E9386; }
+.nw { white-space: nowrap; }
+.intro p.lede { margin: 20px 0 32px; max-width: 46ch; color: var(--ink-2); font-size: 17px; text-wrap: pretty; }
 
-  .header { text-align: center; }
-  .header h1 {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 8px;
-    letter-spacing: -0.02em;
-  }
-  .header p {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
+/* segmented state switcher (gliding indicator: effects/scroll-stack-and-nav.html) */
+.seg { position: relative; display: inline-flex; flex-wrap: nowrap; gap: 2px; padding: 4px; background: var(--surface); border-radius: var(--r-pill); box-shadow: var(--shadow); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg button { position: relative; z-index: 1; flex: none; height: 40px; padding: 0 16px; border: 0; background: none; border-radius: var(--r-pill); cursor: pointer; font-weight: 500; font-size: 15px; color: var(--ink-2); transition: color var(--t-fast) var(--ease); }
+.seg button[aria-pressed="true"] { color: var(--on-dark); }
+.seg-ind { position: absolute; top: 4px; bottom: 4px; left: 4px; border-radius: var(--r-pill); background: var(--ink); transition: transform var(--t-base) var(--ease), width var(--t-base) var(--ease); }
+.note { margin-top: 20px; background: var(--surface); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); max-width: 520px; }
+.note h2 { margin: 0 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.note p { margin: 0 0 14px; color: var(--ink-2); }
+.note ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.note li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.note li svg { width: 18px; height: 18px; margin-top: 2px; color: var(--ok); }
+.no-js .seg, .no-js .note { display: none; }
 
-  .form { display: flex; flex-direction: column; gap: 16px; }
+/* ---------- phone ---------- */
+.device { width: 375px; height: 812px; border-radius: 48px; padding: 0; background: #11140F; box-shadow: 0 0 0 10px #11140F, 0 40px 80px -30px rgb(29 34 25 / .55); position: relative; }
+.screen { position: absolute; inset: 0; border-radius: 48px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+.status { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 48px; padding: 14px 28px 0 32px; display: flex; justify-content: space-between; color: #fff; font-weight: 600; font-size: 15px; }
+.status .icons { display: flex; gap: 6px; align-items: center; }
+.status svg { width: 18px; height: 18px; }
+.island { position: absolute; z-index: 4; top: 10px; left: 50%; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #000; }
 
-  .field { display: flex; flex-direction: column; gap: 6px; }
-  .field label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .input-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-  .input-wrap input {
-    width: 100%;
-    height: 48px;
-    padding: 0 16px;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    font-size: 16px;
-    color: var(--ink);
-    background: var(--surface);
-    transition: border-color 0.2s;
-  }
-  .input-wrap input:focus {
-    outline: none;
-    border-color: var(--brand);
-  }
-  .input-wrap input::placeholder { color: var(--muted); }
-  .input-wrap .toggle {
-    position: absolute;
-    right: 14px;
-    width: 24px;
-    height: 24px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .input-wrap .toggle:hover { color: var(--ink); }
+.hero { position: relative; height: 264px; flex: none; isolation: isolate; color: #fff; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; z-index: -2; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(18 28 14 / .55), rgb(18 28 14 / 0) 42%), radial-gradient(60% 50% at 50% 48%, rgb(18 28 14 / .25), transparent); }
+.wordmark { position: absolute; top: 60px; left: 24px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+.wordmark svg { width: 22px; height: 22px; stroke-width: 2; }
+/* frosted callout pinned to the stool with a dot and a thin line */
+.callout { position: absolute; right: 18px; top: 108px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: var(--r-pill); background: rgb(255 255 255 / .22); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 10px 24px -12px rgb(0 0 0 / .4); font-size: 13px; line-height: 1.25; }
+.callout b { display: block; font-weight: 600; font-size: 14px; }
+.callout .play { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); }
+.callout .play svg { width: 14px; height: 14px; fill: currentColor; stroke: none; }
+.pin { position: absolute; left: 236px; top: 150px; width: 1px; height: 44px; background: rgb(255 255 255 / .7); }
+.pin::after { content: ""; position: absolute; left: -4px; bottom: -4px; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgb(255 255 255 / .25); }
 
-  .phone-input { display: flex; gap: 8px; }
-  .phone-input .country {
-    width: 90px;
-    height: 48px;
-    padding: 0 12px;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    font-size: 16px;
-    color: var(--ink);
-    background: var(--surface);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-  }
-  .phone-input .country .flag { font-size: 18px; }
-  .phone-input input { flex: 1; }
+.sheet { position: relative; z-index: 2; margin-top: -28px; flex: 1; background: var(--surface); border-radius: var(--r-sheet) var(--r-sheet) 0 0; padding: 24px 24px 20px; display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; }
+.sheet h2 { margin: 0 0 16px; font-size: 24px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; }
+.sheet h2 .soft { color: #8E9386; font-weight: 500; }
 
-  .row { display: flex; justify-content: flex-end; }
-  .forgot {
-    font-size: 13px;
-    color: var(--brand);
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .forgot:hover { text-decoration: underline; }
+form { display: flex; flex-direction: column; gap: 12px; }
+.f-pw .hint { min-height: 0; margin-top: 0; }
+.f-pw .hint:has(.caps.on), .f-pw.invalid .hint { margin-top: 6px; }
+.field label, .field .lbl { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.row { display: flex; gap: 8px; }
+.ctl { position: relative; flex: 1; display: flex; align-items: center; }
+.ctl input, .cc select { width: 100%; height: 52px; border: 0; border-radius: var(--r-field); background: var(--field); box-shadow: inset 0 0 0 1px var(--line); padding: 0 16px; font-size: 16px; transition: box-shadow var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.ctl input::placeholder { color: #80867A; }
+.ctl input:focus-visible, .cc select:focus-visible, .is-focus .ctl input { background: var(--surface); box-shadow: inset 0 0 0 2px var(--ink); }
+.cc { position: relative; flex: 0 0 92px; }
+.cc select { appearance: none; -webkit-appearance: none; padding: 0 30px 0 16px; cursor: pointer; font-weight: 500; }
+.cc svg { position: absolute; right: 12px; top: 16px; width: 18px; height: 18px; pointer-events: none; color: var(--ink-3); }
+.ctl .tick { position: absolute; right: 14px; color: var(--ok); opacity: 0; transform: scale(.6); transition: opacity var(--t-fast) var(--ease), transform var(--t-base) var(--ease); }
+.field.valid .ctl .tick { opacity: 1; transform: none; }
+.ctl input.pw { padding-right: 56px; }
+.eye { position: absolute; right: 4px; width: 44px; height: 44px; border: 0; background: none; border-radius: 12px; display: grid; place-items: center; cursor: pointer; color: var(--ink-3); }
+.eye:hover { color: var(--ink); }
+.eye .off { display: none; } .eye[aria-pressed="true"] .on { display: none; } .eye[aria-pressed="true"] .off { display: block; }
+.hint { display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; font-size: 13.5px; color: var(--ink-3); min-height: 20px; }
+.hint svg { width: 16px; height: 16px; margin-top: 1px; }
+.field.valid .hint { color: var(--ok); }
+.field.invalid .ctl input { box-shadow: inset 0 0 0 2px var(--err); background: var(--surface); }
+.field.invalid .hint { color: var(--err); }
+.hint a { font-weight: 600; text-underline-offset: 2px; }
+.alert { display: none; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-field); background: var(--err-bg); color: var(--err); font-size: 14px; }
+.alert svg { margin-top: 1px; }
+.alert b { display: block; color: #7E2B17; }
+[data-state="error"] .alert { display: flex; }
+.links { display: flex; justify-content: space-between; align-items: center; margin-top: -4px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; border-radius: 8px; }
+.caps { font-size: 13px; color: var(--ink-3); display: none; align-items: center; gap: 6px; }
+.caps.on { display: inline-flex; }
 
-  .btn-primary {
-    width: 100%;
-    height: 52px;
-    background: var(--brand);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: background-color 0.2s;
-  }
-  .btn-primary:hover { background: var(--brand-hover); }
-  .btn-primary:disabled {
-    background: #A5B4FC;
-    cursor: not-allowed;
-  }
-  .btn-primary .spinner {
-    width: 18px;
-    height: 18px;
-    border: 2px solid rgba(255,255,255,0.3);
-    border-top-color: white;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
+/* primary: black pill with a round accent chip holding the arrow */
+.btn { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 6px 0 24px; border: 0; border-radius: var(--r-pill); background: var(--ink); color: var(--on-dark); font-weight: 600; font-size: 16px; cursor: pointer; width: 100%; transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.btn:active { transform: scale(.97); }
+.chip { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--ink); transition: transform var(--t-base) var(--ease); }
+.chip svg { width: 20px; height: 20px; stroke-width: 2; }
+@media (hover: hover) { .btn:hover { background: #2D3328; } .btn:hover .chip { transform: translateX(3px); } }
+.spin { display: none; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgb(29 34 25 / .25); border-top-color: var(--ink); animation: spin .8s linear infinite; }
+[data-state="loading"] .btn { cursor: progress; background: #2D3328; }
+[data-state="loading"] .btn .arrow { display: none; }
+[data-state="loading"] .btn .spin { display: block; }
+[data-state="loading"] .ctl input, [data-state="loading"] .cc select { opacity: .6; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .divider::before,
-  .divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
+.or { display: flex; align-items: center; gap: 12px; color: var(--ink-3); font-size: 13.5px; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.sso { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sso button { height: 46px; border: 0; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; cursor: pointer; transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.sso button:hover { background: var(--field); }
+.sso button:active { transform: scale(.97); }
+.sso svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.foot { margin-top: auto; padding-top: 14px; text-align: center; font-size: 14.5px; color: var(--ink-2); }
+.foot a { font-weight: 600; text-underline-offset: 3px; }
 
-  .social { display: flex; gap: 12px; }
-  .social-btn {
-    flex: 1;
-    height: 48px;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink);
-    transition: background-color 0.2s;
-  }
-  .social-btn:hover { background: var(--bg); }
-  .social-btn svg { width: 20px; height: 20px; }
+/* success view swaps in for the form */
+.done { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding-bottom: 12px; }
+[data-state="success"] .done { display: flex; }
+[data-state="success"] .form-view { display: none; }
+.done .ring { width: 88px; height: 88px; margin-bottom: 8px; }
+.done .ring circle { fill: none; stroke-width: 6; }
+.done .ring .t { stroke: var(--track); }
+.done .ring .v { stroke: var(--ink); stroke-linecap: round; stroke-dasharray: 239; stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: center; }
+.done .ring path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 0; }
+.done h3 { margin: 0; font-size: 26px; letter-spacing: -0.03em; font-weight: 600; }
+.done p { margin: 0 0 14px; color: var(--ink-2); max-width: 28ch; }
+.done .btn { margin-top: 6px; }
+.done .alt { font-size: 14.5px; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 3px; }
 
-  .footer {
-    text-align: center;
-    font-size: 14px;
-    color: var(--muted);
-    padding-top: 8px;
-  }
-  .footer a {
-    color: var(--brand);
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .footer a:hover { text-decoration: underline; }
+/* ---------- state strip ---------- */
+.strip { max-width: 1240px; margin: 16px auto 0; background: var(--frame); border-radius: var(--r-frame); padding: 40px 48px 48px; }
+.strip h2 { margin: 0 0 28px; font-size: 28px; letter-spacing: -0.03em; font-weight: 500; }
+.strip-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.mini { display: flex; flex-direction: column; gap: 14px; }
+.mini .scaler { aspect-ratio: 375 / 812; position: relative; border-radius: 30px; }
+.mini .device { position: absolute; top: 0; left: 0; transform-origin: 0 0; box-shadow: 0 0 0 10px #11140F; }
+.mini .device, .mini .screen { width: 375px; height: 812px; border-radius: 48px; }
+.mini figcaption { font-size: 14.5px; color: var(--ink-2); }
+.mini figcaption b { display: block; color: var(--ink); font-weight: 600; font-size: 15.5px; }
+.no-js .strip { display: none; }
 
-  .error-msg {
-    font-size: 12px;
-    color: var(--error);
-    margin-top: 4px;
-    display: none;
-  }
-  .field.has-error input { border-color: var(--error); }
-  .field.has-error .error-msg { display: block; }
+/* ---------- motion: one easing, three durations ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero img { animation: settle 1.2s var(--ease) both; }
+  @keyframes settle { from { transform: scale(1.05); } }
+  .js [data-state="success"] .done > * { animation: rise var(--t-slow) var(--ease) both; }
+  .js [data-state="success"] .done > :nth-child(2) { animation-delay: 80ms; }
+  .js [data-state="success"] .done > :nth-child(3) { animation-delay: 160ms; }
+  .js [data-state="success"] .done > :nth-child(n+4) { animation-delay: 240ms; }
+  .js [data-state="success"] .ring .v { animation: draw var(--t-slow) var(--ease) both; }
+  .js [data-state="success"] .ring path { animation: draw2 var(--t-slow) var(--ease) 240ms both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes draw { from { stroke-dashoffset: 239; } }
+  @keyframes draw2 { from { stroke-dashoffset: 40; } }
+  [data-state="error"] .alert { animation: rise var(--t-base) var(--ease) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+  .spin { animation: none !important; border-color: var(--ink); border-top-color: transparent; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .frame { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: left; padding: 32px; gap: 40px; }
+  .intro { width: 100%; }
+  .strip-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  body { padding: 0; background: var(--frame); }
+  .frame { border-radius: 0; padding: 24px 16px 32px; box-shadow: none; }
+  .device { width: 100%; max-width: 390px; height: 812px; border-radius: 40px; box-shadow: 0 0 0 6px #11140F, 0 30px 60px -30px rgb(29 34 25 / .5); }
+  .screen { border-radius: 40px; }
+  .strip { border-radius: 0; padding: 24px 16px 40px; margin-top: 0; }
+  .strip-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .intro p.lede { font-size: 16px; }
+}
 </style>
 </head>
-<body>
-<div class="phone">
-  <div class="statusbar">
-    <span>9:41</span>
-    <div class="right">
-      <span>5G</span>
-      <span class="status-icon"></span>
+<body class="no-js">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61M14.12 14.12a3 3 0 1 1-4.24-4.24M2 2l20 20"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+</svg>
+
+<main class="frame">
+  <section class="intro" aria-labelledby="intro-h">
+    <p class="label">Sign-in flow</p>
+    <h1 id="intro-h">Stillroom <span class="nw">sign-in.</span> <span class="soft">Every state, working.</span></h1>
+    <p class="lede">The phone is live: type a UK mobile number and any password, then sign in. The switcher jumps straight to each state.</p>
+    <div class="seg" role="group" aria-label="Show state" id="states">
+      <span class="seg-ind" aria-hidden="true"></span>
+      <button type="button" aria-pressed="true" data-s="idle">Idle</button>
+      <button type="button" aria-pressed="false" data-s="typing">Typing</button>
+      <button type="button" aria-pressed="false" data-s="loading">Loading</button>
+      <button type="button" aria-pressed="false" data-s="error">Error</button>
+      <button type="button" aria-pressed="false" data-s="success">Success</button>
+    </div>
+    <div class="note" id="note" aria-live="polite">
+      <h2 id="noteH">Idle</h2>
+      <p id="noteP">Nothing filled in yet. Labels sit above each field, and the primary action is the only dark element.</p>
+      <ul id="noteL"></ul>
+    </div>
+  </section>
+
+  <div class="device" id="live">
+    <div class="screen" data-state="idle">
+      <div class="island" aria-hidden="true"></div>
+      <div class="status" aria-hidden="true"><span>9:41</span><span class="icons"><svg class="i"><use href="#i-signal"/></svg><svg class="i"><use href="#i-wifi"/></svg><svg class="i"><use href="#i-battery"/></svg></span></div>
+      <div class="hero">
+        <img src="../website-library/backgrounds/sage-arch-room.jpg" alt="A quiet sage-green room with an arched doorway and a round cushion lit from above" width="736" height="1104" />
+        <div class="wordmark"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>stillroom</div>
+        <div class="pin" aria-hidden="true"></div>
+        <div class="callout"><span class="play" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Slow breath</b>Tonight, 12 min</span></div>
+      </div>
+
+      <div class="sheet">
+        <div class="form-view">
+          <h2>Sign in. <span class="soft">Your evening is ready.</span></h2>
+          <form class="login" action="#" method="post" novalidate>
+            <div class="alert" role="alert"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span><b>That password doesn't match this number.</b>Check it and try again, or reset it below.</span></div>
+
+            <div class="field f-phone">
+              <label for="phone">Mobile number</label>
+              <div class="row">
+                <div class="cc">
+                  <select id="cc" aria-label="Country code" autocomplete="tel-country-code">
+                    <option value="+44" selected>+44</option><option value="+1">+1</option><option value="+61">+61</option><option value="+353">+353</option>
+                  </select>
+                  <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+                </div>
+                <div class="ctl">
+                  <input id="phone" class="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="07700 900123" aria-describedby="phoneHint" />
+                  <svg class="i tick" aria-hidden="true"><use href="#i-check"/></svg>
+                </div>
+              </div>
+              <div class="hint" id="phoneHint"><span>We text a code only if you forget your password.</span></div>
+            </div>
+
+            <div class="field f-pw">
+              <label for="pw">Password</label>
+              <div class="ctl">
+                <input id="pw" class="pw" type="password" autocomplete="current-password" aria-describedby="pwHint" />
+                <button type="button" class="eye" aria-label="Show password" aria-pressed="false"><svg class="i on" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i off" aria-hidden="true"><use href="#i-eye-off"/></svg></button>
+              </div>
+              <div class="hint" id="pwHint"><span class="caps"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>Caps Lock is on</span></div>
+            </div>
+
+            <div class="links"><a href="#">Forgot password?</a></div>
+
+            <button class="btn" type="submit"><span class="btn-label">Sign in</span><span class="chip"><svg class="i arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span class="spin" aria-hidden="true"></span></span></button>
+            <div class="or">or</div>
+            <div class="sso">
+              <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.75.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21z"/></svg>Apple</button>
+              <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.35 11.1H12v2.98h5.35c-.23 1.43-1.66 4.2-5.35 4.2-3.22 0-5.85-2.67-5.85-5.96S8.78 6.36 12 6.36c1.83 0 3.06.78 3.76 1.45l2.57-2.47C16.68 3.8 14.54 2.86 12 2.86 6.98 2.86 2.92 6.92 2.92 11.94S6.98 21.02 12 21.02c5.24 0 8.72-3.68 8.72-8.87 0-.6-.07-1.05-.15-1.5z"/></svg>Google</button>
+            </div>
+          </form>
+          <p class="foot">New to Stillroom? <a href="#">Create an account</a></p>
+        </div>
+
+        <div class="done" role="status">
+          <svg class="ring" viewBox="0 0 88 88" aria-hidden="true"><circle class="t" cx="44" cy="44" r="38"/><circle class="v" cx="44" cy="44" r="38"/><path d="M31 45l9 9 17-18"/></svg>
+          <h3>You're signed in</h3>
+          <p>Slow breath, tonight's 12-minute session, is downloaded and ready.</p>
+          <button class="btn" type="button">Start session<span class="chip"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+          <a class="alt" href="#">Not you? Sign out</a>
+        </div>
+      </div>
     </div>
   </div>
+</main>
 
-  <div class="content">
-    <div class="logo-area">
-      <div class="logo">
-        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-      </div>
-      <div class="app-name">Nova</div>
-    </div>
+<section class="strip" aria-labelledby="strip-h">
+  <p class="label">States</p>
+  <h2 id="strip-h">All five, side by side</h2>
+  <div class="strip-row" id="strip"></div>
+</section>
 
-    <div class="header">
-      <h1>Welcome back</h1>
-      <p>Sign in to continue to your account</p>
-    </div>
-
-    <form class="form" onsubmit="return false;">
-      <div class="field">
-        <label for="phone">Phone number</label>
-        <div class="phone-input">
-          <div class="country">
-            <span class="flag">+86</span>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 5l3 3 3-3"/></svg>
-          </div>
-          <input type="tel" id="phone" placeholder="123 4567 8900" />
-        </div>
-        <span class="error-msg">Please enter a valid phone number</span>
-      </div>
-
-      <div class="field">
-        <label for="password">Password</label>
-        <div class="input-wrap">
-          <input type="password" id="password" placeholder="Enter your password" />
-          <button type="button" class="toggle" aria-label="Show password">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
-          </button>
-        </div>
-        <span class="error-msg">Password is required</span>
-      </div>
-
-      <div class="row">
-        <a href="#" class="forgot">Forgot password?</a>
-      </div>
-
-      <button type="submit" class="btn-primary">
-        <span class="btn-text">Sign in</span>
-      </button>
-
-      <div class="divider">or continue with</div>
-
-      <div class="social">
-        <button type="button" class="social-btn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.025-1.632 2.815-.181.79-.065 1.62.116 2.43.143.4.367.78.666 1.106.315.345.69.647 1.114.918.927.568 2.013.858 3.183.955 1.18.098 2.063-.018 2.94-.123 1.05-.126 1.92-.78 2.528-1.54 1.12-1.38 1.62-3.24 1.337-4.6z"/></svg>
-          Apple
-        </button>
-        <button type="button" class="social-btn">
-          <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-          Google
-        </button>
-      </div>
-    </form>
-
-    <div class="footer">
-      Don't have an account? <a href="#">Sign up</a>
-    </div>
-  </div>
-</div>
-</body>
 <script>
-  const toggleBtn = document.querySelector('.toggle');
-  const passwordInput = document.getElementById('password');
-  if (toggleBtn && passwordInput) {
-    toggleBtn.addEventListener('click', function () {
-      const isPassword = passwordInput.type === 'password';
-      passwordInput.type = isPassword ? 'text' : 'password';
-      toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+(function () {
+  document.body.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const live = $('#live');
+  const template = live.cloneNode(true); // pristine copy for the state strip
+
+  const NOTES = {
+    idle:    ['Idle', 'Nothing filled in yet. Labels sit above each field, and the primary action is the only dark element.', ['Labels are real <label> elements, tappable', 'Country code is a native select, +44 by default', 'Hint under the number explains why we ask']],
+    typing:  ['Typing, with live validation', 'The number formats itself as you type and is checked against UK mobile rules.', ['Spaces and dashes are accepted and cleaned up', 'A tick appears once the number is complete', 'Caps Lock warning appears on the password field']],
+    loading: ['Loading', 'The request is running. The spinner sits inside the button, so nothing shifts.', ['Label changes to "Signing in"', 'Fields dim and lock until the answer comes back', 'aria-busy tells screen readers to wait']],
+    error:   ['Error, with the fix', 'The password did not match. The form keeps what was typed and says how to recover.', ['Banner names the problem in plain words', 'The field is marked and links to a reset', 'Focus moves to the password field']],
+    success: ['Success', 'Signed in. The ending gets the same care as the start: it names what happens next.', ['Check ring draws once, then holds', 'One clear next step: start the session', 'A quiet way out if it is the wrong account']]
+  };
+  const tick = '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>';
+
+  /* ---------- the form logic (works on the live phone and on every strip copy) ---------- */
+  function digits(v) { return v.replace(/\D/g, ''); }
+  function formatUK(d) { return d.length > 5 ? d.slice(0, 5) + ' ' + d.slice(5, 11) : d; }
+  function checkPhone(root, final) {
+    const f = $('.f-phone', root), inp = $('.phone', root), hint = $('.f-phone .hint', root);
+    let d = digits(inp.value); if (d.startsWith('44')) d = '0' + d.slice(2); if (d.startsWith('7')) d = '0' + d;
+    const ok = /^07\d{9}$/.test(d);
+    f.classList.toggle('valid', ok);
+    f.classList.toggle('invalid', !ok && (final || d.length > 11));
+    inp.setAttribute('aria-invalid', String(f.classList.contains('invalid')));
+    if (ok) hint.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Looks right</span>`;
+    else if (f.classList.contains('invalid')) hint.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span>${d.length ? 'UK mobile numbers start with 07 and have 11 digits.' : 'Enter your mobile number to sign in.'}</span>`;
+    else if (d.length) hint.innerHTML = `<span>${11 - Math.min(11, d.length)} more digit${11 - d.length === 1 ? '' : 's'} to go</span>`;
+    else hint.innerHTML = '<span>We text a code only if you forget your password.</span>';
+    return { ok, d };
+  }
+  function pwError(root, msg) {
+    const f = $('.f-pw', root), hint = $('.f-pw .hint', root);
+    f.classList.toggle('invalid', !!msg);
+    $('.pw', root).setAttribute('aria-invalid', String(!!msg));
+    [...hint.childNodes].forEach(n => { if (!n.classList || !n.classList.contains('caps')) n.remove(); });
+    if (msg) hint.insertAdjacentHTML('beforeend', `<svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span>${msg}</span>`);
+  }
+  function setLoading(root, on) {
+    const btn = $('.login .btn', root);
+    $('.screen', root).dataset.state = on ? 'loading' : $('.screen', root).dataset.state;
+    btn.setAttribute('aria-busy', String(on));
+    $('.btn-label', root).textContent = on ? 'Signing in' : 'Sign in';
+    $$('.login input, .login select', root).forEach(i => { i.readOnly = on; });
+  }
+  function wire(root) {
+    const screen = $('.screen', root), phone = $('.phone', root), pw = $('.pw', root), eye = $('.eye', root);
+    phone.addEventListener('input', () => {
+      let d = digits(phone.value);
+      if (d.length <= 11 && (d.startsWith('0') || !d.length)) phone.value = formatUK(d);
+      if (screen.dataset.state === 'idle') screen.dataset.state = 'typing';
+      checkPhone(root, false);
+    });
+    phone.addEventListener('blur', () => { if (phone.value) checkPhone(root, true); });
+    pw.addEventListener('input', () => { pwError(root, ''); if (screen.dataset.state === 'error') screen.dataset.state = 'typing'; });
+    pw.addEventListener('keyup', e => $('.caps', root).classList.toggle('on', !!(e.getModifierState && e.getModifierState('CapsLock'))));
+    eye.addEventListener('click', () => {
+      const show = pw.type === 'password'; pw.type = show ? 'text' : 'password';
+      eye.setAttribute('aria-pressed', String(show)); eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+    $('.login', root).addEventListener('submit', e => {
+      e.preventDefault();
+      if (screen.dataset.state === 'loading') return;
+      const p = checkPhone(root, true);
+      pwError(root, pw.value ? '' : 'Enter your password to sign in.');
+      if (!p.ok) { phone.focus(); return; }
+      if (!pw.value) { pw.focus(); return; }
+      setLoading(root, true);
+      // Replace this timeout with the real request. Success -> 'success'; a rejected password -> showError(root).
+      setTimeout(() => { setLoading(root, false); screen.dataset.state = 'success'; $('.done .btn', root).focus({ preventScroll: true }); }, 1400);
     });
   }
+  function showError(root) {
+    const screen = $('.screen', root);
+    screen.dataset.state = 'error';
+    pwError(root, 'Check for typos, or <a href="#">reset your password</a>.');
+  }
+  function preset(root, s) {
+    const screen = $('.screen', root), phone = $('.phone', root), pw = $('.pw', root);
+    setLoading(root, false);
+    $('.f-phone', root).classList.remove('is-focus');
+    phone.value = ''; pw.value = ''; pwError(root, ''); checkPhone(root, false);
+    if (s === 'typing') { phone.value = '07700 9001'; pw.value = 'quietroom'; checkPhone(root, false); $('.f-phone', root).classList.add('is-focus'); }
+    if (s === 'loading' || s === 'error' || s === 'success') { phone.value = '07700 900123'; pw.value = 'quietroom'; checkPhone(root, false); }
+    screen.dataset.state = s;
+    if (s === 'loading') setLoading(root, true);
+    if (s === 'error') showError(root);
+  }
+
+  wire(live);
+
+  /* ---------- state switcher with a gliding indicator (effects/scroll-stack-and-nav.html) ---------- */
+  const seg = $('#states'), ind = $('.seg-ind', seg), btns = $$('button', seg);
+  const move = b => { ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft - 4}px)`; };
+  function note(s) {
+    const [h, p, items] = NOTES[s];
+    $('#noteH').textContent = h; $('#noteP').textContent = p;
+    $('#noteL').innerHTML = items.map(t => `<li>${tick}<span>${t.replace(/</g, '&lt;')}</span></li>`).join('');
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); move(b);
+    preset(live, b.dataset.s); note(b.dataset.s);
+  }));
+  const init = () => move($('[aria-pressed="true"]', seg));
+  document.fonts && document.fonts.ready.then(init); init(); addEventListener('resize', init);
+  note('idle');
+
+  /* ---------- the strip: five inert copies, one per state ---------- */
+  const strip = $('#strip');
+  Object.keys(NOTES).forEach(s => {
+    const fig = document.createElement('figure'); fig.className = 'mini'; fig.style.margin = '0';
+    const scaler = document.createElement('div'); scaler.className = 'scaler';
+    const copy = template.cloneNode(true);
+    copy.removeAttribute('id'); $$('[id]', copy).forEach(n => n.removeAttribute('id'));
+    $$('[for]', copy).forEach(n => n.removeAttribute('for'));
+    $$('[aria-describedby]', copy).forEach(n => n.removeAttribute('aria-describedby'));
+    copy.setAttribute('aria-hidden', 'true'); copy.inert = true;
+    scaler.appendChild(copy);
+    fig.appendChild(scaler);
+    fig.insertAdjacentHTML('beforeend', `<figcaption><b>${NOTES[s][0].split(',')[0]}</b>${NOTES[s][1].split('. ')[0].replace(/\.$/, '')}.</figcaption>`);
+    strip.appendChild(fig);
+    preset(copy, s);
+    if (s === 'loading') $('.spin', copy).style.animation = 'none';
+  });
+  const fit = () => $$('.mini').forEach(m => { const w = $('.scaler', m).offsetWidth; $('.device', m).style.transform = `scale(${w / 375})`; });
+  fit(); addEventListener('resize', fit);
+})();
 </script>
+</body>
 </html>

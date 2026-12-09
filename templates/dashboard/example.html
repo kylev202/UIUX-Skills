@@ -1,118 +1,627 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pulse — analytics overview</title>
-  <style>
-    :root {
-      --bg: #fafaf9; --fg: #1c1b1a; --muted: #6b6964; --border: #e6e4e0;
-      --accent: #c96442; --surface: #ffffff; --good: #2f7d4a; --bad: #b53a2a;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 -apple-system, system-ui, sans-serif; display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
-    .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 16px; }
-    .brand { font-weight: 600; padding: 8px 10px 18px; }
-    .nav { display: flex; flex-direction: column; gap: 2px; }
-    .nav a { padding: 7px 10px; border-radius: 6px; color: var(--fg); text-decoration: none; }
-    .nav a.active { background: var(--bg); font-weight: 500; }
-    .nav a:hover { background: var(--bg); }
-    .nav .group-label { font-size: 11px; color: var(--muted); padding: 14px 10px 6px; text-transform: uppercase; letter-spacing: 0.06em; }
-    main { padding: 0 28px 56px; }
-    .topbar { padding: 16px 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
-    .topbar h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
-    .topbar .right { display: flex; align-items: center; gap: 12px; color: var(--muted); }
-    button { font: inherit; cursor: pointer; padding: 7px 13px; border-radius: 6px; }
-    .btn-primary { background: var(--accent); color: white; border: 1px solid var(--accent); }
-    .btn-secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
-    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
-    .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
-    .kpi .value { font-size: 28px; letter-spacing: -0.02em; }
-    .kpi .delta { font-size: 12px; margin-top: 4px; }
-    .kpi .delta.up { color: var(--good); }
-    .kpi .delta.down { color: var(--bad); }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
-    .panel h3 { margin: 0 0 16px; font-size: 14px; font-weight: 500; }
-    .chart { height: 240px; background: linear-gradient(180deg, rgba(201,100,66,0.06), transparent); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
-    .chart svg { width: 100%; height: 100%; display: block; }
-    .panels-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
-    @media (max-width: 900px) { .panels-row { grid-template-columns: 1fr; } }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px 6px; border-top: 1px solid var(--border); }
-    th { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
-    .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); }
-    .pill.good { color: var(--good); border-color: rgba(47,125,74,0.3); }
-    .pill.bad { color: var(--bad); border-color: rgba(181,58,42,0.3); }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pulse · Revenue overview</title>
+<!-- Font: Inter Tight (OFL), the variable woff2 shipped with website-library/01. One family for the whole screen. -->
+<!-- Icons: Lucide (ISC) paths, inlined once as an SVG sprite. One set, 1.75 stroke, round caps. -->
+<style>
+@font-face { font-family: "Inter Tight"; src: url("../website-library/01-fernhollow-hospitality/fonts/inter-tight-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  /* surfaces: stone ground, one large rounded frame, white cards, one near-black card */
+  --ground: #E2E0D9; --frame: #F3F2EE; --surface: #FFFFFF; --track: #ECEBE6; --hover: #F6F5F2;
+  --ink: #171715; --ink-2: #4F4D47; --ink-3: #6C6962;
+  --dark: #181816; --dark-2: #2B2B27; --on-dark: #F3F2EE; --on-dark-2: #ABA89E;
+  --line: rgb(23 23 21 / .08);
+  /* one accent: lime, as a fill under ink text or on the dark card only */
+  --accent: #CBEE5E;
+  --good: #2E6A3E; --bad: #A3402A; --good-bg: #E5F0E2; --bad-bg: #F6E6E1; --warn-bg: #F4EEDB; --warn: #7A5A12;
+  --r-frame: 32px; --r-card: 24px; --r-inner: 12px; --r-pill: 999px;
+  --shadow: 0 0 0 1px rgb(23 23 21 / .06), 0 1px 2px rgb(23 23 21 / .04), 0 16px 32px -20px rgb(23 23 21 / .18);
+  --shadow-hover: 0 0 0 1px rgb(23 23 21 / .08), 0 2px 4px rgb(23 23 21 / .05), 0 22px 40px -22px rgb(23 23 21 / .26);
+  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+  /* motion: one easing, three durations */
+  --ease: cubic-bezier(.23, 1, .32, 1); --t-fast: 160ms; --t-base: 240ms; --t-slow: 600ms;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+  font-family: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--ink); font-size: 15px; line-height: 1.45; padding: var(--s4); min-height: 100dvh; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- frame ---------- */
+.frame { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: calc(100dvh - 32px); background: var(--frame); border-radius: var(--r-frame); box-shadow: 0 30px 60px -40px rgb(23 23 21 / .35); overflow: hidden; }
+
+/* ---------- sidebar ---------- */
+.side { padding: var(--s6) var(--s4); display: flex; flex-direction: column; gap: var(--s6); border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 var(--s2); font-weight: 600; font-size: 19px; letter-spacing: -0.02em; text-decoration: none; min-height: 44px; border-radius: var(--r-inner); }
+.brand-mark { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--accent); display: grid; place-items: center; }
+.brand-mark svg { width: 18px; height: 18px; stroke-width: 2.25; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-label { font-size: 13px; color: var(--ink-3); padding: var(--s4) var(--s3) var(--s2); }
+.nav a { display: flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s3) 0 var(--s3); border-radius: var(--r-pill); text-decoration: none; color: var(--ink-2); font-weight: 500; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.nav a .count { margin-left: auto; font-size: 13px; color: var(--ink-3); }
+.nav a[aria-current="page"] { background: var(--ink); color: var(--on-dark); }
+.nav a[aria-current="page"] .count { color: var(--on-dark-2); }
+@media (hover: hover) { .nav a:not([aria-current]):hover { background: var(--surface); color: var(--ink); } }
+.side-foot { margin-top: auto; }
+
+/* ---------- main ---------- */
+main { padding: var(--s6) var(--s8) var(--s8); min-width: 0; display: flex; flex-direction: column; gap: var(--s5); }
+.top { display: flex; align-items: flex-end; gap: var(--s4); flex-wrap: wrap; }
+.title { margin-right: auto; }
+.title .meta { display: flex; gap: var(--s2); align-items: center; font-size: 14px; color: var(--ink-3); margin-bottom: var(--s1); }
+.title .meta .tag { padding: 2px 10px; border-radius: var(--r-pill); background: var(--track); color: var(--ink-2); font-size: 13px; }
+h1 { margin: 0; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+h1 .soft { color: #9A978F; }
+.tools { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+
+.search { position: relative; display: flex; align-items: center; height: 44px; width: 248px; background: var(--surface); border-radius: var(--r-pill); box-shadow: var(--shadow); color: var(--ink-3); }
+.search svg { position: absolute; left: 14px; pointer-events: none; }
+.search input { width: 100%; height: 100%; border: 0; background: transparent; border-radius: inherit; padding: 0 44px 0 42px; color: var(--ink); }
+.search input::placeholder { color: var(--ink-3); }
+.search input:focus-visible { box-shadow: var(--focus); }
+.search kbd { position: absolute; right: 10px; font: 500 12px/1 inherit; font-family: inherit; padding: 5px 8px; border-radius: 8px; background: var(--track); color: var(--ink-2); }
+
+/* segmented toggle with a gliding indicator (effects/scroll-stack-and-nav.html, restyled) */
+.seg { position: relative; display: inline-flex; padding: 4px; gap: 2px; background: var(--surface); border-radius: var(--r-pill); box-shadow: var(--shadow); }
+.seg button { position: relative; z-index: 1; min-width: 48px; height: 36px; padding: 0 var(--s3); border: 0; background: none; border-radius: var(--r-pill); font-weight: 500; font-size: 14px; color: var(--ink-2); cursor: pointer; transition: color var(--t-fast) var(--ease); }
+.seg button[aria-pressed="true"] { color: var(--on-dark); }
+.seg-ind { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: var(--r-pill); background: var(--ink); transition: transform var(--t-base) var(--ease), width var(--t-base) var(--ease); }
+.no-js .seg button[aria-pressed="true"] { background: var(--ink); }
+.seg.small { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg.small button { flex: none;  height: 32px; min-width: 0; font-size: 13px; }
+
+.round { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow); cursor: pointer; color: var(--ink); text-decoration: none; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.round .dot { position: absolute; top: 11px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 2px var(--surface); }
+.round:active, .btn:active { transform: scale(.96); }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: #D9D6CC; color: var(--ink); display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+
+.btn { display: inline-flex; align-items: center; gap: var(--s3); height: 44px; padding: 0 6px 0 var(--s5); border: 0; border-radius: var(--r-pill); background: var(--ink); color: var(--on-dark); font-weight: 500; cursor: pointer; text-decoration: none; transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.chip { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--ink); transition: transform var(--t-base) var(--ease); }
+.chip svg { width: 18px; height: 18px; stroke-width: 2; }
+@media (hover: hover) {
+  .btn:hover { background: #2C2C29; }
+  .btn:hover .chip { transform: rotate(90deg); }
+  .round:hover { background: var(--ink); color: var(--on-dark); }
+}
+
+/* ---------- grid + cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+.card { position: relative; background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s4); min-width: 0; transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease); }
+.card.lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+@media (hover: none) { .card.lift:hover { transform: none; } }
+.card-head { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+.card-head h2 { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
+.card-head .ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--track); color: var(--ink); }
+.card-head .ic svg { width: 18px; height: 18px; }
+.card-head .round { margin-left: auto; width: 36px; height: 36px; box-shadow: 0 0 0 1px var(--line); }
+.card-head .round::after { content: ""; position: absolute; inset: -4px; } /* 44px hit area */
+.card-head .round svg { width: 18px; height: 18px; transition: transform var(--t-base) var(--ease); }
+@media (hover: hover) { .card.lift:hover .card-head .round { background: var(--ink); color: var(--on-dark); } .card.lift:hover .card-head .round svg { transform: rotate(45deg); } }
+
+/* big thin number with a small superscript change */
+.big { display: flex; align-items: flex-start; gap: 2px; font-weight: 300; font-size: clamp(40px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.big .unit { font-size: .46em; letter-spacing: -0.02em; margin-top: .14em; color: var(--ink-3); }
+.big sup { margin-left: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0; line-height: 1; margin-top: .2em; display: inline-flex; align-items: center; gap: 2px; padding: 4px 8px; border-radius: var(--r-pill); }
+.big sup svg { width: 13px; height: 13px; stroke-width: 2.25; }
+sup.up { background: var(--good-bg); color: var(--good); }
+sup.down { background: var(--bad-bg); color: var(--bad); }
+.caption { margin: 0; font-size: 13.5px; color: var(--ink-3); }
+.caption strong { color: var(--ink); font-weight: 500; }
+.kpi .widget { height: 92px; display: flex; align-items: flex-end; }
+.kpi .row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s3); }
+
+/* dark accent card */
+.card.dark { background: var(--dark); color: var(--on-dark); box-shadow: 0 16px 32px -20px rgb(23 23 21 / .5); }
+.card.dark .card-head .ic { background: var(--dark-2); color: var(--accent); }
+.card.dark .card-head .round { background: var(--dark-2); color: var(--on-dark); box-shadow: none; }
+.card.dark .caption { color: var(--on-dark-2); }
+.card.dark .caption strong { color: var(--on-dark); }
+.card.dark .big .unit { color: var(--on-dark-2); }
+.card.dark sup.up { background: rgb(203 238 94 / .16); color: var(--accent); }
+@media (hover: hover) { .card.dark.lift:hover .card-head .round { background: var(--accent); color: var(--ink); } }
+.bars { width: 100%; height: 100%; display: flex; align-items: flex-end; gap: 5px; }
+.bars span { flex: 1; border-radius: 6px; background: var(--dark-2); height: var(--h); transform-origin: bottom; }
+.bars span.now { background: var(--accent); }
+
+/* ring */
+.ring { width: 92px; height: 92px; flex: none; }
+.ring circle { fill: none; stroke-width: 9; }
+.ring .trk { stroke: var(--track); }
+.ring .val { stroke: var(--ink); stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset var(--t-slow) var(--ease); }
+.ring text { font: 600 17px "Inter Tight", system-ui, sans-serif; fill: var(--ink); letter-spacing: -0.02em; }
+
+/* arc gauge */
+.gauge { width: 100%; height: 66px; display: block; }
+.gauge path { fill: none; stroke-linecap: round; stroke-width: 10; }
+.gauge .trk { stroke: var(--track); }
+.gauge .val { stroke: var(--ink); transition: stroke-dashoffset var(--t-slow) var(--ease); }
+.gauge .limit { stroke: var(--bad); stroke-width: 2.5; }
+.gauge text { font: 500 12px "Inter Tight", system-ui, sans-serif; fill: var(--ink-3); }
+
+/* tick meter */
+.ticks { width: 100%; }
+.ticks .row-t { display: flex; gap: 3px; height: 40px; align-items: flex-end; }
+.ticks .row-t i { flex: 1; height: 100%; border-radius: 3px; background: var(--track); }
+.ticks .row-t i.on { background: var(--ink); }
+.ticks .row-t i.lim { background: var(--bad); width: 3px; flex: none; height: 52px; margin-top: -12px; }
+.ticks .legend { display: flex; justify-content: space-between; margin-top: var(--s2); font-size: 12px; color: var(--ink-3); }
+
+/* skeleton (period switch loading state) */
+.loading .big, .loading .caption, .loading .widget, .loading .chart-wrap, .loading .chart-big { position: relative; color: transparent !important; }
+.loading .big > *, .loading .widget > *, .loading .chart-wrap > *, .loading .chart-big > * { visibility: hidden; }
+.loading .big::after, .loading .caption::after, .loading .widget::after, .loading .chart-wrap::after, .loading .chart-big::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-inner); background: linear-gradient(90deg, var(--track) 0 40%, var(--hover) 50%, var(--track) 60% 100%) 0 0 / 300% 100%; animation: sheen 1.1s var(--ease) infinite; }
+.card.dark.loading .big::after, .card.dark.loading .caption::after, .card.dark.loading .widget::after { background: var(--dark-2); }
+@keyframes sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* ---------- revenue chart ---------- */
+.span-3 { grid-column: span 3; }
+.span-4 { grid-column: 1 / -1; }
+.legend-pills { display: flex; gap: var(--s2); margin-left: auto; }
+.legend-pills span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); padding: 6px 12px; border-radius: var(--r-pill); box-shadow: 0 0 0 1px var(--line); }
+.legend-pills i { width: 14px; height: 0; border-top: 2px solid var(--ink); }
+.legend-pills i.prev { border-top: 2px dashed #A8A59C; }
+.chart-big { display: flex; align-items: baseline; gap: var(--s3); flex-wrap: wrap; }
+.chart-big .big { font-size: clamp(36px, 3vw, 44px); }
+.chart-wrap { position: relative; height: 248px; margin: 56px 0 0 44px; }
+.chart-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chart-wrap .grid-l line { stroke: var(--line); stroke-width: 1; }
+.chart-wrap .area { fill: url(#fillGrad); }
+.chart-wrap .line { fill: none; stroke: var(--ink); stroke-width: 2.25; stroke-linejoin: round; }
+.chart-wrap .prev { fill: none; stroke: #A8A59C; stroke-width: 1.75; stroke-dasharray: 5 5; }
+.y-lbl { position: absolute; left: -44px; transform: translateY(-50%); font-size: 12px; color: var(--ink-3); }
+.x-lbls { display: flex; justify-content: space-between; margin: var(--s2) 0 0 44px; font-size: 12px; color: var(--ink-3); }
+.guide { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed rgb(23 23 21 / .25); pointer-events: none; transition: left var(--t-fast) var(--ease); }
+.pt { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--ink); pointer-events: none; transition: left var(--t-fast) var(--ease), top var(--t-fast) var(--ease); }
+.tip { position: absolute; transform: translate(-50%, calc(-100% - 16px)); background: var(--ink); color: var(--on-dark); padding: 8px 12px; border-radius: var(--r-inner); font-size: 13px; white-space: nowrap; pointer-events: none; transition: left var(--t-fast) var(--ease), top var(--t-fast) var(--ease); }
+.tip b { display: block; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+.tip span { color: var(--on-dark-2); }
+.chart-hit { position: absolute; inset: 0; cursor: crosshair; border-radius: var(--r-inner); }
+
+/* ---------- account list ---------- */
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.list li { display: flex; align-items: center; gap: var(--s3); padding: 10px 0; border-top: 1px solid var(--line); min-width: 0; }
+.list li:first-child { border-top: 0; padding-top: 0; }
+.mono { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: var(--track); color: var(--ink-2); }
+.list .who { min-width: 0; flex: 1; }
+.list .who b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list .who span { font-size: 13px; color: var(--ink-3); }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; padding: 4px 10px; border-radius: var(--r-pill); white-space: nowrap; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status.ok { background: var(--good-bg); color: var(--good); }
+.status.trial { background: var(--warn-bg); color: var(--warn); }
+.status.lost { background: var(--bad-bg); color: var(--bad); }
+.text-link { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; border-radius: var(--r-inner); align-self: flex-start; }
+.text-link svg { width: 16px; height: 16px; transition: transform var(--t-fast) var(--ease); }
+@media (hover: hover) { .text-link:hover svg { transform: translate(2px, -2px); } }
+
+/* ---------- events table ---------- */
+.table-wrap { overflow-x: auto; margin: 0 calc(var(--s5) * -1); padding: 0 var(--s5); }
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+th { text-align: left; font-weight: 500; font-size: 13px; color: var(--ink-3); padding: 0 var(--s3) var(--s3); }
+td { padding: 12px var(--s3); border-top: 1px solid var(--line); vertical-align: middle; }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { text-align: right; padding-right: 0; }
+tbody tr { transition: background-color var(--t-fast) var(--ease); }
+@media (hover: hover) { tbody tr:hover { background: var(--hover); } }
+td.ev { display: flex; align-items: center; gap: 10px; }
+td.ev .ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--track); flex: none; }
+td.ev .ic svg { width: 16px; height: 16px; }
+td .muted { color: var(--ink-3); }
+td.amt { font-variant-numeric: tabular-nums; font-weight: 500; }
+td.amt.neg { color: var(--bad); }
+tr[hidden] { display: none; }
+.empty { display: none; text-align: center; padding: var(--s8) var(--s4); }
+.empty.show { display: block; }
+.empty p { margin: var(--s2) 0 var(--s4); color: var(--ink-3); }
+.empty .ic { width: 44px; height: 44px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--track); }
+.ghost { display: inline-flex; align-items: center; height: 44px; padding: 0 var(--s5); border-radius: var(--r-pill); border: 0; background: var(--surface); box-shadow: 0 0 0 1px rgb(23 23 21 / .14); font-weight: 500; cursor: pointer; }
+.foot-note { font-size: 13px; color: var(--ink-3); text-align: right; }
+
+/* ---------- entrance: cards settle in once (JS only; content is visible without JS) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .settle { opacity: 0; transform: translateY(10px); }
+  .js .settle.in { opacity: 1; transform: none; transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); }
+  .js .bars span { transform: scaleY(.2); }
+  .js .in .bars span { transform: none; transition: transform var(--t-slow) var(--ease); transition-delay: calc(var(--i) * 30ms + 120ms); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1180px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .span-3, .span-acc { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  body { padding: var(--s2); }
+  .frame { grid-template-columns: 1fr; border-radius: var(--r-card); min-height: calc(100dvh - 16px); }
+  .side { flex-direction: row; align-items: center; padding: var(--s3); gap: var(--s2); border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .nav { flex-direction: row; }
+  .nav-label, .side-foot, .nav a .count, .nav.secondary { display: none; }
+  .nav a { white-space: nowrap; }
+  main { padding: var(--s5) var(--s4) var(--s6); }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .tools { width: 100%; }
+  .search { flex: 1 1 100%; width: auto; order: -1; }
+  .tools .btn { margin-left: auto; }
+  .legend-pills { display: none; }
+  .brand > span:last-child { display: none; }
+}
+</style>
 </head>
-<body>
-  <aside class="sidebar" data-od-id="sidebar">
-    <div class="brand">◐ Pulse</div>
-    <nav class="nav">
-      <a href="#" class="active">Overview</a>
-      <a href="#">Funnels</a>
-      <a href="#">Cohorts</a>
-      <a href="#">Sessions</a>
-      <span class="group-label">Workspace</span>
-      <a href="#">Sources</a>
-      <a href="#">Members</a>
-      <a href="#">Billing</a>
-      <a href="#">Settings</a>
+<body class="no-js">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+  <symbol id="i-userminus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-trenddown" viewBox="0 0 24 24"><path d="M22 17l-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 7l10 10M17 8v9H8"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+</svg>
+
+<div class="frame">
+  <aside class="side" data-od-id="sidebar">
+    <a class="brand" href="#" aria-label="Pulse home">
+      <span class="brand-mark"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg></span>
+      <span>pulse</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Overview</a>
+      <a href="#"><svg class="i" aria-hidden="true"><use href="#i-funnel"/></svg>Funnels</a>
+      <a href="#"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Cohorts</a>
+      <a href="#"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg>Sessions</a>
+    </nav>
+    <nav class="nav secondary" aria-label="Workspace">
+      <div class="nav-label">Workspace</div>
+      <a href="#"><svg class="i" aria-hidden="true"><use href="#i-db"/></svg>Sources<span class="count num">6</span></a>
+      <a href="#"><svg class="i" aria-hidden="true"><use href="#i-userplus"/></svg>Members<span class="count num">14</span></a>
+      <a href="#"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg>Billing</a>
+      <a href="#"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>Settings</a>
+    </nav>
+    <nav class="nav side-foot" aria-label="Help">
+      <a href="#"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg>Help and docs</a>
     </nav>
   </aside>
+
   <main>
-    <div class="topbar" data-od-id="topbar">
-      <h1>Overview · April 2026</h1>
-      <div class="right">
-        <button class="btn-secondary">Last 30 days ▾</button>
-        <button class="btn-primary">+ New report</button>
+    <header class="top" data-od-id="topbar">
+      <div class="title">
+        <div class="meta"><span>Thursday 30 April 2026</span><span class="tag" title="Numbers on this screen are sample data">Sample data</span></div>
+        <h1>Revenue overview. <span class="soft" id="periodWord">Last 30 days.</span></h1>
       </div>
-    </div>
-
-    <div class="kpis" data-od-id="kpis">
-      <div class="kpi"><div class="label">MRR</div><div class="value">$48.2K</div><div class="delta up">+12.4% MoM</div></div>
-      <div class="kpi"><div class="label">Active accounts</div><div class="value">3,184</div><div class="delta up">+204 this month</div></div>
-      <div class="kpi"><div class="label">Churn (30d)</div><div class="value">2.1%</div><div class="delta down">+0.4 pp</div></div>
-      <div class="kpi"><div class="label">P95 latency</div><div class="value">182 ms</div><div class="delta up">-23 ms</div></div>
-    </div>
-
-    <div class="panels-row">
-      <div class="panel" data-od-id="chart-panel">
-        <h3>Revenue · 30 days</h3>
-        <div class="chart">
-          <svg viewBox="0 0 600 240" preserveAspectRatio="none">
-            <polyline fill="none" stroke="#c96442" stroke-width="2" points="0,180 30,170 60,150 90,160 120,140 150,120 180,130 210,110 240,90 270,100 300,80 330,70 360,80 390,60 420,50 450,60 480,40 510,30 540,40 570,20 600,10" />
-          </svg>
+      <div class="tools">
+        <label class="search"><span class="sr">Search accounts and reports</span>
+          <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" placeholder="Search" id="q" autocomplete="off" />
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <div class="seg" role="group" aria-label="Period" data-pills id="period">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button type="button" aria-pressed="false" data-p="7D">7D</button>
+          <button type="button" aria-pressed="true" data-p="30D">30D</button>
+          <button type="button" aria-pressed="false" data-p="90D">90D</button>
+          <button type="button" aria-pressed="false" data-p="12M">12M</button>
         </div>
+        <button class="round" type="button" aria-label="Notifications, 2 unread"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span class="dot"></span></button>
+        <span class="avatar" role="img" aria-label="Signed in as Mara Lindqvist">ML</span>
+        <a class="btn" href="#">New report<span class="chip"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></a>
       </div>
-      <div class="panel" data-od-id="signups-panel">
-        <h3>New accounts</h3>
-        <table>
-          <thead><tr><th>Account</th><th>Plan</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>Linear</td><td>Team</td><td><span class="pill good">active</span></td></tr>
-            <tr><td>Cursor</td><td>Pro</td><td><span class="pill good">active</span></td></tr>
-            <tr><td>Notion</td><td>Team</td><td><span class="pill bad">trial</span></td></tr>
-            <tr><td>Vercel</td><td>Enterprise</td><td><span class="pill good">active</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    </header>
 
-    <div class="panel" data-od-id="recent-events">
-      <h3>Recent events</h3>
-      <table>
-        <thead><tr><th>Time</th><th>Account</th><th>Event</th><th>Plan</th></tr></thead>
-        <tbody>
-          <tr><td>2:14 pm</td><td>Acme Co</td><td>Upgraded to Team</td><td>Team</td></tr>
-          <tr><td>1:48 pm</td><td>Northwind</td><td>Connected GitHub</td><td>Pro</td></tr>
-          <tr><td>1:32 pm</td><td>Globex</td><td>Cancelled subscription</td><td>Solo</td></tr>
-          <tr><td>12:51 pm</td><td>Initech</td><td>New seat invited</td><td>Team</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <section class="grid" aria-label="Key metrics" data-od-id="kpis">
+      <article class="card dark kpi lift settle">
+        <div class="card-head"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg></span><h2>Recurring revenue</h2><a class="round" href="#" aria-label="Open MRR report"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="row">
+          <div class="big"><span class="unit">$</span><span data-k="mrr">48.2</span><span class="unit">k</span><sup class="up" data-k="mrrD"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>12.4%</sup></div>
+        </div>
+        <div class="widget" aria-hidden="true"><div class="bars" id="mrrBars"></div></div>
+        <p class="caption" data-k="mrrC">vs <strong>$42.9k</strong> on 31 March. Weekly, last 12 weeks.</p>
+      </article>
+
+      <article class="card kpi lift settle">
+        <div class="card-head"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><h2>Active accounts</h2><a class="round" href="#" aria-label="Open accounts report"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="row">
+          <div class="big"><span data-k="acc">3,184</span><sup class="up" data-k="accD"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>204</sup></div>
+        </div>
+        <div class="widget">
+          <svg class="ring" viewBox="0 0 92 92" role="img" aria-label="91% of the 3,500 account goal">
+            <circle class="trk" cx="46" cy="46" r="38"/>
+            <circle class="val" id="ringVal" cx="46" cy="46" r="38" stroke-dasharray="238.76" stroke-dashoffset="21.5"/>
+            <text x="46" y="52" text-anchor="middle" id="ringTxt">91%</text>
+          </svg>
+          <p class="caption" style="margin-left:var(--s4)">Goal <strong>3,500</strong> by 30 June. <span data-k="accC">204 new this period.</span></p>
+        </div>
+      </article>
+
+      <article class="card kpi lift settle">
+        <div class="card-head"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-userminus"/></svg></span><h2>Churn</h2><a class="round" href="#" aria-label="Open churn report"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="row">
+          <div class="big"><span data-k="churn">2.1</span><span class="unit">%</span><sup class="down" data-k="churnD"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>0.4 pp</sup></div>
+        </div>
+        <div class="widget">
+          <div class="ticks"><svg class="gauge" viewBox="0 0 200 92" role="img" aria-label="Churn 2.1% against a 3% limit">
+            <path class="trk" d="M20 84 A80 80 0 0 1 180 84"/>
+            <path class="val" id="gaugeVal" d="M20 84 A80 80 0 0 1 180 84" pathLength="100" stroke-dasharray="100" stroke-dashoffset="47.5"/>
+            <path class="limit" d="M150.9 33.1 L165.1 18.9"/>
+          </svg><div class="legend"><span>0%</span><span>Limit 3%</span></div></div>
+        </div>
+        <p class="caption" data-k="churnC">Up from <strong>1.7%</strong> in March. Still under the limit.</p>
+      </article>
+
+      <article class="card kpi lift settle">
+        <div class="card-head"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg></span><h2>P95 latency</h2><a class="round" href="#" aria-label="Open latency report"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="row">
+          <div class="big"><span data-k="lat">182</span><span class="unit">ms</span><sup class="up" data-k="latD"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>23 ms</sup></div>
+        </div>
+        <div class="widget">
+          <div class="ticks" role="img" aria-label="182 ms of a 250 ms budget" id="ticks">
+            <div class="row-t" id="tickRow"></div>
+            <div class="legend"><span>0 ms</span><span>Budget 250 ms</span></div>
+          </div>
+        </div>
+        <p class="caption" data-k="latC">Faster than March, <strong>68 ms</strong> inside budget.</p>
+      </article>
+
+      <article class="card span-3 settle" data-od-id="chart-panel">
+        <div class="card-head"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg></span><h2>MRR by day</h2>
+          <div class="legend-pills"><span><i></i>This period</span><span><i class="prev"></i>Previous period</span></div>
+        </div>
+        <div class="chart-big"><div class="big"><span class="num" id="chartNow">$48,210</span><sup class="up" id="chartD"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>12.4%</sup></div><p class="caption" id="chartCap">MRR on 30 April, against $42,890 on 31 March</p></div>
+        <div>
+          <div class="chart-wrap" id="chart">
+            <svg viewBox="0 0 800 248" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171715" stop-opacity=".10"/><stop offset="1" stop-color="#171715" stop-opacity="0"/></linearGradient></defs>
+              <g class="grid-l"><line x1="0" x2="800" y1="0" y2="0"/><line x1="0" x2="800" y1="82.7" y2="82.7"/><line x1="0" x2="800" y1="165.3" y2="165.3"/><line x1="0" x2="800" y1="248" y2="248"/></g>
+              <path class="prev" id="prevPath" vector-effect="non-scaling-stroke" d=""/>
+              <path class="area" id="areaPath" d=""/>
+              <path class="line" id="linePath" vector-effect="non-scaling-stroke" d=""/>
+            </svg>
+            <div id="yLbls"></div>
+            <div class="guide" id="guide" hidden></div>
+            <div class="pt" id="pt" hidden></div>
+            <div class="tip" id="tip" hidden><b id="tipV">$48,210</b><span id="tipD">30 April</span></div>
+            <div class="chart-hit" id="hit" tabindex="0" role="slider" aria-label="Inspect MRR by day. Use the left and right arrow keys." aria-valuemin="1" aria-valuemax="30" aria-valuenow="30" aria-valuetext="30 April, $48,210"></div>
+          </div>
+          <div class="x-lbls" id="xLbls" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <article class="card span-acc settle" data-od-id="signups-panel">
+        <div class="card-head"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-userplus"/></svg></span><h2>New accounts</h2><span class="caption num" style="margin-left:auto">5 this week</span></div>
+        <ul class="list">
+          <li><span class="mono" aria-hidden="true">HS</span><span class="who"><b>Halden Studio</b><span>Team, 12 seats</span></span><span class="status ok">Active</span></li>
+          <li><span class="mono" aria-hidden="true">BL</span><span class="who"><b title="Brightwater Labs">Brightwater Labs</b><span>Pro, 3 seats</span></span><span class="status ok">Active</span></li>
+          <li><span class="mono" aria-hidden="true">QF</span><span class="who"><b>Quillfield</b><span>Pro, 9 trial days left</span></span><span class="status trial">Trial</span></li>
+          <li><span class="mono" aria-hidden="true">MD</span><span class="who"><b>Marlow Dental</b><span>Enterprise, 40 seats</span></span><span class="status ok">Active</span></li>
+          <li><span class="mono" aria-hidden="true">OF</span><span class="who"><b>Oakline Freight</b><span>Team, 2 trial days left</span></span><span class="status trial">Trial</span></li>
+        </ul>
+        <a class="text-link" href="#">View all accounts<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="card span-4 settle" data-od-id="recent-events">
+        <div class="card-head" style="flex-wrap:wrap"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg></span><h2>Recent events</h2>
+          <div class="seg small" role="group" aria-label="Filter events" data-pills id="filter" style="margin-left:auto">
+            <span class="seg-ind" aria-hidden="true"></span>
+            <button type="button" aria-pressed="true" data-f="all">All</button>
+            <button type="button" aria-pressed="false" data-f="up">Upgrades</button>
+            <button type="button" aria-pressed="false" data-f="seat">Seats</button>
+            <button type="button" aria-pressed="false" data-f="refund">Refunds</button>
+            <button type="button" aria-pressed="false" data-f="lost">Cancellations</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Event</th><th scope="col">Account</th><th scope="col">Plan</th><th scope="col">Time</th><th scope="col">MRR change</th></tr></thead>
+            <tbody id="events">
+              <tr data-t="up"><td class="ev"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span>Upgraded to Team</td><td>Halden Studio</td><td>Team</td><td class="muted num">2:14 pm</td><td class="amt">+$240</td></tr>
+              <tr data-t="other"><td class="ev"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg></span>Connected GitHub</td><td>Brightwater Labs</td><td>Pro</td><td class="muted num">1:48 pm</td><td class="amt muted">No change</td></tr>
+              <tr data-t="lost"><td class="ev"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></span>Cancelled subscription</td><td>Ferro &amp; Vale</td><td>Solo</td><td class="muted num">1:32 pm</td><td class="amt neg">−$29</td></tr>
+              <tr data-t="seat"><td class="ev"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-userplus"/></svg></span>Invited 4 seats</td><td>Northbeam</td><td>Team</td><td class="muted num">12:51 pm</td><td class="amt">+$96</td></tr>
+              <tr data-t="other"><td class="ev"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>Started a trial</td><td>Quillfield</td><td>Pro</td><td class="muted num">11:20 am</td><td class="amt muted">No change</td></tr>
+              <tr data-t="up"><td class="ev"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span>Upgraded to Enterprise</td><td>Marlow Dental</td><td>Enterprise</td><td class="muted num">10:05 am</td><td class="amt">+$1,150</td></tr>
+            </tbody>
+          </table>
+          <div class="empty" id="empty" role="status">
+            <div class="ic"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></div>
+            <p>No refunds in the last 30 days.</p>
+            <button class="ghost" type="button" id="showAll">Show all events</button>
+          </div>
+        </div>
+        <div class="foot-note">Updated 2:16 pm. Times in your local zone.</div>
+      </article>
+    </section>
   </main>
+</div>
+
+<script>
+(function () {
+  document.body.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---- sample data, per period ---- */
+  const P = {
+    '7D':  { word: 'Last 7 days.',   n: 7,  start: 46990, prevS: 45210, prevE: 46990, d: 2.6,  acc: 52,   churn: 1.9, churnD: -0.2, lat: 176, latD: -6,  from: 'on 23 April', labels: ['24 Apr','26 Apr','28 Apr','30 Apr'] },
+    '30D': { word: 'Last 30 days.',  n: 30, start: 42890, prevS: 38310, prevE: 42890, d: 12.4, acc: 204,  churn: 2.1, churnD: 0.4,  lat: 182, latD: -23, from: 'on 31 March', labels: ['1 Apr','8 Apr','15 Apr','22 Apr','30 Apr'] },
+    '90D': { word: 'Last 90 days.',  n: 45, start: 36580, prevS: 29120, prevE: 36580, d: 31.8, acc: 611,  churn: 2.4, churnD: 0.2,  lat: 194, latD: -41, from: 'on 30 January', labels: ['Feb','Mar','Apr'] },
+    '12M': { word: 'Last 12 months.', n: 12, start: 18260, prevS: 7400,  prevE: 18260, d: 164,  acc: 2040, churn: 2.6, churnD: -1.1, lat: 211, latD: -88, from: 'in April 2025', labels: ['May','Aug','Nov','Feb','Apr'] }
+  };
+  const NOW = 48210, GOAL = 3500, ACC = 3184, LIMIT = 3, BUDGET = 250;
+  const WEEKS = [36.1, 37.4, 38.0, 39.2, 40.8, 41.5, 42.9, 44.0, 45.1, 46.3, 47.0, 48.2];
+  const fmt = v => '$' + Math.round(v).toLocaleString('en-US');
+  const DAYS = ['1 Apr','2 Apr','3 Apr','4 Apr','5 Apr','6 Apr','7 Apr','8 Apr','9 Apr','10 Apr','11 Apr','12 Apr','13 Apr','14 Apr','15 Apr','16 Apr','17 Apr','18 Apr','19 Apr','20 Apr','21 Apr','22 Apr','23 Apr','24 Apr','25 Apr','26 Apr','27 Apr','28 Apr','29 Apr','30 April'];
+
+  function series(n, a, b, seed) {
+    let s = seed; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    return Array.from({ length: n }, (_, i) => {
+      if (i === n - 1) return b; if (i === 0) return a;
+      const t = i / (n - 1);
+      return Math.round(a + (b - a) * t + (r() - .5) * (b - a) * .09 + Math.sin(i * .8 + seed) * (b - a) * .025);
+    });
+  }
+
+  /* ---- MRR bars + latency ticks ---- */
+  const max = Math.max(...WEEKS), min = 30;
+  $('#mrrBars').innerHTML = WEEKS.map((w, i) => `<span style="--h:${(18 + (w - min) / (max - min) * 82).toFixed(1)}%;--i:${i}" class="${i === WEEKS.length - 1 ? 'now' : ''}"></span>`).join('');
+  function ticks(ms) {
+    const N = 36, on = Math.round(ms / BUDGET * N);
+    $('#tickRow').innerHTML = Array.from({ length: N }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('') + '<i class="lim"></i>';
+    $('#ticks').setAttribute('aria-label', `${ms} ms of a ${BUDGET} ms budget`);
+  }
+  ticks(182);
+
+  /* ---- chart ---- */
+  const chart = $('#chart'), W = 800, H = 248;
+  let cur = [], curP = '30D', pts = [], idx = 0;
+  function draw(key) {
+    const p = P[key]; curP = key;
+    cur = series(p.n, p.start, NOW, 7 + p.n);
+    const prev = series(p.n, p.prevS, p.prevE, 3 + p.n);
+    const lo = Math.floor(Math.min(...prev, ...cur) * .97 / 1000) * 1000, hi = Math.ceil(NOW * 1.02 / 1000) * 1000;
+    const x = i => i / (p.n - 1) * W, y = v => H - (v - lo) / (hi - lo) * H;
+    pts = cur.map((v, i) => [x(i), y(v)]);
+    const d = arr => 'M' + arr.map((v, i) => x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' L');
+    $('#linePath').setAttribute('d', d(cur));
+    $('#prevPath').setAttribute('d', d(prev));
+    $('#areaPath').setAttribute('d', d(cur) + ` L${W} ${H} L0 ${H} Z`);
+    $('#yLbls').innerHTML = [0, 1, 2, 3].map(k => { const v = hi - (hi - lo) * k / 3; return `<span class="y-lbl" style="top:${k / 3 * 100}%">$${Math.round(v / 1000)}k</span>`; }).join('');
+    $('#xLbls').innerHTML = p.labels.map(l => `<span>${l}</span>`).join('');
+    $('#hit').setAttribute('aria-valuemax', p.n);
+    show(p.n - 1);
+  }
+  function label(i) {
+    const p = P[curP];
+    if (curP === '30D') return DAYS[i];
+    if (curP === '12M') return ['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr'][i] + (i < 8 ? ' 2025' : ' 2026');
+    if (curP === '7D') return (24 + i) + ' April';
+    return 'Week of ' + ['30 Jan','2 Feb','5 Feb','9 Feb','12 Feb','16 Feb','19 Feb','23 Feb','26 Feb','2 Mar','5 Mar','9 Mar','12 Mar','16 Mar','19 Mar','23 Mar','26 Mar','30 Mar','2 Apr','6 Apr','9 Apr','13 Apr','16 Apr','20 Apr','23 Apr','27 Apr','30 Apr'][Math.min(26, Math.round(i / (p.n - 1) * 26))];
+  }
+  function show(i) {
+    idx = Math.max(0, Math.min(pts.length - 1, i));
+    const [px, py] = pts[idx], lx = px / W * 100 + '%', ly = py / H * 100 + '%';
+    const g = $('#guide'), pt = $('#pt'), tip = $('#tip');
+    g.hidden = pt.hidden = tip.hidden = false;
+    g.style.left = lx; pt.style.left = lx; pt.style.top = ly;
+    tip.style.left = `clamp(64px, ${lx}, calc(100% - 64px))`; tip.style.top = ly;
+    $('#tipV').textContent = fmt(cur[idx]); $('#tipD').textContent = label(idx);
+    $('#hit').setAttribute('aria-valuenow', idx + 1);
+    $('#hit').setAttribute('aria-valuetext', `${label(idx)}, ${fmt(cur[idx])}`);
+  }
+  const hit = $('#hit');
+  hit.addEventListener('pointermove', e => { const r = hit.getBoundingClientRect(); show(Math.round((e.clientX - r.left) / r.width * (pts.length - 1))); });
+  hit.addEventListener('pointerleave', () => show(pts.length - 1));
+  hit.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { show(idx - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { show(idx + 1); e.preventDefault(); }
+    if (e.key === 'Home') { show(0); e.preventDefault(); }
+    if (e.key === 'End') { show(pts.length - 1); e.preventDefault(); }
+  });
+  draw('30D');
+
+  /* ---- gliding segmented toggles (effects/scroll-stack-and-nav.html) ---- */
+  $$('[data-pills]').forEach(nav => {
+    const ind = $('.seg-ind', nav), btns = $$('button', nav);
+    const move = b => { ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft - 4}px)`; ind.style.left = '4px'; };
+    btns.forEach(b => b.addEventListener('click', () => { btns.forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); move(b); nav.dispatchEvent(new CustomEvent('pick', { detail: b })); }));
+    const init = () => move($('[aria-pressed="true"]', nav));
+    document.fonts && document.fonts.ready.then(init); init(); addEventListener('resize', init);
+  });
+
+  /* ---- count tween (effects/numbers.html count-up, retargeted from old to new) ---- */
+  function tween(el, to, dec, ms = 600) {
+    const from = parseFloat(el.textContent.replace(/[^0-9.]/g, '')) || 0;
+    const out = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+    if (reduce || from === to) { el.textContent = out(to); return; }
+    const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 4); el.textContent = out(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const ic = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  function setSup(el, val, unit, goodWhenUp) {
+    const up = val >= 0, good = goodWhenUp ? up : !up;
+    el.className = good ? 'up' : 'down';
+    el.innerHTML = ic(up ? 'up' : 'down') + Math.abs(val).toLocaleString('en-US') + unit;
+    el.setAttribute('aria-label', (up ? 'up ' : 'down ') + Math.abs(val) + unit);
+  }
+
+  /* ---- period switch: skeleton (loading state) for ~450 ms, then new values ---- */
+  const cards = $$('.kpi, [data-od-id="chart-panel"]');
+  $('#period').addEventListener('pick', e => {
+    const key = e.detail.dataset.p, p = P[key];
+    cards.forEach(c => c.classList.add('loading'));
+    $('#period').setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      cards.forEach(c => c.classList.remove('loading'));
+      $('#period').removeAttribute('aria-busy');
+      $('#periodWord').textContent = p.word;
+      setSup($('[data-k="mrrD"]'), p.d, '%', true);
+      $('[data-k="mrrC"]').innerHTML = `vs <strong>$${(p.start / 1000).toFixed(1)}k</strong> ${p.from}. Weekly, last 12 weeks.`;
+      setSup($('[data-k="accD"]'), p.acc, '', true);
+      $('[data-k="accC"]').textContent = p.acc.toLocaleString('en-US') + ' new this period.';
+      tween($('[data-k="churn"]'), p.churn, 1);
+      setSup($('[data-k="churnD"]'), p.churnD, ' pp', false);
+      $('#gaugeVal').setAttribute('stroke-dashoffset', (100 - p.churn / LIMIT * 75).toFixed(1));
+      $('[data-k="churnC"]').innerHTML = `${p.churnD > 0 ? 'Up' : 'Down'} from <strong>${(p.churn - p.churnD).toFixed(1)}%</strong> ${p.from}. ${p.churn < LIMIT ? 'Still under the limit.' : 'Over the limit.'}`;
+      tween($('[data-k="lat"]'), p.lat, 0); ticks(p.lat);
+      setSup($('[data-k="latD"]'), p.latD, ' ms', false);
+      $('[data-k="latC"]').innerHTML = `Faster than ${p.from.replace(/^(on|in) /, '')}, <strong>${BUDGET - p.lat} ms</strong> inside budget.`;
+      setSup($('#chartD'), p.d, '%', true);
+      $('#chartCap').textContent = `MRR on 30 April, against ${fmt(p.start)} ${p.from}`;
+      draw(key);
+    }, 450);
+  });
+
+  /* ---- event filter with an empty state ---- */
+  const names = { up: 'upgrades', seat: 'seat changes', refund: 'refunds', lost: 'cancellations' };
+  function filter(f) {
+    let n = 0;
+    $$('#events tr').forEach(tr => { const show = f === 'all' || tr.dataset.t === f; tr.hidden = !show; n += show; });
+    $('table').hidden = n === 0;
+    $('#empty').classList.toggle('show', n === 0);
+    if (!n) $('#empty p').textContent = `No ${names[f]} in the ${$('#periodWord').textContent.replace('.', '').toLowerCase()}.`;
+  }
+  $('#filter').addEventListener('pick', e => filter(e.detail.dataset.f));
+  $('#showAll').addEventListener('click', () => $('#filter button[data-f="all"]').click());
+
+  /* ---- "/" focuses search ---- */
+  addEventListener('keydown', e => { if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#q').focus(); } });
+
+  /* ---- settle-in once ---- */
+  requestAnimationFrame(() => $$('.settle').forEach((el, i) => setTimeout(() => el.classList.add('in'), 60 * i)));
+})();
+</script>
 </body>
 </html>

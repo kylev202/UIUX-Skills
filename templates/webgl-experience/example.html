@@ -3,136 +3,360 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>WebGL Experience — Aurora Field</title>
+<title>Tova Ceramics: jar No. 4 in studio light</title>
 <!--
-  Self-contained WebGL2 experience. No external assets, no build step.
-  Open Design renders this in "powered preview" mode (cross-origin isolated
-  iframe with allow-same-origin) because it calls getContext('webgl2') — the
-  opaque preview sandbox cannot run the modern GPU stack.
+  WebGL experience: a live light study of one real product. A raymarched stoneware jar on a
+  travertine plinth in a curved studio cove; the sun moves through a window, so its frame shadow
+  slides over the wall and the glaze highlight travels over the jar. The visitor scrubs the light.
+  Shader runner pattern from unslop effects/shader-background.html (MIT): one full-screen
+  triangle, DPR capped (1.5, and lowered automatically on slow GPUs), pauses off-screen and in
+  hidden tabs, one still frame under prefers-reduced-motion, compile errors logged.
+  No-WebGL / no-JS fallback: podium-tan-block.jpg from templates/website-library/backgrounds/
+  (licence unknown: internal templates and drafts only).
+  Font: Instrument Sans variable woff2 from website-library/08 (OFL).
 -->
 <style>
-  :root { color-scheme: dark; }
-  html, body { margin: 0; height: 100%; background: #05070d; overflow: hidden; font-family: 'Albert Sans', system-ui, -apple-system, sans-serif; }
-  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-  .overlay {
-    position: fixed; inset: 0; display: flex; flex-direction: column;
-    align-items: flex-start; justify-content: flex-end; padding: 6vw;
-    pointer-events: none; color: #f7fbff; z-index: 2;
+  @font-face {
+    font-family: "Instrument Sans";
+    src: url("../website-library/08-torsa-pilates/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 700; font-display: swap;
   }
-  .kicker {
-    font-size: clamp(12px, 1.2vw, 15px); letter-spacing: 0.42em; text-transform: uppercase;
-    color: #63fe13; margin: 0 0 18px; font-weight: 600;
+  :root {
+    --page: #e7e2da;
+    --ink: #171512;
+    --ink-2: #3d3833;          /* second tone of the hero headline */
+    --glass: rgb(250 247 242 / .58);
+    --glass-line: rgb(255 255 255 / .55);
+    --accent: #e0662a;         /* the one accent: the sun (slider thumb, time readout dot) */
+    --r-frame: 28px; --r-panel: 20px; --pad-panel: 12px;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --t-fast: 160ms; --t-med: 280ms; --t-slow: 900ms;
+    --shadow: 0 1px 2px rgb(23 21 18 / .08), 0 18px 40px -16px rgb(23 21 18 / .28);
   }
-  h1 {
-    margin: 0; font-size: clamp(40px, 8.5vw, 120px); line-height: 0.92;
-    font-weight: 800; letter-spacing: -0.03em; max-width: 14ch;
-    text-shadow: 0 2px 40px rgba(0,0,0,0.45);
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .stage {
+    position: relative; margin: 12px; height: calc(100dvh - 24px); min-height: 600px;
+    border-radius: var(--r-frame); overflow: hidden; isolation: isolate; background: #cdb294;
   }
-  p.sub { margin: 22px 0 0; font-size: clamp(15px, 1.6vw, 20px); max-width: 44ch; color: rgba(247,251,255,0.72); }
-  .badge {
-    position: fixed; top: 6vw; right: 6vw; z-index: 2; pointer-events: none;
-    font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
-    color: rgba(247,251,255,0.55); border: 1px solid rgba(247,251,255,0.18);
-    padding: 8px 14px; border-radius: 999px; backdrop-filter: blur(6px);
+  .stage .fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; z-index: -2; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
+  /* light scrim under the copy: keeps ink text at AA whatever the sun is doing */
+  .scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(60% 75% at 0% 100%, rgb(241 234 224 / .62), rgb(241 234 224 / .38) 45%, transparent 75%); }
+
+  /* nav */
+  .nav { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { font-weight: 650; font-size: 20px; letter-spacing: -0.03em; text-decoration: none; padding: 10px 8px; }
+  .pills { display: flex; gap: 2px; padding: 4px; margin: 0; list-style: none; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: var(--shadow); }
+  .pills a { display: block; padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; transition: background-color var(--t-fast) var(--ease); }
+  .pills a[aria-current="page"] { background: var(--ink); color: #fff; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--shadow); cursor: pointer; transition: transform var(--t-fast) var(--ease); position: relative; }
+  .icon-btn:active { transform: scale(.96); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .count { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 600; display: grid; place-items: center; padding: 0 5px; font-variant-numeric: tabular-nums; }
+
+  /* hero copy */
+  .copy { position: absolute; left: clamp(20px, 4vw, 56px); bottom: clamp(24px, 6vh, 64px); max-width: 30rem; }
+  h1 { margin: 0; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+  h1 span { display: block; color: var(--ink-2); }
+  .lede { margin: 18px 0 0; font-size: 17px; line-height: 1.5; max-width: 34ch; text-wrap: pretty; }
+  .actions { margin-top: 28px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 6px 6px 22px; border-radius: 999px; background: var(--ink); color: #fff;
+    font: inherit; font-size: 16px; font-weight: 550; text-decoration: none; border: 0; cursor: pointer; box-shadow: var(--shadow);
+    transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+  .btn .chip { width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; overflow: hidden; }
+  .btn .chip svg { width: 18px; height: 18px; transition: transform var(--t-med) var(--ease); }
+  .btn:active { transform: scale(.97); }
+  .price { font-size: 16px; font-weight: 550; font-variant-numeric: tabular-nums; }
+  .price small { display: block; font-size: 13px; font-weight: 450; }
+  @media (hover: hover) {
+    .pills a:not([aria-current]):hover { background: rgb(23 21 18 / .07); }
+    .btn:hover { background: #2b2722; }
+    .btn:hover .chip svg { transform: translateX(3px); }
+  }
+
+  /* callouts: glass label joined to a point on the jar by a dot and a thin line (placed by JS) */
+  .callout { position: absolute; left: 0; top: 0; display: none; align-items: center; gap: 0; pointer-events: none; }
+  .js .callout.placed { display: flex; }
+  .callout .dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgb(255 255 255 / .35); flex: none; transform: translate(-5px, 0); }
+  .callout .line { height: 1px; width: 56px; background: rgb(255 255 255 / .85); flex: none; }
+  .callout .label { padding: 10px 14px; border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: 14px; line-height: 1.35; white-space: nowrap; }
+  .callout .label b { display: block; font-weight: 600; }
+  .callout.left { flex-direction: row-reverse; }
+  .callout.left .dot { transform: translate(5px, 0); }
+
+  /* light control */
+  .light { position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 5vh, 48px); width: 320px; padding: var(--pad-panel) var(--pad-panel) var(--pad-panel) 18px;
+    border-radius: var(--r-panel); background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); display: none; }
+  .js .light { display: block; }
+  .light .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .light label { font-size: 15px; font-weight: 600; }
+  .light output { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-2); margin-left: 6px; }
+  .light .icon-btn { width: 44px; height: 44px; box-shadow: none; background: rgb(255 255 255 / .6); }
+  .light input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 6px 0 2px; background: transparent; cursor: pointer; }
+  .light input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, rgb(23 21 18 / .5), rgb(23 21 18 / .2)); }
+  .light input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: rgb(23 21 18 / .3); }
+  .light input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .25); }
+  .light input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; }
+  .light input[type=range]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+  .light .ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
+  .light .status { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+  .light .status:empty { display: none; }
+  .light.off .row, .light.off input, .light.off .ends { display: none; }
+  .light.off .status { margin: 4px 0; }
+  .icon-btn .i-play { display: none; }
+  .icon-btn[aria-pressed="true"] .i-play { display: block; }
+  .icon-btn[aria-pressed="true"] .i-pause { display: none; }
+
+  /* entrance: one settle-in for the render and copy, once */
+  @media (prefers-reduced-motion: no-preference) {
+    .stage canvas { animation: settle var(--t-slow) var(--ease) both; }
+    .copy > * { animation: rise 600ms var(--ease) both; }
+    .copy > :nth-child(2) { animation-delay: 90ms; } .copy > :nth-child(3) { animation-delay: 180ms; }
+    @keyframes settle { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  }
+
+  @media (max-width: 760px) {
+    .stage { min-height: 720px; }
+    .scrim { background: linear-gradient(180deg, rgb(241 234 224 / .6), rgb(241 234 224 / .35) 40%, transparent 52%, transparent 70%, rgb(241 234 224 / .4)); }
+    .nav { flex-wrap: wrap; }
+    .pills { order: 3; width: 100%; justify-content: space-between; }
+    .pills a { padding: 10px 12px; }
+    .copy { top: 132px; bottom: 156px; right: 20px; display: flex; flex-direction: column; }
+    h1 { font-size: 34px; text-wrap: balance; }
+    .lede { font-size: 16px; margin-top: 12px; }
+    .actions { margin-top: auto; }
+    .light { left: 16px; right: 16px; width: auto; bottom: 16px; }
+    .js .callout.placed { display: none; }
   }
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas>
-<div class="badge" id="fps">GPU · WebGL2</div>
-<div class="overlay">
-  <p class="kicker">WebGL Experience</p>
-  <h1>Motion that runs on the GPU.</h1>
-  <p class="sub">A full-screen fragment shader rendered live at 60fps — the kind of real-time visual the opaque preview sandbox used to blank out.</p>
-</div>
-<script type="text/javascript">
+<main class="stage" id="stage">
+  <img class="fallback" src="../website-library/backgrounds/podium-tan-block.jpg" alt="" aria-hidden="true">
+  <canvas id="gl" aria-label="Live render of stoneware jar No. 4 on a travertine plinth, lit by a moving window light" role="img"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#">tova</a>
+    <ul class="pills">
+      <li><a href="#" aria-current="page">Vessels</a></li>
+      <li><a href="#">Glazes</a></li>
+      <li><a href="#">Studio</a></li>
+      <li><a href="#">Visit</a></li>
+    </ul>
+    <button class="icon-btn" type="button" aria-label="Bag, 0 items">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+    </button>
+  </nav>
+
+  <section class="copy" aria-labelledby="h">
+    <h1 id="h">Moss glaze, <span>in every light.</span></h1>
+    <p class="lede">Jar No. 4, thrown in stoneware. Move the sun across the studio: the glaze reads olive in the morning and almost black by evening.</p>
+    <div class="actions">
+      <a class="btn" href="#">Reserve this jar <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <p class="price">€240<small>Ships in 3 weeks</small></p>
+    </div>
+  </section>
+
+
+  <div class="callout c1" data-anchor="0.2,0.88,-0.2" aria-hidden="true"><span class="dot"></span><span class="line"></span><span class="label"><b>Moss glaze</b>Reduction-fired at 1,280 °C</span></div>
+  <div class="callout c2 left" data-anchor="-0.27,0.6,-0.1" aria-hidden="true"><span class="dot"></span><span class="line"></span><span class="label"><b>Stoneware</b>22 cm wide, 31 cm tall</span></div>
+
+  <form class="light" id="light" aria-label="Studio light" onsubmit="return false">
+    <div class="row">
+      <div><label for="sun">Light</label><output id="time" for="sun">10:20</output></div>
+      <button class="icon-btn" id="play" type="button" aria-pressed="false" aria-label="Pause the moving light">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+      </button>
+    </div>
+    <input id="sun" type="range" min="0" max="1000" value="300" aria-describedby="ends">
+    <div class="ends" id="ends"><span>07:00</span><span>19:00</span></div>
+    <p class="status" id="status" role="status"></p>
+  </form>
+</main>
+
+<script>
+document.documentElement.classList.add('js');
 (() => {
   const canvas = document.getElementById('gl');
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
-  if (!gl) {
-    document.getElementById('fps').textContent = 'WebGL2 unavailable';
-    return;
-  }
+  const stage = document.getElementById('stage');
+  const slider = document.getElementById('sun');
+  const timeOut = document.getElementById('time');
+  const playBtn = document.getElementById('play');
+  const status = document.getElementById('status');
+  const callouts = [...document.querySelectorAll('.callout')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const vert = `#version 300 es
-  in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+  // Camera shared by the shader and the callout projection.
+  const RO = [0.0, 1.05, -3.9], TA = [0.0, 0.55, 0.0], FOCAL = 2.1;
+  const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+  const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+  const norm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+  const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const FW = norm(sub(TA, RO)), RT = norm(cross([0,1,0], FW)), UP = cross(FW, RT);
 
-  // Flowing aurora field — domain-warped fbm noise tinted toward the brand lime.
-  const frag = `#version 300 es
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) { canvas.remove(); document.getElementById('light').classList.add('off');
+    status.textContent = 'The live light needs WebGL, so this is a still photo.'; return; }
+
+  const vert = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }';
+  const frag = `
   precision highp float;
-  out vec4 o;
-  uniform vec2 res;
-  uniform float t;
-  float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
-  float noise(vec2 p){
-    vec2 i = floor(p), f = fract(p);
-    vec2 u = f*f*(3.0-2.0*f);
-    return mix(mix(hash(i), hash(i+vec2(1,0)), u.x),
-               mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y);
+  uniform vec2 u_res, u_center; uniform float u_scale, u_sun;
+  uniform vec3 u_ro, u_fw, u_rt, u_up; uniform float u_f;
+  float smin(float a, float b, float k){ float h = clamp(.5 + .5*(b-a)/k, 0., 1.); return mix(b, a, h) - k*h*(1.-h); }
+  float sdEllipsoid(vec3 p, vec3 r){ float k0 = length(p/r), k1 = length(p/(r*r)); return k0*(k0-1.)/k1; }
+  float sdCyl(vec3 p, float r, float h, float rr){ vec2 d = vec2(length(p.xz) - r + rr, abs(p.y) - h + rr); return min(max(d.x, d.y), 0.) + length(max(d, 0.)) - rr; }
+  // id: 1 room, 2 plinth, 3 jar
+  float jar(vec3 p){
+    vec3 q = p - vec3(0., .42, 0.);
+    float body = sdEllipsoid(q - vec3(0., .27, 0.), vec3(.30, .27, .30));
+    body = max(body, -q.y + .004);                                  // flat foot
+    float neck = sdCyl(q - vec3(0., .54, 0.), .115, .07, .02);
+    float d = smin(body, neck, .07);
+    d = max(d, -sdCyl(q - vec3(0., .62, 0.), .085, .09, .01));      // open mouth
+    return d;
   }
-  float fbm(vec2 p){
-    float v = 0.0, a = 0.5;
-    for(int i=0;i<6;i++){ v += a*noise(p); p *= 2.0; a *= 0.5; }
-    return v;
+  float plinth(vec3 p){ return sdCyl(p - vec3(0., .21, 0.), .56, .21, .025); }
+  float room(vec3 p){ return smin(p.y, 1.7 - p.z, .9); }
+  vec2 map(vec3 p){
+    float a = room(p), b = plinth(p), c = jar(p);
+    vec2 r = vec2(a, 1.);
+    if (b < r.x) r = vec2(b, 2.);
+    if (c < r.x) r = vec2(c, 3.);
+    return r;
   }
+  float objects(vec3 p){ return min(plinth(p), jar(p)); }
+  vec3 normal(vec3 p){ vec2 e = vec2(.0015, 0.);
+    return normalize(vec3(map(p+e.xyy).x - map(p-e.xyy).x, map(p+e.yxy).x - map(p-e.yxy).x, map(p+e.yyx).x - map(p-e.yyx).x)); }
+  float shadow(vec3 ro, vec3 rd){
+    float res = 1., t = .02;
+    for (int i = 0; i < 36; i++){ float h = objects(ro + rd*t); res = min(res, 9.*h/t); t += clamp(h, .02, .25); if (res < .002 || t > 5.) break; }
+    return clamp(res, 0., 1.);
+  }
+  float ao(vec3 p, vec3 n){ float o = 0., s = 1.; for (int i = 1; i <= 5; i++){ float h = .04*float(i); o += (h - map(p + n*h).x)*s; s *= .7; } return clamp(1. - 2.2*o, 0., 1.); }
+  // window: the sun comes through a 3x2-pane window behind the camera, so its frame shadow moves over the room
+  float windowLight(vec3 p, vec3 L){
+    float t = (-2.6 - p.z) / L.z; vec3 h = p + L*t;
+    vec2 w = h.xy - vec2(-.6, 2.9);
+    float soft = .012*t + .02;
+    float inside = smoothstep(-soft, soft, 5.0 - abs(w.x)) * smoothstep(-soft, soft, 2.0 - abs(w.y));
+    vec2 g = abs(fract(w / vec2(2.5, 2.0) + .5) - .5) * vec2(2.5, 2.0);
+    float bars = smoothstep(.05 - soft, .05 + soft, min(g.x, g.y));
+    return inside * bars;
+  }
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   void main(){
-    vec2 uv = (gl_FragCoord.xy - 0.5*res) / res.y;
-    float time = t*0.06;
-    vec2 q = vec2(fbm(uv*1.6 + time), fbm(uv*1.6 - time + 5.2));
-    vec2 r = vec2(fbm(uv*2.4 + q + vec2(1.7,9.2) + 0.15*time),
-                  fbm(uv*2.4 + q + vec2(8.3,2.8) - 0.15*time));
-    float f = fbm(uv*2.0 + r);
-    vec3 base = mix(vec3(0.02,0.03,0.08), vec3(0.05,0.10,0.22), clamp(f*f*2.0,0.0,1.0));
-    vec3 lime = vec3(0.39, 0.996, 0.075);
-    vec3 col = base + lime * pow(clamp(length(r)-0.35,0.0,1.0), 2.2) * 0.9;
-    col += vec3(0.35,0.55,1.0) * pow(clamp(q.y,0.0,1.0),3.0) * 0.5;
-    col = pow(col, vec3(0.85));
-    o = vec4(col, 1.0);
+    vec2 uv = (gl_FragCoord.xy - u_center) / u_scale;
+    vec3 rd = normalize(uv.x*u_rt + uv.y*u_up + u_f*u_fw);
+    vec3 ro = u_ro;
+    float t = 0.; vec2 hit = vec2(0.);
+    for (int i = 0; i < 110; i++){ hit = map(ro + rd*t); if (hit.x < .0008*t || t > 14.) break; t += hit.x; }
+    vec3 p = ro + rd*t, n = normal(p);
+    // sun: 07:00 low in the east, 19:00 low in the west
+    float s = u_sun, az = mix(-.8, .8, s), el = .16 + .42*sin(3.14159*s);
+    vec3 L = normalize(vec3(sin(az)*cos(el), sin(el), -cos(az)*cos(el)));
+    vec3 sunCol = mix(vec3(1., .58, .34), vec3(1., .93, .82), smoothstep(.15, .55, el)) * 1.45;
+    vec3 alb; float spec = 0., rough = 1.;
+    if (hit.y < 1.5){ alb = mix(vec3(.76, .63, .50), vec3(.83, .71, .58), smoothstep(-.2, .8, p.y)); }
+    else if (hit.y < 2.5){ float band = sin(p.y*90. + sin(atan(p.x, p.z)*3.)*2.) * .5 + .5; alb = mix(vec3(.78, .74, .67), vec3(.72, .67, .60), band*.35); spec = .08; rough = .4; }
+    else { alb = mix(vec3(.07, .09, .05), vec3(.15, .19, .10), smoothstep(.5, 1., p.y)); spec = 1.; rough = .08; }
+    float dif = clamp(dot(n, L), 0., 1.);
+    float sh = dif > 0. ? shadow(p + n*.004, L) : 0.;
+    float win = windowLight(p, L);
+    float occ = ao(p, n);
+    vec3 col = alb * sunCol * dif * sh * win;
+    vec3 fill = mix(vec3(.62, .58, .55), vec3(.78, .70, .60), .5 + .5*n.y);
+    col += alb * fill * 1.1 * occ;                                   // soft studio fill, keeps the left wall light enough for ink text
+    col += alb * vec3(.85, .62, .45) * .12 * clamp(-n.z, 0., 1.) * occ;  // warm bounce from the floor
+    if (spec > 0.){
+      vec3 hv = normalize(L - rd); float fr = pow(1. - clamp(dot(n, -rd), 0., 1.), 5.);
+      float sp = pow(clamp(dot(n, hv), 0., 1.), rough < .1 ? 140. : 20.);
+      col += sunCol * sp * sh * win * spec * .9;
+      col += mix(vec3(.04), vec3(.75, .66, .56), fr) * spec * occ * .5;  // the room reflected in the glaze
+    }
+    col = 1. - exp(-col * 1.3);
+    col = pow(col, vec3(.88));
+    col += (hash(gl_FragCoord.xy) - .5) * .012;
+    gl_FragColor = vec4(col, 1.);
   }`;
-
-  function compile(type, src){
-    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader');
-    return s;
-  }
-  const prog = gl.createProgram();
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vert));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, frag));
-  gl.linkProgram(prog);
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader compile failed'); return s; };
+  let prog;
+  try {
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vert)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'link failed');
+  } catch (err) { console.error(err); canvas.remove(); document.getElementById('light').classList.add('off'); status.textContent = 'The live light could not start, so this is a still photo.'; return; }
   gl.useProgram(prog);
-
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, 'p');
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(prog, n);
+  gl.uniform3fv(U('u_ro'), RO); gl.uniform3fv(U('u_fw'), FW); gl.uniform3fv(U('u_rt'), RT); gl.uniform3fv(U('u_up'), UP); gl.uniform1f(U('u_f'), FOCAL);
+  const uRes = U('u_res'), uCenter = U('u_center'), uScale = U('u_scale'), uSun = U('u_sun');
 
-  const uRes = gl.getUniformLocation(prog, 'res');
-  const uT = gl.getUniformLocation(prog, 't');
-
-  function resize(){
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(canvas.clientWidth * dpr);
-    canvas.height = Math.floor(canvas.clientHeight * dpr);
+  // Layout: where the jar sits on screen (CSS px) and how big the scene is.
+  let view = { cx: 0, cy: 0, scale: 1 }, quality = Math.min(devicePixelRatio || 1, 1.5);
+  function layout() {
+    const r = stage.getBoundingClientRect(), W = r.width, H = r.height;
+    view = W > 760 ? { cx: W*.62, cy: H*.40, scale: H*.95 } : { cx: W*.5, cy: H*.37, scale: Math.min(W*1.45, H*.7) };
+    canvas.width = Math.max(1, W*quality|0); canvas.height = Math.max(1, H*quality|0);
     gl.viewport(0, 0, canvas.width, canvas.height);
+    callouts.forEach(el => {
+      const P = el.dataset.anchor.split(',').map(Number), v = sub(P, RO);
+      const z = dot(v, FW), x = FOCAL*dot(v, RT)/z, y = FOCAL*dot(v, UP)/z;
+      el.style.transform = `translate(${view.cx + x*view.scale}px, ${H - (view.cy + y*view.scale)}px) translate(${el.classList.contains('left') ? '-100%' : '0'}, -50%)`;
+      el.classList.add('placed');
+    });
+    draw();
   }
-  window.addEventListener('resize', resize);
-  resize();
 
-  const fpsEl = document.getElementById('fps');
-  let frames = 0, last = 0, acc = 0;
-  const start = (typeof performance !== 'undefined' ? performance.now() : 0);
-  function tick(now){
-    const t = (now - start) / 1000;
+  // Light state: the slider is the source of truth; autoplay moves it slowly until the visitor takes over.
+  let sun = slider.value / 1000, playing = !reduce, dir = 1, raf = 0, last = 0, visible = true;
+  const fmt = s => { const m = Math.round((7*60 + s*12*60) / 10) * 10; return String(Math.floor(m/60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  function draw() {
+    const t0 = performance.now();
     gl.uniform2f(uRes, canvas.width, canvas.height);
-    gl.uniform1f(uT, t);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    frames++; acc += now - last; last = now;
-    if (acc > 500){ fpsEl.textContent = 'GPU · WebGL2 · ' + Math.round(frames * 1000 / acc) + 'fps'; frames = 0; acc = 0; }
-    requestAnimationFrame(tick);
+    gl.uniform2f(uCenter, view.cx*quality, view.cy*quality); gl.uniform1f(uScale, view.scale*quality);
+    gl.uniform1f(uSun, sun); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return performance.now() - t0;
   }
-  requestAnimationFrame(tick);
+  let slow = 0;
+  function tick(now) {
+    raf = 0;
+    const dt = last ? Math.min(now - last, 100) : 16; last = now;
+    if (playing) { sun += dir * dt / 40000; if (sun > 1) { sun = 1; dir = -1; } if (sun < 0) { sun = 0; dir = 1; } slider.value = Math.round(sun*1000); timeOut.textContent = fmt(sun); }
+    draw();
+    if (dt > 34 && quality > .75) { if (++slow > 20) { quality = Math.max(.75, quality - .25); slow = 0; layout(); } } else slow = 0;  // slow GPU: render fewer pixels
+    if (playing && visible && !document.hidden) raf = requestAnimationFrame(tick);
+  }
+  const start = () => { if (!raf && playing && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } };
+  function setPlaying(on) {
+    playing = on; playBtn.setAttribute('aria-pressed', String(!on));
+    playBtn.setAttribute('aria-label', on ? 'Pause the moving light' : 'Play the moving light');
+    if (on) start();
+  }
+  slider.addEventListener('input', () => { sun = slider.value / 1000; timeOut.textContent = fmt(sun); if (playing) setPlaying(false); if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); });
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(canvas);
+  document.addEventListener('visibilitychange', start);
+  new ResizeObserver(layout).observe(stage);
+  timeOut.textContent = fmt(sun);
+  setPlaying(playing);
+  if (reduce) status.textContent = 'Reduced motion is on, so the light stays still. Use the slider to move it.';
 })();
 </script>
 </body>

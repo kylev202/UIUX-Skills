@@ -1,12 +1,12 @@
 # Logo Outro Frame
 
-> Midnight Indigo palette, used as the brand reveal at the end of a video
+> Bone & Ember palette: a constructed slash mark assembles, then the lockup settles as the end frame of a video
 
 ## Brand
-HTML Anything
+html anything
 
 ## Tagline
-Anything → beautiful HTML
+Anything in, beautiful HTML out.
 
-## CTA
-htmlanything.dev · @htmlanything · 2026
+## Handles
+htmlanything.dev · @htmlanything

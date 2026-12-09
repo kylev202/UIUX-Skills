@@ -22,7 +22,7 @@ od:
   inputs:
     - name: primary_color
       type: string
-      default: "#4F7CFF"
+      default: "#211A15"
     - name: agent_name
       type: string
       default: "Assistant"
@@ -49,49 +49,62 @@ od:
       default: "We're currently offline. Leave a message and we'll get back to you!"
   outputs:
     primary: example.html
-  example_prompt: "Create a contact widget for my portfolio site. Primary color #4F7CFF, agent name 'Alex', greeting 'Hey! How can I help you today?', show Telegram and WhatsApp links."
+  example_prompt: "Create a contact widget for my portfolio site. Primary color #211A15, agent name 'Alex', greeting 'Hello, thanks for stopping by. Ask about a commission or anything on the site.', show Telegram and WhatsApp links."
 ---
 
 # Contact Widget
 
 ## What this skill produces
 
-A single self-contained HTML file with a floating chat widget that includes:
+A single self-contained HTML file with a floating chat widget, shown on a believable host page:
 
-1. **Chat bubble** — fixed bottom-right circular button, opens/closes the panel
-2. **Welcome home screen** — agent avatar + name + online status + greeting message
-3. **Message input** — text field with emoji/send icons (UI only; wire to your own backend)
-4. **Social links** — row of circular icons (Telegram, WhatsApp, Instagram, Messenger, Discord, Slack — only the ones the user provides)
-5. **Meeting card** — optional "Book a meeting" entry with calendar icon, links to user-provided URL (Calendly, Cal.com, Lark, etc.)
-6. **Offline form** — fallback contact form (name, email, message) when `is_available=false`
-7. **Mobile responsive** — full-width on small viewports
+1. **Chat bubble**: fixed bottom-right, 60px, `primary_color` fill, line chat icon that cross-fades to a close icon
+2. **Header**: monogram avatar with a presence dot, name, status line in words ("Online, usually replies within an hour"), 44px close button
+3. **Thread**: the greeting arrives as the agent's first message with a timestamp; sent messages show "Sending", then "Delivered, 2:16 pm", or "Not sent" with a Retry button
+4. **Suggested prompts**: two or three pill chips that send a ready question; they hide after the first message
+5. **Meeting card**: optional "Book a 20-minute call" row with a calendar icon and a round accent arrow chip, linked to `meeting_url`
+6. **Social links**: "Or message on" plus 44px round buttons for the links the user provides, brand marks drawn in one colour
+7. **Composer**: auto-growing textarea with a hidden label, Enter to send, Shift+Enter for a new line, round send button that is `aria-disabled` until there is text
+8. **Offline form**: name, email, message when `is_available=false`, validated on submit with fix-it errors, input kept, focus on the first problem, then a confirmation
+9. **Mobile**: under 600px the panel spans the width as a sheet and starts closed so the host page shows
 
 Output is **pure front-end**. No tracking, no phone-home, no required external services. Works offline once loaded.
 
 ## Design direction
 
-Clean, minimal SaaS aesthetic. Looks like a real product widget, not a toy demo:
+Kyle's Dec 2026 product style: a frosted panel over real imagery, muted natural palette, one accent.
 
-- **Typography:** Inter (Google Fonts), 14px base, semi-bold headings
-- **Colors:** A single user-chosen `primary_color` drives the bubble, avatar, send button, and accent. Everything else is a neutral slate palette (`#1e293b` / `#64748b` / `#f1f5f9`). **No purple gradients, no glassmorphism, no AI-style rainbow accents.**
-- **Radius:** 16px on cards, full-round on bubble and avatars
-- **Shadows:** Subtle `0 8px 32px rgba(0,0,0,0.12)` on the widget panel, `0 4px 12px` on bubble
-- **Spacing:** 16px internal padding, 12px gaps between elements
-- **States:** Hover darkens buttons ~5%, active scales bubble 0.95
+- **Host page**: never placeholder text. Build a short, believable page for the user's business (pill nav,
+  a split hero with a real photo or a background from `templates/website-library/backgrounds/`, a work
+  grid with labelled photo slots, a dark CTA band, a footer). Place the hero image on the right so the
+  open widget sits over it. Site CTAs can open the widget with a prefilled message (`data-cw-open`).
+  Background licence is unknown: say so in an HTML comment and keep it to internal use.
+- **Panel**: 384px, 28px radius, frosted (`rgb(250 247 242 / .86)`, `backdrop-filter: blur(24px)`, a 1px
+  light inner ring and a wide soft shadow). Keep the fill opaque enough that text passes 4.5:1 over any photo.
+- **Type**: one grotesk for page and widget (Albert Sans woff2 from `templates/website-library/07-kissa-teahouse/fonts/`), 15–16px.
+- **Colour**: warm neutrals, ink `#211A15` as `primary_color`, one accent (copper `#B4643A`) only on the
+  round arrow chips. Status uses a dot plus words. No purple gradients, no brand-blue header, no
+  decorative circles.
+- **Icons**: one line set (Lucide paths, 1.75 stroke) with `viewBox="0 0 24 24"`; no emoji anywhere,
+  including the greeting.
+- **Radius**: 28 panel / 18 cards / pill for chips, fields and buttons. Targets are 44px.
+- All widget tokens start with `--cw-` so the widget can be lifted into any site.
 
 ## Motion layer
 
 Shipped in `example.html`:
 - **Open/close:** the panel springs out of the bubble (`transform-origin: bottom right`, 460ms
   `cubic-bezier(.2,1.2,.3,1)`, scale 0.92 + 14px + 4px blur). Closing is shorter and quieter (180ms ease-in).
-- **First paint:** the panel pops once (`.cw-enter`), then the welcome, status, actions and input rise in
-  80ms groups. Without JS the panel is simply open.
+  Escape closes it and returns focus to the bubble.
+- **First paint:** the panel pops once (`.cw-enter`), then the header, thread, prompts, meeting card and
+  composer rise in 60–80ms steps. Without JS the panel is simply open.
 - **Bubble icon:** chat and close icons cross-fade with a quarter turn (scale 0.25 to 1, blur 4px to 0).
   `aria-expanded` and `aria-label` track the state.
-- **Messages:** a sent message springs up from the bottom right into `.cw-thread`. A three-dot typing
-  indicator (900ms) is then replaced by a local receipt from the agent. Wire your backend in
-  `sendMessage()`; the receipt is UI-only.
-- **Safety:** reduced motion keeps only short opacity fades.
+- **Messages:** a sent message springs up from its own side. A three-dot typing indicator (about 1s) is
+  then replaced by a local receipt from the agent. Wire your backend in `deliver()`; the receipt is UI-only.
+- **Host page:** the hero photo settles once (scale 1.05 to 1) and sections below use the scroll reveal from
+  unslop's `effects/scroll-reveal.html`. Arrow chips turn 45° on hover.
+- **Safety:** reduced motion keeps only short opacity fades; content is visible without JS.
 
 ## Inputs
 
@@ -99,7 +112,7 @@ The skill accepts these parameters from the user:
 
 | Input | Type | Default | Description |
 |-------|------|---------|-------------|
-| `primary_color` | color | `#4F7CFF` | Drives bubble, header, send button, accents |
+| `primary_color` | color | `#211A15` | Drives the bubble, send button, sent messages and the offline submit |
 | `agent_name` | string | `Assistant` | Displayed in header greeting |
 | `greeting` | string | `Hello! How can I help you today?` | Subtitle in header |
 | `is_available` | boolean | `true` | Online status; `false` shows offline form |
@@ -113,7 +126,7 @@ The skill accepts these parameters from the user:
 
 1. Ask the user for: primary color, agent name, greeting text, online/offline state, which social links to show, optional meeting URL
 2. Generate one HTML file with all provided values inlined as literals (no template engine, no `{{ }}` placeholders in the output)
-3. Open the widget panel by default on first paint so the preview is useful
+3. Open the widget panel by default on first paint so the preview is useful (closed on phones), and build a real host page around it
 4. **Do not** add any `<script src="…">` pointing to third-party SDKs unless the user explicitly asks for backend integration. The output must run from disk with zero network calls beyond the Google Fonts CSS.
 
 ## Backend integration (optional, user-driven only)

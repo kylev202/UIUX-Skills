@@ -26,39 +26,80 @@ od:
 
 # Dashboard Skill
 
-Produce a single-screen admin / analytics dashboard.
+Produce a single-screen admin / analytics dashboard. `example.html` is the reference: study it before
+building, then reskin it from the active DESIGN.md.
 
 ## Workflow
 
-1. **Read the active DESIGN.md** (injected above). Colors, typography, spacing,
-   component styling all come from it. Do not invent new tokens.
-2. **Classify** what the dashboard monitors (sales, traffic, usage, incidents,
-   ops, etc.) from the brief. Generate specific, plausible metric names and
-   values — no "Metric A / Metric B" placeholders.
-3. **Lay out** the required regions:
-   - **Left sidebar** (220–260px): brand mark at top, 6–8 nav links with
-     icons, active state uses the DS accent.
-   - **Top bar**: page title on the left, search input + user avatar / status
-     on the right.
-   - **Main**:
-     - Row 1: 3–4 KPI cards (label + big number + delta vs. prior period).
-     - Row 2: one primary chart (full width or 2/3) — render as an inline SVG
-       line / bar / area chart drawn from real-looking numbers.
-     - Row 3: one secondary chart or table (recent events, top items, etc.).
-4. **Write** one self-contained HTML document:
-   - `<!doctype html>` through `</html>`, CSS in one inline `<style>` block.
-   - CSS Grid for the overall layout; Flexbox inside cards.
-   - Semantic HTML: `<aside>`, `<header>`, `<main>`, `<section>`.
-   - Tag each logical region with `data-od-id="slug"` for comment mode.
-5. **Charts**: inline SVG only, no JS libraries. A line chart is ~10 lines of
-   `<polyline>` with a subtle area fill. A bar chart is N `<rect>`s with
-   DS-accent fill. Label axes lightly (muted text, smaller scale).
-6. **Self-check**:
-   - Every color comes from DESIGN.md tokens.
-   - Accent used at most twice (sidebar active + one chart highlight).
-   - Sidebar + top bar are sticky; main scrolls independently.
-   - Density matches the DS mood — airy DSes get more padding, dense DSes
-     (trading, crypto) tighten rows.
+1. **Read the active DESIGN.md** (injected above). Colours, type, spacing and radii come from it. When
+   it is silent, use the defaults under "Design direction".
+2. **Classify** what the dashboard monitors (sales, traffic, usage, incidents, ops) from the brief.
+   Write specific, plausible metric names and values. No "Metric A", no real company names as sample
+   customers, and mark invented numbers with a quiet "Sample data" tag in the header.
+3. **Lay out** the regions:
+   - **Frame**: the whole app sits in one large rounded container (28–32px radius) on a tinted ground
+     with a 16px margin.
+   - **Sidebar** (220–240px, inside the frame): a flat brand mark plus lowercase wordmark, then pill
+     nav links (44px tall, line icon + label; the active item is a filled ink pill). Secondary links
+     sit under a plain sentence-case group label, never uppercase.
+   - **Header row**: a small date line + "Sample data" tag, then the page title as the screen's one
+     two-tone headline ("Revenue overview." in ink, "Last 30 days." in grey). Tools on the right:
+     search pill with a `/` shortcut, a segmented period toggle (7D / 30D / 90D / 12M), a round bell
+     button, the avatar, and one primary action (black pill with a round accent chip holding "+").
+   - **Row 1, four equal KPI cards**, each with a different widget that carries meaning:
+     goal ring (progress to a target), arc gauge (value vs a limit), tick meter (value vs a budget),
+     sparkline bars (trend). One of the four is the near-black accent card. Each card: round icon chip +
+     label + round ↗ link button, a big thin number (weight 300) with a small unit and a superscript
+     change pill (arrow icon + value, green when good, terracotta when bad), the widget, one caption
+     that names the comparison ("vs $42.9k on 31 March").
+   - **Row 2**: the main chart spans three KPI columns, a short list (new accounts, top items) spans
+     one. Columns line up with the KPI row.
+   - **Row 3**: a full-width table of recent events with pill filter chips above it.
+4. **Write** one self-contained HTML document: CSS in one `<style>`, CSS Grid for the layout,
+   semantic `<aside>`, `<header>`, `<main>`, `<section>`, `<article>`, `<table>`. Tag regions with
+   `data-od-id="slug"` for comment mode.
+5. **Charts**: inline SVG only, no libraries. The main chart is a line + soft ink area fill + a dashed
+   previous-period line, HTML axis labels, a dashed hover guide, an accent dot and a dark tooltip. It is
+   a keyboard slider too (arrow keys move the readout). Draw paths with `vector-effect:
+   non-scaling-stroke` so a stretched viewBox keeps crisp lines.
+6. **States** (required):
+   - Period switch shows a skeleton on the KPI cards and chart for about 450ms, then tweens numbers to
+     the new values.
+   - Table filters that match nothing show an empty state (icon, one line saying what is missing, one
+     "Show all events" action).
+   - Hover, focus-visible (2px ink ring with a white gap) and pressed (scale 0.96) on every control.
+7. **Self-check**:
+   - One accent (lime by default) used only as a fill under ink text or on the dark card: the CTA chip,
+     the current bar, the chart dot. Never as text on white.
+   - One font family; hierarchy from size and weight. No uppercase tracked labels.
+   - Numbers use `tabular-nums`; deltas never rely on colour alone (arrow icon + sign).
+   - 44px targets, labelled search input, icon-only buttons have `aria-label`.
+   - Below 1180px the KPI row goes 2-up and the chart and list go full width; below 900px the sidebar
+     becomes a scrolling pill row; below 640px everything stacks and the table scrolls in its card.
+
+## Design direction (defaults when DESIGN.md is silent)
+
+- **Type**: one clean grotesk (Inter Tight; the woff2 lives in
+  `templates/website-library/01-fernhollow-hospitality/fonts/`). Big numbers 44–52px weight 300,
+  tracking -0.04em; headline 30–44px weight 500; body 15px.
+- **Palette**: stone ground `#E2E0D9`, frame `#F3F2EE`, white cards, ink `#171715`, secondary text
+  `#4F4D47`, muted `#6C6962`, one near-black card `#181816`, accent lime `#CBEE5E`, good `#2E6A3E`,
+  bad `#A3402A` with pale tinted pill backgrounds.
+- **Shape**: radii 32 (frame) / 24 (cards) / 12 (inner) / pill. Layered shadow: 1px ring at 6% plus a
+  wide soft drop. No borders on cards.
+- **Icons**: one line set (Lucide paths, 1.75 stroke, round caps) in an inline SVG sprite. No emoji,
+  no text glyphs as icons.
+
+## Motion layer
+
+- One easing `cubic-bezier(.23,1,.32,1)` and three durations: 160ms (hover, colour), 240ms
+  (indicator, lifts), 600ms (settle, tweens).
+- Cards settle in once on load (10px rise + fade, 60ms stagger); the dark card's bars grow from the
+  baseline. Added by JS only, so content shows without it.
+- Segmented toggles use the gliding indicator from unslop's
+  `effects/scroll-stack-and-nav.html`; number changes use the count tween from `effects/numbers.html`.
+- Cards with a ↗ link lift 2px on hover and the arrow turns 45°; the CTA chip's "+" turns 90°.
+- `prefers-reduced-motion: reduce` removes the settle, tweens, sheen and glide (values jump).
 
 ## Output contract
 

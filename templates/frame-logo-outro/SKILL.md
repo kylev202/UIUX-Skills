@@ -2,8 +2,8 @@
 name: frame-logo-outro
 en_name: "Logo Outro Frame"
 emoji: "🎬"
-description: "Segmented logo assembly, glow bloom, and tagline reveal for video outros or brand closing frames."
-en_description: "Segmented logo assembly, glow bloom, and tagline reveal for video outros or brand closing frames."
+description: "Constructed-mark assembly and a clean lockup reveal for video outros or brand closing frames."
+en_description: "Constructed-mark assembly and a clean lockup reveal for video outros or brand closing frames."
 category: video
 scenario: video
 aspect_hint: "1920×1080 (16:9)"
@@ -13,7 +13,7 @@ tags: ["logo", "outro", "branding", "end-card", "frame"]
 example_id: sample-frame-logo-outro
 example_name: "Brand Logo Outro · HTML Anything"
 example_format: markdown
-example_tagline: "Midnight Indigo + glow bloom"
+example_tagline: "Bone & Ember, constructed mark"
 example_desc: "Logo assembly, brand name, tagline and CTA for the end of a video"
 example_source_url: "https://hyperframes.heygen.com/catalog"
 example_source_label: "hyperframes · logo-outro"
@@ -29,40 +29,42 @@ od:
     reload: debounce-100
   design_system:
     requires: false
-  example_prompt: "Use the Logo Outro Frame template to turn my content into a video outro or brand closing frame with segmented logo assembly, glow bloom, and tagline reveal. Preserve the template's visual signature, use real content and data, and avoid lorem ipsum or placeholder images."
+  example_prompt: "Use the Logo Outro Frame template to turn my content into a video outro or brand closing frame with a constructed mark that assembles from its pieces and a clean lockup reveal. Preserve the template's visual signature, use real content and data, and avoid lorem ipsum or placeholder images."
 ---
 
 # Template: Logo Outro Frame
 
-**Intent.** The brand reveal frame at the end of a video: the logo assembles from pieces, blooms, the tagline floats up and a CTA settles. Inspired by hyperframes logo-outro.
+**Intent.** The brand's closing frame at the end of a video: a real, constructed mark assembles from its pieces, the wordmark wipes in beside it, then the tagline and handles settle. The frozen end frame is a clean lockup that would pass on the brand's logo sheet. Inspired by hyperframes logo-outro; rebuilt on logo fundamentals (command skill section 2e).
 
 ## Canvas
-1920×1080, black `#08090c` or a deep brand colour, with a subtle `radial-gradient(...)` vignette that brightens the centre and a light SVG grain so the field is not flat.
+1920×1080 (16:9). Portrait (9:16) switches to the stacked lockup through `@media (max-aspect-ratio: 1/1)`. A flat neutral ground: no vignette, no glow, no page-wide grain. Everything is sized from one frame unit `--u` (1% of a 16:9 frame's width), so any capture size matches.
+
+## The mark (do this before any animation)
+- Use the brand's real logo when one exists, redrawn as inline SVG of solid paths. Never a linked image.
+- No logo yet: design one with 2e's process. Pick the type from the name (wordmark, lettermark, symbol plus wordmark), give the form a reason, and build it from two to five solid primitives on a 96-unit grid with one radius and one angle. The example: a square tile split by the closing-tag slash of `</html>`, two pieces, the slash at the angle of a typeset "/" (dx 30 over 96), outer corners r = 12.
+- Test before you continue: solid black, reversed in white, at 16px and 24px, as a silhouette. No gradients, glows, hairlines or effects. Avoid the saturated clichés (AI sparkle, swoosh, globe, `</>` brackets, infinity loop).
+- Colour last: ink plus one accent on one piece (about 60/30/10 across ground, ink and accent).
 
 ## Layout
-- **Centre logo**: drawn in CSS or inline SVG from 4–8 geometric pieces (circles, squares, triangles, hairlines).
-  - Entrance: each piece slides in from off-centre (±100px, different directions) with scale 1.4 → 1.0 and opacity 0 → 1, staggered 80ms; about 1.2s in total.
-  - Once assembled, the logo gets a glow bloom: `filter: drop-shadow(0 0 32px <accent>99)`.
-- **Brand name**: 6–8% below the logo, large (Inter Tight / SF Pro Display, 48–84px, weight 700–900, letter-spacing −0.02em). Enters with a fade-up after the bloom (from 1.4s).
-- **Shimmer**: one light band sweeps across the brand name once (from about 2.1s). Put it on an overlay copy (`::after` with `content: attr(data-text)` and `background-clip: text`) and keep the real word a **solid colour**, so the band ends fully off the text and the frozen end frame is the clean lockup. Never put `color: transparent` on the word itself.
-- **Tagline**: one line under the brand name (24–28px, weight 400–500, opacity 0.7), fades in at about 1.7s.
-- **Bottom CTA and metadata**: a row such as `htmlanything.dev · @htmlanything · 2026`, 11px uppercase, letter-spacing 0.16em, opacity 0.5, separated by hairline dots.
+- **Horizontal lockup** centred in the frame: mark, a gap of about 2u, wordmark. The mark spans the wordmark's ascender to descender, centred by visual mass.
+- **Wordmark**: the brand name in one grotesk family (the example: Hanken Grotesk 640 from `website-library/09/fonts/`), lowercase or the brand's own case, tracking about −0.045em, about 7.4u.
+- **Tagline**: one line, about 2.1u, weight 450, muted ink (5:1 or better), left-aligned to the wordmark's first letter. No coloured or italic emphasis words, no gradient.
+- **Handles**: one quiet row near the bottom (site, social handle), sentence case, about 1.15u. No tracked uppercase, no middle-dot strips, no fake timecodes or frame labels, no year filler.
+- **Portrait**: stacked lockup (mark above wordmark, centred), a larger tagline, handles stacked.
 
-## Palette: pick one of four, never mix
-- **Midnight Indigo**: bg `#08090c`, accent `#7c5cff` (violet-blue glow).
-- **Solar Amber**: bg `#0e0a08`, accent `#ffb547` (warm amber).
-- **Forest Mint**: bg `#0a1410`, accent `#5fb38a` (mint green).
-- **Bone & Ink**: bg `#f1efea`, accent `#0a0a0b` (no neon; an editorial take where the glow becomes a shadow).
+## Palette: pick one, never mix
+- **Bone & Ember** (example): ground `#eeece6`, ink `#151513`, muted `#63615b`, accent `#ee5320`.
+- **Graphite & Bone**: ground `#191918`, ink `#f1efe9`, muted `#a9a69f`, accent the brand colour.
+- **Sage & Ink**: ground `#dfe3d6`, ink `#1b1f18`, muted `#4f5747`, accent `#c4572a`.
+- **Brand**: the brand's own ground, ink and one accent. Check text with `core-design/unslop/scripts/contrast.mjs`.
 
 ## Motion layer
-- Sequence: pieces 0–1.3s, glow 1.1–1.9s, brand 1.4s, tagline 1.7s, meta 2.1s, shimmer 2.1–3.3s. Everything is finished and frozen by about 3.3s; a screenshot after that shows the final lockup.
-- All `@keyframes` use `animation-fill-mode: both` and play once (this is an end frame, it must not loop).
-- Knobs: `--dx` / `--dy` per piece, the delays above, glow radius and colour, shimmer band colour and duration.
-- `prefers-reduced-motion: reduce` removes every animation, so the static lockup shows immediately.
+- One easing for everything: `cubic-bezier(.16, 1, .3, 1)` (fast out, long settle). No bounce, no glow bloom, no shimmer.
+- Sequence: mark pieces 0–0.98s (they arrive along the slash's normal, ±14px, 80ms apart, and close the gap); wordmark 0.6–1.35s (clip-path wipe from the mark side, −12px → 0); tagline 1.25–1.85s (rise 8px); handles 1.6–2.2s (fade). Frozen by 2.2s, so a capture at 3s is the clean lockup.
+- Keyframes play once with `animation-fill-mode: both`. All motion sits inside `@media (prefers-reduced-motion: no-preference)`, so reduced motion shows the final lockup at once.
+- Only `transform`, `opacity` and `clip-path` animate.
 
 ## Design details
-- **Never** use a linked logo image; build the logo from pure CSS or inline SVG geometry.
-- Fonts: `Inter Tight` / `SF Pro Display` / `Manrope`.
-- Use the user's brand name and tagline. Without them, fall back to "HTML Anything" / "Anything → beautiful HTML".
-- Single-file HTML; freeze when the animation ends (no loop, this is the last frame of a video).
-- An optional 4–5px accent ribbon across the top adds brand recognition.
+- Single-file HTML; no Tailwind CDN and no script needed.
+- Use the user's brand name, tagline and handles. Without them, fall back to "html anything" / "Anything in, beautiful HTML out." / `htmlanything.dev`, `@htmlanything`.
+- Final check (2e): squint, greyscale, small size, repeated radius and spacing, nothing left that can be removed.

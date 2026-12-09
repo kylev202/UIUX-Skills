@@ -64,21 +64,23 @@ Before writing anything:
 
 ## 2. Plan sections
 
-Required sections, in order:
-1. **Hero** — logo-or-wordmark, headline (tagline input), subhead (1–2 sentences), primary CTA, secondary CTA. Use the hero_density parameter as vertical padding in px.
-2. **Features** — 3–6 features, not identical tiles. Make the most important one dominant and show its mechanism (a small diagram or the real component), then give the rest a quieter row. Use real icons or no icons; never empty icon squares or `01 / 02 / 03` numbering.
-3. **Social proof** — `proof_count` logos or testimonials. If 0, skip this section.
-4. **Pricing** — 2–3 tiers. Include only if `has_pricing` is true.
-5. **Footer CTA** — large accent-colored band with one-button call to action.
-6. **Footer** — minimal: links + copyright.
+Required sections, in order. Every section after the hero opens the same way: a small dot label (`.label`), then a plain heading.
+1. **Hero**: one large rounded image container (32px radius, 12px margin from the viewport). Inside it: logo, a pill nav (links in one capsule, active item filled), sign-in link and a white pill CTA with a round arrow chip. Headline = tagline input, two-tone (first phrase in ink, the rest in grey; the only two-tone headline on the page). Subhead (1–2 sentences), primary pill CTA with chip, secondary glass pill. One frosted glass callout over the image holding a **real working product component** (the example: a sync-activity panel). Use hero_density as the top padding of the copy.
+2. **About**: one plain statement heading plus a paragraph, then an even row of 3 stat cards (big thin number, small superscript unit, one-line label). Only real or clearly sample numbers.
+3. **Features**: an even bento grid (3 x 2 on desktop, 2 on tablet, 1 on mobile). Every card is the same size; each holds the real control or diagram (slider, switch, version list, key fingerprint), not an icon square. Exactly one dark card. The lead feature gets the one narrative effect.
+4. **Social proof**: `proof_count` items. Customer names only if they are real and sourced; otherwise fictional names marked as samples in an HTML comment. A testimonial card with a labelled avatar photo slot, and one before/after case card. If 0, skip.
+5. **Pricing**: 2–3 tiers in an even row. Only if `has_pricing` is true. The recommended tier is the dark card with the white pill CTA; the others use outline pills.
+6. **Dark CTA band**: a near-black rounded band (optionally a dark background-library image plus grain) with one white pill CTA and at most a text link.
+7. **Footer**: full footer: brand line, 3 link columns, legal row.
 
 ## 3. Apply design system
 
-- All colors must come from DESIGN.md tokens. Do not invent hex values.
-- Typography: use the declared display font for headlines, body font for everything else.
-- Layout: respect the grid, max-width, and section spacing rules.
-- Components: use declared button/card/input patterns. Do not add shadows if DESIGN.md's Depth & Elevation says minimal.
-- Accent: use the accent color only once in the hero, once in the footer CTA, and for all links. Do not flood the page.
+- All colors must come from DESIGN.md tokens. Do not invent hex values. Without a DESIGN.md brand, use the example's system: cool off-white page, white cards, near-black ink and dark bands, one vivid accent taken from the hero image (fills only, never body text on light grounds).
+- **One font family** (a clean grotesk; the example uses Manrope). Hierarchy from size and weight only: headings 500, big numbers 300. No serif or italic accents, no mono labels, sentence case everywhere, no random bold words.
+- **Imagery leads.** Use the user's photo or render of the real product first. Otherwise pick a background from `templates/website-library/backgrounds/` (read its `index.json`: put copy in the `textZone`, use its `ink`, apply its `scrim`, and set `focal` as `object-position`; mirror the image if the text zone fights the layout). Add an HTML comment noting the licence is unknown. Product UI is shown as working HTML, people and places as labelled image slots. Never code-drawn abstract art.
+- Components: black or white pill buttons with a round arrow chip; secondary buttons as outline or glass pills; frosted glass (translucent fill, backdrop blur, 1px light border, soft wide shadow) only over imagery.
+- Radii: frame 32, cards 24, insets 14, pills full. Shadows soft and wide, no hard borders on cards.
+- Usability (Laws of UX): 44px targets, visible focus rings, labels on every input, one primary action per view, mobile nav that works without JS (`<details>`), optimistic UI with a visible confirmation for small actions.
 
 ## 4. Write the file
 
@@ -96,7 +98,9 @@ Before finishing, verify:
 - [ ] No broken color references (every CSS color value is in DESIGN.md's palette or a valid alpha/fallback variant).
 - [ ] Responsive breakpoints match DESIGN.md's Responsive Behavior section.
 - [ ] The page looks good at 1440w, 768w, and 375w (mentally simulate).
-- [ ] Accent used no more than twice total.
+- [ ] Accent used sparingly (fills only), one font family, two-tone only in the hero.
+- [ ] Hero leads with an image or render; no type-only hero. Every image path resolves.
+- [ ] Every card in a row is the same size; each section opens with a dot label then a plain heading.
 
 ## 6. Done
 
@@ -125,10 +129,10 @@ See [`../../docs/skills-protocol.md`](../../docs/skills-protocol.md) for the ful
 
 ## Motion layer
 
-`example.html` ships the reference motion layer (effects copied from unslop `references/library/components/effects/`, MIT). Keep it when you build from this skill and restyle it to the DESIGN.md tokens:
+`example.html` ships the reference motion layer (patterns from unslop `references/library/components/effects/`, MIT). One easing (`--ease`) and three durations (`--t1` 160ms presses and hovers, `--t2` 240ms lifts and chips, `--t3` 800ms entrances). Keep it and restyle it to the DESIGN.md tokens:
 
-- **Hero entrance** (`split-text.html`): headline words rise in once with a 45 ms stagger (`--stagger`, `--dur`, `--rise` on `[data-split]`); subhead and CTAs follow via `data-enter` + `--d` delays.
-- **Scroll reveal** (`scroll-reveal.html`): `data-reveal` on feature, proof, pricing and closing blocks; `data-reveal-delay="90"` staggers the pricing tiers.
-- **One narrative effect**: the block-diff diagram (`data-play`) scans the file's blocks, lights the edited one and sends only that block down the upload lane. It explains the product, so it is the page's single extra effect; don't add marquees or spotlights on top.
-- Buttons press to `scale(0.97)` in 160 ms. Every transition uses `--ease-out`.
-- `prefers-reduced-motion: reduce` shows the end state of everything with no transitions. Content is never hidden without JS: `.js` is added in `<head>`, a 2 s fallback adds `.is-entered`, and scroll-reveal only hides blocks that are still below the fold at the user's first scroll (so static and full-page screenshots show everything).
+- **Hero**: the background image settles once (scale 1.05 to 1); the two headline lines, subhead, CTAs and the glass panel rise in with `.rise` and `--d` delays (CSS only, so it works without JS).
+- **Scroll reveal** (`scroll-reveal.html`): `data-reveal` on section blocks; `data-reveal-delay="90"` staggers cards in a row. Only blocks still below the fold at the first scroll are hidden, so static and full-page screenshots show everything.
+- **Hover**: cards lift 3px with a deeper shadow; the arrow inside a chip slides 3px. Buttons press to `scale(0.97)`.
+- **One narrative effect**: the block-diff diagram (`data-play`) scans the blocks, lights the edited one and sends only that block down the upload lane. Don't add marquees or spotlights on top.
+- `prefers-reduced-motion: reduce` removes every animation and transition and shows the end state.

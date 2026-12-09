@@ -1,34 +1,65 @@
 # Components
 
-Copy these markup shapes verbatim. Re-skin via the active `DESIGN.md`
-(color, typography, spacing tokens). Do not invent new component
-shapes — that's where AI-slop sneaks in.
+Copy these markup shapes from `assets/template.html`. Re-skin with the
+active `DESIGN.md` (colour, type and spacing tokens). Do not invent new
+component shapes: that is where AI slop gets in.
 
 All snippets assume the CSS custom properties defined in
-`assets/template.html` (`--ink`, `--ink-2`, `--bg-soft`, `--accent`,
-`--line`, `--pill-*-bg/ink`, …).
+`assets/template.html` (`--ground`, `--bg`, `--surface`, `--ink`,
+`--ink-2`, `--ink-3`, `--bg-soft`, `--accent`, `--accent-ink`, `--line`,
+`--pill-*-bg/ink`, `--radius-*`, `--ease`, `--t-*`).
+
+**Icons.** One line-icon set: the Lucide (ISC) `<symbol>` sprite at the
+top of `<body>`, used as `<svg class="i"><use href="#i-key"/></svg>`.
+Data rows name an icon by key (`icon: "bug"`) and `icon(key)` renders
+it; unknown keys and emoji render nothing. Never mix in emoji or a
+second icon family.
 
 ---
 
 ## live-pill (top-right of the topbar)
 
 ```html
-<div class="pill-live" id="livePill">
+<div class="pill-live" id="livePill" role="status">
   <span class="dot"></span>
-  <span id="liveText">Live · synced</span>
+  <span id="liveText">Live, synced</span>
 </div>
 ```
 
-Three states:
+| State    | Class on `.pill-live` | Dot colour | Text                  |
+|---       |---                    |---         |---                    |
+| Idle     | (none)                | green      | `Live, synced`        |
+| Syncing  | `.syncing`            | accent     | `Syncing…`            |
+| Stale    | `.stale`              | amber      | `Stale, 2 min ago`    |
+| Sample   | `.sample`             | grey       | `Sample data`         |
 
-| State    | Class on `.pill-live` | Dot color | Text                          |
-|---       |---                    |---        |---                            |
-| Idle     | (none)                | green     | `Live · synced`               |
-| Syncing  | `.syncing`            | accent    | `Syncing…`                    |
-| Stale    | `.stale`              | amber     | `Stale · 2 min ago`           |
+A white pill on the frame. The dot is static: no infinite pulse. The
+state change itself is the signal. Use `.sample` whenever no connector
+is bound, so the page never claims a live source it does not have.
 
-The green dot animates a 1.8s `pulse` keyframe. Disable on
-`prefers-reduced-motion`.
+---
+
+## page cover + frosted header
+
+```html
+<div class="page-cover" style="--cover: url('cover.jpg')">
+  <div class="page-head">
+    <div class="page-emoji" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></div>
+    <div class="page-titles">
+      <h1 class="page-title">Team dashboard. <span class="soft">Acme, last 7 days.</span></h1>
+      <div class="page-meta">…last edited by · Last refreshed just now…</div>
+    </div>
+    <div class="page-actions">…auto toggle + refresh button…</div>
+  </div>
+</div>
+```
+
+- The cover is a 24px-radius image (fallback colour when none). The
+  header panel sits over it and is the only frosted surface on the page:
+  `background: rgb(250 250 246 / .8); backdrop-filter: blur(18px)`.
+- The title is the only two-tone line: the name in ink, the scope
+  sentence in `.soft`. Weight 500, tight tracking.
+- The page icon is a black circle with a white line icon.
 
 ---
 
@@ -36,52 +67,48 @@ The green dot animates a 1.8s `pulse` keyframe. Disable on
 
 ```html
 <div class="kpi">
-  <div class="label">Total tasks</div>
-  <div class="value" id="kTotal">142</div>
-  <div class="delta up"><span class="arr">↑</span> 6 vs last week</div>
+  <div class="label"><span class="k-ic">…icon…</span>Total tasks</div>
+  <div class="row">
+    <div class="value"><span id="kTotal">142</span><span class="of"> / 14</span></div>
+    <span class="delta up">…arrow icon…6 vs last week</span>
+  </div>
+  <div class="widget">…one widget…</div>
 </div>
 ```
 
 Rules:
-- `.value` is `font-size: 32px; font-weight: 600; letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums`
-- `.label` is `12px uppercase letter-spacing .03em` color `--ink-2`
-- `.delta.up` → green; `.delta.down` → red; neutral `.delta` is grey
-- On refresh, tween `value` between old and new with a 600ms cubic
-  ease-out, and add `.flash` for 700ms (turns the number `--accent-ink`
-  briefly).
-- **Never** put a colored progress bar under the number.
-- **Never** put a sparkline inside a KPI card — sparklines belong in
-  the two-column block.
+- Even grid, `repeat(var(--kpi-count), minmax(0, 1fr))`; white cards,
+  24px radius, a soft shadow. No glass on KPI cards.
+- `.value` is big and thin: 40–52px, weight 300, `letter-spacing:
+  -0.045em`, `tabular-nums`. The optional `.of` suffix is 45% size, grey.
+- `.delta` is the small superscript change: a pill at the top right of
+  the number. `.up` is green, `.down` is red, neutral is grey. Colour
+  follows good/bad, the arrow follows the direction ("2 fewer than last
+  week" in review is `.up` with a down arrow).
+- One widget per card, from this set, picked by what the number means:
+  - `status`: a stacked status bar with a 3-item legend (count split).
+  - `ring`: a progress ring against a goal, with "N to go".
+  - `people`: an avatar stack with a `+N` chip.
+  - `note`: one grey sentence naming the worst item.
+- On refresh, tween the number over 600ms (cubic ease-out), add `.flash`
+  for 700ms (number turns `--accent-ink`), and redraw the widget.
 
 ---
 
-## sparkline (SVG, hand-rolled)
+## sparkline bars (tasks per day)
 
 ```html
-<svg class="spark" viewBox="0 0 600 140" preserveAspectRatio="none">
-  <g class="spark-grid">
-    <line x1="0" y1="35"  x2="600" y2="35"/>
-    <line x1="0" y1="70"  x2="600" y2="70"/>
-    <line x1="0" y1="105" x2="600" y2="105"/>
-  </g>
-  <path class="spark-fill" d=""></path>
-  <path class="spark-line" d=""></path>
-  <g id="sparkDots"></g>
-  <g id="sparkLabels" class="spark-axis"></g>
-</svg>
+<div class="spark" id="spark" role="img" aria-label="Tasks created per day: …">
+  <div class="bar"><b>8</b><i style="--h:36%"></i><span>Wed</span></div>
+  …
+  <div class="bar today"><b>14</b><i style="--h:64%"></i><span>Today</span></div>
+</div>
 ```
 
-CSS:
-- `.spark-fill` is `fill: rgba(<accent-rgb>, 0.10)`
-- `.spark-line` is `fill: none; stroke: var(--accent); stroke-width: 2`
-- `.spark-grid line` is `stroke: var(--line); stroke-dasharray: 2 3`
-- `.spark-dot` (circles, r=3) is `fill: var(--accent)`
-
-Compute paths from a length-7 series with padding 24/16/10/24 (L/R/T/B)
-inside the 600×140 viewBox. Today's bucket is at the right.
-
-Do not use Chart.js / Recharts / D3 — single artifact, no external deps.
+- Seven rounded bars in a grid; value above, day below. Past days are
+  `--bg-soft`, today's bar is the accent. No gridlines, no axis.
+- The big thin total sits above the bars (`.spark-total`).
+- `aria-label` lists every day and value. No chart library.
 
 ---
 
@@ -89,26 +116,25 @@ Do not use Chart.js / Recharts / D3 — single artifact, no external deps.
 
 ```html
 <div class="feed-row">
-  <span class="av" style="background:#f1c40f">SC</span>
+  <span class="av" style="background:#D9C9AE">SC<span class="act">…check icon…</span></span>
   <div class="body">
-    <span class="who">Sarah Chen</span>
-    <span class="what"> moved</span>
-    <span class="target"> 🚀 Q3 Roadmap planning</span>
-    <span class="what"> to In progress</span>
+    <span class="who">Sarah Chen</span><span class="what"> moved</span>
+    <span class="target">Q3 roadmap planning</span><span class="what"> to Done</span>
   </div>
   <div class="time">3 min ago</div>
 </div>
 ```
 
-- Avatar: 26px round, two-letter initials, color stable per person.
-- `.target` gets a 1px dotted underline and `cursor: pointer`.
-- A "just inserted" row gets the `.new` class for 2s — applies a soft
-  `rgba(<accent>, .06)` background and a `•` bullet before the name.
-- Re-render relative timestamps every 15s.
+- Avatar: 34px round, muted pastel, ink initials, stable per person.
+  The small badge at the bottom right is the action's line icon
+  (`check`, `plus`, `message`, `edit`, `link`, `pin`).
+- `.target` is underlined with a faint line.
+- A just-inserted row gets `.new`: a 7% accent wash and an accent dot
+  before the name. Re-render relative times every 15s.
 
 ---
 
-## status pills (Notion canonical five-color set)
+## status pills (five muted states)
 
 ```html
 <span class="pill done">Done</span>
@@ -118,16 +144,16 @@ Do not use Chart.js / Recharts / D3 — single artifact, no external deps.
 <span class="pill todo">To do</span>
 ```
 
-| Class      | Background      | Foreground      | Notion label   |
-|---         |---              |---              |---             |
-| `done`     | `#dbeddb`       | `#2b593f`       | Done           |
-| `progress` | `#fdecc8`       | `#976d23`       | In progress    |
-| `blocked`  | `#ffe2dd`       | `#b13b2c`       | Blocked        |
-| `review`   | `#d3e5ef`       | `#1f5b78`       | In review      |
-| `todo`     | `#e9e5e3`       | `#5a534f`       | To do          |
+| Class      | Background | Foreground |
+|---         |---         |---         |
+| `done`     | `#E2EEDD`  | `#2D5B37`  |
+| `progress` | `#F5EAD2`  | `#745212`  |
+| `blocked`  | `#F6E1DA`  | `#9A3820`  |
+| `review`   | `#E0E8EC`  | `#2C5366`  |
+| `todo`     | `#ECEBE4`  | `#4F4F46`  |
 
-Do not introduce extra states. Map any project-specific state into one
-of these five.
+Each pill has a 6px dot in its own ink. Map any project state into one
+of these five; do not add more.
 
 ---
 
@@ -135,78 +161,71 @@ of these five.
 
 ```html
 <div class="db-row">
-  <div class="db-cell">📐</div>
-  <div class="db-cell title"><span class="t">Design tokens v2 spec</span></div>
+  <div class="db-cell"><span class="t-ic">…ruler icon…</span></div>
+  <div class="db-cell title"><span class="t" title="Design tokens v2 spec">Design tokens v2 spec</span></div>
   <div class="db-cell"><span class="pill review">In review</span></div>
   <div class="db-cell"><span class="person">…avatar…<span>Lisa Zhao</span></span></div>
   <div class="db-cell due">May 14</div>
-  <div class="db-cell priority">Med</div>
+  <div class="db-cell priority"><span class="prio"><i><b class="on"></b><b class="on"></b><b></b></i>Med</span></div>
 </div>
 ```
 
-- 6-column grid: `32px 2.4fr 1fr 1fr 0.9fr 0.9fr`
-- `.db-row.changed` triggers a 1.4s row-flash via the `rowflash`
-  keyframe.
-- Hover: `background: var(--bg-soft)`. No transform / shadow.
+- Six columns inside one white card; the row icon sits in a 32px soft
+  circle. Priority is a three-bar meter plus the word.
+- The dot label "Linked database" sits above the h2.
+- `.db-row.changed` runs the 1.4s `rowflash`. Hover is a background
+  tint only.
+- Under 980px drop Due and Priority; under 640px drop Assignee too.
 
 ---
 
 ## refresh button (page header, primary)
 
 ```html
-<button class="btn primary" id="refreshBtn">
-  <span class="ico" id="refreshIco">↻</span>
+<button class="btn primary" id="refreshBtn" type="button">
   <span>Refresh from Notion</span>
+  <span class="ico" id="refreshIco"><svg class="i"><use href="#i-refresh"/></svg></span>
 </button>
 ```
 
-- Default: `background: var(--accent); color: #fff;`
-- Hover: `background: var(--accent-ink)`
-- During poll: add `.spin` to `.ico`, disable button taps via the
-  `busy` flag in JS (do **not** rely on `[disabled]` so visuals stay
-  identical).
-- Label adapts to connector: "Refresh from Notion" / "Refresh from
-  Linear" / "Refresh from Stripe" — never just "Refresh" alone.
+- Black pill with a round accent chip holding the icon. 44px tall.
+- During a poll add `.spin` to `.ico` and `aria-busy="true"` to the
+  button; block repeat taps with the `busy` flag (not `[disabled]`).
+- The label names the connector: "Refresh from Linear", never "Refresh".
 
 ---
 
-## auto-toggle (page header, ghost)
+## auto toggle (page header, ghost)
 
 ```html
-<button class="btn ghost" id="autoBtn" title="Auto refresh every 30s">
-  <span>⏱</span><span id="autoLbl">Auto · on</span>
+<button class="btn ghost" id="autoBtn" type="button" aria-pressed="true">
+  <span id="autoLbl">Auto refresh</span><span class="switch" aria-hidden="true"></span>
 </button>
 ```
 
-Toggles `setInterval(refresh, refresh_seconds * 1000)`. Persists to
-`localStorage.live_dashboard_auto` so a reload restores the state.
+A white pill with a switch; `aria-pressed` carries the state. Toggles the
+refresh interval and persists to `localStorage.live_dashboard_auto`.
 
 ---
 
-## toast (bottom-center, transient)
+## toast (bottom centre, transient)
 
 ```html
-<div class="toast" id="toast">Synced — 3 changes from Notion</div>
+<div class="toast" id="toast" role="status"><svg class="i">…circle-check…</svg><span id="toastTxt">Synced, 3 changes</span></div>
 ```
 
-`position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);`
-1800ms auto-dismiss. Dark `#1f1f1f` background, white text. One toast
-at a time; subsequent calls reset the timer.
+Dark ink pill, 1800ms auto-dismiss, one at a time.
 
 ---
 
-## callout (Notion idiom)
+## callout
 
 ```html
 <div class="callout">
-  <div class="emj">💡</div>
-  <div>
-    <div><strong>This page is a Live Artifact.</strong> Numbers below are pulled from
-    your <strong>Acme Studio</strong> Notion workspace via the Composio connector.</div>
-    <small>Refreshes on demand or when the page opens. Last 7 days only.</small>
-  </div>
+  <div class="emj" aria-hidden="true"><svg class="i"><use href="#i-info"/></svg></div>
+  <div><strong>This page is a Live Artifact.</strong> Numbers below are pulled from …
+    <small>Refreshes on demand or when the page opens. Last 7 days only.</small></div>
 </div>
 ```
 
-One short, declarative sentence + a smaller meta line. No marketing
-copy, no "Powered by", no exclamation marks.
+One declarative sentence and a smaller meta line. No marketing copy.

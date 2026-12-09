@@ -1,7 +1,8 @@
 ---
 name: waitlist-page
 description: |
-  Minimal pre-launch landing with email capture, brand logo, and optional decorative layer.
+  Pre-launch page: an image-led hero with the email form on frosted glass, then a short page
+  behind it (what's coming, how the waitlist works). One CTA, one font family.
   Reads DESIGN.md for colors, typography, and layout rules.
   Best for: product launches, beta signups, early access programs, indie projects.
 triggers:
@@ -41,11 +42,11 @@ od:
       required: true
     - name: deco_expression
       type: string
-      description: "CSS color expression for decoration primary."
+      description: "CSS color expression for card surfaces (the form inputs and the feature cards), usually white or a near-white tint."
       required: true
     - name: stripe_expression
       type: string
-      description: "CSS color expression for accent stripe."
+      description: "CSS color expression for the one vivid accent: dots and step markers on the dark band. Used sparingly."
       required: true
     - name: border_expression
       type: string
@@ -61,15 +62,15 @@ od:
       required: true
     - name: ticker_bg_expression
       type: string
-      description: "CSS color expression for ticker background (e.g., 'rgba(0,0,0,0.9)'). Must be valid CSS."
+      description: "CSS color expression for the near-black band behind 'How the waitlist works' (e.g., '#15170F'). Must be valid CSS."
       required: true
     - name: ticker_fg_expression
       type: string
-      description: "CSS color expression for ticker text (e.g., 'rgba(255,255,255,0.9)'). Ensure contrast."
+      description: "CSS color expression for text on the dark band (e.g., '#EEF0E6'). Ensure contrast."
       required: true
     - name: deco_stroke_expression
       type: string
-      description: "CSS color expression for SVG strokes (e.g., 'rgba(0,0,0,0.12)'). Typically a muted foreground or neutral."
+      description: "CSS color expression for hairlines and slot stripes (e.g., 'rgba(0,0,0,0.1)'). Typically a muted foreground."
       required: true
     - name: logo_shadow_expression
       type: string
@@ -85,11 +86,11 @@ od:
       required: false
     - name: display_font_url
       type: string
-      description: "Display font name with spaces encoded as '+' (e.g., 'Syne', 'DM+Sans'). Used in Google Fonts URL."
+      description: "Font name with spaces encoded as '+' (e.g., 'Instrument+Sans'). One family per page: pass the same value as body_font_url unless the brand truly needs two."
       required: true
     - name: display_font_css
       type: string
-      description: "Display font name as it appears in CSS (e.g., 'Syne', 'DM Sans'). Already quoted if needed; no extra quotes in template."
+      description: "Font name as it appears in CSS (e.g., 'Instrument Sans'). Same family as body_font_css by default. Already quoted if needed; no extra quotes in template."
       required: true
     - name: body_font_url
       type: string
@@ -103,7 +104,7 @@ od:
     primary: index.html
   capabilities_required:
     - file_write
-  example_prompt: "Make a waitlist page for a design tool — clean, minimal, with a custom logo and one call-to-action."
+  example_prompt: "Make a waitlist page for a design tool, with a calm photo hero, a custom logo and one call-to-action."
 ---
 
 # Waitlist Page Skill
@@ -129,19 +130,21 @@ Pre-launch pages are your first handshake with future users. This skill builds a
    - `--bg` = `{{BG_EXPRESSION}}` (e.g., `#FDE8DF`)
    - `--fg` = `{{FG_EXPRESSION}}` (e.g., `#1A1410`)
    - `--accent` = `{{ACCENT_EXPRESSION}}` (brand badge)
-   - `--deco` = `{{DECO_EXPRESSION}}` (decoration primary)
-   - `--deco-stripe` = `{{STRIPE_EXPRESSION}}` (accent stripe)
+   - `--deco` = `{{DECO_EXPRESSION}}` (card and input surface)
+   - `--deco-stripe` = `{{STRIPE_EXPRESSION}}` (the vivid accent: dots on the dark band)
    - `--input-border` = `{{BORDER_EXPRESSION}}` (full CSS expression with opacity)
    - `--success` = `{{SUCCESS_EXPRESSION}}` or `#2D6A4F` fallback
    - `--btn-label` = `{{BTN_LABEL_EXPRESSION}}` (button text color for contrast)
-   - `--ticker-bg` = `{{TICKER_BG_EXPRESSION}}` (animated ticker background)
-   - `--ticker-fg` = `{{TICKER_FG_EXPRESSION}}` (animated ticker text)
-   - `--deco-stroke` = `{{DECO_STROKE_EXPRESSION}}` (SVG strokes, typically muted with 12–15% opacity)
+   - `--ticker-bg` = `{{TICKER_BG_EXPRESSION}}` (near-black band; the name is kept from the old ticker for compatibility)
+   - `--ticker-fg` = `{{TICKER_FG_EXPRESSION}}` (text on the band)
+   - `--deco-stroke` = `{{DECO_STROKE_EXPRESSION}}` (hairlines, typically 10% of the foreground)
    - `--logo-shadow` = `{{LOGO_SHADOW_EXPRESSION}}` (logo container shadow, subtle foreground shade)
    - `--logo-fg` = `{{LOGO_FG_EXPRESSION}}` (contrasting text color for logo initials)
 3b. **Remove the preview defaults** — `assets/template.html` starts its `<style>` with a block of `@property --… { syntax: '<color>'; initial-value: … }` rules. They only exist so the raw seed renders styled in previews while the `{{…_EXPRESSION}}` tokens are unfilled (an unfilled token is not a valid colour, so the browser falls back to `initial-value`). After filling the tokens, delete that block and the `html { font-family: … }` line under it from `index.html`; leaving it would put hex values that are not in DESIGN.md into the output.
+3c. **Fill the page behind the hero** — the template also holds `[REPLACE]` slots (fine print, the "What's coming" statement and three cards, the product-preview slot, steps 2 and 3, the footer year and contact line). Fill them from the brief with real facts only; delete a card, the preview slot or a step rather than inventing content. These sections stay non-interactive: the form is still the only CTA.
+3d. **Set the hero image** — the template's `<img class="hero-media">` points at `meadow-hills.jpg` in `templates/website-library/backgrounds/`. Use the brand's own photo first; otherwise pick a light background from that library whose `index.json` text zone is top or centre (copy it next to `index.html`, fix the `src`, keep the licence comment). Keep the headline and tagline in the clear area; the radial scrim behind them is tuned for a light sky, so re-check contrast on a different image.
 4. **Responsive layout** — The template includes mobile-first scaling:
-   - 375px: form stacks to single column, logo shrinks to 40px, decoration compresses, no horizontal scroll.
+   - 375px: fields stack, logo shrinks to 40px, the hero frame tightens to an 8px margin, cards and steps go to one column, no horizontal scroll.
    - 768px: comfortable two-column breathing room.
    - 1440px+: centered layout with generous whitespace.
    - Verify all text remains readable and the email input + button are fully visible (no clipping) at 375×667 and 390×844.
@@ -150,7 +153,7 @@ Pre-launch pages are your first handshake with future users. This skill builds a
 
 5. **Run the quality checklist** — Read `references/checklist.md`. Validate every **P0 gate** before emitting:
    - Exactly one CTA (email form)
-   - No countdown timer, no fake social proof, no emoji
+   - No countdown timer, no fake social proof, no emoji, no looping marquee
    - No horizontal scroll at 375px
    - Email input has `type="email"` and `required`; first name has no `required`
    - Form does NOT use `novalidate`; JS uses `checkValidity()` guard
@@ -161,16 +164,16 @@ Pre-launch pages are your first handshake with future users. This skill builds a
 6. **Verify P1 gates** for quality submission (recommended):
    - Hover and active states on submit button
    - Form validation with clear feedback
-   - Ticker animation respects `prefers-reduced-motion: reduce`
+   - Entrance motion respects `prefers-reduced-motion: reduce`
    - All interactive elements have visible focus styles (input:focus includes `outline`)
    - Tab/Enter keyboard support
    - WCAG AA contrast for body text (≥4.5:1) and button label (≥4.5:1)
-   - Logo alt/aria-label present; ticker has `aria-hidden="true"`
+   - Logo alt/aria-label present; hero image is decorative (`alt=""`)
    - `<html lang="">` is set
 
 ### Output
 
-7. **Emit clean HTML** — Single file, CSS inlined, SVG for graphics. Mark interactive elements with `data-od-id` (headline, form, logo, ticker, grid, etc.) so agents can customize without parsing.
+7. **Emit clean HTML** — Single file, CSS inlined, SVG for graphics. Mark interactive elements with `data-od-id` (hero, headline, form, logo, about, how-it-works, footer) so agents can customize without parsing.
 
 ## Quality gates
 
@@ -178,18 +181,18 @@ This skill enforces a hardened, template-based workflow to ensure compliance. **
 
 **Mandatory template-based execution:**
 - Read `assets/template.html` as your base; do not write HTML from scratch.
-- Copy it to `index.html` and replace only the `{{PLACEHOLDER}}` tokens with validated/escaped values.
+- Copy it to `index.html`, replace the `{{PLACEHOLDER}}` tokens with validated/escaped values, fill or delete the `[REPLACE]` slots (step 3c) and set the hero image (step 3d). Change nothing else.
 - Run every P0 gate in `references/checklist.md` before emitting; if any fail, fix and re-validate.
 
 **P0 gates (must pass):**
 - Single CTA: Email form is the only interactive element. No nav, no secondary buttons, no social links.
-- Logo placement: Fixed top-left, matches DESIGN.md accent color, scales down on mobile (50px → 40px).
+- Logo placement: top-left of the hero frame, matches DESIGN.md accent color, scales down on mobile (48px → 40px).
 - Color consistency: Every color from DESIGN.md palette. Only allowed hardcoded exception: `#2D6A4F` for `--success`.
 - No anti-patterns: No countdown timer, no fake social proof, no emoji icons, no lorem ipsum.
 - Content integrity: Headline and copy tie directly to `product_name` and `tagline` inputs—no filler copy.
 - Mobile fit: No horizontal scroll at 375px. Email input and submit button are fully visible (no clipping) at 375×667 and 390×844. Vertical overflow is scrollable, not hidden.
-- Typographic discipline: Display + body fonts only (2-font rule). Consistent sizing across sections.
-- Form structure: Two fields (first name optional, email required), `checkValidity()` guard, success message with `role="status"`.
+- Typographic discipline: one font family (display and body tokens get the same family by default). Hierarchy from size and weight; two-tone only in the hero headline.
+- Form structure: Two fields with visible labels (first name optional, email required), `checkValidity()` guard, inline error that says how to fix the address (the `invalid` event swaps the browser bubble for it; no `novalidate`), a busy state on the button, success message with `role="status"` that replaces the form.
 - Token escaping: All user-supplied text HTML-escaped; color tokens adhere to strict grammar and contain no unsafe characters (`;`, `{}`, `<`, `>`, `/*`, `@`, `url(`); font names are URL-encoded; `{{LOGO_MARK}}` is escaped text initials or strictly sanitized inline SVG (no scripts, no event handlers, no foreignObject, no external hrefs).
 
 **P1 gates (should pass for quality submission):**
@@ -197,17 +200,18 @@ This skill enforces a hardened, template-based workflow to ensure compliance. **
 - Email submit button has hover and active states.
 - Form validation provides clear feedback.
 - Page scrollable (not clipped) at all mobile viewports; CTA visible without scroll.
-- Ticker animation paused/removed under `prefers-reduced-motion: reduce`.
+- Entrance motion removed under `prefers-reduced-motion: reduce`.
 - All interactive elements have visible focus styles (outline, not just outline:none).
 - Keyboard: Tab reaches each form field; Enter submits.
 - WCAG AA contrast: Body text ≥4.5:1, button label ≥4.5:1.
-- Logo alt/aria-label present; ticker has `aria-hidden="true"`.
+- Logo alt/aria-label present; decorative hero image has `alt=""` and `aria-hidden`.
 - `<html lang="">` set to correct language code.
 
-**Decoration restraint:**
-- Lower zone enhances without distraction. Opacity, subtle strokes, muted animation.
-- No gradient that spans more than 20% of viewport height.
-- Coil, stripe, grid, or ticker all use colors from DESIGN.md only.
+**Imagery and style (Kyle's Dec 2026 board):**
+- The hero is one large rounded image frame (32px radius, 12px margin). The image leads; no code-drawn decoration (no perspective grids, arcs, stripes or tickers).
+- The form sits on a frosted glass panel over the image: translucent fill, backdrop blur, 1px light border, soft wide shadow. Black pill submit with a round arrow chip.
+- Below the hero: "What's coming" (dot label, plain heading, paragraph, optional preview slot, three even cards), then one near-black band with three steps, then a one-line footer. Every section opens with a dot label, then a plain heading.
+- Muted, natural palette with one vivid accent used only for small dots. No gradient spans more than 20% of the viewport.
 
 ## Output
 
@@ -230,9 +234,9 @@ One line of description above the artifact; nothing below.
 
 ## Motion layer
 
-Both `example.html` and `assets/template.html` carry the same motion layer (effects from unslop `.claude/skills/unslop/references/library/components/effects/`, MIT). Keep it:
+Both `example.html` and `assets/template.html` carry the same motion layer (patterns from unslop `.claude/skills/unslop/references/library/components/effects/`, MIT). One easing (`--ease`), three durations (`--t1` 160ms presses, `--t2` 240ms chip arrow, `--t3` 800ms entrances). Keep it:
 
-- **Hero entrance** (`split-text.html`, extended to keep the `<br>`): headline words rise in with a 60 ms stagger (`--stagger`, `--dur`, `--rise` on `[data-split]`), then tagline (`--d: 420ms`) and form (`--d: 520ms`) fade up, and the floor grid opens down from the horizon line.
-- **Ticker**: the existing COMING SOON marquee is the page's one looping effect; don't add another.
-- **Success feedback**: the confirmation line rises in when the form is accepted.
-- `prefers-reduced-motion: reduce`: no entrance, ticker stopped, everything visible at once. Content is never hidden without JS: `.js` is added in `<head>` and a 2 s fallback adds `.is-entered`.
+- **Hero entrance:** the image settles once (scale 1.04 to 1), then the two headline lines (`--d: 120ms`, `220ms`), the tagline (`360ms`) and the form panel (`480ms`) rise in.
+- **Feedback:** the submit button shows a spinner while busy; the success panel rises in and takes focus; the inline error appears beside the field.
+- No looping effects. The old COMING SOON ticker was removed.
+- `prefers-reduced-motion: reduce`: no entrance, everything visible at once. Content is never hidden without JS: `.js` is added in `<head>` and a 2s fallback adds `.is-entered`.

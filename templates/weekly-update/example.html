@@ -3,319 +3,631 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Run a Metrics Standup like a Data-Driven Ops Lead - Data, KPI &amp; finance</title>
+<title>Growth metrics standup · Week 28</title>
+<!--
+  Weekly update deck, Swiss ops board.
+  One family (Inter Tight, variable, loaded from the website library), 12-column grid inside a rounded frame,
+  stone and sage neutrals, one signal-orange accent that only marks the anomaly. Charts are inline SVG.
+  Keyboard: arrows, Space, PageUp/PageDown, Home, End. Works without JS as a horizontal scroll strip,
+  and as a vertical stack on phones.
+-->
 <style>
+  @font-face {
+    font-family: "Inter Tight";
+    src: url("../website-library/01-fernhollow-hospitality/fonts/inter-tight-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900; font-style: normal; font-display: swap;
+  }
   :root {
-    --bg: #0e0d12;
-    --paper: #19171f;
-    --paper-2: #221f2a;
-    --ink: #f4f0e6;
-    --muted: #a09aaf;
-    --line: #2c2935;
-    --accent: #ffcc4d;
-    --accent-2: #b388ff;
-    --display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --mono: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+    --page: #dcdbd4;          /* behind the frame */
+    --bg: #efeee9;            /* light slide */
+    --surface: #f8f7f3;       /* cards on a light slide */
+    --ink: #151613;
+    --ink-2: #3b3c37;
+    --muted: #64655d;
+    --line: rgb(21 22 19 / .12);
+    --sage: #a9ae9e;          /* neutral data series */
+    --sage-soft: #d6d9ce;
+    --dark: #151613;          /* dark slide */
+    --on-dark: #f1f1ec;
+    --on-dark-muted: #a6a89e;
+    --accent: #e4521d;        /* signal orange: the anomaly, nothing else */
+    --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+
+    /* one unit that scales with the viewport so a slide reads the same at 1280, 1440 and 1920 */
+    --u: min(1vw, 1.6vh);
+    --fs-hero: calc(var(--u) * 8.4);
+    --fs-giant: calc(var(--u) * 14);
+    --fs-h2: calc(var(--u) * 3.9);
+    --fs-h3: calc(var(--u) * 1.55);
+    --fs-num: calc(var(--u) * 3);
+    --fs-body: calc(var(--u) * 1.15);
+    --fs-small: calc(var(--u) * 0.92);
+    --gap: calc(var(--u) * 1.6);
+    --s1: calc(var(--u) * .5);
+    --s2: calc(var(--u) * 1);
+    --s3: calc(var(--u) * 1.6);
+    --s4: calc(var(--u) * 2.4);
+    --s5: calc(var(--u) * 3.6);
+    --r-frame: 28px;
+    --r-card: 18px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --t-fast: 160ms;
+    --t-mid: 320ms;
+    --t-slow: 640ms;
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--display); }
-  body { overflow: hidden; }
-  .deck {
-    display: flex;
-    width: 100vw; height: 100vh;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    background: var(--page); color: var(--ink);
+    font-family: var(--font); font-size: var(--fs-body); line-height: 1.5;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    display: flex; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
   }
-  .deck::-webkit-scrollbar { display: none; }
+  body::-webkit-scrollbar { display: none; }
+  h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+
+  /* ── slide + frame ─────────────────────────────────────────────── */
   .slide {
-    flex: 0 0 100vw; height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    padding: 56px 80px;
-    scroll-snap-align: start;
-    position: relative;
+    flex: 0 0 100vw; width: 100vw; height: 100vh; height: 100dvh;
+    scroll-snap-align: start; padding: 12px; position: relative;
   }
-  .slide-inner { width: 100%; max-width: 1100px; }
-  .crumb {
-    position: absolute; top: 24px; left: 32px;
-    font-family: var(--mono); font-size: 11px; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 0.1em;
+  .sf {
+    height: 100%; border-radius: var(--r-frame); background: var(--bg);
+    padding: calc(var(--u) * 2.4) calc(var(--u) * 3.6) calc(var(--u) * 2);
+    display: grid; grid-template-rows: auto 1fr auto; row-gap: var(--s4); overflow: hidden;
   }
-  .pageno {
-    position: absolute; bottom: 24px; right: 32px;
-    font-family: var(--mono); font-size: 11px; color: var(--muted);
+  .slide.dark .sf {
+    background: var(--dark); color: var(--on-dark);
+    --muted: var(--on-dark-muted); --line: rgb(241 241 236 / .14); --surface: #20211d; --ink-2: #d6d7cf;
   }
-  .nav {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-    display: flex; gap: 6px; z-index: 5;
-  }
-  .nav .dot {
-    width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2);
-    cursor: pointer;
-  }
-  .nav .dot.active { background: var(--accent); }
+  .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
 
-  /* Cover */
-  .cover { display: flex; flex-direction: column; gap: 28px; }
-  .cover .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); align-self: flex-start; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
-  .cover .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  .cover h1 { font-size: clamp(56px, 8vw, 110px); margin: 0; line-height: 0.96; letter-spacing: -0.03em; font-weight: 800; }
-  .cover h1 em { font-style: normal; color: var(--accent); }
-  .cover .meta { display: flex; gap: 36px; color: var(--muted); font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+  /* chrome: identical on every slide */
+  .chrome { font-size: var(--fs-small); color: var(--muted); align-items: baseline; }
+  .chrome.top { padding-bottom: var(--s2); border-bottom: 1px solid var(--line); }
+  .chrome.bot { padding-top: var(--s2); border-top: 1px solid var(--line); }
+  .ch-a { grid-column: 1 / 5; color: inherit; }
+  .ch-b { grid-column: 5 / 9; display: flex; align-items: center; gap: .6em; color: var(--ink); font-weight: 500; }
+  .slide.dark .ch-b { color: var(--on-dark); }
+  .ch-b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+  .ch-c { grid-column: 9 / 13; text-align: right; }
+  .pg { grid-column: 9 / 13; text-align: right; color: var(--ink); font-weight: 500; }
+  .slide.dark .pg { color: var(--on-dark); }
 
-  /* Headline */
-  .headline { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
-  .headline-num { font-size: clamp(120px, 18vw, 220px); line-height: 0.9; letter-spacing: -0.04em; font-weight: 800; color: var(--accent); }
-  .headline-num small { display: block; font-size: 18px; color: var(--muted); font-weight: 400; letter-spacing: 0; margin-top: 12px; font-family: var(--mono); text-transform: uppercase; }
-  .headline-text h2 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 700; }
-  .headline-text p { color: var(--muted); font-size: 18px; max-width: 36ch; line-height: 1.5; }
+  .body { align-content: center; row-gap: var(--s4); }
 
-  /* Section title */
-  .section-title { font-size: clamp(32px, 4vw, 56px); margin: 0 0 36px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }
-  .section-title em { font-style: normal; color: var(--accent); }
+  /* type */
+  .hero-h { font-size: var(--fs-hero); line-height: .94; letter-spacing: -0.045em; font-weight: 600; }
+  .hero-h .tone { color: #83847b; }
+  .h2 { font-size: var(--fs-h2); line-height: 1; letter-spacing: -0.035em; }
+  .h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.015em; font-weight: 600; }
+  .lead { font-size: calc(var(--fs-body) * 1.2); line-height: 1.45; color: var(--ink-2); max-width: 46ch; }
+  .muted { color: var(--muted); }
+  .small { font-size: var(--fs-small); color: var(--muted); }
+  .giant { font-size: var(--fs-giant); line-height: .82; letter-spacing: -0.06em; font-weight: 500; }
+  .giant sup { font-size: .28em; letter-spacing: -0.02em; vertical-align: top; position: relative; top: .25em; margin-left: -.04em; font-weight: 500; }
+  .num { font-size: var(--fs-num); line-height: 1; letter-spacing: -0.04em; font-weight: 500; }
+  .chg { font-size: var(--fs-small); font-weight: 500; white-space: nowrap; }
+  .flag { display: inline-flex; align-items: center; gap: .45em; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+  .flag::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: var(--accent); }
+  .slide.dark .flag, .card.ink .flag { color: var(--on-dark); }
 
-  /* Lists of items */
-  .item-list { display: flex; flex-direction: column; gap: 14px; }
-  .item { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; padding: 22px 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
-  .item-num { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .item-title { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
-  .item-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-  .av-row { display: flex; }
-  .av { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--paper); margin-left: -8px; font-size: 11px; font-weight: 700; color: var(--bg); display: inline-flex; align-items: center; justify-content: center; background: var(--accent); }
+  /* cards */
+  .card { background: var(--surface); border-radius: var(--r-card); padding: var(--s3);
+    box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / .04);
+    transition: transform var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease); }
+  @media (hover: hover) {
+    .card.lift:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--line), 0 14px 32px -12px rgb(21 22 19 / .22); }
+  }
+  .card.ink { background: var(--dark); color: var(--on-dark); --muted: var(--on-dark-muted); --line: rgb(241 241 236 / .14); box-shadow: none; }
+
+  /* cover */
+  .meta4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); padding-top: var(--s3); border-top: 1px solid var(--line); }
+  .meta4 dt { font-size: var(--fs-small); color: var(--muted); }
+  .meta4 dd { margin: .2em 0 0; font-weight: 500; }
+  .kpis { display: grid; gap: 0; }
+  .kpi { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--s1) var(--s2); padding: var(--s2) 0; border-top: 1px solid var(--line); }
+  .kpi:first-of-type { border-top: 0; }
+  .kpi .lbl { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--muted); }
+  .kpi .num { font-size: calc(var(--fs-num) * .8); }
+
+  /* charts */
+  svg.chart { width: 100%; height: auto; display: block; overflow: visible; font-family: var(--font); }
+  .chart .grid line { stroke: var(--line); stroke-width: 1; }
+  .chart .axis text { font-size: 12px; fill: var(--muted); }
+  .chart .series { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .series.hot { stroke: var(--accent); stroke-width: 3; }
+  .chart .series.proj { stroke: var(--accent); stroke-dasharray: 6 6; stroke-width: 2.5; }
+  .chart .ref { stroke: var(--muted); stroke-dasharray: 3 5; stroke-width: 1.5; }
+  .chart .ref-t { font-size: 12px; fill: var(--muted); }
+  .chart .pt { fill: var(--ink); }
+  .chart .pt.hot { fill: var(--accent); }
+  .chart .ann { font-size: 15px; font-weight: 600; fill: var(--ink); }
+  .slide.dark .chart .series { stroke: var(--on-dark); }
+  .slide.dark .chart .pt { fill: var(--on-dark); }
+  .slide.dark .chart .ann { fill: var(--on-dark); }
+  .spark { width: 100%; max-width: 132px; height: auto; display: block; }
+  .spark polyline { fill: none; stroke: var(--sage); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .spark polyline.hot { stroke: var(--accent); }
+
+  /* metric table */
+  table.metrics { width: 100%; border-collapse: collapse; }
+  .metrics th { text-align: left; font-size: var(--fs-small); font-weight: 500; color: var(--muted); padding: 0 var(--s2) var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .metrics td { padding: var(--s3) var(--s2) var(--s3) 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .metrics td:first-child { font-weight: 600; font-size: calc(var(--fs-body) * 1.15); letter-spacing: -0.01em; }
+  .metrics .num { font-size: calc(var(--fs-num) * .78); }
+  .metrics tr.out td { background: rgb(228 82 29 / .07); }
+  .metrics tr.out td:first-child { border-radius: 12px 0 0 12px; padding-left: var(--s2); }
+  .metrics tr.out td:last-child { border-radius: 0 12px 12px 0; }
+  .metrics td:first-child { padding-left: var(--s2); }
+  .metrics th:first-child { padding-left: var(--s2); }
+
+  /* driver tree */
+  .tree { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--gap); align-items: stretch; }
+  .root { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s3); }
+  .branches { display: grid; gap: var(--s2); position: relative; padding-left: var(--s4); }
+  .branches::before { content: ""; position: absolute; left: 0; top: 16%; bottom: 16%; border-left: 1.5px solid var(--ink); }
+  .branches::after { content: ""; position: absolute; left: calc(var(--gap) * -1); width: var(--gap); top: 50%; border-top: 1.5px solid var(--ink); }
+  .br .avs { justify-content: flex-end; }
+  .br { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 11) 96px; align-items: center; gap: var(--s3); }
+  .br::before { content: ""; position: absolute; left: calc(var(--s4) * -1); top: 50%; width: calc(var(--s4) - 6px); border-top: 1.5px solid var(--ink); }
+  .br .card { padding: var(--s2) var(--s3); }
+  .br .why { font-size: var(--fs-small); color: var(--muted); margin-top: .25em; }
+  .share { display: grid; gap: .35em; }
+  .bar { height: 10px; border-radius: 99px; background: var(--sage-soft); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: inherit; background: var(--sage); transform-origin: left; }
+  .bar i.hot { background: var(--accent); }
+  .avs { display: flex; }
+  .av { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 600;
+    background: var(--sage-soft); color: var(--ink); box-shadow: 0 0 0 2px var(--surface); margin-left: -8px; }
   .av:first-child { margin-left: 0; }
-  .av-2 { background: var(--accent-2); color: white; }
-  .av-3 { background: #ff6f91; color: white; }
+  .av.d { background: var(--ink); color: var(--on-dark); }
 
-  /* Blocked */
-  .blocked-block { padding: 36px 40px; background: linear-gradient(135deg, rgba(255,111,145,0.18), rgba(255,204,77,0.08)); border: 1px solid rgba(255,111,145,0.4); border-radius: 18px; }
-  .blocked-block h3 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
-  .blocked-block p { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
-  .blocked-ask { display: inline-flex; padding: 10px 22px; background: var(--accent); color: var(--bg); border-radius: 999px; font-weight: 600; font-size: 14px; }
+  /* anomaly decision */
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .opt { border-radius: 8px; padding: var(--s2) var(--s3); box-shadow: 0 0 0 1px var(--line); }
+  .opt b { display: block; font-weight: 600; margin-bottom: .2em; }
+  .deadline { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding-bottom: var(--s2); border-bottom: 1px solid var(--line); }
 
-  /* Charts */
-  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .chart { padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
-  .chart h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
-  .chart .sub { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-  .chart svg { width: 100%; height: 220px; display: block; margin-top: 16px; }
-  .big-num { font-size: 72px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--accent); margin-top: 16px; }
-  .delta { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-top: 8px; }
-  .delta.warn { color: #ff6f91; }
+  /* side stats */
+  .stack { display: grid; gap: 0; align-content: start; }
+  .stack > div { padding: var(--s3) 0; border-top: 1px solid var(--line); }
+  .stack > div:first-child { border-top: 0; padding-top: 0; }
 
-  /* Asks */
-  .asks { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .ask { padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 14px; }
-  .ask .who { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
-  .ask h3 { font-size: 22px; line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
-  .ask p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+  /* owners */
+  .owners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+  .owner { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s3); min-height: calc(var(--u) * 26); }
+  .who { display: flex; align-items: center; gap: .6em; font-weight: 600; }
+  .owner p { color: var(--muted); font-size: calc(var(--fs-body) * .95); margin-top: var(--s2); }
+  .due { display: flex; justify-content: space-between; padding-top: var(--s2); border-top: 1px solid var(--line); font-size: var(--fs-small); }
+  .due span:last-child { color: var(--ink); font-weight: 500; }
 
-  /* Closer */
-  .closer { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
-  .closer h2 { font-size: clamp(44px, 6vw, 84px); margin: 0; line-height: 1.05; letter-spacing: -0.025em; font-weight: 800; }
-  .closer h2 em { font-style: normal; color: var(--accent); }
-  .closer p { color: var(--muted); font-size: 18px; max-width: 56ch; }
-  .closer .signature { display: flex; align-items: center; gap: 14px; padding-top: 24px; border-top: 1px solid var(--line); width: 100%; }
-  .closer .signature .av { width: 44px; height: 44px; font-size: 16px; }
-  .closer .signature strong { display: block; font-size: 16px; }
-  .closer .signature span { color: var(--muted); font-size: 13px; }
+  /* closing timeline */
+  .steps { display: grid; gap: 0; }
+  .step { display: grid; grid-template-columns: 7.5em 1fr; gap: var(--s2); padding: var(--s3) 0; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: 0; padding-top: 0; }
+  .step .when { color: var(--muted); font-weight: 500; }
+  .sig { display: flex; align-items: center; gap: var(--s2); }
+  .sig .av { width: 48px; height: 48px; font-size: 15px; box-shadow: none; background: var(--on-dark); color: var(--dark); }
 
+  /* ── deck controls (fixed) ─────────────────────────────────────── */
+  .deck-nav { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 10;
+    display: flex; gap: 6px; padding: 5px; border-radius: 999px;
+    background: rgb(21 22 19 / .78); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 0 0 1px rgb(241 241 236 / .12), 0 8px 24px -10px rgb(21 22 19 / .4); }
+  .deck-nav button { width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--on-dark); color: var(--ink); display: grid; place-items: center;
+    transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+  .deck-nav button:first-child { background: transparent; color: var(--on-dark); }
+  .deck-nav button:active { transform: scale(.96); }
+  .deck-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) { .deck-nav button:hover svg { transform: translateX(2px); } .deck-nav button:first-child:hover svg { transform: translateX(-2px); } }
+  .deck-nav svg { width: 18px; height: 18px; transition: transform var(--t-fast) var(--ease); }
+  .deck-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--ink); z-index: 10; transition: width var(--t-mid) var(--ease); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ── motion: settle in when a slide comes into view (JS adds .js) ── */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+    .js .rv { transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+    .js .slide:not(.is-in) .rv { opacity: 0; transform: translateY(14px); }
+    .js .draw { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms var(--ease) 240ms; }
+    .js .slide:not(.is-in) .draw { stroke-dashoffset: 1; }
+    .js .bar i { transition: transform 900ms var(--ease) 300ms; }
+    .js .slide:not(.is-in) .bar i { transform: scaleX(0); }
+  }
+
+  /* ── phones: a vertical stack of slides, no fixed controls ──────── */
   @media (max-width: 760px) {
-    .slide { padding: 48px 28px; }
-    .headline { grid-template-columns: 1fr; }
-    .chart-grid, .asks { grid-template-columns: 1fr; }
+    :root { --fs-hero: 54px; --fs-giant: 112px; --fs-h2: 34px; --fs-h3: 19px; --fs-num: 34px; --fs-body: 16px; --fs-small: 13px;
+      --gap: 14px; --s1: 6px; --s2: 12px; --s3: 18px; --s4: 24px; --s5: 32px; --r-frame: 24px; }
+    body { display: block; overflow-x: hidden; overflow-y: auto; scroll-snap-type: none; }
+    .slide { width: 100%; height: auto; padding: 8px; }
+    .sf { padding: 20px; min-height: 0; }
+    .row > * { grid-column: 1 / -1 !important; }
+    .ch-b, .ch-c { display: none !important; }
+    .pg { text-align: right; grid-column: 1 / -1; }
+    .chrome.bot .small { display: none; }
+    .meta4 { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+    .tree { grid-template-columns: 1fr; row-gap: 16px; }
+    .branches { padding-left: 0; }
+    .branches::before, .branches::after, .br::before { display: none; }
+    .br { grid-template-columns: 1fr auto; gap: 10px 16px; align-items: end; }
+    .br .card { grid-column: 1 / -1; }
+    .owners { grid-template-columns: 1fr; }
+    .owner { min-height: 0; }
+    .options { grid-template-columns: 1fr; }
+    .metrics thead { display: none; }
+    .metrics tr { display: grid; grid-template-columns: 1fr auto; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .metrics td { border: 0; padding: 4px 0 !important; background: none !important; }
+    .metrics td:first-child { grid-column: 1 / -1; }
+    .metrics td.sp, .metrics td.rd { display: none; }
+    .deck-nav, .deck-progress { display: none; }
+    .chart .axis text, .chart .ref-t { font-size: 22px; }
+    .chart .ann { font-size: 26px !important; }
+    figcaption .small { display: none; }
   }
 </style>
 </head>
 <body>
-<div class="deck" id="deck">
 
-  <!-- 1. Cover -->
-  <section class="slide">
-    <span class="crumb">Data, KPI &amp; Finance · standup</span>
-    <div class="slide-inner cover">
-      <div class="badge"><span class="dot"></span>Week 28 · Jul 6 → 10</div>
-      <h1>One number, <em>one decision</em>.</h1>
-      <div class="meta">
-        <span>Author · Ops &amp; Growth analytics</span>
-        <span>Audience · Ops + Growth leadership</span>
-        <span>5 min read</span>
+<!-- 01 Cover -->
+<section class="slide light" data-screen-label="01 Cover">
+  <div class="sf">
+    <header class="row chrome top"><span class="ch-a">Growth metrics standup</span><span class="ch-b">Week 28</span><span class="ch-c">Jul 6–10, 2026</span></header>
+    <div class="row body">
+      <div style="grid-column: 1 / 9; display: grid; gap: var(--s5); align-content: center;">
+        <h1 class="hero-h rv">One number,<br><span class="tone">one decision.</span></h1>
+        <p class="lead rv" style="--d:1">Stars are up and conversion is down. One platform explains most of the drop, and fixing it is this week's call.</p>
+        <dl class="meta4 rv" style="--d:2; margin:0">
+          <div><dt>Week</dt><dd>28 · Jul 6–10</dd></div>
+          <div><dt>Author</dt><dd>Ops &amp; Growth analytics</dd></div>
+          <div><dt>Audience</dt><dd>Ops + Growth leads</dd></div>
+          <div><dt>Read time</dt><dd>5 minutes</dd></div>
+        </dl>
       </div>
-    </div>
-    <span class="pageno">01 / 08</span>
-  </section>
-
-  <!-- 2. Headline number -->
-  <section class="slide">
-    <span class="crumb">Headline answer</span>
-    <div class="slide-inner headline">
-      <div class="headline-num">41%<small>Signup → first-render conversion, −6pp WoW</small></div>
-      <div class="headline-text">
-        <h2>The stars are up. The unit economics aren't.</h2>
-        <p>GitHub stars grew 1.3% WoW to 68.4K, but signup-to-first-render conversion fell to 41% from 47% — the third straight week that step alone has dropped.</p>
-      </div>
-    </div>
-    <span class="pageno">02 / 08</span>
-  </section>
-
-  <!-- 3. Metric proof -->
-  <section class="slide">
-    <span class="crumb">Metric proof</span>
-    <div class="slide-inner">
-      <h2 class="section-title">The proof, <em>line by line</em>.</h2>
-      <div class="item-list">
-        <div class="item"><span class="item-num">01</span><span class="item-title">Weekly active builders — 14,220 sessions, +4% WoW</span><span class="item-meta">Core · Activation</span></div>
-        <div class="item"><span class="item-num">02</span><span class="item-title">Signup → first-render conversion — 41%, −6pp WoW</span><span class="item-meta">Funnel · Down</span></div>
-        <div class="item"><span class="item-num">03</span><span class="item-title">BYOK agent connections — 9,800 linked keys across 21 agents, +2%</span><span class="item-meta">Agents · Flat</span></div>
-        <div class="item"><span class="item-num">04</span><span class="item-title">Plugin installs — 214,000 cumulative, +11,400 this week</span><span class="item-meta">Distribution</span></div>
-      </div>
-    </div>
-    <span class="pageno">03 / 08</span>
-  </section>
-
-  <!-- 4. Driver tree -->
-  <section class="slide">
-    <span class="crumb">Driver tree</span>
-    <div class="slide-inner">
-      <h2 class="section-title">Why conversion <em>slipped</em>.</h2>
-      <div class="item-list">
-        <div class="item"><span class="item-num">01</span><span class="item-title">Default agent timeout raised p95 render latency 8.1s → 14.4s</span><div class="av-row"><span class="av">OD</span></div></div>
-        <div class="item"><span class="item-num">02</span><span class="item-title">61% of the drop concentrates in Safari desktop, React-based templates</span><div class="av-row"><span class="av av-2">MR</span><span class="av">SL</span></div></div>
-        <div class="item"><span class="item-num">03</span><span class="item-title">New od-reframe flow added one extra confirm step before render</span><div class="av-row"><span class="av av-2">CA</span></div></div>
-        <div class="item"><span class="item-num">04</span><span class="item-title">Everything else — agent choice, BYOK setup, plugin discovery — flat WoW</span><div class="av-row"><span class="av av-3">PB</span></div></div>
-      </div>
-    </div>
-    <span class="pageno">04 / 08</span>
-  </section>
-
-  <!-- 5. The anomaly -->
-  <section class="slide">
-    <span class="crumb">The anomaly</span>
-    <div class="slide-inner">
-      <h2 class="section-title">One thing broke the <em>pattern</em>.</h2>
-      <div class="blocked-block">
-        <h3>Safari desktop first-render latency nearly doubled.</h3>
-        <p>Every other channel held steady or improved this week. Safari desktop alone jumped from 8.1s to 14.4s p95, and it's driving almost two-thirds of the conversion drop. That forces a call: roll back the <code style="font-family: var(--mono);">od-reframe</code> confirm step, or ship a Safari-specific render path before Friday's release cut.</p>
-        <span class="blocked-ask">Decision needed: roll back or patch by Thu 18:00</span>
-      </div>
-    </div>
-    <span class="pageno">05 / 08</span>
-  </section>
-
-  <!-- 6. Forecast -->
-  <section class="slide">
-    <span class="crumb">Forecast</span>
-    <div class="slide-inner">
-      <h2 class="section-title">If we don't fix it by <em>Friday</em>.</h2>
-      <div class="chart-grid">
-        <div class="chart">
-          <h4>First-render conversion · 4-week trailing</h4>
-          <div class="sub">Higher is better</div>
-          <svg viewBox="0 0 600 220" preserveAspectRatio="none">
-            <defs><linearGradient id="lg1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ffcc4d" stop-opacity="0.4"/><stop offset="100%" stop-color="#ffcc4d" stop-opacity="0"/></linearGradient></defs>
-            <polygon fill="url(#lg1)" points="20,210 20,60 110,72 200,90 290,108 380,124 470,148 560,164 580,164 580,210" />
-            <polyline fill="none" stroke="#ffcc4d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
-              points="20,60 110,72 200,90 290,108 380,124 470,148 560,164" />
-            <circle cx="560" cy="164" r="5" fill="#ffcc4d"/>
-          </svg>
-          <div class="big-num">41%</div>
-          <div class="delta">▼ −6pp this week, tracking to 33% by month end if unresolved</div>
+      <aside class="card ink rv" style="grid-column: 9 / 13; --d:2; align-self: center;" aria-label="This week at a glance">
+        <p class="small" style="margin-bottom: var(--s1)">This week at a glance</p>
+        <div class="kpis">
+          <div class="kpi"><span class="lbl">Weekly active builders</span><span class="num">14,220</span><span class="chg">+4% WoW</span></div>
+          <div class="kpi"><span class="lbl">Signup to first render</span><span class="num">41%</span><span class="flag">−6 pp</span></div>
+          <div class="kpi"><span class="lbl">BYOK agent connections</span><span class="num">9,800</span><span class="chg">+2% WoW</span></div>
+          <div class="kpi"><span class="lbl">Plugin installs, total</span><span class="num">214K</span><span class="chg">+11.4K</span></div>
         </div>
-        <div class="chart">
-          <h4>p95 render latency · Safari desktop</h4>
-          <div class="sub">Lower is better</div>
-          <svg viewBox="0 0 600 220" preserveAspectRatio="none">
-            <defs><linearGradient id="lg2" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#b388ff" stop-opacity="0.4"/><stop offset="100%" stop-color="#b388ff" stop-opacity="0"/></linearGradient></defs>
-            <polygon fill="url(#lg2)" points="20,210 20,160 110,150 200,140 290,124 380,108 470,80 560,52 580,52 580,210" />
-            <polyline fill="none" stroke="#b388ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
-              points="20,160 110,150 200,140 290,124 380,108 470,80 560,52" />
-            <circle cx="560" cy="52" r="5" fill="#b388ff"/>
-          </svg>
-          <div class="big-num" style="color: #b388ff;">14.4s</div>
-          <div class="delta">▲ +78% WoW, breaches the 12s render SLA</div>
+      </aside>
+    </div>
+    <footer class="row chrome bot"><span class="ch-a small" style="grid-column: 1 / 9">Source: product analytics warehouse, pulled Fri Jul 10, 09:00</span><span class="pg">01 / 08</span></footer>
+  </div>
+</section>
+
+<!-- 02 Headline answer -->
+<section class="slide light" data-screen-label="02 Headline">
+  <div class="sf">
+    <header class="row chrome top"><span class="ch-a">Growth metrics standup</span><span class="ch-b">Headline answer</span><span class="ch-c">Week 28</span></header>
+    <div class="row body" style="align-items: end;">
+      <div style="grid-column: 1 / 6; display: grid; gap: var(--s4);">
+        <p class="giant rv">41<sup>%</sup></p>
+        <p class="rv" style="--d:1; font-weight: 500;">Signup to first-render conversion, down from 47% last week.</p>
+        <h2 class="h3 rv" style="--d:2; font-size: calc(var(--fs-h3) * 1.25); max-width: 18ch;">The stars are up. The unit economics aren't.</h2>
+        <p class="muted rv" style="--d:3; max-width: 40ch;">GitHub stars grew 1.3% to 68.4K, but this is the third straight week the signup to first-render step has dropped.</p>
+      </div>
+      <figure class="card rv" style="grid-column: 6 / 13; margin: 0; --d:1;">
+        <figcaption style="display:flex; justify-content: space-between; align-items: baseline; gap: 1em; margin-bottom: var(--s2);">
+          <span class="h3" style="font-size: var(--fs-body);">Signup to first render, weekly</span>
+          <span class="small">Higher is better</span>
+        </figcaption>
+        <svg class="chart" viewBox="0 0 640 320" role="img" aria-label="Line chart: conversion held between 50 and 51 percent from week 21 to 25, then fell to 49, 47 and 41 percent in weeks 26 to 28.">
+          <g class="grid"><line x1="48" x2="620" y1="20" y2="20"/><line x1="48" x2="620" y1="85" y2="85"/><line x1="48" x2="620" y1="150" y2="150"/><line x1="48" x2="620" y1="215" y2="215"/><line x1="48" x2="620" y1="280" y2="280"/></g>
+          <g class="axis" text-anchor="end"><text x="38" y="24">55%</text><text x="38" y="89">50%</text><text x="38" y="154">45%</text><text x="38" y="219">40%</text><text x="38" y="284">35%</text></g>
+          <g class="axis" text-anchor="middle"><text x="60" y="306">W21</text><text x="137" y="306">W22</text><text x="214" y="306">W23</text><text x="291" y="306">W24</text><text x="369" y="306">W25</text><text x="446" y="306">W26</text><text x="523" y="306">W27</text><text x="600" y="306">W28</text></g>
+          <polyline class="series draw" pathLength="1" points="60,85 137,72 214,72 291,85 369,72 446,98 523,124"/>
+          <polyline class="series hot draw" pathLength="1" points="523,124 600,202"/>
+          <circle class="pt" cx="523" cy="124" r="4"/>
+          <circle class="pt hot" cx="600" cy="202" r="6"/>
+          <text class="ann" x="590" y="236" text-anchor="end">41%, −6 pp</text>
+          <text class="ref-t" x="523" y="110" text-anchor="middle">47%</text>
+        </svg>
+      </figure>
+    </div>
+    <footer class="row chrome bot"><span class="ch-a small" style="grid-column: 1 / 9">Conversion = accounts with a first render within 24 h ÷ new signups</span><span class="pg">02 / 08</span></footer>
+  </div>
+</section>
+
+<!-- 03 Metric proof -->
+<section class="slide light" data-screen-label="03 Metric proof">
+  <div class="sf">
+    <header class="row chrome top"><span class="ch-a">Growth metrics standup</span><span class="ch-b">Metric proof</span><span class="ch-c">Week 28</span></header>
+    <div class="row body">
+      <h2 class="h2 rv" style="grid-column: 1 / 7;">Four numbers, one outlier.</h2>
+      <p class="muted rv" style="grid-column: 8 / 13; align-self: end; --d:1;">Three of the four core metrics grew. The funnel step between signup and first render is the only one moving the wrong way.</p>
+      <div class="rv" style="grid-column: 1 / 13; --d:2;">
+        <table class="metrics">
+          <thead><tr><th>Metric</th><th>This week</th><th>Change</th><th>Last 8 weeks</th><th>Read</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Weekly active builders</td><td><span class="num">14,220</span> <span class="small">sessions</span></td><td class="chg">+4% WoW</td>
+              <td class="sp"><svg class="spark" viewBox="0 0 120 32" aria-hidden="true"><polyline points="4,24 20,22 36,23 52,20 68,18 84,17 100,14 116,10"/></svg></td>
+              <td class="rd small">Core activation, steady climb</td>
+            </tr>
+            <tr class="out">
+              <td>Signup to first render</td><td><span class="num">41%</span></td><td><span class="flag">−6 pp WoW</span></td>
+              <td class="sp"><svg class="spark" viewBox="0 0 120 32" aria-hidden="true"><polyline class="hot" points="4,9 20,7.6 36,7.6 52,9 68,7.6 84,10.4 100,13.2 116,21.6"/></svg></td>
+              <td class="rd small" style="color: var(--ink); font-weight: 500;">Outlier, third weekly drop</td>
+            </tr>
+            <tr>
+              <td>BYOK agent connections</td><td><span class="num">9,800</span> <span class="small">keys · 21 agents</span></td><td class="chg">+2% WoW</td>
+              <td class="sp"><svg class="spark" viewBox="0 0 120 32" aria-hidden="true"><polyline points="4,17 20,17 36,16 52,17 68,16 84,16 100,15 116,15"/></svg></td>
+              <td class="rd small">Flat, within normal range</td>
+            </tr>
+            <tr>
+              <td>Plugin installs</td><td><span class="num">214,000</span> <span class="small">total</span></td><td class="chg">+11,400</td>
+              <td class="sp"><svg class="spark" viewBox="0 0 120 32" aria-hidden="true"><polyline points="4,26 20,24 36,22 52,20 68,17 84,15 100,12 116,8"/></svg></td>
+              <td class="rd small">Distribution, on plan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="row chrome bot"><span class="ch-a small" style="grid-column: 1 / 9">WoW = week over week · pp = percentage points</span><span class="pg">03 / 08</span></footer>
+  </div>
+</section>
+
+<!-- 04 Driver tree -->
+<section class="slide light" data-screen-label="04 Driver tree">
+  <div class="sf">
+    <header class="row chrome top"><span class="ch-a">Growth metrics standup</span><span class="ch-b">Driver tree</span><span class="ch-c">Week 28</span></header>
+    <div class="row body">
+      <h2 class="h2 rv" style="grid-column: 1 / 8;">Why conversion slipped.</h2>
+      <div class="tree rv" style="grid-column: 1 / 13; --d:1;">
+        <div class="root card ink">
+          <p class="small">Signup to first render</p>
+          <p class="giant" style="font-size: calc(var(--fs-giant) * .5);">−6<sup>pp</sup></p>
+          <p class="small">47% → 41%, week 27 to week 28</p>
+        </div>
+        <div class="branches">
+          <div class="br">
+            <div class="card"><p class="h3" style="font-size: var(--fs-body);">Render latency on Safari desktop</p><p class="why">The default agent timeout raised p95 render time from 8.1 s to 14.4 s, mostly in React-based templates.</p></div>
+            <div class="share"><span class="small">Share of the drop</span><div class="bar"><i class="hot" style="width: 61%"></i></div><span style="font-weight: 600;">61%</span></div>
+            <div class="avs"><span class="av d">OD</span><span class="av">MR</span><span class="av">SL</span></div>
+          </div>
+          <div class="br">
+            <div class="card"><p class="h3" style="font-size: var(--fs-body);">Extra confirm step in od-reframe</p><p class="why">The new flow added one confirmation before the first render. Its share sits inside the remaining 39%.</p></div>
+            <div class="share"><span class="small">Share of the drop</span><div class="bar"><i style="width: 39%"></i></div><span style="font-weight: 600;">≤ 39%</span></div>
+            <div class="avs"><span class="av">CA</span></div>
+          </div>
+          <div class="br">
+            <div class="card"><p class="h3" style="font-size: var(--fs-body);">Everything else</p><p class="why">Agent choice, BYOK setup and plugin discovery were flat week over week.</p></div>
+            <div class="share"><span class="small">Share of the drop</span><div class="bar"><i style="width: 0%"></i></div><span style="font-weight: 600;">Flat</span></div>
+            <div class="avs"><span class="av">PB</span></div>
+          </div>
         </div>
       </div>
     </div>
-    <span class="pageno">06 / 08</span>
-  </section>
+    <footer class="row chrome bot"><span class="ch-a small" style="grid-column: 1 / 9">Attribution from a platform and template split of the funnel, weeks 27 and 28</span><span class="pg">04 / 08</span></footer>
+  </div>
+</section>
 
-  <!-- 7. Recommended move -->
-  <section class="slide">
-    <span class="crumb">Recommended move</span>
-    <div class="slide-inner">
-      <h2 class="section-title">The one decision, <em>and who owns it</em>.</h2>
-      <div class="asks">
-        <div class="ask">
-          <div class="who"><span class="av av-2">EN</span>Engineering</div>
-          <h3>Ship the Safari-specific fallback render path by Thursday EOD.</h3>
-          <p>Bypasses the timeout path causing the 14.4s p95 without touching the other 39% of the drop.</p>
+<!-- 05 The anomaly -->
+<section class="slide dark" data-screen-label="05 Anomaly">
+  <div class="sf">
+    <header class="row chrome top"><span class="ch-a">Growth metrics standup</span><span class="ch-b">The anomaly</span><span class="ch-c">Week 28</span></header>
+    <div class="row body" style="align-items: center;">
+      <div style="grid-column: 1 / 6; display: grid; gap: var(--s4);">
+        <h2 class="h2 rv">Safari desktop render time nearly doubled.</h2>
+        <p class="muted rv" style="--d:1;">Every other platform held steady or improved. Safari desktop alone jumped from 8.1 s to 14.4 s at p95 and drives almost two thirds of the conversion drop.</p>
+        <div class="card rv" style="--d:2; display: grid; gap: var(--s2);">
+          <div class="deadline"><span style="font-weight: 600;">Decision needed</span><span class="flag">Thu 18:00</span></div>
+          <div class="options">
+            <div class="opt"><b>Roll back</b><span class="small">Remove the od-reframe confirm step</span></div>
+            <div class="opt"><b>Patch</b><span class="small">Ship a Safari render path before Friday's cut</span></div>
+          </div>
         </div>
-        <div class="ask">
-          <div class="who"><span class="av av-3">PM</span>Product</div>
-          <h3>Pull the extra confirm step from od-reframe pending re-test.</h3>
-          <p>It was added for clarity, not speed — re-run the A/B once the Safari fix lands.</p>
-        </div>
-        <div class="ask">
+      </div>
+      <figure class="rv" style="grid-column: 7 / 13; margin: 0; --d:1;">
+        <figcaption style="display:flex; justify-content: space-between; align-items: baseline; gap: 1em; margin-bottom: var(--s2);">
+          <span style="font-weight: 600;">p95 first-render time, Safari desktop</span><span class="small">Lower is better</span>
+        </figcaption>
+        <svg class="chart" viewBox="0 0 640 350" role="img" aria-label="Line chart: Safari desktop p95 render time stayed near 8 seconds from week 23 to 27, then rose to 14.4 seconds in week 28, above the 12 second SLA.">
+          <g class="grid"><line x1="48" x2="620" y1="30" y2="30"/><line x1="48" x2="620" y1="102.5" y2="102.5"/><line x1="48" x2="620" y1="175" y2="175"/><line x1="48" x2="620" y1="247.5" y2="247.5"/><line x1="48" x2="620" y1="320" y2="320"/></g>
+          <g class="axis" text-anchor="end"><text x="38" y="34">16 s</text><text x="38" y="106">12 s</text><text x="38" y="179">8 s</text><text x="38" y="251">4 s</text><text x="38" y="324">0 s</text></g>
+          <g class="axis" text-anchor="middle"><text x="60" y="344">W23</text><text x="168" y="344">W24</text><text x="276" y="344">W25</text><text x="384" y="344">W26</text><text x="492" y="344">W27</text><text x="600" y="344">W28</text></g>
+          <line class="ref" x1="48" x2="620" y1="102.5" y2="102.5"/>
+          <text class="ref-t" x="56" y="94">Render SLA, 12 s</text>
+          <polyline class="series draw" pathLength="1" points="60,171.4 168,175 276,173.2 384,176.8 492,173.2"/>
+          <polyline class="series hot draw" pathLength="1" points="492,173.2 600,59"/>
+          <circle class="pt" cx="492" cy="173.2" r="4"/>
+          <circle class="pt hot" cx="600" cy="59" r="6"/>
+          <text class="ann" x="588" y="50" text-anchor="end" style="font-size: 22px;">14.4 s, +78%</text>
+          <text class="ref-t" x="492" y="198" text-anchor="middle">8.1 s</text>
+        </svg>
+      </figure>
+    </div>
+    <footer class="row chrome bot"><span class="ch-a small" style="grid-column: 1 / 9">p95 over all first renders started from Safari 17 and 18 on macOS</span><span class="pg">05 / 08</span></footer>
+  </div>
+</section>
+
+<!-- 06 Forecast -->
+<section class="slide light" data-screen-label="06 Forecast">
+  <div class="sf">
+    <header class="row chrome top"><span class="ch-a">Growth metrics standup</span><span class="ch-b">Forecast</span><span class="ch-c">Week 28</span></header>
+    <div class="row body">
+      <h2 class="h2 rv" style="grid-column: 1 / 9;">Left alone, conversion reaches 33% by month end.</h2>
+      <figure class="card rv" style="grid-column: 1 / 9; margin: 0; --d:1;">
+        <figcaption style="display:flex; justify-content: space-between; align-items: baseline; gap: 1em; margin-bottom: var(--s2);">
+          <span style="font-weight: 600;">Signup to first render, actual and projected</span><span class="small">Dashed = projection if unresolved</span>
+        </figcaption>
+        <svg class="chart" viewBox="0 0 640 312" role="img" aria-label="Line chart: actual conversion to 41 percent in week 28, projected to fall to 38, 35.5 and 33 percent by week 31 if unresolved, below the 45 percent line where paid spend resumes.">
+          <g class="grid"><line x1="48" x2="620" y1="20" y2="20"/><line x1="48" x2="620" y1="72" y2="72"/><line x1="48" x2="620" y1="124" y2="124"/><line x1="48" x2="620" y1="176" y2="176"/><line x1="48" x2="620" y1="228" y2="228"/><line x1="48" x2="620" y1="280" y2="280"/></g>
+          <g class="axis" text-anchor="end"><text x="38" y="24">55%</text><text x="38" y="76">50%</text><text x="38" y="128">45%</text><text x="38" y="180">40%</text><text x="38" y="232">35%</text><text x="38" y="284">30%</text></g>
+          <g class="axis" text-anchor="middle"><text x="60" y="302">W21</text><text x="168" y="302">W23</text><text x="276" y="302">W25</text><text x="384" y="302">W27</text><text x="438" y="302" style="fill: var(--ink); font-weight: 600;">Now</text><text x="492" y="302">W29</text><text x="600" y="302">W31</text></g>
+          <line x1="438" x2="438" y1="20" y2="280" stroke="var(--line)" stroke-width="1.5"/>
+          <line class="ref" x1="48" x2="620" y1="124" y2="124"/>
+          <text class="ref-t" x="56" y="116">45%: paid spend resumes</text>
+          <polyline class="series draw" pathLength="1" points="60,72 114,61.6 168,61.6 222,72 276,61.6 330,82.4 384,103.2 438,165.6"/>
+          <polyline class="series proj" points="438,165.6 492,196.8 546,222.8 600,248.8"/>
+          <circle class="pt" cx="438" cy="165.6" r="5"/>
+          <circle class="pt hot" cx="600" cy="248.8" r="6"/>
+          <text class="ann" x="592" y="272" text-anchor="end">33%</text>
+        </svg>
+      </figure>
+      <div class="stack rv" style="grid-column: 9 / 13; --d:2; align-self: stretch; align-content: center;">
+        <div><p class="num">41%</p><p class="small">Conversion this week</p></div>
+        <div><p class="num">33%</p><p class="small">Month end if nothing ships, at the current rate of decline</p></div>
+        <div><p class="num">45%</p><p class="small">Threshold to resume paid acquisition</p></div>
+        <div><p class="num">14.4 s</p><p class="small">Safari p95, against a 12 s render SLA</p></div>
+      </div>
+    </div>
+    <footer class="row chrome bot"><span class="ch-a small" style="grid-column: 1 / 9">Projection: linear extension of the last three weeks, no seasonality</span><span class="pg">06 / 08</span></footer>
+  </div>
+</section>
+
+<!-- 07 Recommended move -->
+<section class="slide light" data-screen-label="07 Owners">
+  <div class="sf">
+    <header class="row chrome top"><span class="ch-a">Growth metrics standup</span><span class="ch-b">Recommended move</span><span class="ch-c">Week 28</span></header>
+    <div class="row body">
+      <h2 class="h2 rv" style="grid-column: 1 / 8;">Four owners, one week.</h2>
+      <p class="muted rv" style="grid-column: 8 / 13; align-self: end; --d:1;">Engineering's patch is the one that moves the number. The other three keep us from paying for a slower funnel.</p>
+      <div class="owners rv" style="grid-column: 1 / 13; --d:2;">
+        <article class="card lift owner">
+          <div class="who"><span class="av d">EN</span>Engineering</div>
+          <div><h3 class="h3">Ship the Safari fallback render path.</h3><p>Bypasses the timeout path behind the 14.4 s p95 without touching the rest of the funnel.</p></div>
+          <div class="due"><span class="muted">Due</span><span>Thu EOD</span></div>
+        </article>
+        <article class="card lift owner">
+          <div class="who"><span class="av">PM</span>Product</div>
+          <div><h3 class="h3">Pull the od-reframe confirm step.</h3><p>It was added for clarity, not speed. Re-run the A/B test once the Safari fix lands.</p></div>
+          <div class="due"><span class="muted">Due</span><span>After the fix</span></div>
+        </article>
+        <article class="card lift owner">
           <div class="who"><span class="av">GR</span>Growth</div>
-          <h3>Hold paid acquisition spend flat until conversion clears 45%.</h3>
-          <p>No point buying more traffic into a funnel step that's currently losing 6pp of it.</p>
-        </div>
-        <div class="ask">
-          <div class="who"><span class="av av-2">DA</span>Data</div>
-          <h3>Split Safari desktop out of the funnel dashboard going forward.</h3>
-          <p>This anomaly stayed hidden inside a blended average for two weeks — that can't repeat.</p>
-        </div>
+          <div><h3 class="h3">Hold paid acquisition flat.</h3><p>No point buying traffic into a funnel step that is losing 6 points of it.</p></div>
+          <div class="due"><span class="muted">Until</span><span>Conversion &gt; 45%</span></div>
+        </article>
+        <article class="card lift owner">
+          <div class="who"><span class="av">DA</span>Data</div>
+          <div><h3 class="h3">Split Safari desktop out of the funnel.</h3><p>The anomaly hid inside a blended average for two weeks. Give it its own line.</p></div>
+          <div class="due"><span class="muted">From</span><span>Next standup</span></div>
+        </article>
       </div>
     </div>
-    <span class="pageno">07 / 08</span>
-  </section>
+    <footer class="row chrome bot"><span class="ch-a small" style="grid-column: 1 / 9">Owners confirmed in #growth-metrics, Fri Jul 10</span><span class="pg">07 / 08</span></footer>
+  </div>
+</section>
 
-  <!-- 8. Decision -->
-  <section class="slide">
-    <span class="crumb">Decision</span>
-    <div class="slide-inner closer">
-      <h2>Ship the <em>fallback</em>, not more spend.</h2>
-      <p>The data says one thing: fix the render path before we spend another dollar acquiring users into a slower funnel. Engineering owns Thursday's patch, Growth holds spend flat until conversion recovers, and Data splits Safari out so this doesn't hide again.</p>
-      <div class="signature">
-        <span class="av">OD</span>
-        <div><strong>Analytics &amp; Ops</strong><span>Weekly metrics standup · ping #growth-metrics</span></div>
+<!-- 08 Decision -->
+<section class="slide dark" data-screen-label="08 Decision">
+  <div class="sf">
+    <header class="row chrome top"><span class="ch-a">Growth metrics standup</span><span class="ch-b">Decision</span><span class="ch-c">Week 28</span></header>
+    <div class="row body" style="align-items: end;">
+      <div style="grid-column: 1 / 8; display: grid; gap: var(--s4);">
+        <h2 class="hero-h rv" style="font-size: calc(var(--fs-hero) * .82);">Ship the fallback, not more spend.</h2>
+        <p class="muted rv" style="--d:1; max-width: 50ch;">Fix the render path before we spend another dollar acquiring users into a slower funnel. Engineering owns Thursday's patch, Growth holds spend, and Data splits Safari out so this can't hide again.</p>
+        <div class="sig rv" style="--d:2;"><span class="av">OD</span><div><p style="font-weight: 600;">Analytics &amp; Ops</p><p class="small">Questions in #growth-metrics</p></div></div>
+      </div>
+      <div class="steps rv" style="grid-column: 9 / 13; --d:2;">
+        <div class="step"><span class="when">Thu 18:00</span><span>Roll back or patch: decided</span></div>
+        <div class="step"><span class="when">Thu EOD</span><span>Safari fallback merged</span></div>
+        <div class="step"><span class="when">Fri</span><span>Release cut, spend held flat</span></div>
+        <div class="step"><span class="when">Week 29</span><span>Conversion re-read on its own Safari line</span></div>
       </div>
     </div>
-    <span class="pageno">08 / 08</span>
-  </section>
-</div>
+    <footer class="row chrome bot"><span class="ch-a small" style="grid-column: 1 / 9">Next standup: Fri Jul 17, 10:00</span><span class="pg">08 / 08</span></footer>
+  </div>
+</section>
 
-<div class="nav" id="nav"></div>
+<!-- chrome -->
+<div class="deck-progress" id="deck-progress" aria-hidden="true"></div>
+<nav class="deck-nav" aria-label="Slide controls">
+  <button type="button" id="deck-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <button type="button" id="deck-next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <span class="sr" id="deck-counter" aria-live="polite">Slide 1 of 8</span>
+</nav>
 
 <script>
-  const deck = document.getElementById('deck');
-  const slides = deck.querySelectorAll('.slide');
-  const nav = document.getElementById('nav');
-  slides.forEach((_, i) => {
-    const d = document.createElement('span');
-    d.className = 'dot' + (i === 0 ? ' active' : '');
-    d.addEventListener('click', () => deck.scrollTo({ left: window.innerWidth * i, behavior: 'smooth' }));
-    nav.appendChild(d);
-  });
-  function activeIndex() {
-    return Math.round(deck.scrollLeft / window.innerWidth);
-  }
-  deck.addEventListener('scroll', () => {
-    const idx = activeIndex();
-    nav.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === idx));
-  }, { passive: true });
-  document.addEventListener('keydown', (e) => {
-    const idx = activeIndex();
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-      const next = Math.min(slides.length - 1, idx + 1);
-      deck.scrollTo({ left: window.innerWidth * next, behavior: 'smooth' });
-    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-      const prev = Math.max(0, idx - 1);
-      deck.scrollTo({ left: window.innerWidth * prev, behavior: 'smooth' });
-    }
-  });
-</script>
+  /*
+    Deck navigation (the proven simple-deck script, unchanged in its rules):
+    1. Detect the real scroller (body or documentElement).
+    2. Scroll listeners on window and document, capture phase.
+    3. Key listeners on window and document, capture phase.
+    4. Auto-focus the body so arrow keys work without a click.
+    5. Never call scrollIntoView (it can move the host page in an iframe).
+    Added: prev/next buttons, and an observer that marks slides in view for the settle-in motion.
+  */
+  (function () {
+    document.documentElement.classList.add('js');
+    var slides = document.querySelectorAll('.slide');
+    var counter = document.getElementById('deck-counter');
+    var progress = document.getElementById('deck-progress');
+    var active = 0;
 
+    function scrollContainers() {
+      return [document.scrollingElement, document.documentElement, document.body]
+        .filter(Boolean).filter(function (el, i, arr) { return arr.indexOf(el) === i; });
+    }
+    function scrollLeftOf(el) { try { return Number(el.scrollLeft) || 0; } catch (_) { return 0; } }
+    function activeScrollLeft() {
+      var c = scrollContainers(), best = 0;
+      for (var i = 0; i < c.length; i++) { var l = scrollLeftOf(c[i]); if (Math.abs(l) > Math.abs(best)) best = l; }
+      return best;
+    }
+    function scrollToLeft(left, behavior) {
+      var c = scrollContainers();
+      for (var i = 0; i < c.length; i++) {
+        try { c[i].scrollLeft = left; } catch (_) {}
+        try { c[i].scrollTo({ left: left, behavior: behavior || 'smooth' }); } catch (_) {}
+      }
+    }
+    function setActive(i) {
+      active = i;
+      if (counter) counter.textContent = 'Slide ' + (i + 1) + ' of ' + slides.length;
+      if (progress) progress.style.width = (((i + 1) / slides.length) * 100) + '%';
+    }
+    function go(i) {
+      var next = Math.max(0, Math.min(slides.length - 1, i));
+      setActive(next);
+      scrollToLeft(next * window.innerWidth, 'smooth');
+    }
+    function syncFromScroll() {
+      var i = Math.round(activeScrollLeft() / window.innerWidth);
+      if (i !== active && i >= 0 && i < slides.length) setActive(i);
+    }
+    function onKey(e) {
+      if (e.defaultPrevented) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON')) { if (e.key === ' ' || e.key === 'Enter') return; }
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(active + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); go(0); }
+      else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+    }
+    window.addEventListener('keydown', onKey, true);
+    document.addEventListener('keydown', onKey, true);
+    document.addEventListener('scroll', syncFromScroll, { passive: true, capture: true });
+    window.addEventListener('scroll', syncFromScroll, { passive: true });
+    document.getElementById('deck-prev').addEventListener('click', function () { go(active - 1); });
+    document.getElementById('deck-next').addEventListener('click', function () { go(active + 1); });
+
+    document.body.setAttribute('tabindex', '-1');
+    document.body.style.outline = 'none';
+    function focusDeck() { try { window.focus(); document.body.focus({ preventScroll: true }); } catch (_) {} }
+    document.addEventListener('mousedown', function (e) { if (!e.target.closest('button')) focusDeck(); });
+    window.addEventListener('load', focusDeck);
+    focusDeck();
+    setActive(0);
+
+    // settle-in: mark a slide once it is mostly in view (works for the horizontal deck and the phone stack)
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      }, { threshold: 0.35 });
+      slides.forEach(function (s) { io.observe(s); });
+    } else {
+      slides.forEach(function (s) { s.classList.add('is-in'); });
+    }
+  })();
+</script>
 </body>
 </html>

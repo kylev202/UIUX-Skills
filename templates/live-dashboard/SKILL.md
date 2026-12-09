@@ -1,10 +1,11 @@
 ---
 name: live-dashboard
 description: |
-  Notion-style team dashboard rendered as a Live Artifact. A single-page,
-  self-contained HTML dashboard with KPIs, a 7-day sparkline, a real-time
-  activity feed and a linked-database task table — wired to Notion via the
-  Composio connector catalog. Refreshes on demand and when the artifact
+  Team workspace dashboard rendered as a Live Artifact. A single-page,
+  self-contained HTML dashboard with KPI widgets (big thin numbers, rings,
+  status bars), 7-day sparkline bars, a real-time activity feed and a
+  linked-database task table, wired to Notion (or Linear, Stripe, PostHog)
+  via the Composio connector catalog. Refreshes on demand and when the artifact
   is opened. Falls back to seeded mock data when no connector is bound,
   so it works offline / in screenshots / in the picker preview.
 triggers:
@@ -62,7 +63,7 @@ od:
   parameters:
     - name: accent_hue
       type: hue
-      default: 198          # Notion-blue baseline
+      default: 20           # warm orange accent baseline (#E0652B)
       range: [0, 360]
     - name: surface_warmth
       type: spacing
@@ -82,7 +83,7 @@ od:
   capabilities_required:
     - file_write
     - surgical_edit
-  example_prompt: "Build me a Notion-style team dashboard for Acme Studio. KPIs: total tasks, done this week, active members, docs in review. Wire it to the Notion connector and let it refresh on demand."
+  example_prompt: "Build me a team dashboard for Acme Studio. KPIs: total tasks, done this week, active members, docs in review. Wire it to the Notion connector and let it refresh on demand."
 ---
 
 # Live Dashboard
@@ -111,34 +112,59 @@ output ships, not only renders.
 
 ## Build order
 
-1. **Lock visual direction** from the active `DESIGN.md`. Display face
-   should be the system / sans face Notion-leaning systems use (SF Pro,
-   Inter as body, **never Inter Display as a hero face**). Body 14/22.
-2. **Topbar**: breadcrumb (`workspace_name / Workspace / page_title`) on
-   the left, a `<live-pill>` on the right showing one of three states:
-   `Live · synced` (green pulse), `Syncing…` (blue), `Stale · <ago>`
-   (amber, after `stale_after_seconds`).
-3. **Page header**: a Notion `page-emoji` (a single, semantically
-   relevant emoji — never a generic 🚀 ✨ 🔥), a `page-title` at 40px
-   weight 700 letter-spacing -0.01em, a meta row with last-edited-by +
-   "Last refreshed <timeAgo>" + the auto-toggle button + the Refresh
-   button.
-4. **Callout** explaining the Live Artifact contract — pulled-from-where,
-   refresh-when. One line. No marketing language.
-5. **KPI grid**: respect `inputs.kpi_count`. 1px hairline grid, no
-   shadows, no rounded internal cards. Numbers `font-variant-numeric:
-   tabular-nums`, weight 600, letter-spacing -0.01em. Each KPI gets a
-   small grey delta line (`↑ 6 vs last week`).
-6. **Two-column block**: a sparkline card (SVG, hand-rolled, no chart
-   library) + the activity feed card. Sparkline shows a 7-day series
-   with subtle accent fill at 10% alpha and a 2px stroke.
-7. **Linked database**: a Notion-style table — `db-head` (uppercase
-   12px label-grey) + `db-row` rows. Status pills use the Notion
-   five-color set (Done / In progress / Blocked / In review / To do).
-   Person chips use a colored 18px round avatar with two-letter
-   initials.
-8. **Footer**: source attribution (`Source: Notion API · workspace
-   <workspace_name>`) and connector slug.
+1. **Lock visual direction** from the active `DESIGN.md`. Default: one
+   sans family (Geist, system sans fallback), a muted green-grey palette
+   and ONE accent (warm orange). Body 15/1.5. KPI numbers weight 300.
+2. **Shell**: one 32px rounded frame on a tinted ground. Sidebar is pill
+   nav: 44px rows, line icon + label, the active row filled ink with
+   light text.
+3. **Topbar**: breadcrumb (`workspace_name / Workspace / page_title`) on
+   the left, a white `live-pill` on the right: `Live, synced` (green),
+   `Syncing…` (accent), `Stale, <ago>` (amber, after
+   `stale_after_seconds`), or `Sample data` (grey, no connector bound).
+   Static dot, no pulse.
+4. **Page cover + frosted header**: a cover image (or flat fallback
+   colour) with the frosted header panel over it, holding the page icon
+   (black circle, white line icon; `page_emoji` now takes a sprite key
+   such as `grid` or `chart`, and emoji fall back to `grid`), the
+   two-tone title
+   (`page_title.` in ink, the scope sentence in `.soft`, the only
+   two-tone line on the page), the meta row, the Auto refresh switch and
+   the Refresh black pill with its accent chip.
+5. **Callout** explaining the Live Artifact contract, pulled-from-where
+   and refresh-when. One sentence plus a meta line.
+6. **KPI grid**: respect `inputs.kpi_count`; even white cards. Each card
+   has a line-icon label, a big thin number with a small superscript
+   delta pill, and one widget (status bar, ring, avatar stack or note).
+7. **Two-column block**: sparkline bars (7 days, today in the accent)
+   with the big thin total, beside the activity feed (avatars with an
+   action-icon badge).
+8. **Linked database**: dot label "Linked database", then the h2. One
+   white table card; line icon per row, five muted status pills,
+   person chips, a three-bar priority meter.
+9. **Footer**: source attribution (`Source: Notion API, workspace
+   <workspace_slug>`) and the connector slug.
+
+## Design direction (defaults; DESIGN.md overrides)
+
+- Tokens: ground `#E2E4DB`, frame `#F4F4EF`, surface `#FFFFFF`, ink
+  `#1B1F1A`, secondary `#4A5146` / `#646C5F`, accent `#E0652B`.
+- Radii: 32 frame, 24 cards and panels, 12 small, pills 999.
+- Icons: the one Lucide line sprite in `assets/template.html`. Data names
+  icons by key; emoji render nothing. Avatars are muted pastels with ink
+  initials.
+- The accent does three jobs only: the Refresh chip, today's bar and the
+  new-activity marker.
+- Glass appears once: the header panel over the cover image.
+
+## Motion layer
+
+One easing, `--ease: cubic-bezier(.23, 1, .32, 1)`, and three durations:
+`--t-fast` 160ms (hover, press), `--t-base` 240ms (switch, toast),
+`--t-slow` 600ms (number tween, bar height, ring offset, feed wash).
+Number tweens follow `effects/numbers.html` in the unslop components
+library. Buttons press to `scale(.97)`. Everything is off under
+`prefers-reduced-motion: reduce` (CSS and the JS gates in the template).
 
 ## Live behavior (the part that earns the "Live" in Live Artifact)
 
@@ -148,8 +174,8 @@ Wire these in a single `<script>` block at the bottom of `index.html`:
   "refresh on open" semantic.
 - The Refresh button calls `refresh({silent: false})`. Show a tween on
   every numeric KPI between old and new values, flash the changed row
-  in the table for 1.4s, prepend a fresh activity row with a left-pad
-  highlight for 2s, and surface a bottom toast describing the diff. The
+  in the table for 1.4s, prepend a fresh activity row with the accent
+  dot and wash, and surface a bottom toast describing the diff. The
   tween/flash hooks are already wired in `assets/template.html`
   (`tweenText()` + `.flash` + `.db-row.changed` + `.feed-row.new`); pass
   the `prev` snapshot into `renderKpi(prev)` and the changed-row id into
@@ -185,16 +211,18 @@ the fix. Do not emit if any dimension scores below 3.
 - No rounded card with a 4px left-border accent.
 - No "10× faster" / "infinite" / "join 50,000+" copy unless the user
   literally provided that number.
-- No glassmorphism / backdrop-blur on KPI cards.
-- No colored progress bars under KPI numbers; the delta line is enough.
-- Inter is body-only. SF Pro Display is fine for the page title;
-  Fraunces / GT Sectra is acceptable for editorial DESIGN.md variants.
+- No glassmorphism / backdrop-blur on KPI cards (the header panel over
+  the cover is the only glass).
+- No emoji icons anywhere, and no second icon family.
+- No infinite pulse on the live dot.
+- One widget per KPI card; no sparkline line charts inside KPI cards.
+- One font family. Never Inter Display as a hero face.
 
 ## Output contract
 
-- `index.html` — single self-contained file, no external CSS / JS
-  imports beyond a system font stack and a single OD `<live-counter>`
-  custom element.
+- `index.html`: single self-contained file, no external CSS / JS
+  imports beyond the one local font file (or system font stack), the
+  cover image and a single OD `<live-counter>` custom element.
 - `connectors.json` — when `inputs.connector !== mock`. See
   `references/connectors.md` for the schema.
 - Both files in the project cwd. Do not write anywhere else.

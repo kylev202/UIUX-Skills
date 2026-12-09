@@ -1,9 +1,12 @@
-# Liquid Hero · Quote Frame
+# Liquid Hero · Marbled paper
 
-> Aurora Violet liquid background (domain-warped shader, crisp band edges, grain), paper-white headline
+> Marbling shader in oat, sand, sage and olive with one copper vein (crisp floated edges, paper grain), ink headline bottom left
 
-## Quote
-The best HTML makes you forget it's HTML.
+## Headline
+Marbled by hand. No two sheets alike.
 
 ## Subtitle
-HTML Anything · 75 world-class templates, zero API keys
+Pell Paper floats ink on a size bath and lifts each sheet by hand, for endpapers, notebooks and wrapping.
+
+## CTA
+Shop the spring sheets

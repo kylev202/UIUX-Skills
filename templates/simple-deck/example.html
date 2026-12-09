@@ -1,171 +1,493 @@
 <!doctype html>
+<!--
+  simple-deck example: Open Design Q2 operating review, built from assets/template.html (same system block).
+  Swiss board pre-read: 12-column grid in a rounded frame, Manrope only, sand and oak neutrals, one lime accent (fills only).
+  Cover image: ../website-library/backgrounds/oak-curve.jpg. Licence unknown: fine for this internal template, swap before public use.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Write an Operating Review like a Disciplined COO - Corporate strategy</title>
+  <title>Operating review · Q2 2026</title>
   <style>
-    :root {
-      --bg: #fafaf9; --fg: #1c1b1a; --muted: #6b6964; --accent: #c96442; --surface: #ffffff;
+    @font-face {
+      font-family: "Manrope";
+      src: url("../website-library/02-arcfin-dashboard/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+      font-weight: 200 800; font-style: normal; font-display: swap;
     }
-    * { box-sizing: border-box; }
+    /* ═══ SYSTEM START (example.html shares this block) ═══ */
+    :root {
+      --page: #d8d3c9;          /* behind the frame */
+      --bg: #efebe4;            /* light slide */
+      --surface: #f8f6f1;       /* cards on a light slide */
+      --ink: #1c1915;
+      --ink-2: #3c3730;
+      --muted: #675f55;
+      --line: rgb(28 25 21 / .13);
+      --stone: #c2b7a8;         /* neutral data series */
+      --stone-soft: #e1dbd0;
+      --dark: #1c1915;          /* dark slide */
+      --on-dark: #f3f0ea;
+      --on-dark-muted: #aba296;
+      --accent: #cfe85b;        /* lime: fills only on light slides; text allowed on dark */
+      --accent-ink: #1c1915;    /* text that sits on the accent */
+      --font: "Manrope", "Helvetica Neue", Arial, sans-serif;
+
+      --u: min(1vw, 1.6vh);     /* scales the whole slide with the viewport */
+      --fs-hero: calc(var(--u) * 5.8);
+      --fs-stat: calc(var(--u) * 17);
+      --fs-xl: calc(var(--u) * 3.9);
+      --fs-md: calc(var(--u) * 2.3);
+      --fs-h3: calc(var(--u) * 1.45);
+      --fs-num: calc(var(--u) * 2.8);
+      --fs-body: calc(var(--u) * 1.15);
+      --fs-small: calc(var(--u) * .92);
+      --gap: calc(var(--u) * 1.6);
+      --s1: calc(var(--u) * .5);
+      --s2: calc(var(--u) * 1);
+      --s3: calc(var(--u) * 1.6);
+      --s4: calc(var(--u) * 2.4);
+      --s5: calc(var(--u) * 3.6);
+      --r-frame: 28px;
+      --r-card: 18px;
+      --r-inner: 8px;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+      --t-fast: 160ms;
+      --t-mid: 320ms;
+      --t-slow: 640ms;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     body {
-      background: var(--bg);
-      color: var(--fg);
-      font: 18px/1.5 -apple-system, system-ui, sans-serif;
-      display: flex;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
+      background: var(--page); color: var(--ink);
+      font-family: var(--font); font-size: var(--fs-body); line-height: 1.5; font-variant-numeric: tabular-nums;
+      display: flex; overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
     }
     body::-webkit-scrollbar { display: none; }
-    .slide {
-      flex: 0 0 100vw;
-      height: 100vh;
-      scroll-snap-align: start;
-      padding: 80px 96px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
+    h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+
+    /* slide, frame, grid */
+    .slide { flex: 0 0 100vw; width: 100vw; height: 100vh; height: 100dvh; scroll-snap-align: start; padding: 12px; position: relative; }
+    .sf { height: 100%; border-radius: var(--r-frame); background: var(--bg);
+      padding: calc(var(--u) * 2.4) calc(var(--u) * 3.6) calc(var(--u) * 2);
+      display: grid; grid-template-rows: auto 1fr auto; row-gap: var(--s4); overflow: hidden; }
+    .slide.dark .sf { background: var(--dark); color: var(--on-dark);
+      --muted: var(--on-dark-muted); --line: rgb(243 240 234 / .14); --surface: #26231e; --ink-2: #d9d4cb; --stone: #5b554c; --stone-soft: #35312b; }
+    .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .body { align-content: center; row-gap: var(--s4); }
+
+    /* chrome: the same on every slide (deck name · section · date / source · page) */
+    .chrome { font-size: var(--fs-small); color: var(--muted); align-items: baseline; }
+    .chrome.top { padding-bottom: var(--s2); border-bottom: 1px solid var(--line); }
+    .chrome.bot { padding-top: var(--s2); border-top: 1px solid var(--line); }
+    .ch-a { grid-column: 1 / 5; }
+    .ch-b { grid-column: 5 / 9; display: flex; align-items: center; gap: .6em; color: var(--ink); font-weight: 600; }
+    .slide.dark .ch-b, .slide.dark .pg { color: var(--on-dark); }
+    .ch-b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+    .ch-c { grid-column: 9 / 13; text-align: right; }
+    .src { grid-column: 1 / 9; }
+    .pg { grid-column: 9 / 13; text-align: right; color: var(--ink); font-weight: 600; }
+
+    /* type: one family, hierarchy from size and weight */
+    .h-hero { font-size: var(--fs-hero); line-height: .98; letter-spacing: -0.045em; font-weight: 600; }
+    .h-hero .tone { color: #8b8276; }
+    .slide.dark .h-hero .tone { color: #8a8277; }
+    .h-xl { font-size: var(--fs-xl); line-height: 1.02; letter-spacing: -0.04em; }
+    .h-md { font-size: var(--fs-md); line-height: 1.1; letter-spacing: -0.03em; }
+    .h3 { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; }
+    .lead { font-size: calc(var(--fs-body) * 1.2); line-height: 1.5; color: var(--ink-2); max-width: 48ch; }
+    .muted { color: var(--muted); }
+    .small, .meta { font-size: var(--fs-small); color: var(--muted); }
+    .num { font-size: var(--fs-num); line-height: 1; letter-spacing: -0.04em; font-weight: 500; }
+    .stat-num { font-size: var(--fs-stat); line-height: .8; letter-spacing: -0.07em; font-weight: 500; margin: 0; }
+    .stat-num .unit { font-size: .34em; letter-spacing: -0.03em; vertical-align: top; margin-left: .04em; }
+    .slide.dark .stat-num { color: var(--accent); }
+    .stat-caption { font-size: calc(var(--fs-body) * 1.2); max-width: 30ch; }
+    .quote-text { font-size: var(--fs-md); line-height: 1.2; letter-spacing: -0.03em; font-weight: 500; max-width: 26ch; margin: 0; text-wrap: balance; }
+    .quote-author { font-size: var(--fs-small); color: var(--muted); margin-top: var(--s3); }
+    .chip { display: inline-flex; align-items: center; gap: .45em; padding: .3em .8em; border-radius: 999px;
+      background: var(--accent); color: var(--accent-ink); font-size: var(--fs-small); font-weight: 600; white-space: nowrap; }
+
+    /* surfaces */
+    .card { background: var(--surface); border-radius: var(--r-card); padding: var(--s3);
+      box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / .04);
+      transition: transform var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease); }
+    .card.ink { background: var(--dark); color: var(--on-dark); --muted: var(--on-dark-muted); --line: rgb(243 240 234 / .14); box-shadow: none; }
+    @media (hover: hover) { .card.lift:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--line), 0 14px 32px -12px rgb(28 25 21 / .24); } }
+
+    /* image: a library image, cropped boldly, or a labelled slot for a real photo */
+    .img-crop { position: relative; margin: 0; border-radius: var(--r-card); overflow: hidden; background: var(--stone-soft); min-height: 0; }
+    .img-crop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .img-crop::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); pointer-events: none; }
+    .ph-img { border-radius: var(--r-card); background: repeating-linear-gradient(135deg, var(--stone-soft) 0 12px, transparent 12px 24px), var(--surface);
+      box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; text-align: center; padding: var(--s3);
+      color: var(--muted); font-size: var(--fs-small); min-height: calc(var(--u) * 18); }
+    .ph-img b { display: block; color: var(--ink); font-weight: 600; }
+    .glass { position: absolute; left: var(--s2); right: var(--s2); bottom: var(--s2); padding: var(--s2) var(--s3); border-radius: calc(var(--r-card) - 6px);
+      background: rgb(248 246 241 / .74); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      box-shadow: 0 0 0 1px rgb(255 255 255 / .5), 0 10px 30px -12px rgb(28 25 21 / .4); color: var(--ink); }
+
+    /* lists, tables */
+    .pt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+    .pt h3 { font-size: var(--fs-h3); margin: var(--s2) 0 var(--s1); letter-spacing: -0.015em; }
+    .pt p { color: var(--muted); }
+    .kv { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: 0; }
+    .kv dt, .kv dd { padding: var(--s2) 0; border-top: 1px solid var(--line); margin: 0; }
+    .kv dt { color: var(--muted); font-size: var(--fs-small); padding-right: var(--s3); }
+    .kv dd { text-align: right; font-weight: 600; }
+    table.tbl { width: 100%; border-collapse: collapse; }
+    .tbl th { text-align: left; font-size: var(--fs-small); font-weight: 500; color: var(--muted); padding: 0 var(--s2) var(--s2) 0; border-bottom: 1px solid var(--line); }
+    .tbl td { padding: var(--s3) var(--s2) var(--s3) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+    .facts > div { padding-top: var(--s2); border-top: 1px solid var(--line); }
+
+    /* pipeline, before/after */
+    .pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+    .step { padding-top: var(--s2); border-top: 2px solid var(--ink); }
+    .slide.dark .step { border-top-color: var(--on-dark); }
+    .step .nb { font-size: var(--fs-small); color: var(--muted); font-weight: 600; }
+    .step h3 { font-size: var(--fs-h3); margin: var(--s1) 0; }
+    .step p { color: var(--muted); font-size: calc(var(--fs-body) * .95); }
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+    .ba-label { font-size: var(--fs-small); color: var(--muted); font-weight: 600; margin-bottom: var(--s2); }
+    .ba-col h3 { font-size: var(--fs-md); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: var(--s2); }
+    .ba-col p { color: var(--muted); }
+
+    /* charts (inline SVG, viewBox units) */
+    svg.chart { width: 100%; height: auto; display: block; overflow: visible; font-family: var(--font); }
+    .chart .grid line { stroke: var(--line); stroke-width: 1; }
+    .chart .axis text { font-size: 13px; fill: var(--muted); }
+    .chart .lbl { font-size: 15px; fill: var(--ink); font-weight: 600; }
+    .chart .val { font-size: 22px; fill: var(--ink); font-weight: 600; letter-spacing: -0.02em; }
+    .chart .b-base { fill: var(--stone); }
+    .chart .b-key { fill: var(--ink); }
+    .chart .b-acc { fill: var(--accent); }
+    .slide.dark .chart .lbl, .slide.dark .chart .val { fill: var(--on-dark); }
+    .slide.dark .chart .b-key { fill: var(--on-dark); }
+    .chart .bar { transform-box: fill-box; }
+    .chart .bar.v { transform-origin: 50% 100%; }
+    .chart .val-in { font-size: 20px; font-weight: 600; fill: var(--bg); }
+    .chart .ref { stroke: var(--muted); stroke-dasharray: 3 5; stroke-width: 1.5; }
+
+    /* deck controls */
+    .deck-nav { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 10; display: flex; gap: 6px; padding: 5px; border-radius: 999px;
+      background: rgb(28 25 21 / .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 0 1px rgb(243 240 234 / .12), 0 8px 24px -10px rgb(28 25 21 / .4); }
+    .deck-nav button { width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+      background: var(--on-dark); color: var(--ink); transition: transform var(--t-fast) var(--ease); }
+    .deck-nav button:first-child { background: transparent; color: var(--on-dark); }
+    .deck-nav button:active { transform: scale(.96); }
+    .deck-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .deck-nav svg { width: 18px; height: 18px; transition: transform var(--t-fast) var(--ease); }
+    @media (hover: hover) { #deck-next:hover svg { transform: translateX(2px); } #deck-prev:hover svg { transform: translateX(-2px); } }
+    .deck-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--ink); z-index: 10; transition: width var(--t-mid) var(--ease); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* motion: one easing, three durations; content is visible without JS */
+    @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+      .js .rv { transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+      .js .slide:not(.is-in) .rv { opacity: 0; transform: translateY(14px); }
+      .js .img-crop img { transition: transform 1200ms var(--ease); }
+      .js .slide:not(.is-in) .img-crop img { transform: scale(1.04); }
+      .js .chart .bar { transition: transform 900ms var(--ease) 260ms; }
+      .js .slide:not(.is-in) .chart .bar.h { transform: scaleX(0); }
+      .js .slide:not(.is-in) .chart .bar.v { transform: scaleY(0); }
     }
-    .slide.title { background: var(--fg); color: var(--bg); }
-    .eyebrow { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; }
-    .slide h1 { font-size: clamp(48px, 7vw, 96px); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 20px; max-width: 16ch; }
-    .slide h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.015em; margin: 0 0 20px; max-width: 20ch; }
-    .slide .body { font-size: 22px; color: var(--muted); max-width: 56ch; }
-    .slide.title .body { color: rgba(250,250,249,0.7); }
-    .slide.big-stat .number { font-size: clamp(120px, 22vw, 280px); line-height: 0.9; letter-spacing: -0.04em; color: var(--accent); margin-bottom: 16px; font-weight: 600; }
-    .slide.big-stat .caption { font-size: 24px; color: var(--muted); max-width: 24ch; }
-    .quote-mark { font-family: Georgia, serif; font-size: 200px; line-height: 0.7; color: var(--accent); opacity: 0.18; margin-bottom: -40px; }
-    .quote-text { font-family: Georgia, serif; font-size: 36px; line-height: 1.3; max-width: 26ch; margin: 0 0 28px; }
-    .quote-author { font-size: 14px; color: var(--muted); }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
-    .grid-3 .pt { border-top: 2px solid var(--accent); padding-top: 16px; }
-    .grid-3 .pt .h { font-size: 18px; font-weight: 500; margin: 0 0 8px; }
-    .grid-3 .pt .p { color: var(--muted); margin: 0; font-size: 16px; }
-    .counter { position: fixed; bottom: 24px; right: 32px; font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); background: var(--surface); padding: 4px 10px; border-radius: 999px; border: 1px solid #e6e4e0; }
-    .hint { position: fixed; bottom: 24px; left: 32px; font-size: 11px; color: var(--muted); }
+
+    /* phones: slides stack vertically */
+    @media (max-width: 760px) {
+      :root { --fs-hero: 44px; --fs-stat: 120px; --fs-xl: 32px; --fs-md: 24px; --fs-h3: 18px; --fs-num: 30px; --fs-body: 16px; --fs-small: 13px;
+        --gap: 14px; --s1: 6px; --s2: 12px; --s3: 18px; --s4: 24px; --s5: 32px; --r-frame: 24px; }
+      body { display: block; overflow-x: hidden; overflow-y: auto; scroll-snap-type: none; }
+      .slide { width: 100%; height: auto; padding: 8px; }
+      .sf { padding: 20px; }
+      .row > * { grid-column: 1 / -1 !important; }
+      .ch-b, .ch-c, .src { display: none !important; }
+      .pt-grid, .facts, .pipeline, .ba-grid { grid-template-columns: 1fr; }
+      .img-crop { min-height: 300px; }
+      .tbl thead { display: none; }
+      .tbl tr { display: grid; padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .tbl td { border: 0; padding: 2px 0; }
+      .chart .axis text { font-size: 20px; }
+      .chart .lbl { font-size: 22px; }
+      .chart .val { font-size: 28px; }
+      .deck-nav, .deck-progress { display: none; }
+    }
+    /* ═══ SYSTEM END ═══ */
   </style>
 </head>
 <body>
-  <section class="slide title" data-od-id="slide-1">
-    <div class="eyebrow" style="color:#c96442;">Corporate Strategy · Operating Review · Board Pre-Read</div>
-    <h1>Approve the plan: cut burn 35%, protect the open core.</h1>
-    <p class="body">Open Design's Q2 operating review — growth, burn, and the concrete path to sustainability, without gating the Apache-2.0 project that got us here.</p>
-  </section>
-  <section class="slide" data-od-id="slide-2">
-    <div class="eyebrow">Recommendation</div>
-    <h2>Extend runway to 22 months without touching the open core.</h2>
-    <p class="body">Growth is not the problem — 76K GitHub stars and 200+ community plugins prove demand. The gap is cost structure: we're subsidizing every user's model calls. The fix is to make BYOK the default, license self-hosted enterprise deployments, and leave the open-source desktop app untouched.</p>
-  </section>
-  <section class="slide big-stat" data-od-id="slide-3">
-    <div class="number">42%</div>
-    <div class="caption">Cloud inference spend cut, from $187K to $109K/month, since local-first agent routing shipped in Q1.</div>
-  </section>
-  <section class="slide" data-od-id="slide-4">
-    <div class="eyebrow">Options considered</div>
-    <h2>Three paths to sustainability.</h2>
-    <div class="grid-3">
-      <div class="pt"><h3 class="h">A — Hold course</h3><p class="p">Keep subsidizing hosted inference. Burn stays flat at $187K/mo; runway closes to 9 months by Q4.</p></div>
-      <div class="pt"><h3 class="h">B — BYOK default (recommended)</h3><p class="p">Users bring their own model keys by default. Cuts hosted inference cost ~40% with zero change to the open-source app.</p></div>
-      <div class="pt"><h3 class="h">C — Enterprise self-host license</h3><p class="p">Charge for managed self-hosted deployments and support, on top of B, without paywalling any existing feature.</p></div>
+
+  <!-- 01 Cover. Image: website-library/backgrounds/oak-curve.jpg (licence unknown: internal template use only, swap before anything public) -->
+  <section class="slide light" data-screen-label="01 Cover">
+    <div class="sf">
+      <header class="row chrome top"><span class="ch-a">Open Design · Operating review</span><span class="ch-b">Board pre-read</span><span class="ch-c">Q2 2026</span></header>
+      <div class="row body" style="align-items: stretch;">
+        <div style="grid-column: 1 / 8; display: grid; gap: var(--s5); align-content: center;">
+          <h1 class="h-hero rv">Approve the plan:<br><span class="tone">cut burn 35%, protect the open core.</span></h1>
+          <p class="lead rv" style="--d:1">Growth, burn and a concrete path to sustainability, without gating the Apache-2.0 project that got us here.</p>
+          <dl class="kv rv" style="--d:2; max-width: 36em;">
+            <dt>Prepared for</dt><dd>Board, July 23 meeting</dd>
+            <dt>Prepared by</dt><dd>Maria Chen, CFO</dd>
+            <dt>Decision</dt><dd>One approval, page 6</dd>
+          </dl>
+        </div>
+        <figure class="img-crop rv" style="grid-column: 8 / 13; --d:1;">
+          <img src="../website-library/backgrounds/oak-curve.jpg" alt="" style="object-position: 60% 55%;">
+          <figcaption class="glass">
+            <div style="display:flex; justify-content: space-between; align-items: center; gap: 1em;">
+              <span class="small" style="color: var(--ink-2);">Runway</span><span class="chip">If approved</span>
+            </div>
+            <p class="num" style="margin-top: var(--s1);">9 → 22 months</p>
+          </figcaption>
+        </figure>
+      </div>
+      <footer class="row chrome bot"><span class="src">Confidential · prepared for the board of directors</span><span class="pg">01 / 06</span></footer>
     </div>
   </section>
-  <section class="slide" data-od-id="slide-5">
-    <div class="quote-mark">"</div>
-    <p class="quote-text">If we gate any existing plugin or feature behind a paywall to hit these numbers, we break the open-source flywheel that built the 200+ plugin ecosystem — that risk isn't worth the savings.</p>
-    <p class="quote-author">— Risk flagged jointly by Engineering and Community leads</p>
-  </section>
-  <section class="slide title" data-od-id="slide-6">
-    <div class="eyebrow" style="color:#c96442;">Decision needed by July 23 board meeting</div>
-    <h1>Approve BYOK-default plus the enterprise self-host license.</h1>
-    <p class="body">Owners: Maria Chen (CFO) runs the burn-down plan · Alex Osei (Head of Platform) ships BYOK-default in Q3 · Community leads keep plugin governance fully open throughout.</p>
+
+  <!-- 02 Recommendation -->
+  <section class="slide light" data-screen-label="02 Recommendation">
+    <div class="sf">
+      <header class="row chrome top"><span class="ch-a">Open Design · Operating review</span><span class="ch-b">Recommendation</span><span class="ch-c">Q2 2026</span></header>
+      <div class="row body">
+        <div style="grid-column: 1 / 7; display: grid; gap: var(--s4); align-content: center;">
+          <h2 class="h-xl rv">Extend runway to 22 months without touching the open core.</h2>
+          <p class="lead rv" style="--d:1">Growth is not the problem. The gap is cost structure: we subsidise every user's model calls. Make BYOK the default, license self-hosted enterprise deployments, and leave the open-source desktop app as it is.</p>
+        </div>
+        <div style="grid-column: 7 / 13; display: grid; gap: var(--s3);">
+          <figure class="card rv" style="margin: 0; --d:1;">
+            <figcaption style="display:flex; justify-content: space-between; gap: 1em; margin-bottom: var(--s3);"><span class="h3" style="font-size: var(--fs-body);">Runway at current growth</span><span class="small">Months</span></figcaption>
+            <svg class="chart" viewBox="0 0 560 230" role="img" aria-label="Bar chart: holding course gives 9 months of runway; the recommended plan gives 22 months.">
+              <g class="grid"><line x1="0" x2="0" y1="20" y2="196"/><line x1="120" x2="120" y1="20" y2="196"/><line x1="240" x2="240" y1="20" y2="196"/><line x1="360" x2="360" y1="20" y2="196"/><line x1="480" x2="480" y1="20" y2="196"/></g>
+              <g class="axis" text-anchor="middle"><text x="4" y="220" text-anchor="start">0</text><text x="120" y="220">6</text><text x="240" y="220">12</text><text x="360" y="220">18</text><text x="480" y="220">24</text></g>
+              <text class="lbl" x="0" y="44">Hold course</text>
+              <rect class="bar h b-base" x="0" y="56" width="180" height="38" rx="6"/>
+              <text class="val" x="194" y="83">9</text>
+              <circle class="b-acc" cx="7" cy="122" r="7"/>
+              <text class="lbl" x="22" y="128">Recommended plan</text>
+              <rect class="bar h b-key" x="0" y="140" width="440" height="38" rx="6"/>
+              <text class="val-in" x="424" y="166" text-anchor="end">22 months</text>
+            </svg>
+          </figure>
+          <div class="facts rv" style="--d:2;">
+            <div><p class="num">76K</p><p class="small">GitHub stars</p></div>
+            <div><p class="num">200+</p><p class="small">Community plugins</p></div>
+            <div><p class="num">0</p><p class="small">Features moved behind a paywall</p></div>
+          </div>
+        </div>
+      </div>
+      <footer class="row chrome bot"><span class="src">Runway from the Q2 cash forecast, current growth held constant</span><span class="pg">02 / 06</span></footer>
+    </div>
   </section>
 
-  <div class="counter" id="counter">1 / 6</div>
-  <div class="hint">← / → to navigate</div>
+  <!-- 03 Big stat -->
+  <section class="slide dark" data-screen-label="03 Big stat">
+    <div class="sf">
+      <header class="row chrome top"><span class="ch-a">Open Design · Operating review</span><span class="ch-b">Proof it works</span><span class="ch-c">Q2 2026</span></header>
+      <div class="row body" style="align-items: end;">
+        <div style="grid-column: 1 / 7; display: grid; gap: var(--s4);">
+          <p class="stat-num rv">42<span class="unit">%</span></p>
+          <p class="stat-caption rv" style="--d:1;">Cloud inference spend cut since local-first agent routing shipped in Q1.</p>
+        </div>
+        <figure class="rv" style="grid-column: 8 / 13; margin: 0; --d:1;">
+          <figcaption style="display:flex; justify-content: space-between; gap: 1em; margin-bottom: var(--s3);"><span style="font-weight: 600;">Cloud inference, per month</span><span class="small">USD</span></figcaption>
+          <svg class="chart" viewBox="0 0 480 360" role="img" aria-label="Bar chart: monthly cloud inference spend fell from 187 thousand dollars before routing to 109 thousand dollars now.">
+            <g class="grid"><line x1="0" x2="480" y1="300" y2="300"/></g>
+            <line class="ref" x1="200" x2="420" y1="57" y2="57"/>
+            <rect class="bar v b-base" x="60" y="57" width="140" height="243" rx="6"/>
+            <rect class="bar v b-acc" x="280" y="158" width="140" height="142" rx="6"/>
+            <text class="val" x="130" y="42" text-anchor="middle">$187K</text>
+            <text class="val" x="350" y="143" text-anchor="middle">$109K</text>
+            <text class="axis" x="350" y="98" text-anchor="middle" style="font-size: 15px; fill: var(--on-dark-muted);">−$78K a month</text>
+            <g class="axis" text-anchor="middle"><text x="130" y="326">Before routing</text><text x="350" y="326">Now</text></g>
+          </svg>
+        </figure>
+      </div>
+      <footer class="row chrome bot"><span class="src">Provider invoices, monthly average, Q4 2025 vs. June 2026</span><span class="pg">03 / 06</span></footer>
+    </div>
+  </section>
+
+  <!-- 04 Options -->
+  <section class="slide light" data-screen-label="04 Options">
+    <div class="sf">
+      <header class="row chrome top"><span class="ch-a">Open Design · Operating review</span><span class="ch-b">Options considered</span><span class="ch-c">Q2 2026</span></header>
+      <div class="row body">
+        <h2 class="h-xl rv" style="grid-column: 1 / 8;">Three paths to sustainability.</h2>
+        <p class="muted rv" style="grid-column: 9 / 13; align-self: end; --d:1;">We recommend B and C together. B fixes the cost; C adds revenue without paywalling anything that is free today.</p>
+        <div class="pt-grid rv" style="grid-column: 1 / 13; --d:2;">
+          <article class="card lift" style="display: grid; gap: var(--s3); align-content: space-between;">
+            <div><p class="small">Option A</p><h3 class="h3" style="margin-top: var(--s1);">Hold course</h3><p class="muted" style="margin-top: var(--s1);">Keep subsidising hosted inference for every user.</p></div>
+            <dl class="kv"><dt>Burn</dt><dd>$187K a month, flat</dd><dt>Runway</dt><dd>9 months, closes in Q4</dd><dt>Open core</dt><dd>Untouched</dd></dl>
+          </article>
+          <article class="card ink" style="display: grid; gap: var(--s3); align-content: space-between;">
+            <div><div style="display:flex; justify-content: space-between; align-items: center;"><p class="small">Option B</p><span class="chip">Recommended</span></div><h3 class="h3" style="margin-top: var(--s1);">BYOK by default</h3><p class="muted" style="margin-top: var(--s1);">Users bring their own model keys unless they opt into hosted inference.</p></div>
+            <dl class="kv"><dt>Burn</dt><dd>About −40% hosted inference</dd><dt>Runway</dt><dd>22 months, with C</dd><dt>Open core</dt><dd>No change to the app</dd></dl>
+          </article>
+          <article class="card lift" style="display: grid; gap: var(--s3); align-content: space-between;">
+            <div><p class="small">Option C</p><h3 class="h3" style="margin-top: var(--s1);">Enterprise self-host license</h3><p class="muted" style="margin-top: var(--s1);">Charge for managed self-hosted deployments and support, on top of B.</p></div>
+            <dl class="kv"><dt>Burn</dt><dd>Adds license revenue</dd><dt>Runway</dt><dd>22 months, with B</dd><dt>Open core</dt><dd>No feature paywalled</dd></dl>
+          </article>
+        </div>
+      </div>
+      <footer class="row chrome bot"><span class="src">Runway figures from the Q2 cash forecast</span><span class="pg">04 / 06</span></footer>
+    </div>
+  </section>
+
+  <!-- 05 Risk -->
+  <section class="slide light" data-screen-label="05 Risk">
+    <div class="sf">
+      <header class="row chrome top"><span class="ch-a">Open Design · Operating review</span><span class="ch-b">The risk we won't take</span><span class="ch-c">Q2 2026</span></header>
+      <div class="row body" style="align-items: center;">
+        <blockquote class="rv" style="grid-column: 1 / 8; margin: 0;">
+          <p class="quote-text" style="font-size: calc(var(--fs-md) * 1.35);">“If we gate any existing plugin or feature behind a paywall to hit these numbers, we break the flywheel that built the plugin ecosystem. That risk isn't worth the savings.”</p>
+          <p class="quote-author">Flagged jointly by the Engineering and Community leads</p>
+        </blockquote>
+        <div class="card rv" style="grid-column: 9 / 13; --d:1;">
+          <p class="h3" style="font-size: var(--fs-body); margin-bottom: var(--s2);">What stays open under the plan</p>
+          <ul style="list-style: none; margin: 0; padding: 0; display: grid;">
+            <li style="display:flex; gap: .7em; padding: var(--s2) 0; border-top: 1px solid var(--line);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none; margin-top:.15em"><path d="M20 6 9 17l-5-5"/></svg>The desktop app, under Apache-2.0</li>
+            <li style="display:flex; gap: .7em; padding: var(--s2) 0; border-top: 1px solid var(--line);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none; margin-top:.15em"><path d="M20 6 9 17l-5-5"/></svg>All 200+ community plugins</li>
+            <li style="display:flex; gap: .7em; padding: var(--s2) 0; border-top: 1px solid var(--line);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none; margin-top:.15em"><path d="M20 6 9 17l-5-5"/></svg>Plugin governance, run by community leads</li>
+            <li style="display:flex; gap: .7em; padding: var(--s2) 0; border-top: 1px solid var(--line);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none; margin-top:.15em"><path d="M20 6 9 17l-5-5"/></svg>Hosted inference, as an opt-in</li>
+          </ul>
+        </div>
+      </div>
+      <footer class="row chrome bot"><span class="src">Risk review, Engineering and Community, June 2026</span><span class="pg">05 / 06</span></footer>
+    </div>
+  </section>
+
+  <!-- 06 Decision -->
+  <section class="slide dark" data-screen-label="06 Decision">
+    <div class="sf">
+      <header class="row chrome top"><span class="ch-a">Open Design · Operating review</span><span class="ch-b">Decision</span><span class="ch-c">Q2 2026</span></header>
+      <div class="row body">
+        <div class="rv" style="grid-column: 1 / 10; display: grid; gap: var(--s3); justify-items: start;">
+          <span class="chip">Decision by July 23</span>
+          <h2 class="h-hero">Approve BYOK by default plus the enterprise self-host license.</h2>
+        </div>
+        <div class="rv" style="grid-column: 1 / 13; --d:2;">
+          <table class="tbl">
+            <thead><tr><th style="width: 30%">Owner</th><th>Commitment</th><th style="width: 18%">When</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight: 600;">Maria Chen, CFO</td><td class="muted">Runs the burn-down plan and reports monthly against the 22-month runway</td><td>From approval</td></tr>
+              <tr><td style="font-weight: 600;">Alex Osei, Head of Platform</td><td class="muted">Ships BYOK as the default, hosted inference stays opt-in</td><td>Q3 2026</td></tr>
+              <tr><td style="font-weight: 600;">Community leads</td><td class="muted">Keep plugin governance fully open throughout</td><td>Ongoing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <footer class="row chrome bot"><span class="src">Questions before the meeting: Maria Chen, CFO</span><span class="pg">06 / 06</span></footer>
+    </div>
+  </section>
+
+  <!-- chrome -->
+  <div class="deck-progress" id="deck-progress" aria-hidden="true"></div>
+  <nav class="deck-nav" aria-label="Slide controls">
+    <button type="button" id="deck-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" id="deck-next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <span class="sr" id="deck-counter" aria-live="polite">Slide 1 of 6</span>
+  </nav>
 
   <script>
-    const slides = document.querySelectorAll('.slide');
-    const counter = document.getElementById('counter');
-    let active = 0;
+    /*
+      Five hard rules for deck nav inside an iframe (the preview is one). The naive
+      `document.body.scrollLeft` pattern silently fails: clicks register, keyboard does nothing.
+      1. Detect the real scroller: body OR documentElement.
+      2. Listen for scroll on BOTH window and document, capture phase.
+      3. Listen for keydown on BOTH window and document, capture phase.
+      4. Auto-focus body so arrow keys work without a click.
+      5. Never use Element.scrollIntoView: it can yank the host page.
+      Additions (keep them): prev/next buttons, and an IntersectionObserver that marks slides in view
+      (.is-in) for the settle-in motion.
+    */
+    (function () {
+      document.documentElement.classList.add('js');
+      var slides   = document.querySelectorAll('.slide');
+      var counter  = document.getElementById('deck-counter');
+      var progress = document.getElementById('deck-progress');
+      var KEY      = 'od-deck-pos';
+      var active   = 0;
 
-    // Detect the real scroller — when body has `display: flex` + `overflow-x: auto`
-    // the scroller can be body OR documentElement depending on the host (in
-    // particular, the OD srcdoc iframe). Pick whichever actually overflows.
-    function scrollContainers() {
-      return [document.scrollingElement, document.documentElement, document.body]
-        .filter(Boolean)
-        .filter((el, idx, arr) => arr.indexOf(el) === idx);
-    }
-    function overflowX(el) {
-      if (!el) return 0;
-      return Math.max(0, (el.scrollWidth || 0) - (el.clientWidth || 0));
-    }
-    function scrollLeftOf(el) {
-      if (!el) return 0;
-      try { return Number(el.scrollLeft) || 0; } catch (_) { return 0; }
-    }
-    function activeScrollLeft() {
-      return scrollContainers().reduce((best, el) => {
-        const left = scrollLeftOf(el);
-        return Math.abs(left) > Math.abs(best) ? left : best;
-      }, 0);
-    }
-    function scroller() {
-      return scrollContainers().reduce((best, el) => {
-        const bestScore = overflowX(best) + Math.abs(scrollLeftOf(best)) * 2;
-        const score = overflowX(el) + Math.abs(scrollLeftOf(el)) * 2;
-        return score > bestScore ? el : best;
-      }, scrollContainers()[0] || document.documentElement);
-    }
-    function scrollToLeft(left, behavior) {
-      for (const el of scrollContainers()) {
-        try { el.scrollLeft = left; } catch (_) {}
-        try { el.scrollTo({ left, behavior: behavior || 'smooth' }); } catch (_) {}
+      function scrollContainers() {
+        return [document.scrollingElement, document.documentElement, document.body]
+          .filter(Boolean)
+          .filter(function (el, idx, arr) { return arr.indexOf(el) === idx; });
       }
-    }
-
-    function go(i) {
-      const next = Math.max(0, Math.min(slides.length - 1, i));
-      active = next;
-      counter.textContent = (next + 1) + ' / ' + slides.length;
-      scrollToLeft(next * window.innerWidth, 'smooth');
-    }
-    function syncFromScroll() {
-      const i = Math.round(activeScrollLeft() / window.innerWidth);
-      if (i !== active && i >= 0 && i < slides.length) {
+      function scrollLeftOf(el) {
+        if (!el) return 0;
+        try { return Number(el.scrollLeft) || 0; } catch (_) { return 0; }
+      }
+      function activeScrollLeft() {
+        var c = scrollContainers(), best = 0;
+        for (var i = 0; i < c.length; i++) { var left = scrollLeftOf(c[i]); if (Math.abs(left) > Math.abs(best)) best = left; }
+        return best;
+      }
+      function scrollToLeft(left, behavior) {
+        var c = scrollContainers();
+        for (var i = 0; i < c.length; i++) {
+          try { c[i].scrollLeft = left; } catch (_) {}
+          try { c[i].scrollTo({ left: left, behavior: behavior || 'smooth' }); } catch (_) {}
+        }
+      }
+      function setActive(i) {
         active = i;
-        counter.textContent = (i + 1) + ' / ' + slides.length;
+        if (counter)  counter.textContent  = 'Slide ' + (i + 1) + ' of ' + slides.length;
+        if (progress) progress.style.width = (((i + 1) / slides.length) * 100) + '%';
+        try { localStorage.setItem(KEY, String(i)); } catch (_) {}
       }
-    }
-    function onKey(e) {
-      if (e.defaultPrevented) return;
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(active + 1); }
-      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(active - 1); }
-      else if (e.key === 'Home') { e.preventDefault(); go(0); }
-      else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
-    }
-    // Listen on both window and document in capture phase so the handler
-    // fires regardless of which element holds focus inside the iframe.
-    window.addEventListener('keydown', onKey, true);
-    document.addEventListener('keydown', onKey, true);
-    // And listen for scroll on both surfaces — same reason.
-    document.addEventListener('scroll', syncFromScroll, { passive: true, capture: true });
-    window.addEventListener('scroll', syncFromScroll, { passive: true });
+      function go(i) {
+        var next = Math.max(0, Math.min(slides.length - 1, i));
+        setActive(next);
+        scrollToLeft(next * window.innerWidth, 'smooth');
+      }
+      function syncFromScroll() {
+        var i = Math.round(activeScrollLeft() / window.innerWidth);
+        if (i !== active && i >= 0 && i < slides.length) setActive(i);
+      }
+      function onKey(e) {
+        if (e.defaultPrevented) return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+        if (t && t.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+        if      (e.key === 'ArrowRight' || e.key === ' '       || e.key === 'PageDown') { e.preventDefault(); go(active + 1); }
+        else if (e.key === 'ArrowLeft'  || e.key === 'PageUp')                            { e.preventDefault(); go(active - 1); }
+        else if (e.key === 'Home')                                                        { e.preventDefault(); go(0); }
+        else if (e.key === 'End')                                                         { e.preventDefault(); go(slides.length - 1); }
+      }
 
-    // Auto-focus body so arrow keys work without a click.
-    document.body.setAttribute('tabindex', '-1');
-    document.body.style.outline = 'none';
-    function focusDeck() { try { window.focus(); document.body.focus({ preventScroll: true }); } catch (_) {} }
-    document.addEventListener('mousedown', focusDeck);
-    window.addEventListener('load', focusDeck);
-    focusDeck();
+      window.addEventListener('keydown', onKey, true);
+      document.addEventListener('keydown', onKey, true);
+      document.addEventListener('scroll', syncFromScroll, { passive: true, capture: true });
+      window.addEventListener('scroll', syncFromScroll,   { passive: true });
+      document.getElementById('deck-prev').addEventListener('click', function () { go(active - 1); });
+      document.getElementById('deck-next').addEventListener('click', function () { go(active + 1); });
+
+      document.body.setAttribute('tabindex', '-1');
+      document.body.style.outline = 'none';
+      function focusDeck() { try { window.focus(); document.body.focus({ preventScroll: true }); } catch (_) {} }
+      document.addEventListener('mousedown', function (e) { if (!e.target.closest('button')) focusDeck(); });
+      window.addEventListener('load', focusDeck);
+      focusDeck();
+
+      try {
+        var saved = parseInt(localStorage.getItem(KEY) || '0', 10);
+        if (!isNaN(saved) && saved >= 0 && saved < slides.length) { setActive(saved); scrollToLeft(saved * window.innerWidth, 'instant'); }
+        else { setActive(0); }
+      } catch (_) { setActive(0); }
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+        }, { threshold: 0.35 });
+        slides.forEach(function (s) { io.observe(s); });
+      } else {
+        slides.forEach(function (s) { s.classList.add('is-in'); });
+      }
+    })();
   </script>
-
 </body>
 </html>

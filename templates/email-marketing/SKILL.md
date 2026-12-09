@@ -1,10 +1,11 @@
 ---
 name: email-marketing
 description: |
-  A brand product-launch email — masthead with wordmark, hero image block,
-  headline lockup with skewed-italic accent, body copy, primary CTA, and a
-  specifications grid. Pure HTML email layout (centered single column, table
-  fallback). Use when the brief asks for an "email", "newsletter blast",
+  A brand product-launch email: masthead with wordmark, a product stage (podium
+  image from the background library with a labelled product cut-out slot), a
+  two-tone headline, body copy, one pill CTA, a specs grid and a near-black
+  footer. Email-safe HTML: 600px table layout, inline styles, Outlook VML
+  fallback, web-safe font fallbacks, no JS. Use when the brief asks for an "email", "newsletter blast",
   "MJML", "product launch email", or "email template".
 triggers:
   - "email"
@@ -28,52 +29,74 @@ od:
 
 # Email Marketing Skill
 
-Produce a single HTML email — centered, single column, no chrome around the
-email body. Treat it like a marketing artifact: one big idea, one CTA.
+Produce a single HTML email for a product launch: centered, single column, one big idea, one CTA.
+The reference is `example.html` (Kestrel "Axis Pro" launch). Match its structure and its rules.
+
+## Look (Kyle's Dec 2026 style, adapted for email)
+
+- **Imagery leads.** The hero is a product stage: a podium photo from
+  `templates/website-library/backgrounds/` (read its `index.json`: pick a `kind: "podium"` image
+  whose palette fits the brand, put the headline in its `textZone` with its `ink`). The product
+  itself is a **labelled slot** (dashed box: "Product cut-out, name, colourway, transparent PNG,
+  size") sitting on the podium, until the user supplies a cut-out lit from the same side.
+  Never draw the product in SVG, CSS or divs.
+- **One rounded container** (24px) on a tinted page, hero image inset 12px with a 16px radius,
+  spec cards 16px, chips 12px, pills fully round.
+- **One font family** (a clean grotesk, Manrope in the example) with `'Helvetica Neue', Helvetica,
+  Arial, sans-serif` fallbacks. Sentence case. Hierarchy from size and weight only.
+- **Two-tone headline in the hero only:** the product name in ink, the benefit line in a darker
+  tone of the stage palette (check 3:1 at large size on the area behind it). Section headings are plain.
+- **Muted palette plus one accent.** Sand / stone / taupe neutrals, near-black ink, and one vivid
+  accent (ember in the example) used at most twice: a colourway dot on the stage chip, and nowhere
+  else unless it means something.
+- **Every section opens with a small dot label, then the heading** ("● Specifications · women's").
+- **Pill CTA with a round arrow chip:** black pill, white circle holding →. One primary CTA only;
+  a secondary text link below it is allowed.
+- **Near-black footer band** with wordmark, postal address, unsubscribe and preferences links.
+- No skewed or italic emphasis words, no mono micro-labels, no filler badges ("EST · 2024"), no em dashes.
 
 ## Workflow
 
-1. **Read the active DESIGN.md** (injected above). Email leans on the display
-   font more than any other surface — pick the loudest type token in the DS
-   for the headline lockup.
-2. **Pick the brand + product** from the brief. Generate a real wordmark, a
-   real product name, and one real benefit sentence — no placeholders.
-3. **Layout**, in order, all centered inside a 600–680px column on a tinted
-   page background (so the email body looks like an email, not the page):
-   - **Masthead** — wordmark on the left + 3 short nav links (SHOP, JOURNAL,
-     MEMBERS) on the right. Thin underline.
-   - **Hero block** — a 16:9 product image placeholder. Use a DS-tinted
-     gradient or a stylized SVG silhouette of the product (shoe, bottle,
-     headphones, whatever the brief implies). Add a tiny brand stamp on the
-     top-left and a colorway tag on the bottom-left.
-   - **Eyebrow** — small caps, accent color, separated by `·` characters
-     (e.g. "NEW · MAX-CUSHION TRAINER · EMBER FLARE").
-   - **Headline lockup** — 2–3 line headline using the display font, all caps,
-     extra-tight tracking. Apply a slight skew (`transform: skew(-6deg)`) on
-     one accent word to give it a sporty parallelogram feel.
-   - **Body** — 2–3 sentence paragraph, left-aligned, body font.
-   - **Primary CTA** — solid pill or block button. One only.
-   - **Specs grid** — 2×2 grid of (big number + unit + label) callouts using
-     the display font for the numbers.
-   - **Footer** — wordmark, address line, unsubscribe + view-in-browser links.
-4. **Write** a single HTML document:
-   - `<!doctype html>` through `</html>`, CSS inline.
-   - Center the column with `margin: 0 auto`. Set `body { background: <tint> }`
-     so the email-on-page metaphor reads.
-   - No external images — use inline SVG or DS-tinted gradient blocks for the
-     product photo.
-   - `data-od-id` on the masthead, hero, headline, CTA, specs.
-5. **Self-check**:
-   - Email reads top to bottom in 8–10 seconds.
-   - One CTA. Accent appears at most twice (eyebrow + CTA, or headline word).
-   - Looks legible on a 480px window (column reflows, type drops one step).
+1. Read the active DESIGN.md if one is injected; its brand wins over the defaults above.
+2. Pick the brand and product from the brief: a real wordmark, product name, one benefit line and
+   real specs. If a fact is missing, ask or leave a clearly marked slot. Do not invent proof.
+3. Pick the stage image from the background library (match palette and mood). Note its licence
+   (unknown: internal use only) in an HTML comment.
+4. Build, in order, inside a 600px column:
+   - Preheader (hidden inbox preview text) and a utility row with "View in browser".
+   - Masthead: wordmark left, three text links right, each padded to a 44px tap target.
+   - Hero stage: `<td background=… style="background-image…; background-size:cover">` with a VML
+     `v:rect`/`v:fill` fallback for Outlook and a solid `bgcolor` from the image palette. Fixed row
+     heights place the headline on the wall and the product slot on the podium; check both at 600
+     and 390px. A frosted chip (semi-transparent white, no backdrop-filter) bottom-left with the colourway.
+   - Story: dot label, 2 to 3 sentence paragraph (max ~60ch), the pill CTA, an optional text link.
+   - Specs: dot label, plain heading, 2×2 grid of cards (big number, small unit, one-line label).
+   - Footer band, then a one-line "why you got this" note.
+5. Write one HTML document:
+   - Tables with `role="presentation"`, inline styles on every element; the `<style>` block holds only
+     the font-face, resets, focus ring and the `max-width: 620px` mobile rules (stack spec cards,
+     24px gutters, headline 36px). The email must still work if a client strips `<style>`.
+   - No JS, no flex or grid, no `aspect-ratio`, no external CSS.
+   - Images: relative paths only in the template preview. For a real send, host every image and
+     use absolute https URLs; say so in the comment.
+   - `data-od-id` on the email, masthead, hero, headline, article, CTA, specs and footer.
+6. Self-check:
+   - Reads top to bottom in 8 to 10 seconds; one CTA; accent used at most twice.
+   - At 390px nothing wraps badly (the CTA pill stays one line, spec cards stack).
+   - Text contrast at least 4.5:1 (3:1 for the large headline tone), links underlined, targets 44px.
+   - No div-built product, no placeholder brand names like "Brand" or "Sport Test".
+
+## Motion
+
+None. Email clients strip or ignore animation; the only interactive state is a CTA hover colour
+for clients that support `<style>`.
 
 ## Output contract
 
 Emit between `<artifact>` tags:
 
 ```
-<artifact identifier="email-slug" type="text/html" title="Email — Subject Line">
+<artifact identifier="email-slug" type="text/html" title="Email · Subject line">
 <!doctype html>
 <html>...</html>
 </artifact>

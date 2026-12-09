@@ -3,576 +3,404 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FAQ - Help Center</title>
+  <title>Help center · Fieldnote</title>
+  <!-- Imagery: halftone-sky-blue.jpg from templates/website-library/backgrounds/. Licence unknown (see that
+       folder's README): fine for this internal template, swap before public or client use. Text never sits
+       straight on the texture: it lives on white cards. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js')</script>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --page: #eef1f5; --card: #ffffff; --ink: #121722; --ink-2: #525a69; --line: rgb(18 23 34 / 0.1);
+      --dark: #10141c; --on-dark: #f1f4f8; --on-dark-2: #a9b1bf; --line-dark: rgb(241 244 248 / 0.14);
+      --accent: #f26b3a; /* one warm accent against the cool sky: dot labels and search highlights */
+      --mark: color-mix(in srgb, var(--accent) 26%, #fff);
+      --r-frame: 32px; --r: 24px; --r-in: 14px; --r-pill: 999px;
+      --sh: 0 1px 2px rgb(18 23 34 / 0.05), 0 20px 44px -24px rgb(18 23 34 / 0.24);
+      --ease: cubic-bezier(.2, .7, .2, 1); --t1: 160ms; --t2: 240ms; --t3: 800ms;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 'Albert Sans', system-ui, sans-serif; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; padding: 0; }
+    h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 10px; }
+    .on-dark :focus-visible { outline-color: var(--on-dark); }
+    .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); margin-bottom: 14px; }
+    .label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .on-dark .label { color: var(--on-dark-2); }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.6;
-      color: #1a1a1a;
-      background: #fafafa;
-    }
+    /* pill buttons with a round arrow chip */
+    .btn { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 5px 5px 5px 22px; border-radius: var(--r-pill); font-weight: 600; font-size: 15px;
+      text-decoration: none; white-space: nowrap; transition: transform var(--t1) var(--ease), background-color var(--t1) var(--ease); }
+    .btn .chip { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
+    .btn .chip svg { width: 16px; height: 16px; transition: transform var(--t2) var(--ease); }
+    .btn:active { transform: scale(0.97); }
+    .btn-light { background: var(--on-dark); color: var(--ink); } .btn-light .chip { background: var(--ink); color: var(--on-dark); }
+    .btn-line { padding: 0 20px; min-height: 44px; box-shadow: inset 0 0 0 1px rgb(18 23 34 / 0.22); font-size: 14.5px; }
+    @media (hover: hover) { .btn:hover .chip svg { transform: translateX(3px); } .btn-light:hover { background: #fff; } .btn-line:hover { background: var(--page); } }
 
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 60px 24px;
-    }
+    /* ── header: one rounded frame on the halftone sky ── */
+    .hero { position: relative; isolation: isolate; overflow: hidden; margin: 12px; border-radius: var(--r-frame); background: #fff;
+      padding: 20px clamp(16px, 3vw, 40px) clamp(40px, 6vw, 88px); }
+    .hero-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: 0.78; } /* texture shown softened over white, per the library notes */
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 8px; border-radius: var(--r-pill); background: var(--card); box-shadow: var(--sh);
+      font-weight: 700; font-size: 17px; letter-spacing: -0.02em; text-decoration: none; }
+    .logo svg { width: 32px; height: 32px; }
+    .logo small { font-weight: 500; color: var(--ink-2); font-size: 14px; letter-spacing: 0; }
+    .pillnav { display: flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: var(--card); box-shadow: var(--sh); }
+    .pillnav a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: var(--r-pill); font-size: 14.5px; font-weight: 500; color: var(--ink-2); text-decoration: none;
+      transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+    .pillnav a[aria-current] { background: var(--ink); color: var(--on-dark); }
+    @media (hover: hover) { .pillnav a:not([aria-current]):hover { background: var(--page); color: var(--ink); } }
 
-    header {
-      text-align: center;
-      margin-bottom: 48px;
-    }
+    .search-card { position: relative; max-width: 760px; margin: clamp(48px, 7vw, 96px) auto 0; background: var(--card); border-radius: var(--r-frame); padding: clamp(24px, 4vw, 44px); box-shadow: var(--sh), 0 40px 80px -40px rgb(18 40 80 / 0.35); }
+    .h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.04em; }
+    .h1 .tone { color: rgb(18 23 34 / 0.46); }
+    .subtitle { margin-top: 14px; color: var(--ink-2); font-size: 17px; max-width: 48ch; }
+    .search-box { margin-top: 28px; }
+    .search-box label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .search-field { position: relative; }
+    .search-field .ic { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--ink-2); width: 20px; height: 20px; pointer-events: none; }
+    .search-input { width: 100%; min-height: 58px; padding: 14px 64px 14px 50px; font-size: 17px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--page);
+      transition: border-color var(--t1) var(--ease), background-color var(--t1) var(--ease); }
+    .search-input::placeholder { color: var(--ink-2); }
+    .search-input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; background: var(--card); border-color: var(--ink); }
+    .search-input::-webkit-search-cancel-button { display: none; }
+    .kbd { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); min-width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: var(--card);
+      box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 var(--line); font-size: 13px; font-weight: 600; color: var(--ink-2); pointer-events: none; }
+    .popular { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; color: var(--ink-2); }
+    .popular button { min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); background: var(--page); font-size: 14px; font-weight: 500; color: var(--ink); position: relative;
+      transition: background-color var(--t1) var(--ease); }
+    .popular button::after { content: ""; position: absolute; inset: -4px 0; } /* 44px hit area */
+    @media (hover: hover) { .popular button:hover { background: #dfe5ee; } }
 
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: #0a0a0a;
-      line-height: 1.15;
-      text-wrap: balance;
-    }
+    /* ── answers: topics on the left, one list card on the right ── */
+    .answers { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-block: clamp(56px, 7vw, 96px); }
+    .aside { position: sticky; top: 24px; }
+    .categories { position: relative; display: flex; flex-direction: column; gap: 4px; }
+    .category-btn { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 18px; border-radius: var(--r-pill);
+      font-size: 15px; font-weight: 500; color: var(--ink-2); text-align: left; transition: color var(--t2) var(--ease), background-color var(--t1) var(--ease); }
+    .category-btn .n { font-size: 13px; font-variant-numeric: tabular-nums; }
+    .category-btn.active { color: var(--on-dark); background: var(--ink); }
+    .categories.has-ind .category-btn.active { background: transparent; }
+    @media (hover: hover) { .category-btn:not(.active):hover { color: var(--ink); background: rgb(18 23 34 / 0.05); } }
+    .cat-ind { position: absolute; top: 0; left: 0; z-index: 0; border-radius: var(--r-pill); background: var(--ink); pointer-events: none;
+      transition: transform var(--t2) var(--ease), width var(--t2) var(--ease), height var(--t2) var(--ease); }
+    .aside-note { margin-top: 24px; padding: 18px; border-radius: var(--r); background: var(--card); box-shadow: var(--sh); font-size: 14.5px; color: var(--ink-2); }
+    .aside-note b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
 
-    .subtitle {
-      font-size: 1.125rem;
-      color: #666;
-    }
-
-    .search-box {
-      position: relative;
-      margin-bottom: 32px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 16px 48px 16px 20px;
-      font-size: 1rem;
-      border: 2px solid #e0e0e0;
-      border-radius: 12px;
-      background: white;
-      transition: border-color 0.2s;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: #0066ff;
-    }
-
-    .search-icon {
-      position: absolute;
-      right: 20px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #999;
-    }
-
-    .categories {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-      justify-content: center;
-    }
-
-    .category-btn {
-      padding: 10px 20px;
-      border: 2px solid #e0e0e0;
-      border-radius: 24px;
-      background: white;
-      color: #666;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: color 0.2s, border-color 0.2s, background-color 0.2s, transform 160ms ease-out;
-    }
-    .category-btn:active { transform: scale(0.97); }
-
-    .category-btn:hover {
-      border-color: #0066ff;
-      color: #0066ff;
-    }
-
-    .category-btn.active {
-      background: #0066ff;
-      border-color: #0066ff;
-      color: white;
-    }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .faq-item {
-      background: white;
-      border: 1px solid #e0e0e0;
-      border-radius: 12px;
-      overflow: hidden;
-      transition: box-shadow 0.2s;
-    }
-
-    .faq-item:hover {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-
-    .faq-item.hidden {
-      display: none;
-    }
-
-    .faq-question {
-      width: 100%;
-      padding: 20px 24px;
-      text-align: left;
-      font-size: 1.0625rem;
-      font-weight: 600;
-      color: #0a0a0a;
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .faq-question:hover {
-      color: #0066ff;
-    }
-
-    .faq-icon {
-      flex-shrink: 0;
-      width: 20px;
-      height: 20px;
-      transition: transform 280ms cubic-bezier(.2,.7,.2,1);
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(180deg);
-    }
+    .list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; margin-bottom: 14px; }
+    .list-head h2 { font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.03em; }
+    .count { font-size: 14.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .clear { display: none; }
+    .clear.show { display: inline-flex; }
+    .faq-list { background: var(--card); border-radius: var(--r); box-shadow: var(--sh); padding: 4px 28px; }
+    .faq-item + .faq-item { border-top: 1px solid var(--line); }
+    .faq-item.hidden { display: none; }
+    .faq-item.first-visible { border-top: 0; }
+    .faq-question { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; text-align: left; font-size: 17.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+    .faq-question .cat { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+    .pm { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+    .pm svg { width: 16px; height: 16px; transition: transform var(--t2) var(--ease); }
+    .faq-item.open .pm { background: var(--ink); color: var(--on-dark); box-shadow: none; }
+    .faq-item.open .pm svg { transform: rotate(45deg); }
+    @media (hover: hover) { .faq-question:hover .pm { background: var(--page); } .faq-item.open .faq-question:hover .pm { background: var(--ink); } }
+    .faq-answer-content { color: var(--ink-2); font-size: 16px; line-height: 1.65; max-width: 64ch; padding-bottom: 22px; }
+    .faq-answer-content p + p, .faq-answer-content p + ol { margin-top: 10px; }
+    .faq-answer-content ol { margin: 10px 0 0; padding-left: 20px; }
+    mark { background: var(--mark); color: var(--ink); border-radius: 4px; padding: 0 2px; }
 
     /* Without JS every answer is simply open. With JS the panel animates its real height
        (grid rows 0fr -> 1fr), so long answers never clip and there is no max-height lag. */
-    .js .faq-answer {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 320ms cubic-bezier(.2,.7,.2,1);
-    }
-    .js .faq-answer > .faq-answer-content {
-      overflow: hidden;
-      min-height: 0;
-      opacity: 0;
-      visibility: hidden;
-      padding-bottom: 0; /* vertical padding would survive a 0fr row; the spacer below collapses with it */
-      transition: opacity 180ms ease-out, visibility 0s linear 320ms;
-    }
-    .js .faq-answer > .faq-answer-content::after { content: ''; display: block; height: 20px; }
+    .js .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t2) var(--ease); }
+    .js .faq-answer > .faq-answer-content { overflow: hidden; min-height: 0; opacity: 0; visibility: hidden; padding-bottom: 0;
+      transition: opacity var(--t1) ease-out, visibility 0s linear var(--t2); }
+    .js .faq-answer > .faq-answer-content::after { content: ''; display: block; height: 22px; }
     .js .faq-item.open .faq-answer { grid-template-rows: 1fr; }
-    .js .faq-item.open .faq-answer > .faq-answer-content { opacity: 1; visibility: visible; transition: opacity 260ms ease-out 60ms, visibility 0s; }
+    .js .faq-item.open .faq-answer > .faq-answer-content { opacity: 1; visibility: visible; transition: opacity var(--t2) ease-out 60ms, visibility 0s; }
 
-    .faq-answer-content {
-      padding: 0 24px 20px;
-      color: #555;
-      font-size: 1rem;
-      line-height: 1.7;
+    .no-results { display: none; text-align: center; padding: 48px 24px; }
+    .no-results.show { display: block; animation: faq-in var(--t2) var(--ease) both; }
+    .no-results .ico { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: var(--card); box-shadow: var(--sh); }
+    .no-results h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    .no-results p { margin: 8px auto 20px; color: var(--ink-2); max-width: 40ch; }
+
+    /* ── dark contact band ── */
+    .footer-cta { background: var(--dark); color: var(--on-dark); border-radius: var(--r-frame); padding: clamp(36px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; }
+    .footer-cta .h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -0.035em; }
+    .footer-cta .lede { margin-top: 14px; color: var(--on-dark-2); max-width: 40ch; }
+    .footer-cta .btn { margin-top: 28px; }
+    .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .way { padding: 20px; border-radius: var(--r-in); background: rgb(241 244 248 / 0.06); box-shadow: inset 0 0 0 1px var(--line-dark); }
+    .way .ic { width: 22px; height: 22px; margin-bottom: 14px; }
+    .way b { display: block; font-weight: 600; }
+    .way span { font-size: 14.5px; color: var(--on-dark-2); }
+
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-block: 40px 32px; font-size: 14px; color: var(--ink-2); }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .foot a { text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+    @media (hover: hover) { .foot a:hover { color: var(--ink); } }
+
+    @media (max-width: 900px) {
+      .answers { grid-template-columns: minmax(0, 1fr); }
+      .aside { position: static; min-width: 0; }
+      .categories { flex-direction: row; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 4px; }
+      .category-btn { flex: none; gap: 10px; min-height: 44px; }
+      .aside-note { display: none; }
+      .footer-cta { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero { margin: 8px; border-radius: 26px; }
+      .pillnav a:not([aria-current]) { display: none; }
+      .logo small { display: none; }
+      .search-card { border-radius: 24px; }
+      .kbd { display: none; } .search-input { padding-right: 18px; }
+      .faq-list { padding: 4px 18px; }
+      .ways { grid-template-columns: 1fr; }
     }
 
-
-    .footer-cta {
-      margin-top: 64px;
-      padding: 32px;
-      background: white;
-      border: 1px solid #e0e0e0;
-      border-radius: 12px;
-      text-align: center;
+    /* ── motion: one curve, three durations (160 / 240 / 800) ── */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-bg { animation: settle calc(var(--t3) * 1.5) var(--ease) both; }
+      .rise { animation: rise var(--t3) var(--ease) both; animation-delay: var(--d, 0ms); }
+      .faq-item.entering { animation: faq-in var(--t2) var(--ease) both; animation-delay: calc(var(--n, 0) * 30ms); }
     }
-
-    .footer-cta h2 {
-      font-size: 1.5rem;
-      margin-bottom: 12px;
-      color: #0a0a0a;
-    }
-
-    .footer-cta p {
-      color: #666;
-      margin-bottom: 20px;
-    }
-
-    .contact-link {
-      display: inline-block;
-      padding: 12px 32px;
-      background: #0066ff;
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-
-    .contact-link:hover {
-      background: #0052cc;
-    }
-
-    .no-results {
-      text-align: center;
-      padding: 48px 24px;
-      color: #999;
-      display: none;
-    }
-
-    .no-results.show {
-      display: block;
-      animation: faq-in 240ms ease-out both;
-    }
-
-    /* ===== Motion layer: functional only ===== */
-    /* category filter: one indicator glides to the active pill (effects/scroll-stack-and-nav.html, gliding indicator) */
-    .categories { position: relative; }
-    .cat-ind { position: absolute; top: 0; left: 0; border-radius: 24px; background: #0066ff; pointer-events: none;
-      transition: transform 350ms cubic-bezier(.3,.8,.3,1), width 350ms cubic-bezier(.3,.8,.3,1), height 350ms cubic-bezier(.3,.8,.3,1); }
-    .categories.has-ind .category-btn { position: relative; z-index: 1; }
-    .categories.has-ind .category-btn.active { background: transparent; }
-    /* filtered results re-enter in a short stagger so the list visibly changes */
-    .faq-item.entering { animation: faq-in 260ms ease-out both; animation-delay: calc(var(--n, 0) * 30ms); }
+    @keyframes settle { from { transform: scale(1.04); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
     @keyframes faq-in { from { opacity: 0; transform: translateY(6px); } }
-
     @media (prefers-reduced-motion: reduce) {
-      .js .faq-answer, .js .faq-answer > .faq-answer-content, .faq-icon, .cat-ind, .category-btn { transition: none; }
-      .faq-item.entering, .no-results.show { animation: none; }
+      *, *::before, *::after { transition-duration: 0ms !important; }
+      .no-results.show { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header data-od-id="header">
-      <h1>Frequently Asked Questions</h1>
-      <p class="subtitle">Find answers to common questions about our product and services</p>
-    </header>
-
-    <div class="search-box" data-od-id="search">
-      <input
-        type="text"
-        class="search-input"
-        id="searchInput"
-        placeholder="Search for answers..."
-        aria-label="Search FAQ"
-      >
-      <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
+  <header class="hero" data-od-id="header">
+    <img class="hero-bg" src="../website-library/backgrounds/halftone-sky-blue.jpg" alt="" aria-hidden="true" width="1024" height="579" fetchpriority="high">
+    <div class="top">
+      <a class="logo" href="#" aria-label="Fieldnote help center">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#121722"/><path d="M11 10h10M11 16h7M11 22h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+        Fieldnote <small>Help</small>
+      </a>
+      <nav class="pillnav" aria-label="Help">
+        <a href="#" aria-current="page">FAQ</a>
+        <a href="#">Guides</a>
+        <a href="#">Status</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
 
-    <div class="categories" data-od-id="categories">
-      <button class="category-btn active" data-category="all">All</button>
-      <button class="category-btn" data-category="billing">Billing</button>
-      <button class="category-btn" data-category="account">Account</button>
-      <button class="category-btn" data-category="technical">Technical</button>
-      <button class="category-btn" data-category="general">General</button>
-    </div>
-
-    <div class="faq-list" data-od-id="faq-list">
-      <!-- Billing -->
-      <div class="faq-item" data-category="billing">
-        <button class="faq-question" aria-expanded="false">
-          <span>How do I update my payment method?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            You can update your payment method in your account settings under the Billing section. Click on "Payment Methods", then "Add New Card" or "Edit" next to your existing card. Changes take effect immediately for future billing cycles.
-          </div>
+    <div class="search-card rise" style="--d:100ms">
+      <h1 class="h1">Find an answer, <span class="tone">or ask a person.</span></h1>
+      <p class="subtitle">Twelve answers about billing, your account and the app. If yours isn't here, our support team replies within one working day.</p>
+      <div class="search-box" data-od-id="search" role="search">
+        <label for="searchInput">Search the help center</label>
+        <div class="search-field">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input type="search" class="search-input" id="searchInput" placeholder="Refund, export, password" autocomplete="off" aria-describedby="resultCount">
+          <span class="kbd" aria-hidden="true">/</span>
         </div>
-      </div>
-
-      <div class="faq-item" data-category="billing">
-        <button class="faq-question" aria-expanded="false">
-          <span>What payment methods do you accept?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            We accept all major credit cards (Visa, Mastercard, American Express, Discover), PayPal, and bank transfers for annual plans. All payments are processed securely through Stripe.
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-item" data-category="billing">
-        <button class="faq-question" aria-expanded="false">
-          <span>Can I get a refund?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            We offer a 30-day money-back guarantee for all new subscriptions. If you're not satisfied, contact our support team within 30 days of your initial purchase for a full refund. Refunds are processed within 5-7 business days.
-          </div>
-        </div>
-      </div>
-
-      <!-- Account -->
-      <div class="faq-item" data-category="account">
-        <button class="faq-question" aria-expanded="false">
-          <span>How do I reset my password?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            Click "Forgot Password" on the login page and enter your email address. You'll receive a password reset link within a few minutes. The link expires after 24 hours for security reasons.
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-item" data-category="account">
-        <button class="faq-question" aria-expanded="false">
-          <span>Can I change my email address?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            Yes, go to Account Settings and click "Change Email". You'll need to verify your new email address before the change takes effect. Your login credentials will be updated automatically.
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-item" data-category="account">
-        <button class="faq-question" aria-expanded="false">
-          <span>How do I delete my account?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            To delete your account, go to Account Settings and scroll to the bottom. Click "Delete Account" and confirm your decision. This action is permanent and cannot be undone. All your data will be permanently deleted within 30 days.
-          </div>
-        </div>
-      </div>
-
-      <!-- Technical -->
-      <div class="faq-item" data-category="technical">
-        <button class="faq-question" aria-expanded="false">
-          <span>What browsers do you support?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            We support the latest versions of Chrome, Firefox, Safari, and Edge. For the best experience, we recommend keeping your browser up to date. Internet Explorer is not supported.
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-item" data-category="technical">
-        <button class="faq-question" aria-expanded="false">
-          <span>Is there a mobile app?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            Yes, we have native apps for both iOS and Android. Download them from the App Store or Google Play. The mobile apps sync seamlessly with your web account.
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-item" data-category="technical">
-        <button class="faq-question" aria-expanded="false">
-          <span>How do I export my data?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            Go to Settings > Data & Privacy > Export Data. Choose your preferred format (CSV, JSON, or PDF) and click "Request Export". You'll receive a download link via email within 24 hours.
-          </div>
-        </div>
-      </div>
-
-      <!-- General -->
-      <div class="faq-item" data-category="general">
-        <button class="faq-question" aria-expanded="false">
-          <span>What is your product?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            We're a comprehensive platform that helps teams collaborate more effectively. Our tools include project management, real-time communication, file sharing, and analytics, all in one place.
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-item" data-category="general">
-        <button class="faq-question" aria-expanded="false">
-          <span>How do I get started?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            Sign up for a free account, complete the onboarding tutorial, and invite your team members. Our interactive guide will walk you through the key features. You can also schedule a demo with our team.
-          </div>
-        </div>
-      </div>
-
-      <div class="faq-item" data-category="general">
-        <button class="faq-question" aria-expanded="false">
-          <span>Do you offer customer support?</span>
-          <svg class="faq-icon" viewBox="0 0 20 20" fill="none">
-            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            Yes! We offer 24/7 email support for all users, live chat for paid plans, and phone support for enterprise customers. Average response time is under 2 hours.
-          </div>
-        </div>
+        <div class="popular"><span>Popular:</span><button type="button" data-q="refund">Refunds</button><button type="button" data-q="export">Export my notes</button><button type="button" data-q="password">Reset password</button></div>
       </div>
     </div>
+  </header>
 
-    <div class="no-results" id="noResults">
-      <p>No questions found matching your search.</p>
-    </div>
+  <main class="wrap answers">
+    <aside class="aside">
+      <p class="label">Topics</p>
+      <div class="categories" data-od-id="categories" role="group" aria-label="Filter by topic">
+        <button class="category-btn active" data-category="all" type="button">All <span class="n">12</span></button>
+        <button class="category-btn" data-category="billing" type="button">Billing <span class="n">3</span></button>
+        <button class="category-btn" data-category="account" type="button">Account <span class="n">3</span></button>
+        <button class="category-btn" data-category="technical" type="button">Technical <span class="n">3</span></button>
+        <button class="category-btn" data-category="general" type="button">General <span class="n">3</span></button>
+      </div>
+      <div class="aside-note"><b>Admin of a team?</b>Plan changes, seats and invoices are under Settings, Billing. Only workspace owners see that page.</div>
+    </aside>
 
-    <div class="footer-cta" data-od-id="footer-cta">
-      <h2>Still have questions?</h2>
-      <p>Can't find what you're looking for? Our support team is here to help.</p>
-      <a href="mailto:support@example.com" class="contact-link">Contact Support</a>
+    <section aria-labelledby="listTitle">
+      <div class="list-head">
+        <h2 id="listTitle">Questions</h2>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="count" id="resultCount" role="status" aria-live="polite">12 answers</span>
+          <button class="btn btn-line clear" type="button" id="clearBtn">Clear search</button>
+        </div>
+      </div>
+
+      <div class="faq-list" data-od-id="faq-list">
+        <div class="faq-item" data-category="billing">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">Billing</span><span class="q">How do I update my payment method?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>Open Settings, then Billing, and choose Payment method. Add a new card or edit the one on file. The change applies from your next invoice; nothing is charged when you switch.</p></div></div>
+        </div>
+        <div class="faq-item" data-category="billing">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">Billing</span><span class="q">What payment methods do you accept?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>Visa, Mastercard and American Express on every plan. Annual Team and Business plans can also pay by bank transfer against an invoice, with 30-day terms.</p></div></div>
+        </div>
+        <div class="faq-item" data-category="billing">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">Billing</span><span class="q">Can I get a refund?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>Yes, within 30 days of your first payment on any plan. Email support from the address on the account and we refund the full amount. It reaches your card in 5 to 7 business days.</p></div></div>
+        </div>
+        <div class="faq-item" data-category="account">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">Account</span><span class="q">How do I reset my password?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>Choose Forgot password on the sign-in page and enter your email. The reset link arrives within a few minutes and works for 24 hours. No email? Check spam, then ask us to resend it.</p></div></div>
+        </div>
+        <div class="faq-item" data-category="account">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">Account</span><span class="q">Can I change my email address?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>Yes. Go to Settings, Account and choose Change email. We send a link to the new address; your sign-in switches over once you open it. Until then the old address keeps working.</p></div></div>
+        </div>
+        <div class="faq-item" data-category="account">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">Account</span><span class="q">How do I delete my account?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>Settings, Account, Delete account. You'll be asked to type your workspace name to confirm, because this can't be undone.</p><p>Export your notes first: we remove everything from our servers and backups within 30 days.</p></div></div>
+        </div>
+        <div class="faq-item" data-category="technical">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">Technical</span><span class="q">Which browsers do you support?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>The current and previous major versions of Chrome, Firefox, Safari and Edge. Older browsers can still read notes, but editing and offline mode need a supported one.</p></div></div>
+        </div>
+        <div class="faq-item" data-category="technical">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">Technical</span><span class="q">Is there a mobile app?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>Yes, for iOS 17 and Android 12 or newer. Notes you edit on your phone appear on the web within a few seconds, and the apps keep working offline.</p></div></div>
+        </div>
+        <div class="faq-item" data-category="technical">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">Technical</span><span class="q">How do I export my notes?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><ol><li>Open Settings, then Data.</li><li>Pick Markdown, JSON or PDF.</li><li>Choose Export. Small workspaces download straight away; larger ones arrive as an emailed link within an hour.</li></ol></div></div>
+        </div>
+        <div class="faq-item" data-category="general">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">General</span><span class="q">What is Fieldnote?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>A shared notebook for research teams. Write field notes, attach photos and recordings, and tag them so the whole team can find a quote months later.</p></div></div>
+        </div>
+        <div class="faq-item" data-category="general">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">General</span><span class="q">How do I get started?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>Create a free workspace, write your first note and invite one teammate. The five-minute tour in the app shows tags and search; you can skip it and reopen it from Help any time.</p></div></div>
+        </div>
+        <div class="faq-item" data-category="general">
+          <button class="faq-question" aria-expanded="false" type="button"><span><span class="cat">General</span><span class="q">How do I reach customer support?</span></span><span class="pm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="faq-answer"><div class="faq-answer-content"><p>Email support@fieldnote.example on any plan; we reply within one working day. Team and Business plans also get live chat on weekdays, 9:00 to 18:00 CET.</p></div></div>
+        </div>
+      </div>
+
+      <div class="no-results" id="noResults">
+        <div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M8.5 11h5"/></svg></div>
+        <h3>No answers match <span id="noTerm"></span></h3>
+        <p>Try a shorter word, pick another topic, or send us the question and a person will answer it.</p>
+        <button class="btn btn-line" type="button" data-clear>Clear search</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="wrap" id="contact">
+    <div class="footer-cta on-dark" data-od-id="footer-cta">
+      <div>
+        <p class="label">Contact</p>
+        <h2 class="h2">Still have a question?</h2>
+        <p class="lede">Send it to the support team. Include your workspace name and we can look straight at your account.</p>
+        <a href="mailto:support@fieldnote.example" class="btn btn-light contact-link">Email support<span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="ways">
+        <div class="way"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><b>Email</b><span>Every plan. Reply within one working day.</span></div>
+        <div class="way"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18l-1 3 4-2h9a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7"/></svg><b>Live chat</b><span>Team and Business. Weekdays, 9:00 to 18:00 CET.</span></div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <footer class="wrap foot" data-od-id="footer">
+    <span>© 2026 Fieldnote</span>
+    <nav aria-label="Footer"><a href="#">Status</a><a href="#">Guides</a><a href="#">Privacy</a><a href="#">Terms</a></nav>
+  </footer>
 
   <script>
-    // Accordion functionality
-    const faqItems = document.querySelectorAll('.faq-item');
-
-    faqItems.forEach(item => {
-      const question = item.querySelector('.faq-question');
-
-      question.addEventListener('click', () => {
-        const isOpen = item.classList.contains('open');
-
-        // Close all items
-        faqItems.forEach(i => {
-          i.classList.remove('open');
-          i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-        });
-
-        // Open clicked item if it was closed
-        if (!isOpen) {
-          item.classList.add('open');
-          question.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-
-    // Filtered items that come back re-enter with a short stagger
-    function markEntering() {
-      let n = 0;
-      faqItems.forEach(item => {
-        item.classList.remove('entering');
-        if (!item.classList.contains('hidden')) { void item.offsetWidth; item.style.setProperty('--n', Math.min(n++, 8)); item.classList.add('entering'); }
-      });
-    }
-
-    // Search functionality
-    const searchInput = document.getElementById('searchInput');
+  (() => {
+    const items = [...document.querySelectorAll('.faq-item')];
+    const input = document.getElementById('searchInput');
+    const count = document.getElementById('resultCount');
     const noResults = document.getElementById('noResults');
-
-    searchInput.addEventListener('input', (e) => {
-      const searchTerm = e.target.value.toLowerCase();
-      let visibleCount = 0;
-
-      faqItems.forEach(item => {
-        const question = item.querySelector('.faq-question span').textContent.toLowerCase();
-        const answer = item.querySelector('.faq-answer-content').textContent.toLowerCase();
-        const matchesSearch = question.includes(searchTerm) || answer.includes(searchTerm);
-        const matchesCategory = item.dataset.category === currentCategory || currentCategory === 'all';
-
-        if (matchesSearch && matchesCategory) {
-          item.classList.remove('hidden');
-          visibleCount++;
-        } else {
-          item.classList.add('hidden');
-        }
-      });
-
-      noResults.classList.toggle('show', visibleCount === 0);
-    });
-
-    // Category filtering
-    const categoryBtns = document.querySelectorAll('.category-btn');
+    const noTerm = document.getElementById('noTerm');
+    const clearBtn = document.getElementById('clearBtn');
+    const btns = [...document.querySelectorAll('.category-btn')];
     let currentCategory = 'all';
 
-    categoryBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentCategory = btn.dataset.category;
-
-        // Update active state
-        categoryBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        // Filter items
-        const searchTerm = searchInput.value.toLowerCase();
-        let visibleCount = 0;
-
-        faqItems.forEach(item => {
-          const question = item.querySelector('.faq-question span').textContent.toLowerCase();
-          const answer = item.querySelector('.faq-answer-content').textContent.toLowerCase();
-          const matchesSearch = !searchTerm || question.includes(searchTerm) || answer.includes(searchTerm);
-          const matchesCategory = currentCategory === 'all' || item.dataset.category === currentCategory;
-
-          if (matchesSearch && matchesCategory) {
-            item.classList.remove('hidden');
-            visibleCount++;
-          } else {
-            item.classList.add('hidden');
-          }
-        });
-
-        noResults.classList.toggle('show', visibleCount === 0);
-        markEntering();
-        moveInd(btn);
+    // accordion: one answer open at a time, wired with aria-controls
+    items.forEach((item, i) => {
+      const q = item.querySelector('.faq-question'), a = item.querySelector('.faq-answer');
+      a.id = 'faq-a-' + i; q.setAttribute('aria-controls', a.id);
+      q.addEventListener('click', () => {
+        const open = item.classList.contains('open');
+        items.forEach(x => { x.classList.remove('open'); x.querySelector('.faq-question').setAttribute('aria-expanded', 'false'); });
+        if (!open) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
       });
     });
 
-    // Gliding indicator behind the active category (adapted from unslop effects/scroll-stack-and-nav.html)
-    const cats = document.querySelector('.categories');
-    const ind = document.createElement('span');
-    ind.className = 'cat-ind'; ind.setAttribute('aria-hidden', 'true');
-    cats.prepend(ind); cats.classList.add('has-ind');
-    function moveInd(el) {
-      ind.style.width = el.offsetWidth + 'px'; ind.style.height = el.offsetHeight + 'px';
-      ind.style.transform = `translate(${el.offsetLeft}px, ${el.offsetTop}px)`;
-    }
-    const initInd = () => moveInd(cats.querySelector('.category-btn.active'));
-    document.fonts?.ready.then(initInd); initInd();
-    addEventListener('resize', initInd);
-    categoryBtns.forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active')));
-    categoryBtns.forEach(b => b.addEventListener('click', () => categoryBtns.forEach(x => x.setAttribute('aria-pressed', x === b))));
+    // keep each text node's original copy so highlights can be redrawn on every keystroke
+    const targets = items.flatMap(item => [item.querySelector('.q'), ...item.querySelectorAll('.faq-answer-content p, .faq-answer-content li')]);
+    targets.forEach(el => { el.dataset.text = el.textContent; });
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const highlight = (el, term) => {
+      const t = el.dataset.text;
+      if (!term) { el.textContent = t; return; }
+      const re = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      el.innerHTML = esc(t).replace(re, '<mark>$1</mark>');
+    };
 
-    // Open the first answer so the preview shows the accordion's open state
-    faqItems[0].classList.add('open');
-    faqItems[0].querySelector('.faq-question').setAttribute('aria-expanded', 'true');
+    function apply() {
+      const term = input.value.trim();
+      const lc = term.toLowerCase();
+      let n = 0, first = null;
+      items.forEach(item => {
+        const text = (item.querySelector('.q').dataset.text + ' ' + item.querySelector('.faq-answer-content').textContent).toLowerCase();
+        const show = (!lc || text.includes(lc)) && (currentCategory === 'all' || item.dataset.category === currentCategory);
+        item.classList.toggle('hidden', !show);
+        item.classList.remove('first-visible', 'entering');
+        if (show) { if (!first) first = item; void item.offsetWidth; item.style.setProperty('--n', Math.min(n, 8)); item.classList.add('entering'); n++; }
+      });
+      if (first) first.classList.add('first-visible');
+      targets.forEach(el => highlight(el, term));
+      count.textContent = n === 1 ? '1 answer' : n + ' answers';
+      const topic = currentCategory === 'all' ? '' : ' in ' + document.querySelector('.category-btn.active').firstChild.textContent.trim();
+      noTerm.textContent = (term ? '“' + term + '”' : 'this topic') + topic;
+      noResults.classList.toggle('show', n === 0);
+      document.querySelector('.faq-list').hidden = n === 0;
+      clearBtn.classList.toggle('show', !!term);
+    }
+
+    let t = 0;
+    input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(apply, 80); });
+    const clear = () => { input.value = ''; apply(); input.focus(); };
+    clearBtn.addEventListener('click', clear);
+    document.querySelector('[data-clear]').addEventListener('click', clear);
+    document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { input.value = b.dataset.q; apply(); window.scrollTo({ top: document.querySelector('.answers').offsetTop - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
+    // "/" focuses search, as in most help centers
+    addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); } });
+
+    // gliding indicator behind the active topic (adapted from unslop effects/scroll-stack-and-nav.html)
+    const cats = document.querySelector('.categories');
+    const ind = document.createElement('span'); ind.className = 'cat-ind'; ind.setAttribute('aria-hidden', 'true');
+    cats.prepend(ind); cats.classList.add('has-ind');
+    const moveInd = el => { ind.style.width = el.offsetWidth + 'px'; ind.style.height = el.offsetHeight + 'px'; ind.style.transform = `translate(${el.offsetLeft}px, ${el.offsetTop}px)`; };
+    btns.forEach(b => {
+      b.setAttribute('aria-pressed', b.classList.contains('active'));
+      b.addEventListener('click', () => {
+        currentCategory = b.dataset.category;
+        btns.forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
+        moveInd(b); apply();
+      });
+    });
+    const initInd = () => moveInd(cats.querySelector('.category-btn.active'));
+    document.fonts?.ready.then(initInd); initInd(); addEventListener('resize', initInd);
+
+    // open the first answer so the preview shows the accordion's open state
+    items[0].classList.add('open'); items[0].querySelector('.faq-question').setAttribute('aria-expanded', 'true');
+    items[0].classList.add('first-visible');
+  })();
   </script>
 </body>
 </html>

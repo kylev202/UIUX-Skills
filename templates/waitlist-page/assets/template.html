@@ -4,518 +4,291 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{PRODUCT_NAME}} · Coming soon</title>
+  <!-- Hero image: meadow-hills.jpg from templates/website-library/backgrounds/ (licence unknown: drafts and
+       internal use only). In a project, copy the image (or the brand's own photo) next to index.html and update the src. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family={{DISPLAY_FONT_URL}}:wght@700;800&family={{BODY_FONT_URL}}:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- One family: pass the same font for DISPLAY and BODY unless the brand truly needs two. -->
+  <link href="https://fonts.googleapis.com/css2?family={{DISPLAY_FONT_URL}}:wght@400;500;600&family={{BODY_FONT_URL}}:wght@400;500;600&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-entered')},2000);</script>
   <style>
     /* Preview defaults. These @property rules exist only so this raw seed renders styled while the
        placeholder tokens in :root are unfilled (an unfilled token is not a valid <color>, so the browser falls back
        to initial-value). Filled tokens always win. Delete this block from index.html after filling. */
-    @property --bg { syntax: '<color>'; inherits: true; initial-value: #FDE8DF; }
-    @property --fg { syntax: '<color>'; inherits: true; initial-value: #1A1410; }
-    @property --accent { syntax: '<color>'; inherits: true; initial-value: #1A1410; }
-    @property --deco { syntax: '<color>'; inherits: true; initial-value: #E8835A; }
-    @property --deco-stripe { syntax: '<color>'; inherits: true; initial-value: #F5A623; }
-    @property --input-border { syntax: '<color>'; inherits: true; initial-value: rgba(196, 169, 154, 0.38); }
+    @property --bg { syntax: '<color>'; inherits: true; initial-value: #EEF0EA; }
+    @property --fg { syntax: '<color>'; inherits: true; initial-value: #17190F; }
+    @property --accent { syntax: '<color>'; inherits: true; initial-value: #3F4A1A; }
+    @property --deco { syntax: '<color>'; inherits: true; initial-value: #FFFFFF; }
+    @property --deco-stripe { syntax: '<color>'; inherits: true; initial-value: #C9E35A; }
+    @property --input-border { syntax: '<color>'; inherits: true; initial-value: rgba(23, 25, 15, 0.2); }
     @property --success { syntax: '<color>'; inherits: true; initial-value: #2D6A4F; }
-    @property --btn-label { syntax: '<color>'; inherits: true; initial-value: #FDE8DF; }
-    @property --ticker-bg { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0.9); }
-    @property --ticker-fg { syntax: '<color>'; inherits: true; initial-value: rgba(255, 255, 255, 0.9); }
-    @property --deco-stroke { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0.12); }
+    @property --btn-label { syntax: '<color>'; inherits: true; initial-value: #F4F5EF; }
+    @property --ticker-bg { syntax: '<color>'; inherits: true; initial-value: #15170F; }
+    @property --ticker-fg { syntax: '<color>'; inherits: true; initial-value: #EEF0E6; }
+    @property --deco-stroke { syntax: '<color>'; inherits: true; initial-value: rgba(23, 25, 15, 0.1); }
     @property --logo-shadow { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0.08); }
-    @property --logo-fg { syntax: '<color>'; inherits: true; initial-value: #FDE8DF; }
+    @property --logo-fg { syntax: '<color>'; inherits: true; initial-value: #F4F5EF; }
     /* Unfilled font tokens fall back to this system stack. */
     html { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
 
     :root {
-      --bg: {{BG_EXPRESSION}};
-      --fg: {{FG_EXPRESSION}};
-      --accent: {{ACCENT_EXPRESSION}};
-      --deco: {{DECO_EXPRESSION}};
-      --deco-stripe: {{STRIPE_EXPRESSION}};
+      --bg: {{BG_EXPRESSION}};                 /* page ground */
+      --fg: {{FG_EXPRESSION}};                 /* ink, submit button */
+      --accent: {{ACCENT_EXPRESSION}};         /* logo badge, dot labels on light */
+      --deco: {{DECO_EXPRESSION}};             /* card surface */
+      --deco-stripe: {{STRIPE_EXPRESSION}};    /* the one vivid accent: dots and step markers on the dark band */
       --input-border: {{BORDER_EXPRESSION}};
       --success: {{SUCCESS_EXPRESSION}};
       --btn-label: {{BTN_LABEL_EXPRESSION}};
-      --ticker-bg: {{TICKER_BG_EXPRESSION}};
-      --ticker-fg: {{TICKER_FG_EXPRESSION}};
-      --deco-stroke: {{DECO_STROKE_EXPRESSION}};
+      --ticker-bg: {{TICKER_BG_EXPRESSION}};   /* near-black band */
+      --ticker-fg: {{TICKER_FG_EXPRESSION}};   /* text on the band */
+      --deco-stroke: {{DECO_STROKE_EXPRESSION}}; /* hairlines */
       --logo-shadow: {{LOGO_SHADOW_EXPRESSION}};
       --logo-fg: {{LOGO_FG_EXPRESSION}};
       --font-body: {{BODY_FONT_CSS}}, sans-serif;
-      --font-display: {{DISPLAY_FONT_CSS}}, serif;
+      --font-display: {{DISPLAY_FONT_CSS}}, sans-serif;
+
+      /* derived: do not change */
+      --muted: color-mix(in srgb, var(--fg) 70%, transparent);
+      --tone: color-mix(in srgb, var(--fg) 48%, transparent);
+      --glass: color-mix(in srgb, var(--deco) 62%, transparent);
+      --band-muted: color-mix(in srgb, var(--ticker-fg) 68%, transparent);
+      --r-frame: 32px; --r: 24px; --r-in: 14px; --r-pill: 999px;
+      --shadow: 0 1px 2px var(--logo-shadow), 0 24px 48px -24px color-mix(in srgb, var(--fg) 30%, transparent);
+      --ease: cubic-bezier(.2, .7, .2, 1); --t1: 160ms; --t2: 240ms; --t3: 800ms;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; }
+    body { font-family: var(--font-body); background-color: var(--bg); color: var(--fg); font-size: 16px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    img, svg { display: block; max-width: 100%; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 500; text-wrap: balance; }
+    p { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+    .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
 
-    html, body {
-      height: 100%;
-      overflow-x: hidden;
-    }
+    /* Logo: fixed to the top-left of the hero frame */
+    .logo { position: absolute; top: clamp(16px, 2.4vw, 28px); left: clamp(16px, 2.4vw, 28px); display: flex; align-items: center; gap: 12px; z-index: 3; }
+    .logo-container { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; color: var(--logo-fg); font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; box-shadow: 0 2px 8px var(--logo-shadow); }
+    .logo-container svg { width: 100%; height: 100%; object-fit: contain; }
+    .logo-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: -0.02em; color: var(--fg); }
 
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg);
-      color: var(--fg);
-      display: flex;
-      flex-direction: column;
-      min-height: 100svh;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
+    /* Hero: one rounded image frame */
+    .hero { position: relative; isolation: isolate; overflow: hidden; margin: 12px; border-radius: var(--r-frame); background: var(--deco-stroke);
+      min-height: min(880px, 94svh); display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: clamp(96px, 10vw, 128px) clamp(16px, 4vw, 48px) clamp(24px, 4vw, 48px); }
+    .hero-media { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; }
+    /* soft sky-coloured scrim keeps the tagline readable where it meets the hills */
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(46% 40% at 50% 34%, color-mix(in srgb, var(--bg) 78%, transparent), color-mix(in srgb, var(--bg) 40%, transparent) 60%, transparent 85%); }
+    .headline { font-size: clamp(44px, 6.6vw, 96px); line-height: 0.98; letter-spacing: -0.045em; max-width: 14ch; overflow-wrap: anywhere; }
+    .headline .ln { display: block; }
+    .headline .tone { color: var(--tone); }
+    .subtext { margin-top: 22px; font-size: clamp(16px, 1.4vw, 19px); color: color-mix(in srgb, var(--fg) 86%, transparent); max-width: 44ch; font-weight: 500; }
 
-    /* Logo — reusable component */
-    .logo {
-      position: absolute;
-      top: 20px;
-      left: 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      z-index: 10;
-    }
+    /* Form panel: frosted glass over the image */
+    .panel { margin-top: auto; width: min(600px, 100%); text-align: left; border-radius: var(--r); padding: 20px; background: var(--glass);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--deco) 70%, transparent), var(--shadow);
+      backdrop-filter: blur(20px) saturate(1.3); -webkit-backdrop-filter: blur(20px) saturate(1.3); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13.5px; font-weight: 500; }
+    .field label span { color: var(--muted); font-weight: 400; }
+    .field input { width: 100%; min-height: 48px; padding: 12px 16px; font: inherit; font-size: 16px; color: var(--fg); background: var(--deco);
+      border: 1px solid var(--input-border); border-radius: var(--r-in); transition: border-color var(--t1) var(--ease); }
+    .field input::placeholder { color: var(--muted); opacity: 0.8; }
+    .field input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-color: var(--fg); }
+    .field input[aria-invalid="true"] { border-color: var(--fg); border-width: 2px; }
+    .err { grid-column: 1 / -1; display: none; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+    .err.show { display: flex; }
+    .err::before { content: "!"; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--btn-label); font-size: 12px; font-weight: 700; flex: none; }
+    .submit { grid-column: 1 / -1; margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 54px;
+      padding: 6px 6px 6px 22px; border: 0; border-radius: var(--r-pill); background: var(--fg); color: var(--btn-label); font: inherit; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: transform var(--t1) var(--ease), background-color var(--t1) var(--ease); }
+    .submit .chip { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--btn-label); color: var(--fg); }
+    .submit .chip svg { width: 16px; height: 16px; transition: transform var(--t2) var(--ease); }
+    .submit:active { transform: scale(0.98); }
+    .submit[aria-busy="true"] { cursor: progress; }
+    .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (hover: hover) { .submit:hover { background: color-mix(in srgb, var(--fg) 86%, var(--bg)); } .submit:hover .chip svg { transform: translateX(3px); } }
+    .fine { margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center; }
 
-    .logo-container {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      color: var(--logo-fg);
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    /* Success: replaces the form, announced by role="status" */
+    .success-msg { display: none; align-items: center; gap: 14px; padding: 6px; }
+    .success-msg.visible { display: flex; }
+    .success-msg .tick { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--success); color: #fff; flex: none; }
+    .success-msg b { display: block; font-size: 17px; font-weight: 600; }
+    .success-msg span { font-size: 14.5px; color: var(--muted); }
 
-    .logo-container svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+    /* Sections behind the hero (no extra actions: the form stays the only CTA) */
+    .label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 16px; }
+    .label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .h2 { font-size: clamp(30px, 3.8vw, 48px); line-height: 1.08; letter-spacing: -0.035em; max-width: 24ch; }
+    .sec { padding-block: clamp(72px, 9vw, 120px); }
+    .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px 64px; align-items: end; }
+    .about > p { color: var(--muted); font-size: 17px; max-width: 44ch; }
+    .shot { margin-top: clamp(40px, 5vw, 64px); aspect-ratio: 21 / 9; border-radius: var(--r); display: grid; place-items: center; text-align: center; padding: 16px;
+      background: repeating-linear-gradient(135deg, var(--deco-stroke) 0 10px, transparent 10px 20px), var(--deco); box-shadow: inset 0 0 0 1px var(--deco-stroke);
+      color: var(--muted); font-size: 14px; font-weight: 500; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .card { background: var(--deco); border-radius: var(--r); padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+    .card .mark { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); margin-bottom: 6px; }
+    .card h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+    .card p { color: var(--muted); font-size: 15px; }
 
-    .logo-text {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .band { background: var(--ticker-bg); color: var(--ticker-fg); border-radius: var(--r-frame); padding: clamp(40px, 6vw, 80px) clamp(24px, 5vw, 64px); }
+    .band .label { color: var(--band-muted); } .band .label::before { background: var(--deco-stripe); }
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: clamp(32px, 4vw, 48px); }
+    .steps li { border-top: 1px solid color-mix(in srgb, var(--ticker-fg) 18%, transparent); padding-top: 20px; }
+    .steps .n { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--band-muted); }
+    .steps .n::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--deco-stripe); }
+    .steps h3 { margin-top: 12px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+    .steps p { margin-top: 8px; color: var(--band-muted); font-size: 15px; max-width: 34ch; }
 
-    .logo-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--fg);
-    }
+    .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-block: 40px 32px; font-size: 14px; color: var(--muted); }
+    .foot b { color: var(--fg); font-weight: 600; }
 
-    .logo-dot {
-      font-size: 8px;
-      color: var(--accent);
-      opacity: 0.6;
+    @media (max-width: 860px) {
+      .about { grid-template-columns: 1fr; }
+      .cards, .steps { grid-template-columns: 1fr; }
     }
-
-    /* Upper section — hero */
-    .upper {
-      flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 60px 24px 40px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .headline {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(48px, 7vw, 80px);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      color: var(--fg);
-      max-width: 900px;
-      margin: 0 auto 18px;
-    }
-
-    .subtext {
-      font-size: clamp(14px, 1.3vw, 16px);
-      font-weight: 400;
-      line-height: 1.5;
-      color: var(--fg);
-      opacity: 0.75;
-      max-width: 480px;
-      margin-bottom: 40px;
-    }
-
-    /* Form */
-    .form-row {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-      max-width: 560px;
-      justify-content: center;
-    }
-
-    .form-row input {
-      flex: 1;
-      min-width: 0;
-      padding: 14px 16px;
-      font-family: var(--font-body);
-      font-size: 14px;
-      color: var(--fg);
-      background: transparent;
-      border: 1.5px solid var(--input-border);
-      border-radius: 3px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .form-row input::placeholder {
-      color: var(--input-border);
-      opacity: 0.7;
-    }
-
-    .form-row input:focus {
-      border-color: var(--fg);
-      outline: 2px solid var(--fg);
-      outline-offset: 2px;
-    }
-
-    .form-row button {
-      flex-shrink: 0;
-      padding: 14px 24px;
-      font-family: var(--font-body);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--btn-label);
-      background: var(--fg);
-      border: none;
-      border-radius: 2px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: opacity 0.15s;
-    }
-
-    .form-row button:hover {
-      opacity: 0.85;
-    }
-
-    .success-msg {
-      display: none;
-      margin-top: 16px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--success);
-    }
-
-    .success-msg.visible {
-      display: block;
-    }
-
-    /* Decoration section */
-    .deco-section {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      min-height: 25vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Coil pattern */
-    .coil-row {
-      display: block;
-      width: 100%;
-      height: 60px;
-      flex-shrink: 0;
-      background: var(--bg);
-    }
-
-    /* Accent stripe */
-    .stripe {
-      width: 100%;
-      height: 12px;
-      background: var(--deco-stripe);
-      flex-shrink: 0;
-    }
-
-    /* Floor with grid */
-    .grid-floor {
-      flex: 1;
-      position: relative;
-      background-color: var(--deco);
-      min-height: 80px;
-    }
-
-    .grid-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Ticker ribbon */
-    .ticker-wrap {
-      width: 100%;
-      overflow: hidden;
-      background: var(--ticker-bg);
-      padding: 10px 0;
-      flex-shrink: 0;
-    }
-
-    .ticker-track {
-      display: flex;
-      gap: 24px;
-      white-space: nowrap;
-      animation: ticker-scroll 20s linear infinite;
-    }
-
-    .ticker-unit {
-      font-family: var(--font-body);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ticker-fg);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-right: -12px;
-    }
-
-    .ticker-star {
-      color: var(--deco-stripe);
-      margin-right: 4px;
-    }
-
-    @keyframes ticker-scroll {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .ticker-track {
-        animation: none;
-      }
-    }
-
-    /* Responsive */
     @media (max-width: 600px) {
-      .logo {
-        left: 16px;
-        top: 16px;
-      }
-
-      .logo-container {
-        width: 40px;
-        height: 40px;
-      }
-
-      .logo-name {
-        font-size: 13px;
-      }
-
-      .upper {
-        padding: 50px 20px 30px;
-      }
-
-      .headline {
-        margin: 0 auto 12px;
-      }
-
-      .subtext {
-        margin-bottom: 30px;
-      }
-
-      .form-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .form-row input,
-      .form-row button {
-        width: 100%;
-      }
+      .logo-container { width: 40px; height: 40px; font-size: 15px; }
+      .logo-name { font-size: 16px; }
+      .hero { margin: 8px; border-radius: 26px; min-height: 0; padding-top: 96px; }
+      .panel { margin-top: 40px; padding: 16px; }
+      .form-row { grid-template-columns: 1fr; }
     }
 
-    .headline { overflow-wrap: anywhere; text-wrap: balance; }
-    @media (max-width: 600px) {
-      .upper { padding-top: 84px; }
-      .headline { font-size: clamp(40px, 12vw, 56px); }
-    }
-
-    /* ── motion layer (unslop effects: split-text + staggered entrance; MIT) ──
-       Headline words rise in, then tagline, form, and the floor grid opens from the horizon.
-       Content is only hidden once JS has added .js; reduced motion shows everything at once. */
-    [data-split] { --stagger: 60ms; --dur: 750ms; --rise: 0.4em; }
-    [data-split] .s-unit { max-width: 100%; overflow-wrap: anywhere; }
-    .js [data-split] .s-unit { display: inline-block; opacity: 0; transform: translateY(var(--rise)); filter: blur(6px); }
-    .is-entered [data-split] .s-unit { opacity: 1; transform: none; filter: none;
-      transition: opacity var(--dur) cubic-bezier(.2,.7,.2,1), transform var(--dur) cubic-bezier(.2,.7,.2,1), filter var(--dur) ease-out;
-      transition-delay: calc(var(--i) * var(--stagger)); }
-    .js [data-enter] { opacity: 0; transform: translateY(12px); }
-    .is-entered [data-enter] { opacity: 1; transform: none; transition: opacity .6s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .6s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
-    .js .grid-svg { opacity: 0; transform: scaleY(0.55); transform-origin: 50% 0; }
-    .is-entered .grid-svg { opacity: 1; transform: none; transition: opacity .9s ease-out .55s, transform 1.1s cubic-bezier(.2,.7,.2,1) .55s; }
-    .success-msg.visible { animation: success-in .45s cubic-bezier(.2,.7,.2,1) both; }
+    /* ── motion: one curve, three durations (160 / 240 / 800). The image settles, then the
+       headline lines, tagline and form rise in. Content is hidden only once JS has added .js. */
+    .js [data-enter] { opacity: 0; transform: translateY(16px); }
+    .is-entered [data-enter] { opacity: 1; transform: none; transition: opacity var(--t3) var(--ease) var(--d, 0ms), transform var(--t3) var(--ease) var(--d, 0ms); }
+    .js .hero-media { transform: scale(1.04); }
+    .is-entered .hero-media { transform: none; transition: transform calc(var(--t3) * 1.5) var(--ease); }
+    .success-msg.visible { animation: success-in var(--t3) var(--ease) both; }
     @keyframes success-in { from { opacity: 0; transform: translateY(8px); } }
     @media (prefers-reduced-motion: reduce) {
-      .js [data-split] .s-unit, .js [data-enter], .js .grid-svg { opacity: 1; transform: none; filter: none; transition: none; }
+      .js [data-enter], .js .hero-media { opacity: 1; transform: none; transition: none; }
       .success-msg.visible { animation: none; }
+      .spinner { animation-duration: 2.4s; }
+      *, *::before, *::after { transition-duration: 0ms !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Logo placeholder — replace or customize -->
-  <div class="logo">
-    <div class="logo-container" data-od-id="logo-mark">
-      {{LOGO_MARK}}
-    </div>
-    <div class="logo-text">
+  <header class="hero" data-od-id="hero">
+    <img class="hero-media" src="../../website-library/backgrounds/meadow-hills.jpg" alt="" aria-hidden="true" width="1200" height="703" fetchpriority="high">
+
+    <!-- Logo placeholder: replace or customize -->
+    <div class="logo">
+      <div class="logo-container" data-od-id="logo-mark" role="img" aria-label="{{PRODUCT_NAME}} logo">
+        {{LOGO_MARK}}
+      </div>
       <span class="logo-name" data-od-id="logo-name">{{PRODUCT_NAME}}</span>
-      <span class="logo-dot">·</span>
     </div>
-  </div>
 
-  <!-- Hero section -->
-  <section class="upper">
-    <h1 data-split class="headline" data-od-id="headline">{{PRODUCT_NAME}}<br>is launching</h1>
-    <p data-enter style="--d: 420ms" class="subtext" data-od-id="tagline">{{TAGLINE}}</p>
+    <h1 class="headline" data-od-id="headline"><span class="ln" data-enter style="--d: 120ms">{{PRODUCT_NAME}} is</span><span class="ln tone" data-enter style="--d: 220ms">almost here.</span></h1>
+    <p data-enter style="--d: 360ms" class="subtext" data-od-id="tagline">{{TAGLINE}}</p>
 
-    <form data-enter style="--d: 520ms" class="form-row" id="waitlist-form" data-od-id="form">
-      <input type="text" name="firstname" placeholder="First name">
-      <input type="email" name="email" placeholder="Work email" required>
-      <button type="submit">Join Waitlist</button>
-    </form>
-    <p class="success-msg" id="success-msg" role="status">You're on the list. We'll be in touch.</p>
-  </section>
-
-  <!-- Decorative section -->
-  <div class="deco-section">
-
-    <!-- Coil pattern (optional) -->
-    <svg class="coil-row" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" data-od-id="coil">
-      <g fill="none" style="stroke: var(--deco-stroke);" stroke-width="1.5">
-        <path d="M 9,60 A 41,30 0 0 1 91,60"/>
-        <path d="M 94,60 A 41,30 0 0 1 176,60"/>
-        <path d="M 179,60 A 41,30 0 0 1 261,60"/>
-        <path d="M 264,60 A 41,30 0 0 1 346,60"/>
-        <path d="M 349,60 A 41,30 0 0 1 431,60"/>
-        <path d="M 434,60 A 41,30 0 0 1 516,60"/>
-        <path d="M 519,60 A 41,30 0 0 1 601,60"/>
-        <path d="M 604,60 A 41,30 0 0 1 686,60"/>
-        <path d="M 689,60 A 41,30 0 0 1 771,60"/>
-        <path d="M 774,60 A 41,30 0 0 1 856,60"/>
-        <path d="M 859,60 A 41,30 0 0 1 941,60"/>
-        <path d="M 944,60 A 41,30 0 0 1 1026,60"/>
-        <path d="M 1029,60 A 41,30 0 0 1 1111,60"/>
-        <path d="M 1114,60 A 41,30 0 0 1 1196,60"/>
-        <path d="M 1199,60 A 41,30 0 0 1 1281,60"/>
-        <path d="M 1284,60 A 41,30 0 0 1 1366,60"/>
-        <path d="M 1369,60 A 41,30 0 0 1 1451,60"/>
-      </g>
-    </svg>
-
-    <!-- Accent stripe -->
-    <div class="stripe" data-od-id="stripe"></div>
-
-    <!-- Floor with perspective grid -->
-    <div class="grid-floor">
-      <svg class="grid-svg" viewBox="0 0 1280 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" data-od-id="grid">
-        <g style="stroke: var(--deco-stroke);" stroke-width="1" fill="none">
-          <!-- Radiating lines from center top -->
-          <line x1="640" y1="0" x2="0"    y2="400"/>
-          <line x1="640" y1="0" x2="128"  y2="400"/>
-          <line x1="640" y1="0" x2="256"  y2="400"/>
-          <line x1="640" y1="0" x2="384"  y2="400"/>
-          <line x1="640" y1="0" x2="512"  y2="400"/>
-          <line x1="640" y1="0" x2="640"  y2="400"/>
-          <line x1="640" y1="0" x2="768"  y2="400"/>
-          <line x1="640" y1="0" x2="896"  y2="400"/>
-          <line x1="640" y1="0" x2="1024" y2="400"/>
-          <line x1="640" y1="0" x2="1152" y2="400"/>
-          <line x1="640" y1="0" x2="1280" y2="400"/>
-          <!-- Horizontal grid lines -->
-          <line x1="0" y1="80"  x2="1280" y2="80"/>
-          <line x1="0" y1="160" x2="1280" y2="160"/>
-          <line x1="0" y1="240" x2="1280" y2="240"/>
-          <line x1="0" y1="320" x2="1280" y2="320"/>
-        </g>
-      </svg>
+    <div class="panel" data-enter style="--d: 480ms" data-od-id="form">
+      <form class="form-row" id="waitlist-form">
+        <div class="field">
+          <label for="wl-name">First name <span>(optional)</span></label>
+          <input id="wl-name" type="text" name="firstname" placeholder="Ana" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label for="wl-email">Work email</label>
+          <input id="wl-email" type="email" name="email" placeholder="ana@studio.com" autocomplete="email" required aria-describedby="wl-err">
+        </div>
+        <p class="err" id="wl-err" aria-live="polite"></p>
+        <button class="submit" type="submit"><span class="lbl">Join the waitlist</span><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      </form>
+      <div class="success-msg" id="success-msg" role="status" tabindex="-1">
+        <span class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><b data-ok-title>You're on the list.</b><span data-ok-body>We'll email you when your invite is ready.</span></span>
+      </div>
+      <p class="fine" data-od-id="fine-print">[REPLACE] One email when your invite is ready. No newsletter, no sharing.</p>
     </div>
-  </div>
+  </header>
 
-  <!-- Ticker ribbon -->
-  <div class="ticker-wrap" aria-hidden="true" data-od-id="ticker">
-    <div class="ticker-track">
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <!-- Duplicate for seamless loop -->
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-      <span class="ticker-unit">COMING SOON <span class="ticker-star">✦</span></span>
-    </div>
-  </div>
+  <main>
+    <section class="sec wrap" data-od-id="about">
+      <div class="about">
+        <div>
+          <p class="label">What's coming</p>
+          <h2 class="h2">[REPLACE] One plain sentence on what {{PRODUCT_NAME}} does and for whom.</h2>
+        </div>
+        <p>[REPLACE] Two sentences of detail: the problem it removes and what using it feels like. No invented numbers.</p>
+      </div>
+      <div class="shot" role="img" aria-label="Product preview slot">[REPLACE] Product preview: a real 16:9 screenshot of the main view. Delete this slot if none exists yet.</div>
+      <div class="cards">
+        <article class="card"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><h3>[REPLACE] Capability one</h3><p>[REPLACE] What it does for the reader, in two sentences.</p></article>
+        <article class="card"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><h3>[REPLACE] Capability two</h3><p>[REPLACE] What it does for the reader, in two sentences.</p></article>
+        <article class="card"><span class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg></span><h3>[REPLACE] Capability three</h3><p>[REPLACE] What it does for the reader, in two sentences.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" data-od-id="how-it-works">
+      <div class="band">
+        <p class="label">After you join</p>
+        <h2 class="h2">How the waitlist works</h2>
+        <ol class="steps">
+          <li><span class="n">Step 1</span><h3>Join the list</h3><p>Leave your work email above. That's the only thing we ask for.</p></li>
+          <li><span class="n">Step 2</span><h3>[REPLACE] Invites in small waves</h3><p>[REPLACE] How and when people are let in. Only promise what is planned.</p></li>
+          <li><span class="n">Step 3</span><h3>[REPLACE] Help shape it</h3><p>[REPLACE] What early users get to influence, and how.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap" data-od-id="footer">
+    <span><b>{{PRODUCT_NAME}}</b> · © [REPLACE] Year</span>
+    <span>[REPLACE] Questions: hello@example.com</span>
+  </footer>
 
   <script>
-    // split-text (unslop effects/split-text.html), extended to keep <br> line breaks
-    document.querySelectorAll('[data-split]').forEach(function (el) {
-      el.setAttribute('aria-label', el.innerText.replace(/\s+/g, ' ').trim());
-      var nodes = Array.prototype.slice.call(el.childNodes), i = 0;
-      el.textContent = '';
-      nodes.forEach(function (n) {
-        if (n.nodeType !== 3) { el.append(n); return; }
-        n.textContent.split(/(\s+)/).forEach(function (p) {
-          if (!p) return;
-          if (/^\s+$/.test(p)) { el.append(' '); return; }
-          var s = document.createElement('span');
-          s.className = 's-unit'; s.textContent = p; s.setAttribute('aria-hidden', 'true');
-          s.style.setProperty('--i', i++);
-          el.append(s);
-        });
-      });
-    });
     requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('is-entered'); }); });
 
-    document.getElementById('waitlist-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      if (!this.checkValidity()) {
-        this.reportValidity();
-        return;
+    (function () {
+      var form = document.getElementById('waitlist-form');
+      var email = document.getElementById('wl-email');
+      var err = document.getElementById('wl-err');
+      var ok = document.getElementById('success-msg');
+      var btn = form.querySelector('.submit');
+      function clearErr() { email.removeAttribute('aria-invalid'); err.classList.remove('show'); err.textContent = ''; }
+      function showErr() {
+        // say how to fix it, keep what was typed, move focus to the field
+        email.setAttribute('aria-invalid', 'true');
+        err.textContent = email.value.trim() ? 'Check the email: it needs an @ and a domain, like ana@studio.com.' : 'Add your work email so we can send your invite.';
+        err.classList.add('show');
+        email.focus();
       }
-      this.style.display = 'none';
-      document.getElementById('success-msg').classList.add('visible');
-    });
+      email.addEventListener('input', clearErr);
+      // native validation still runs (no novalidate); this swaps the browser bubble for the inline message
+      email.addEventListener('invalid', function (e) { e.preventDefault(); showErr(); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!this.checkValidity()) { showErr(); return; }
+        clearErr();
+        btn.setAttribute('aria-busy', 'true');
+        btn.querySelector('.lbl').textContent = 'Joining';
+        btn.querySelector('.chip').innerHTML = '<span class="spinner" aria-hidden="true"></span>';
+        // replace this timeout with the real request; keep the form (and its values) if it fails
+        setTimeout(function () {
+          var name = form.firstname.value.trim();
+          ok.querySelector('[data-ok-title]').textContent = name ? 'You’re on the list, ' + name + '.' : 'You’re on the list.';
+          ok.querySelector('[data-ok-body]').textContent = 'We’ll email ' + email.value.trim() + ' when your invite is ready.';
+          form.style.display = 'none';
+          ok.classList.add('visible');
+          ok.focus();
+        }, 700);
+      });
+    })();
   </script>
 
 </body>

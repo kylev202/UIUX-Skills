@@ -27,6 +27,7 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 | The task is… | Load |
 |---|---|
 | Any UI build, redesign or "this looks AI-made" fix (default driver) | `core-design/unslop`: a design studio (creative director + 9 specialist subagents, brief, divergent directions, system, build, render-and-critique loop, design log) with libraries for color, type, layout, patterns, 60+ aesthetics, components (React Bits catalog, vanilla effects, shaders, 3D) and craft details |
+| UI work or a logo, icon, poster or graphic, with Kyle's house style and usability rules on top of `unslop` | `core-design/frontend-web-design` (installs and runs `unslop`) |
 | Build a new frontend/landing/app UI from scratch | `core-design/unslop` (default) or `core-design/frontend-design` (lighter, single pass) |
 | A full design pass: design **and** critique/polish/harden/animate | `core-design/impeccable` (flagship, lifecycle) |
 | Output keeps looking generic/"AI-slop" | `core-design/unslop` (review-only mode for a critique, polish mode for a light redline pass, or redesign mode) |

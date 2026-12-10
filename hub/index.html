@@ -77,7 +77,7 @@ main.grid-wrap { max-width: 1320px; margin: 0 auto; padding: 18px 20px 80px; }
     <nav class="toplinks" aria-label="Resources"><a href="agents.md">For agents</a><a href="manifest.json">manifest.json</a><a href="llms.txt">llms.txt</a><a id="gh" href="#" target="_blank" rel="noopener">GitHub</a></nav>
   </div>
   <div class="intro">
-    <div><h1>Every template in the library, <span>open and working.</span></h1><p id="sub">Every website opens as the real site, exactly as built. Preview it at any width, open it full page, or hand it to an agent.</p></div>
+    <div><h1>Every template in the library, <span>open and working.</span></h1><p id="sub">Every website opens as the real site, full page, exactly as built.</p></div>
     <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><span class="vh">Search templates</span><input id="q" type="search" placeholder="Search: pricing, podium, deck, florist…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
   </div>
   <div class="tabs" role="tablist" aria-label="Group" id="tabs"></div>
@@ -154,7 +154,7 @@ main.grid-wrap { max-width: 1320px; margin: 0 auto; padding: 18px 20px 80px; }
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const list = pool.filter(it => (!cat || it.category === cat) && words.every(w => `${it.title} ${it.subtitle} ${it.category} ${it.description} ${it.tags} ${it.group}`.toLowerCase().includes(w)));
     $('#count').textContent = `${list.length} ${list.length === 1 ? 'item' : 'items'}${q ? ` for “${q}”` : ''}`;
-    $('#grid').innerHTML = list.length ? list.map(it => `<a class="card" href="#/view/${encodeURIComponent(it.id)}"><div class="thumb">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : `<span class="ph">${esc(initials(it.title))}</span>`}<span class="grp">${esc(it.group.replace(/s$/, ''))}</span></div>
+    $('#grid').innerHTML = list.length ? list.map(it => `<a class="card" href="${it.group === 'Websites' && it.entry ? esc(it.entry) : '#/view/' + encodeURIComponent(it.id)}"><div class="thumb">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : `<span class="ph">${esc(initials(it.title))}</span>`}<span class="grp">${esc(it.group.replace(/s$/, ''))}</span></div>
       <div class="cb"><h2>${esc(it.title)}</h2><span class="cat">${esc(it.category)}${it.subtitle && it.group !== 'Templates' ? ' · ' + esc(it.subtitle) : ''}</span><p>${esc(it.description)}</p></div></a>`).join('')
       : `<div class="empty" style="grid-column:1/-1">Nothing matches “${esc(q)}”. Try another word, or clear the filters.</div>`;
   }
@@ -203,6 +203,7 @@ main.grid-wrap { max-width: 1320px; margin: 0 auto; padding: 18px 20px 80px; }
 
   function openViewer(id) {
     const it = H.items.find(x => x.id === id); if (!it) { location.hash = '#/'; return; }
+    if (it.group === 'Websites' && it.entry) { location.replace(it.entry); return; } /* websites are real pages, not a framed preview */
     const v = $('#viewer'), firstOpen = !v.classList.contains('open');
     if (!cur || cur.id !== it.id) {
       cur = it; $('#v-title').textContent = it.title; $('#v-cat').textContent = `${it.group} · ${it.category}`;

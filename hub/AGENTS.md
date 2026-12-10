@@ -7,7 +7,7 @@ This hub lists every design template in the UIUX Skills repo: website templates,
 |---|---|---|
 | `manifest.json` | `./manifest.json` | Every item with its group, category, description, repo path, preview entry, SKILL.md and thumbnail |
 | `llms.txt` | `./llms.txt` | A short text index with one line per item |
-| Viewer | `./#/view/<id>` | A human-facing preview (websites open as the real site, full width); ids look like `website:08-torsa-pilates`, `template:pricing-page`, `effect:tab-bars`, `background:grain-ember` |
+| Viewer | `./#/view/<id>` | A human-facing preview for templates, effects and backgrounds (website cards open the real site page directly; `#/view/website:…` redirects there); ids look like `website:08-torsa-pilates`, `template:pricing-page`, `effect:tab-bars`, `background:grain-ember` |
 | Files | `./<path>` or `https://raw.githubusercontent.com/<repo>/<branch>/<path>` | Fetching any template's source |
 
 ## Choosing a template
@@ -18,8 +18,7 @@ This hub lists every design template in the UIUX Skills repo: website templates,
 ## Using a website template
 Websites are shown exactly as built: there are no swappable parts. To build from one, copy the
 template folder (its `index.html` and `fonts/`), read `templates/website-library/SKILL.md` and
-`core-design/unslop`, then replace the marked sample content. The viewer's "Copy for agent"
-button writes these steps with the right paths.
+`core-design/unslop`, then replace the marked sample content.
 
 ## Adding a template so it appears here
 The hub finds templates by scanning the repo. No hub edits are needed.

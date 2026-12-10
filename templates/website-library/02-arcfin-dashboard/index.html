@@ -56,6 +56,7 @@ svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
 .rail a .tip { position: absolute; left: 58px; padding: 6px 10px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(-4px); transition: opacity 140ms var(--ease), transform 140ms var(--ease); z-index: 5; }
 @media (hover: hover) { .rail a:hover .tip { opacity: 1; transform: none; } }
 .rail .spacer { flex: 1; }
+@media (min-width: 1001px) { .rail { position: sticky; top: 16px; align-self: start; height: calc(100svh - 32px); } } /* rail stays in view while the main column scrolls */
 .me { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #D8C3AE, #8C7663); box-shadow: 0 0 0 3px var(--card); }
 .main { padding: 24px clamp(16px, 2.4vw, 32px) 32px; display: flex; flex-direction: column; gap: 16px; }
 .topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }

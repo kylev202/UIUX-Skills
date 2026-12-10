@@ -78,7 +78,7 @@ p { text-wrap: pretty; }
 
 <style>
 /* ---------- hero ---------- */
-.hero { --wm: min(520px, calc((100vw - 120px) / 2.15)); position: relative; margin: 10px; border-radius: var(--r-big); background: var(--panel); overflow: hidden; padding: 16px clamp(16px, 3vw, 40px) 0; isolation: isolate; }
+.hero { --wm: min(520px, calc((100vw - 120px) / 2.15)); position: relative; background: var(--panel); overflow: hidden; padding: 16px clamp(16px, 3vw, 40px) 0; isolation: isolate; }
 .top { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { font-size: 24px; font-weight: 600; letter-spacing: -0.05em; display: inline-flex; align-items: center; gap: 10px; }
 .logo i { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--on-dark); display: grid; place-items: center; }
@@ -205,7 +205,7 @@ p { text-wrap: pretty; }
 
 <style>
 /* ---------- booking ---------- */
-.book { margin: 0 10px; border-radius: var(--r-big); background: var(--dark); color: var(--on-dark); }
+.book { background: var(--dark); color: var(--on-dark); }
 .book .wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(28px, 4vw, 72px); padding-block: var(--sec); }
 .book aside { align-self: start; position: sticky; top: 24px; }
 .book aside > p { color: var(--on-dark-2); margin-top: 16px; max-width: 36ch; }
@@ -395,7 +395,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 
 <style>
 /* ---------- footer ---------- */
-.foot { margin: 0 10px 10px; border-radius: var(--r-big); background: var(--dark); color: var(--on-dark); }
+.foot { background: var(--dark); color: var(--on-dark); }
 .foot .wrap { padding-block: clamp(48px, 6vw, 80px) 28px; }
 .fgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
 .foot .logo i { background: var(--on-dark); color: var(--ink); }

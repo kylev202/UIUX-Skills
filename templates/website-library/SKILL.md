@@ -1,7 +1,7 @@
 ---
 name: website-library
 description: |
-  Ten complete, working website templates in the Dec 2026 style (rounded framed
+  Ten complete, working website templates in the Dec 2026 style (edge-to-edge
   pages, glass panels over photos, bento grids, pill navigation, two-tone hero
   headlines, muted natural palettes with one accent). Each is one self-contained
   index.html plus a fonts/ folder, with real interactive components and labelled
@@ -80,6 +80,7 @@ Previews of each first screen are in `previews/`.
 
 ## Rules these templates follow (keep them when adapting)
 
+- Edge to edge, like a real website: no outer frame. The page, hero and colour bands (booking, newsletter, footer) run to the window edges with square corners; rounding is for cards and controls inside the content. The nav stays pinned to the top on scroll, and every site has a working mobile menu.
 - One font family per template. Hierarchy comes from size and weight, not from mixing faces.
 - A two-tone headline (ink, then grey) only in the hero. Section headings are plain.
 - No decorative italics and no bolding random words in body copy.

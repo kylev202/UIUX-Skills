@@ -47,7 +47,7 @@ svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
 <div class="backdrop" aria-hidden="true"><span>Backdrop photo slot: soft misty hills</span></div>
 
 <style>
-.app { max-width: 1440px; margin: 16px auto; width: calc(100% - 32px); min-height: calc(100svh - 32px); display: grid; grid-template-columns: 88px minmax(0, 1fr); background: var(--win); border-radius: var(--r-win); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6) inset, 0 40px 80px -30px rgb(0 0 0 / 0.35); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); overflow: clip; }
+.app { min-height: 100svh; display: grid; grid-template-columns: 88px minmax(0, 1fr); background: var(--win); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); overflow: clip; }
 .rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 0; border-right: 1px solid var(--line); }
 .logo { width: 44px; height: 44px; border-radius: 14px; background: var(--ink); color: var(--accent); display: grid; place-items: center; margin-bottom: 18px; }
 .rail a { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; color: var(--ink-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
@@ -56,7 +56,7 @@ svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
 .rail a .tip { position: absolute; left: 58px; padding: 6px 10px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 12px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(-4px); transition: opacity 140ms var(--ease), transform 140ms var(--ease); z-index: 5; }
 @media (hover: hover) { .rail a:hover .tip { opacity: 1; transform: none; } }
 .rail .spacer { flex: 1; }
-@media (min-width: 1001px) { .rail { position: sticky; top: 16px; align-self: start; height: calc(100svh - 32px); } } /* rail stays in view while the main column scrolls */
+@media (min-width: 1001px) { .rail { position: sticky; top: 0; align-self: start; height: 100svh; } } /* rail stays in view while the main column scrolls */
 .me { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #D8C3AE, #8C7663); box-shadow: 0 0 0 3px var(--card); }
 .main { padding: 24px clamp(16px, 2.4vw, 32px) 32px; display: flex; flex-direction: column; gap: 16px; }
 .topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -69,7 +69,7 @@ svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
 .search:focus-within { box-shadow: 0 0 0 2px var(--ink); }
 .search kbd { font: 600 11px/1 "Manrope"; padding: 5px 7px; border-radius: 7px; background: var(--soft); color: var(--ink-2); }
 @media (max-width: 1000px) {
-  .app { grid-template-columns: 1fr; width: calc(100% - 16px); margin: 8px auto 84px; border-radius: 26px; }
+  .app { grid-template-columns: 1fr; padding-bottom: 84px; }
   .rail { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 20; flex-direction: row; justify-content: space-around; padding: 8px; border: 0; border-radius: 22px; background: rgb(255 255 255 / 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow); }
   .rail .logo, .rail .spacer, .rail .me, .rail .hide-sm { display: none; }
   .rail a .tip { display: none; }

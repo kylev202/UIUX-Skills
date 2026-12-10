@@ -44,6 +44,8 @@ The references use real celebrities, film and TV artwork and brand logos. Take t
 ## Part 2: framed web pages and dashboards
 
 ### The frame
+> **Kyle's rule (Dec 2026): websites don't use the outer frame.** The references below inset the page or hero in a rounded container; for real websites Kyle wants sections edge to edge (no gutter around the page, hero or colour bands, square outer corners). Use the frame, notches and cut-outs only inside the page (a card, a search tab, a product podium) or for a one-screen poster or app mock-up when asked.
+
 - **The whole page, or the hero, sits in one big rounded container** (28–40px radius) on a background that is a blurred, darkened or tinted copy of the hero image, or a strong flat colour (burger red, sky blue, olive green). A 10–16px white or paper gutter often runs around the inner photo.
 - **Inverted-corner notches** cut the frame where nav, a logo, socials, a CTA, category pills or stats sit. The tab is the paper colour, its inner corner is rounded, and two concave fillets join it smoothly to the frame. Seen in nearly every web reference (burger, FORME, Formo, Zumit, Olive & Oven, interiors, Japan, Lumora). CSS technique and motion: `notch-frame.html`.
 - **Cut-outs on the frame's side edges** hold round prev / next buttons (Formo). A centred notch at the top holds the logo (Formo, Olive & Oven).
@@ -71,7 +73,7 @@ The references use real celebrities, film and TV artwork and brand logos. Take t
 Kyle's matching background images (grain gradients, podiums, soft-light interiors, abstract forms) are in `templates/website-library/backgrounds/`, each with its text zone, ink, scrim and podium position in `index.json`.
 
 ## Checklist when using this board
-- [ ] One framed container, notches holding real controls, fillets drawn cleanly at every breakpoint.
+- [ ] Websites run edge to edge (no outer frame); notches only inside the page, holding real controls, fillets drawn cleanly at every breakpoint.
 - [ ] Imagery leads: a real subject (or labelled slot) in the hero, overlapping the type where the brand allows.
 - [ ] Bottom bar only on mobile, one variant, two active signals, safe area respected.
 - [ ] Motion from `motion.md`: one spring family, interruptible, reduced motion handled.

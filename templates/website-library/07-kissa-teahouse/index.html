@@ -50,7 +50,7 @@ h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3.2rem); }
 <body>
 
 <style>
-.hero { position: relative; margin: 10px; border-radius: var(--r-big); min-height: min(800px, calc(100svh - 20px)); color: var(--on-dark); display: flex; flex-direction: column; padding: 18px clamp(18px, 3vw, 40px) clamp(24px, 4vw, 48px); --c1: #7A6350; --c2: #1E1712; --lx: 62%; --ly: 22%; }
+.hero { position: relative; min-height: min(800px, 100svh); color: var(--on-dark); display: flex; flex-direction: column; padding: 18px clamp(18px, 3vw, 40px) clamp(24px, 4vw, 48px); --c1: #7A6350; --c2: #1E1712; --lx: 62%; --ly: 22%; }
 .hero::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgb(20 15 12 / 0.6), transparent 65%), linear-gradient(0deg, rgb(20 15 12 / 0.4), transparent 40%); pointer-events: none; }
 .hero > * { position: relative; }
 .hero > .slot-label { position: absolute; top: 88px; left: auto; right: 20px; }
@@ -155,7 +155,7 @@ h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3.2rem); }
 </section>
 
 <style>
-.book { background: var(--dark); color: var(--on-dark); border-radius: var(--r-big); margin: 0 10px; }
+.book { background: var(--dark); color: var(--on-dark); }
 .book .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 64px); padding-block: clamp(48px, 6vw, 88px); }
 .book .label { color: var(--on-dark-2); } .book .label::before { background: var(--matcha-l); }
 .book aside p { color: var(--on-dark-2); margin-top: 16px; max-width: 34ch; }

@@ -155,6 +155,12 @@ Cards that only hold text, cards inside cards, a divider under every row. Keep w
 ### SLOP-L07 Fake structure
 "01 / 02 / 03" on sections that are not a sequence, or a giant headline with a tiny explainer floating top right (`_archive/retired/design-taste-frontend/SKILL.md` 4.7 and 9.F). Keep when: the order is real, or the second column carries a visual.
 
+### SLOP-L08 Answer in the fine print
+An app screen whose reason to exist (the arrival time, the platform, the total, the data left) is a 9-10 px grey line at the bottom, under a hero, a greeting and tiles; the thing the screen is named after takes the space instead (`study-instagram-2026-12.md`, @appbrainy). Keep when: never; the answer can share the top with the hero, not sit under it.
+
+### SLOP-L09 Promo above the task
+An upgrade banner, holiday offer or "save with Plus" strip between the user and what they opened the screen for. Keep when: the promotion is the screen's job (a sale page), stated in the brief.
+
 ## Habits: components
 
 ### SLOP-K01 Library default state
@@ -171,6 +177,12 @@ A rounded icon tile over every heading, mixed families and strokes, emoji as ico
 
 ### SLOP-K05 Stock modules
 Testimonial carousel with dots, FAQ accordion, three-tower pricing, sun and moon toggle, picked because pages "have one". Keep when: the content calls for the module and the system styles it.
+
+### SLOP-K06 Tile grid for a list
+Six or eight pale icon tiles (Bills, Usage, Help, Settings) where a short labeled list would scan faster and carry values. Keep when: a few visual choices that people pick by picture.
+
+### SLOP-K07 Choices hidden in dropdowns
+Party size, date and time as three selects plus a Find button, or showtimes behind a theater dropdown, so nobody sees an option until they fill a form. Keep when: the option set is long or rarely changed (country, time zone).
 
 ## Habits: imagery
 
@@ -214,6 +226,9 @@ Em dashes in a punched-up sales rhythm [S21], dramatic ellipses, exclamation mar
 
 ### SLOP-W08 Redundant labels
 An eyebrow repeating the heading, a placeholder repeating its label, a caption repeating the alt, a unit on every row of a labeled column. Keep when: the label adds something the reader lacks.
+
+### SLOP-W09 Price in the wrong unit
+The weekly maths as the headline price with the yearly charge in fine print, the nightly rate louder than the stay total, the subtotal as the big number with fees under it, a unit price set 8 px grey. Keep when: never for the number people pay; per-unit maths can stay as a second line.
 
 ## Habits: data and placeholders
 
@@ -308,11 +323,15 @@ Sections sized for imagined text; the real copy breaks them later, or never arri
 | SLOP-L05 | Monotone rhythm | RC4, RC7 | Vary width and density from the spacing scale; no layout family repeats | Gestalt proximity | look at the full-page 1440 shot | 8 |
 | SLOP-L06 | Boxes instead of space | RC3 | Spacing ratios first; boundaries only for real objects | Gestalt proximity; Gestalt common region | grep nested card classes, `divide-y`; look | 8 |
 | SLOP-L07 | Fake structure | RC11 | Number only real sequences; stack headline over body | Nielsen 2 match with the real world | grep `>01<`, `01 /`; look | 13 |
+| SLOP-L08 | Answer in the fine print | RC5, RC7: no question written for the screen, so the template's hero and modules come first | Write the screen's one question in brief.md; its answer becomes the largest text in the first viewport with its action beside it (`patterns.md`, Screens built around one question) | Krug's first law; Von Restorff | screen-question test in rubric.md; look for key facts set below 12 px or in grey | 7 |
+| SLOP-L09 | Promo above the task | RC7: banner slots in app templates | Upsells and offers become one quiet row below the answer | Banner blindness; Nielsen 8 aesthetic and minimalist design | look at the 390 first viewport: what sits above the answer? | 7, 13 |
 | SLOP-K01 | Library default state | RC4 [S7][S9] | Install, then theme from tokens: radius, color, type, focus ring | Nielsen 4 consistency and standards | grep `components.json`, unchanged radius token, `lucide-react` | 5 |
 | SLOP-K02 | Filler badges and dots | RC1, RC6 | Delete unless it states a real state or count, once | Nielsen 8 aesthetic and minimalist design | lint (filler badge) | 1 |
 | SLOP-K03 | CTA confusion | RC7 | One primary per view, one label per intent, verb plus object, biggest target | Fitts's law; Hick's law | grep button labels; count primaries per view | 10 |
 | SLOP-K04 | Icon soup | RC1, RC3 | One family, one stroke, one size per role; delete icons that restate text | Gestalt similarity | lint (emoji); grep icon imports from more than one package | 12 |
 | SLOP-K05 | Stock modules | RC7 | Pick each module from the content it must hold | Jakob's law (keep the conventions users rely on) | look; ask what content the module holds | new |
+| SLOP-K06 | Tile grid for a list | RC3, RC7: dashboard and super-app grids copied for any set of links | A short list of rows with clear names and the value or action on the right | Hick's law; Gestalt proximity | grep icon-tile grids (`grid-cols-4` with icon plus label); look | 7, 12 |
+| SLOP-K07 | Choices hidden in dropdowns | RC7: form-first thinking | Show the options people pick from as buttons, chips or a date strip; the current pick as a row with Change | Nielsen 6 recognition rather than recall | grep `<select>` followed by a Find or Search button; look | 10 |
 | SLOP-I01 | Productless hero | RC6 | Real screenshot, live component, generated image of the real thing, or a labeled slot | First impressions [S2] | look at the first viewport | 6 |
 | SLOP-I02 | Div-built fake UI | RC1, RC6 | Same as I01, with the asset list sent to the user | Nielsen 2 match with the real world | grep dense absolutely positioned divs in the hero; look | 6 |
 | SLOP-I03 | Category stock, generic AI art | RC1, RC5 | Brief each image from the brand's world: who, which object, where, what light | Nielsen 2 match with the real world | look; read alt text and file names | 6 |
@@ -326,6 +345,7 @@ Sections sized for imagined text; the real copy breaks them later, or never arri
 | SLOP-W06 | Inflated or performative tone | RC2, RC6 | Literal claims with proof; plain functional labels | Orwell plain words | grep `testament`, `redefin`, `future of`, `crafted`, `quietly` | 9 |
 | SLOP-W07 | Generic microcopy | RC6 | Errors say what happened and how to fix it, near the field [S11]; actions are verb plus object | Nielsen 9 error recovery | grep `Oops`, `went wrong`, `>Submit<`, `Click here`, `No data` | 10, 19 |
 | SLOP-W08 | Redundant labels | RC7 | Delete the label when the heading or context already says it | Nielsen 8 aesthetic and minimalist design | lint (eyebrow); look | 2 |
+| SLOP-W09 | Price in the wrong unit | RC6: sample prices dropped in without the decision they serve | Lead with the amount people pay or compare: the total, the price after the trial with its charge date, the unit price; fees as their own lines | Nielsen 2 match with the real world; FTC fee rule for lodging and tickets | look for a per-week, per-night or subtotal figure that is larger than the total | 9, 10 |
 | SLOP-D01 | Placeholder identities | RC6 | Real names from the inventory, or SAMPLE labels | Nielsen 2 match with the real world | lint (placeholder names) | 9 |
 | SLOP-D02 | Too-round or too-precise numbers | RC6 | Only sourced numbers; mark the rest SAMPLE | Source every claim | grep `99.9`, `10x`, `k+`, `4.9`; check content.md | 9 |
 | SLOP-D03 | Invented proof | RC6 | Real quote with name and role, or a MISSING slot | FTC 16 CFR 465 [S22] | check every quote and logo against content.md | 9 |

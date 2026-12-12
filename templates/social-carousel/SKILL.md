@@ -7,6 +7,9 @@ description: |
   Each card has a brand mark, a number / total, a caption, and a "loop"
   affordance. Use when the brief asks for a "carousel post", "social
   carousel", "Instagram carousel", "LinkedIn series", or "X thread cards".
+  For teaching posts (before/after teardowns, "all you need to know"
+  lesson carousels, beginner vs pro comparisons, A/B polls, portfolio
+  showcases) it uses the formats in references/formats.md.
 triggers:
   - "social carousel"
   - "carousel post"
@@ -14,6 +17,9 @@ triggers:
   - "linkedin carousel"
   - "x thread cards"
   - "social series"
+  - "before after carousel"
+  - "teaching carousel"
+  - "a or b poll post"
 od:
   mode: prototype
   platform: desktop
@@ -32,6 +38,12 @@ od:
 Produce a 3-panel social carousel on a single dark stage. Each panel is a
 1080×1080 cinematic still — connected as a series, but each readable on its
 own.
+
+**Teaching, teardown, comparison, poll or portfolio posts:** read
+`references/formats.md` first and use its format (before/after teardown,
+"All you need to know about X" lesson, beginner vs pro comparison, A/B poll,
+concept showcase) on a 1080×1440 canvas, instead of the three-card series
+below.
 
 ## Workflow
 

@@ -49,6 +49,10 @@ People group, rank and scan a page before they read a word. Get grouping and the
 - Says: a few features (hue, luminance, size, orientation, motion and some others) are processed in parallel before an eye movement, within roughly 200-250 ms, so one odd item pops out without search [S10][S11].
 - Apply: spend pop-out on one thing per view, the focal element or the primary action, through one channel (the accent or size); many pop-out signals cancel each other, and motion is the strongest, so reserve it.
 - Check: squint at or blur the screenshot: exactly one element pops per viewport.
+### PER-SELECTIVE: Selective attention (R7, R13)
+- Says: people focus on what serves their current goal and filter out the rest, so they miss things that are plainly visible, and content that looks like an ad is skipped (banner blindness) [S9][S26].
+- Apply: put what the goal needs where the goal looks (`patterns.md`, Screens built around one question); never style important information like a promotion; remove competing movement and color near the task.
+- Check: name the user's goal for the screen, then list what in the first viewport does not serve it; each item is a finding unless it carries a written reason.
 ### HIE-FOCAL, HIE-BALANCE: One focal point, balanced around it (R7, R10)
 - Says: visual hierarchy is the order in which the eye meets elements, built from contrast, scale and grouping; balance distributes visual weight around an axis, symmetrically or not [S5][S6].
 - Apply: name the one thing to see first (from the brief's job), make it dominant by size, then the primary action, then the rest; counter a heavy element with space or a lighter mass instead of centering everything by default.
@@ -150,6 +154,10 @@ Nielsen's ten heuristics (with Rolf Molich in 1990, refined in 1994 from a facto
 - Says: motivation rises as a goal gets closer (goal-gradient), and unfinished tasks stay on people's minds (Zeigarnik) [S9].
 - Apply: show real progress in multi-step flows and onboarding (step 2 of 4, a checklist of what is left), computed from real state, never faked.
 - Check: multi-step flows show position and remaining steps, and the values come from state in the code.
+### LAW-PARKINSON: Parkinson's law (R19)
+- Says: a task expands to fill the time available for it; Laws of UX's takeaway is to limit the time a task takes to what users expect it to take [S9].
+- Apply: shorten the task itself: defaults, autofill, saved details, fewer steps, a sheet instead of a full form. Countdown timers, "only 1 left" and streak pressure are allowed only when they are true and come from real state, never as decoration.
+- Check: time the primary flow on the prototype; every urgency or scarcity message traces to a real value in the code.
 ### LAW-OCCAM, LAW-PARETO: Cut to the vital few (R1, R13)
 - Says: among equally good options prefer the one with the fewest assumptions (Occam); for many events roughly 80% of effects come from 20% of causes (Pareto, an observed regularity, not a law) [S9].
 - Apply: remove elements until one more removal would hurt the job, and spend effort on the few screens and states that carry most use: the first viewport, the primary flow, the most used component.
@@ -435,7 +443,7 @@ Entries marked (headline) were verified only at the level of the article's publi
 - [S6] NN/g, "5 Principles of Visual Design in UX", https://www.nngroup.com/articles/principles-visual-design/
 - [S7] NN/g Gestalt articles: https://www.nngroup.com/articles/gestalt-proximity/ , https://www.nngroup.com/articles/gestalt-similarity/ , https://www.nngroup.com/articles/principle-closure/ , https://www.nngroup.com/articles/common-region/
 - [S8] NN/g, "Visual Design: Glossary", https://www.nngroup.com/articles/visual-design-cheat-sheet/ , and "Figure/Ground", https://www.nngroup.com/videos/figure-ground-gestalt/
-- [S9] Yablonski, J., Laws of UX, https://lawsofux.com/ (pages: /fittss-law/, /hicks-law/, /jakobs-law/, /millers-law/, /doherty-threshold/, /peak-end-rule/, /serial-position-effect/, /von-restorff-effect/, /aesthetic-usability-effect/, /zeigarnik-effect/, /postels-law/, /occams-razor/, /law-of-common-region/, /law-of-uniform-connectedness/, /articles/2024/teslers-law/)
+- [S9] Yablonski, J., Laws of UX, https://lawsofux.com/ (pages: /fittss-law/, /hicks-law/, /jakobs-law/, /millers-law/, /doherty-threshold/, /peak-end-rule/, /serial-position-effect/, /von-restorff-effect/, /aesthetic-usability-effect/, /zeigarnik-effect/, /postels-law/, /occams-razor/, /law-of-common-region/, /law-of-uniform-connectedness/, /articles/2024/teslers-law/, /parkinsons-law/, /selective-attention/)
 - [S10] Healey, C. G., "Perception in Visualization", https://www.csc2.ncsu.edu/faculty/healey/PP/
 - [S11] Treisman, A. and Gelade, G. (1980). A feature-integration theory of attention. Cognitive Psychology, 12(1), 97-136.
 - [S12] NN/g, "F-Shaped Pattern of Reading on the Web: Misunderstood, But Still Relevant", https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/

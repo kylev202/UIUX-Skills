@@ -189,6 +189,7 @@ Run these before detailed scoring; each takes about a minute and catches the exp
 - Category test: could you guess the palette and the layout from the industry alone? If yes, D1 is at most 2 (DIS-CATEGORY).
 - Grayscale test: desaturate the shot; hierarchy, links, status and charts still read (COL-VALUE, A11Y-1.4.1).
 - Delete test: for each badge, label, icon and ornament, would anyone lose information if it went? If not, it is a finding (NIE-08, R1).
+- Screen-question test (app screens): write the one question the screen is opened for ("when does my food arrive?"), then find the answer in the 390 shot within three seconds. It must be the largest or first element in the first viewport, with its action beside it; an answer below a banner, a hero or a tile grid, or set small and grey, is a P1 (KRUG-OBVIOUS, HIE-FOCAL; `patterns.md`, Screens built around one question).
 
 ## Stop criteria
 Ship only when all of these hold:

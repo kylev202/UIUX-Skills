@@ -8,7 +8,8 @@ Shared reference for the UX strategist, the frontend engineer and the design cri
 - [States and feedback](#states-and-feedback): timing thresholds, the six async states, other states to plan, choosing a feedback channel
 - [Forms](#forms): labels, validation timing, error messages, input types and autocomplete, long forms, formats and limits
 - [Navigation and information architecture](#navigation-and-information-architecture), [Data display](#data-display)
-- [Flows](#flows): onboarding, authentication, checkout, settings, search and filter, create-read-update-delete, invites and permissions, import and export, notifications
+- [Screens built around one question](#screens-built-around-one-question): the method, money in the deciding unit, a recipe table for 20 common app screens
+- [Flows](#flows): onboarding, authentication, checkout, paywall and subscription, settings, search and filter, create-read-update-delete, invites and permissions, import and export, notifications
 - [Repo pattern sources](#repo-pattern-sources), [Sources](#sources)
 
 ## Components
@@ -262,6 +263,44 @@ Native element first, ARIA only where no element exists (`core-design/web-design
 - **Live values.** Updating numbers keep tabular figures so they do not jitter (rule 18); mark a change with a brief tint rather than motion, and never re-sort rows under the pointer while someone is reading or about to click.
 - **Chart states and volume.** A skeleton frame with axes while loading, "No data for this period" with a control to change the range, errors inside the chart frame. For large sets, paginate or virtualize, filter on the server, and always show the total count.
 
+## Screens built around one question
+
+Most app screens are opened to answer one question: when does my food arrive, which platform, how much data is left, what will I pay. A weak screen usually holds the answer already, but as small grey text under a hero, a promo banner, a greeting and a grid of tiles. Studied across 22 before/after redesigns in `study-instagram-2026-12.md`; the canon behind it is KRUG-OBVIOUS, HIE-FOCAL, LAW-VONR and LAW-HICK.
+
+- **Write the question first.** Put it in `brief.md` for every screen in the IA, in the user's words ("Is my flight late?"). A screen with two questions gets a primary and a secondary; a screen with none is a candidate for cutting.
+- **Answer it at the top, biggest.** The answer is the largest text on the screen and sits in the first viewport at 390 wide, with the one action that goes with it beside or under it (Join call, Reorder, Pay now, Add to Wallet). The thing the screen is named after (the trailer, the trip photo, the greeting) steps down.
+- **Say the state in words, then the number.** "Delayed 1h 25m" before the new time; "You get back $86.40" before the list; "On time · Platform confirmed" under the platform. Old values that changed are struck through next to the new ones, not replaced silently.
+- **Show what is left, not what was used.** Data left with a bar of what remains, minutes left on a half-watched episode, the next free drink as a bar toward it.
+- **Keep the extras, but quiet.** Upsells, holiday offers and upgrade banners become one row with a name, a short benefit and a link (See Plan, Order Now). They never sit above the answer.
+- **Lists of rows, not grids of tiles.** Eight pale icon tiles become a short list with clear names and the value on the right (Seat · 14C · Change). Tiles are for a few visual choices, not for settings and links.
+- **Choices on the screen, not in a dropdown.** Showtimes and open tables as buttons, today picked in a date strip, the selected theater or store as a row with Change. A dropdown plus a Find button hides the answer behind three taps.
+- **One primary, one or two secondaries.** Five buttons in five styles become Settle Up and Add Expense, or one solid button with two equal outline buttons under it.
+- **Money in the unit people decide on.** The total for the stay over the nightly rate; the price after the trial and the date it charges over the weekly maths; the price per pound one size under every price, bold, not 8 px grey; the dollar amount under each tip percentage; the order total on the pay button. When a fee exists it is a line of its own, never fine print.
+- **Check:** the screen-question test in `rubric.md`.
+
+| Screen | The question | First on screen |
+|---|---|---|
+| Order tracking | When does it arrive? | "Arriving at 9:52 PM", then one sentence on what is happening now and a short progress bar |
+| Ticket or boarding pass | When, and where do I go? | Departure time and platform or gate, large; status line under it; Add to Wallet |
+| Flight status | Is it on time? | The delay in words, the new time, gate and boarding time, boarding pass button |
+| Meeting or event | How do I join? | A Join button under "Starts in 3 min", then title and time in plain text |
+| Streaming or reading home | Where was I? | Continue watching or reading, wide cards with progress and time left |
+| Reorder-heavy shop (coffee, pharmacy) | Can I get my usual? | "Your usual" with size, price, pickup time and one Reorder button |
+| Bill or utility home | How much, by when? | Amount due, due date, Pay Now, autopay switch |
+| Plan or quota home | How much is left? | Amount left of the total, reset date, a bar of what remains |
+| Shared expenses | Do I owe or am I owed? | Net balance in words and color, then person by person |
+| Checkout | What will I pay? | Fees as lines pinned above the button, total in bold, total on the button |
+| Hotel or rental | What does the stay cost? | Total for the dates with taxes and mandatory fees, how it adds up in one line |
+| Cinema, restaurant, booking | What can I book now? | Available times as buttons for today, the venue as a row with Change |
+| Product reviews (fit-sensitive) | Will it fit? | The fit verdict on a small-to-large scale with the advice, above the stars |
+| Grocery or bulk shopping | Which is the better deal? | Unit price under each price, bold, one size down |
+| Product launch or drop | When can I get it? | Date and time, large, with Notify Me |
+| Add item or task | Let me type it | A sheet with the title field focused and the keyboard up, details as chips |
+| Photo or file library | Let me see my things | The items edge to edge in a dense grid; status and warnings as one quiet row |
+| Subscription management | What do I pay, how do I leave? | The plan card (name, price, renewal date) and the cancel action right under it |
+| Paywall | What will it cost after the trial? | "Free for 7 days, then $59.99/year" and the charge date |
+| Settings | Where is the one I need? | Search on top, then groups that follow the user's model |
+
 ## Flows
 
 ### Onboarding
@@ -279,8 +318,14 @@ Native element first, ARIA only where no element exists (`core-design/web-design
 ### Checkout
 - **Build:** guest checkout as the most prominent option, with account creation offered at confirmation [S29]; the order summary visible at every step; shipping and tax shown as soon as they are known; named steps (contact, delivery, payment, review) or a single page for short carts.
 - **Payment:** card fields with the autocomplete tokens above, supported wallets offered before the card form, security information beside the pay button, and a pay button that states the amount ("Pay $48.20").
+- **Fees and tips:** every fee (delivery, service, tax) on its own line, pinned above the pay button with the total in bold, so the subtotal is never the biggest number on the screen; tip choices show the dollar amount under each percentage; an upsell is one row that states what it saves. US lodging and live-event tickets must show the total price, mandatory fees included, more prominently than other prices under the FTC fee rule in force since 12 May 2025 [S30]; treat it as the standard everywhere.
 - **After:** the order number, what happens next and the confirmation email that was sent.
 - **AI mistake:** fake trust seals; a disabled pay button that never says which field is missing; totals without tabular figures, jumping as they update.
+
+### Paywall and subscription
+- **Paywall:** the headline states the trial and what it costs afterwards, with the charge date under it ("Free for 7 days, then $59.99/year. Charged on Dec 7."); each plan is one radio row with its full billed price on the right and any per-week or per-month maths as a second, smaller line; features as a short list of checks, not tiles; one solid button that names the step ("Start free trial"), with Restore Purchases, Terms and Privacy as quiet links under it.
+- **Manage subscription:** one plan card (name, price, next renewal date), plans as one list with a check on the current one and any saving as a small tag, payment and billing history as plain rows, and the cancel action plainly labeled right under the plan, with a line saying when access ends. People who can leave in two taps trust the app enough to stay.
+- **AI mistake:** the weekly price as the big number and the yearly charge in 9 px grey under the button; a "You're PREMIUM!" gradient card; cancel hidden under the FAQ; a gradient button that only says START.
 
 ### Settings
 - **Build:** groups that follow the user's model, with search once there are many settings; instant toggles kept apart from forms saved by a button; a visible save status ("Saved", "Unsaved changes"); personal, workspace and billing settings apart when permissions differ.
@@ -363,3 +408,4 @@ Native element first, ARIA only where no element exists (`core-design/web-design
 - [S27] Nielsen Norman Group on hidden navigation on desktop: https://www.nngroup.com/articles/find-navigation-desktop-not-hamburger/
 - [S28] Edward Tufte, The Visual Display of Quantitative Information, 1983.
 - [S29] Baymard Institute on reducing cart abandonment: https://baymard.com/blog/reduce-cart-abandonment
+- [S30] FTC, Rule on Unfair or Deceptive Fees, 16 CFR Part 464, effective 12 May 2025; staff FAQ: https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions

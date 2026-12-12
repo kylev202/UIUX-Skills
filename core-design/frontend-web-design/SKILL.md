@@ -226,6 +226,15 @@ These apply to every page and component. Section 2c decides how things look; thi
 **Project principles**
 - When Kyle sets a design principle for a project, write it the same way, as principle, law, then rules (for example: clarity over choice, Hick's law, at most 3 options at once), and record it in `.unslop/build-notes.md`.
 
+## 2g. App screens: answer the one question first (Instagram study, Dec 2026)
+Source: `unslop/references/library/study-instagram-2026-12.md` (@appbrainy, @webdesignssphere, @startuxdesign). Full rules and a 20-screen recipe table are in `unslop/references/library/patterns.md` → "Screens built around one question" and "Paywall and subscription".
+- Before laying out any app screen or dashboard view, write the one question it answers in the user's words ("When does my food arrive?") and put it in `brief.md`.
+- The answer is the biggest thing in the first viewport, with its one action beside it. Upsells, offers and greetings drop to one quiet row below it, never above.
+- Say the state in words before the number ("Delayed 1h 25m", "You get back $86.40"). Show what is left, not what was used.
+- Short lists of named rows with the value on the right, not grids of pale icon tiles. Show the choices (times as buttons, a date strip) instead of hiding them in dropdowns.
+- Money in the unit people decide on: the total with fees as their own lines, the price after the trial with the charge date, unit prices, the total on the pay button. Cancel is reachable in two taps.
+- Finish check: run the screen-question test in `unslop/references/rubric.md` on each app screen.
+
 ## 3. Finish
 - Do not report the work as done until unslop's critic gate has passed, or list the gate items still open.
 - Check the rendered page against section 2f and list any rule it still fails.

@@ -19,7 +19,7 @@ designs it in, and the design critic checks all of them. Rubric dimensions refer
 | 11 | Add an accent colour | colorist | color and contrast |
 | 12 | Keep icons consistent | frontend-engineer, art-director | craft details |
 | 13 | Remove embellishments | art-director | AI-slop absence |
-| 14 | Inner radius = outer radius minus padding | layout-designer, frontend-engineer | craft details |
+| 14 | Inner radius = outer radius minus border and padding | layout-designer, frontend-engineer | craft details |
 | 15 | Improve text contrast | colorist | color and contrast; accessibility |
 | 16 | Wrap headlines properly | typographer, frontend-engineer | typography; responsiveness |
 | 17 | Align by eye, not pixels | layout-designer, design-critic | layout, spacing and alignment; craft details |
@@ -132,9 +132,12 @@ and outlined, never hand-draw an SVG icon, never use an emoji as an icon. If a g
 missing, pick it from the same family or use a word. Icons that only restate adjacent text
 (a rocket next to "Fast") go away (rule 2).
 
-**14. Inner radius = outer radius minus padding.**
-For nested rounded shapes, `inner = outer - padding`. A 24px card with 8px padding holds a
-16px inner image or button. Mismatched radii make the corner gap uneven and instantly read
+**14. Inner radius = outer radius minus border and padding.**
+For nested rounded shapes, `inner = outer - border - padding` (the border counts, because
+`border-radius` is measured on the outside edge). A 24px card with no border and 8px padding
+holds a 16px inner image or button; with a 1px border, 15px. Never go below half the outer
+radius, and ease back to the inner element's own radius once border + padding reaches twice
+the outer. Mismatched radii make the corner gap uneven and instantly read
 as unrefined. Pick one radius scale for the whole page and write down the rule; do not mix
 sharp, soft and pill without a stated logic.
 

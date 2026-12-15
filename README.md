@@ -9,6 +9,13 @@ project's `.claude/skills/`), or point Claude at this library and let it read th
 relevant `SKILL.md` by path. Folder groups below are for organization; each skill
 works independently.
 
+**As Claude Code plugins:** each group is a plugin in `.claude-plugin/marketplace.json`. Run
+`/plugin marketplace add kylev202/UIUX-Skills`, then e.g. `/plugin install core-design@uiux-skills`
+or `/plugin install charles@uiux-skills`. Pick one way to install: a skill installed both ways loads twice.
+
+**Before committing:** `node scripts/check.mjs` checks frontmatter, links, README coverage, the
+plugin list, and that `.claude/skills/unslop` still matches `core-design/unslop`.
+
 **Hub:** https://kylev202.github.io/UIUX-Skills/ previews every template, website, motion
 effect and background. Each website opens as the real site, exactly as built. Agents read `manifest.json`, `llms.txt` and `agents.md`
 there. It rebuilds from `hub/` on every push to `main`.
@@ -21,7 +28,7 @@ there. It rebuilds from `hub/` on every push to `main`.
 
 | Skill | Use when |
 |---|---|
-| `unslop` | **Default driver for UI work.** Runs design as a studio: you are the creative director; nine specialists (UX strategist, art director, copywriter, typographer, colorist, layout designer, frontend engineer, motion designer, design critic) ship as Claude Code subagents. Ordered phases with gates, three divergent directions with random seeds, a render-and-critique loop scored on a research-based rubric, a cross-project design log, the 20 unslop rules as the floor, and libraries for color, typography, layout, UI patterns and 60+ aesthetics. Its **component library** (`references/library/components/`) means the studio installs proven pieces instead of building from scratch: a catalog of all 222 React Bits components with slop-risk ratings, ~25 original vanilla effects, ShaderGradient and React Three Fiber guides, and vendored liquid-glass-js and liquid-logo. It also has a **craft** layer: checkable finishing rules plus Jakub Krehel's MIT interface skills. A **motion** layer (`references/library/motion.md`) gives spring presets, choreography per pattern and frame-strip testing, with studies of Kyle's Dec 2026 board (`style-board-2026-12.md`: bottom navs, notched frames) and Not Boring Software's game feel (`not-boring.md`), plus working demos (`tab-bars`, `fab-and-menus`, `notch-frame`, `juice`). And it vendors **heydamir's unslop** (CC BY 4.0, `references/heydamir/`): a redline polish mode for screens that only need their slop removed, a signs-of-slop audit list, RTL and CJK rules, a live-site snapshot script and a before/after story video renderer. |
+| `unslop` | **Default driver for UI work.** Runs design as a studio: you are the creative director; nine specialists (UX strategist, art director, copywriter, typographer, colorist, layout designer, frontend engineer, motion designer, design critic) ship as Claude Code subagents. Ordered phases with gates, three divergent directions with random seeds, a render-and-critique loop scored on a research-based rubric, a cross-project design log, the 20 unslop rules as the floor, and libraries for color, typography, layout, UI patterns and 60+ aesthetics. Its **component library** (`references/library/components/`) means the studio installs proven pieces instead of building from scratch: a catalog of all 222 React Bits components with slop-risk ratings, ~25 original vanilla effects, ShaderGradient and React Three Fiber guides, and vendored liquid-glass-js and liquid-logo. It also has a **craft** layer: checkable finishing rules plus Jakub Krehel's MIT interface skills. A **motion** layer (`references/library/motion.md`) gives spring presets, choreography per pattern and frame-strip testing, with studies of Kyle's Dec 2026 board (`style-board-2026-12.md`: bottom navs, notched frames) and Not Boring Software's game feel (`not-boring.md`), plus working demos (`tab-bars`, `fab-and-menus`, `notch-frame`, `juice`). And it vendors **heydamir's unslop** (CC BY 4.0, `references/heydamir/`): a redline polish mode for screens that only need their slop removed, a signs-of-slop audit list, RTL and CJK rules, a live-site snapshot script and a before/after story video renderer. Its `craft.md` and `motion.md` §8 also carry the compositing, states, spacing and product-UI motion rules from `charles/`. |
 | `frontend-web-design` | Kyle's wrapper that installs and runs `unslop`, plus his house rules: effort spread across the whole page, the current style board (Dec 2026), the website template library, logo, icon and graphic design notes, and usability rules from Laws of UX. Use it to get `unslop` with Kyle's defaults applied. |
 | `impeccable` | The flagship, full-lifecycle skill: design, redesign, critique, audit, polish, animate, harden any frontend UI. Has 27 reference docs + scripts. Default choice for serious UI work. |
 | `frontend-design` | Anthropic's official skill for building distinctive, production-grade interfaces from scratch. Lighter than impeccable; good default for greenfield builds. |
@@ -83,7 +90,7 @@ Ready-made, self-contained starting points. Pick by deliverable type:
 - **Full websites (Dec 2026 style):** `website-library`: ten working sites (booking, SaaS dashboard, shop, agency, real estate, app landing, cafe, pilates studio, florist, hair salon) with interactive components and photo slots, plus a `backgrounds/` library of 18 hero and section images with usage data (text zone, ink, scrim, podium position)
 - **Web pages:** `saas-landing`, `pricing-page`, `waitlist-page`, `docs-page`, `blog-post`, `faq-page`, `contact-widget`, `email-marketing`
 - **Product UI:** `dashboard`, `live-dashboard`, `kanban-board`, `mobile-app`, `mobile-onboarding`, `login-flow`, `gamified-app`
-- **Prototyping:** `web-prototype` (+ `-taste-brutalist` / `-taste-editorial` / `-taste-soft`), `wireframe-sketch`, `wireframe-greybox`, `wireframe-annotated`, `wireframe-mobile-flow`
+- **Prototyping:** `web-prototype` (+ `web-prototype-taste-brutalist` / `web-prototype-taste-editorial` / `web-prototype-taste-soft`), `wireframe-sketch`, `wireframe-greybox`, `wireframe-annotated`, `wireframe-mobile-flow`
 - **Decks:** `html-ppt` (the engine — 36 themes + animations bundled), `simple-deck`, `guizang-ppt`, `kami-deck`, `kami-landing`, `deck-swiss-international`, `deck-open-slide-canvas`
 - **Documents:** `invoice`, `resume-modern`, `meeting-notes`, `pm-spec`, `weekly-update`, `team-okrs`, `finance-report`, `data-report`, `release-notes-one-pager`, `article-magazine`, `doc-kami-parchment`
 - **Social & graphics:** `card-twitter`, `card-xiaohongshu`, `social-x-post-card`, `social-carousel`, `poster-hero`, `image-poster`, `magazine-poster`, `mockup-device-3d`
@@ -97,6 +104,27 @@ Ready-made, self-contained starting points. Pick by deliverable type:
 | `tweaks` | Wraps an HTML artifact with a live parameter side panel for design iteration. |
 | `full-output-enforcement` | Forces complete, unabridged code output — no placeholders/truncation. Pair with any large build. |
 
+### `charles/` — specialist skills from Charles Liu (MIT)
+
+19 skills vendored from [LemonFace0309/charles-skills](https://github.com/LemonFace0309/charles-skills) (Dec 2026).
+Their core UI rules (compositing, states, spacing, radii, product-UI motion) are merged into `unslop`'s `craft.md`
+and `motion.md` §8, so `unslop` still drives; load these for the job each owns. `charles/README.md` lists what was
+left out and what changed.
+
+| Skill | Use when |
+|---|---|
+| `charles-color-analysis` | Colours clash or feel muddy: measured critique and exact OKLCH/hex fixes with before/after previews. |
+| `charles-ux-animation` | Product-UI motion recipes: curves, timing, number rolls, text morphs, fluid morphs, async buttons. |
+| `charles-polish` | A finishing pass scored 3→10, with scripts that capture and diff motion frame by frame and measure edges. |
+| `charles-design-laws` / `charles-design-tips` | Review a screen or flow against 20 laws of UX / 20 measurable tips, each with a check. |
+| `charles-design-principles` / `charles-unslop` / `charles-unreasonable-craft` | References that overlap `unslop`; use their deeper refs, not as a second driver. |
+| `charles-hero-effects` / `charles-liquid-glass` | Live hero effects (grain gradient, depth parallax, god rays) and draggable Apple-style liquid glass. |
+| `charles-hero-mockups` | Landing-page hero concepts as images before building. |
+| `charles-store-screenshots` | App Store / Google Play screenshot sets at each store's sizes. |
+| `charles-create-graphics` / `charles-create-posters` | Posters and stamps in 20+ named looks / one witty picture-idea poster for a brand. |
+| `charles-extract-aesthetic` | Extract a style from examples into a guide, tested blind against the originals. |
+| `charles-3d-explainers` / `charles-explainers-assets` / `charles-arcade-assets` / `charles-launch-videos` | Voiceover-timed 3D explainers, explainer visuals, pixel-art motion graphics, beat-cut software launch films. |
+
 ---
 
 ## Worth installing separately (not bundled here)
@@ -105,7 +133,7 @@ The original collection contained catalog stubs pointing at these upstream skill
 The stubs had no content and were archived, but the upstreams are good:
 
 - Apple HIG (14 skills): https://github.com/raintree-technology/apple-hig-skills
-- Color science expert: https://github.com/meodai/skill.color-expert
+- Color science expert: https://github.com/meodai/skill.color-expert (colour critique is now covered by `charles/charles-color-analysis`; this one is still useful for colour theory and naming)
 - Cross-platform design rules (HIG + Material 3 + WCAG): https://github.com/ehmo/platform-design-skills
 - Three.js: https://github.com/CloudAI-X/threejs-skills
 - D3 data visualization: https://github.com/jiannanya/snow-d3/

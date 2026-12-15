@@ -83,7 +83,7 @@ swipe, ESC for the overview grid. The aesthetic stays kami: parchment
 content slides, ink-blue cover and chapter slides, serif everywhere.
 
 > **Design system source of truth:**
-> [`design-systems/kami/DESIGN.md`](../../design-systems/kami/DESIGN.md).
+> [`design-systems/brand-systems/kami/DESIGN.md`](../../design-systems/brand-systems/kami/DESIGN.md).
 > Read it before shipping. Tokens, type rules, and forbidden colors
 > all live there. Slide-specific scale ratios (macro × 1.6,
 > letter-spacing × 0.6 vs. print) are documented in §3 "Hierarchy"
@@ -154,11 +154,11 @@ strokes are thinner.
 
 Output a single file with all CSS inline. Mirror the structure of
 [`example.html`](./example.html). Use only the tokens from
-`design-systems/kami/DESIGN.md`.
+`design-systems/brand-systems/kami/DESIGN.md`.
 
 The runtime script (keyboard / wheel / touch nav, dot indicator,
 progress bar, ESC overview) should match the model documented in
-[`open-design-landing-deck/scripts/compose.ts`](../open-design-landing-deck/scripts/compose.ts).
+`open-design-landing-deck/scripts/compose.ts` (upstream Open Design, not in this repo).
 Do **not** reuse the open-design-landing-deck CSS; the visual
 language is different.
 
@@ -186,7 +186,7 @@ language is different.
 - **Do not** use italic anywhere — emphasis swaps to ink-blue.
 - **Do not** use `rgba()` for tag fills; pre-blend over parchment
   and use solid hex from the table in
-  `design-systems/kami/DESIGN.md` §2.
+  `design-systems/brand-systems/kami/DESIGN.md` §2.
 - **Do not** add a router. This is a single-file artifact.
 - **Do not** reuse Atelier Zero collage imagery (the open-design-landing
   visual system). Kami is gradient-free, image-light, and hierarchy
@@ -195,8 +195,8 @@ language is different.
 ## See also
 
 - [`kami-landing`](../kami-landing/) — long-form one-pager sister skill.
-- [`design-systems/kami/DESIGN.md`](../../design-systems/kami/DESIGN.md) — token spec.
-- [`open-design-landing-deck`](../open-design-landing-deck/) — same
+- [`design-systems/brand-systems/kami/DESIGN.md`](../../design-systems/brand-systems/kami/DESIGN.md) — token spec.
+- `open-design-landing-deck` (upstream Open Design, not in this repo) — same
   horizontal swipe nav model, different visual language (Atelier Zero).
 - Upstream: [`tw93/kami`](https://github.com/tw93/kami) — original
   Claude skill (MIT). Kami's slides.py template documents the macro

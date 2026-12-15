@@ -125,13 +125,13 @@ Canon: A11Y-POUR, A11Y-1.4.1, A11Y-1.4.3, A11Y-1.4.10, A11Y-1.4.11, A11Y-1.4.12,
 
 ### D9. Craft details
 Canon: LAY-OPTICAL, TYP-NUMS, GES-SIM, NIE-04, COL-OKLCH. Rules: R5, R12, R14, R17, R18.
-- 4: tokens throughout, one radius rule applied exactly (inner = outer minus padding), one icon family and stroke, tabular numbers, optically aligned icons and type.
+- 4: tokens throughout, one radius rule applied exactly (inner = outer minus border and padding), one icon family and stroke, tabular numbers, optically aligned icons and type.
 - 3: the systems hold, with one or two slips.
 - 2: visible inconsistencies: mixed radii or icon styles, jittering numbers, off-center icons.
 - 1: no system: ad hoc values, mixed icon families, emoji or hand-drawn SVG icons.
 - 0: craft errors that break meaning: wrong or unreadable icons, clipped controls.
 - [code] Components use tokens only, with no raw hex values or one-off sizes (R5).
-- [code] The lint.mjs radius count passes (five values or fewer), and nested corners follow inner = outer - padding (R14).
+- [code] The lint.mjs radius count passes (five values or fewer), and nested corners follow inner = outer - border - padding (R14).
 - [both] One icon family, one stroke and one size per role; no emoji, no hand-drawn SVG, no icon restating its label (R12).
 - [code] tabular-nums on prices, stats, tables and timers, and numeric columns right-aligned with consistent decimals (R18).
 - [screenshot] Icons in buttons, play glyphs and large headings look optically centered and flush (R17).

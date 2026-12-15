@@ -402,7 +402,7 @@ Every entry is a `###` name followed by the same eight lines. Keep the format; a
 - **Real references:** Apple's feature-recap grids [S33]; Windows Phone live tiles [S34].
 - **Fits:** Summarizing many real features of one product, personal dashboards, portfolio overviews where each tile holds real content. Fails: tiles holding three words and an icon, long reading, and unequal content forced into equal tiles.
 - **Signature moves:** Type: one sans with strong contrast between tile titles and details; color: neutral tiles with one accent tile; layout: unequal spans sized by importance; imagery: real screenshots, real numbers, live components inside tiles; motion: small tile-specific demos on hover or in view.
-- **Token sketch:** Type class: neutral sans; palette: neutral plus one accent; radius: one tile radius, inner radius equal to outer minus padding (rule 14); density: medium.
+- **Token sketch:** Type class: neutral sans; palette: neutral plus one accent; radius: one tile radius, inner radius equal to outer minus border and padding (rule 14); density: medium.
 - **Slop risk:** The generator bento is six equal tiles of icon, title and filler line, often on dark. Size tiles by importance (rule 7), fill every tile with real content, and delete tiles that only hold text (rule 8).
 - **Saturation:** high
 - **Repo resources:** `design-systems/brand-systems/bento/` (thin tokens), `design-systems/brand-systems/apple/`, `core-design/ui-ux-pro-max/data/styles.csv` (rows "Bento Box Grid", "Bento Grids")

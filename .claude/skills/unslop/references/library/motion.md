@@ -8,7 +8,7 @@ How things move in the December 2026 style (`style-board-2026-12.md`) and in pla
 3. **Frequent actions stay fast; the payoff is where play goes.** Tabs, menus and toggles finish in under about 300ms of perceived time. The windup and payoff on a signature action can run 0.7–1.2s, because the person chose to hold.
 4. **Things that travel use springs.** Indicators, pills, notches, discs and sheets move on a spring so a second tap mid-flight redirects them smoothly, keeping their speed. Keyframes restart, so use them only for one-shot effects (bursts, bubbles, badge pops).
 5. **One motion family per product.** Pick two or three spring presets and one easing set, and reuse them everywhere.
-6. **Exits are quicker and quieter than entrances:** about 60% of the time, a shorter distance, ease-in, reversed stagger.
+6. **Exits are quicker and quieter than entrances:** 20–30% shorter, at most an 8–16px nudge toward where the thing is going, reversed stagger, on the same ease-out curve. Never ease-in in product UI: its slow start reads as lag. (The `fab-and-menus` and `notch-frame` demos still close on ease-in; that is a known exception, not the rule.)
 7. **Animate transform, opacity, clip-path and filter only.** Never layout properties in a loop. The one exception is `max-width` on a short label (expanding tab), which is cheap at that size.
 8. **Reduced motion is a design, not an off switch** (section 6).
 
@@ -16,7 +16,7 @@ How things move in the December 2026 style (`style-board-2026-12.md`) and in pla
 ```css
 :root {
   --ease-out: cubic-bezier(.23, 1, .32, 1);      /* entrances, hovers, most UI */
-  --ease-in: cubic-bezier(.4, 0, 1, 1);          /* exits only */
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1); /* things moving or resizing while on screen */
   --ease-drawer: cubic-bezier(.32, .72, 0, 1);   /* sheets, panels unrolling */
   --spring-css: cubic-bezier(.34, 1.4, .64, 1);  /* CSS overshoot for one-off pops (icons, chips, labels) */
   --t-press: 140ms; --t-fast: 180ms; --t-base: 240ms; --t-pop: 360ms; --t-payoff: 560ms; --t-windup: 900ms;
@@ -115,6 +115,69 @@ Static screenshots can't show motion. Check it like this:
 4. **Mobile width and touch:** 390px, tap targets, no horizontal overflow, the safe area.
 5. **Frame rate:** watch the Performance panel for long frames during the animation; nothing above 16ms in steady state.
 
+## 8. Product UI decision rules
+Sections 1–4 cover the current style's signature motion. For everyday product UI (menus, modals, lists, forms,
+buttons), decide with these rules. They come from `charles/charles-ux-animation` and `charles/charles-polish`, which
+have working code (`references/recipes.md`) and a frame-by-frame capture kit (`scripts/web-frames.mjs`,
+`frame-diff.mjs`).
+
+**Should it move?** Keyboard actions and anything one person does 100+ times a day: no animation, hover highlights
+included. A few times a session (menu, popover, modal, drawer, toast): animate inside the timing table. Rare (first
+success, onboarding): up to 500ms a move and 2.5s in all. Then cut any motion that doesn't answer where something came
+from, whether an action registered, or what changed.
+
+**Which curve?**
+| The element… | Curve |
+|---|---|
+| follows a finger, or can be thrown or redirected (drag, swipe, sheet, slider) | spring, duration 0.5, bounce 0 (0.1–0.3 only for physical, playful objects) |
+| enters or leaves the screen | ease-out `cubic-bezier(.32, .72, 0, 1)`, both ways |
+| stays on screen while it moves or resizes | ease-in-out `cubic-bezier(.77, 0, .175, 1)` |
+| changes colour or hover state | `ease`, 150ms |
+| is time itself (spinner, marquee, hold-to-confirm ring) | linear |
+
+**How long?** Press, hover, colour 100–150ms · tooltip 125ms (its neighbours show at once once one is open) ·
+dropdown, popover 150–250ms · modal, drawer, toast 200–300ms · moving or resizing in place 200–300ms · page or
+shared-element move 300–400ms. Bigger and farther takes the longer end. If it feels slow, shorten it before touching
+the curve. Marketing pages may run up to 1.5× for a calm or luxury brand; product UI never does.
+
+**Starting shape.** Popovers and menus enter from `scale(.95)`, tooltips and modals from `scale(.97)`, always with
+`opacity: 0`, never from `scale(0)`. Popovers grow from their trigger (`transform-origin`; Radix and Base UI expose it
+as a CSS variable). Paired elements (modal and scrim) share one duration and curve.
+
+**Press and hover.** `scale(.97)` on `:active`, never below .95, 150ms ease-out. Surfaces wider than 200px change
+background instead. Hover lives inside `@media (hover: hover) and (pointer: fine)`; when hover moves or lifts
+something, keep `:hover` on a still parent and move a child.
+
+**Answer at once.** Pressed state on the same frame. Optimistic updates for actions that almost never fail. Delete,
+archive and send leave at once with Undo for 5s+, sent when the window closes. Other submits: disable at once, show
+the spinner only after 300ms, then keep it at least 500ms; past 1s, a skeleton the size of the result.
+
+**Text and numbers that change.** Typed values update instantly. Numbers roll per digit: only changed digits, all in
+the value's direction (up when it grows, carries included), 0.6em over 340ms on `cubic-bezier(.33, 1, .68, 1)`
+through a 0.1em blur, in `tabular-nums` cells with no overflow clip. Labels of one to three words that change meaning
+morph: shared letters glide (0.25s spring, no bounce), the rest fade. Longer text cross-fades in place, 200ms, through
+a 4px blur. Animated characters are `aria-hidden`, with the full text beside them.
+
+**Swap in place, never in sequence.** Stack old and new in one cell so nothing around them moves; icons cross-fade
+through a 2px blur from scale .3 to 1 on a no-bounce spring. In Motion use `AnimatePresence mode="popLayout"`. An
+element that is travelling or changing shape stays one element for the whole move.
+
+**Fluid, never cut.** Before laying out a second state, decide which element becomes which (the button becomes the
+form, the card becomes its detail), then shape both so it can: one element morphs position, size, radius and fill
+(`layoutId` or a shared `view-transition-name`), 300–400ms spring, content arriving through a 4px blur.
+
+**Physical moves.** A move that differs by more than 40px on both axes bows 10–20% off the straight line, scaling to
+at most 1.3 at the peak with its shadow growing. Follow-through: non-text parts settle 20–40ms late or on a softer
+spring (damping ratio 0.7–0.85), overshoot under 4%; text never lags. Anticipation (5–10% the opposite way over
+80–120ms) only before a rare launch. Rubber band at bounds: past a 12px dead zone, a pull `d` moves `64·d/(d+150)`px.
+
+**Staging.** One primary motion at a time; chain different motions (the photo lands in the cart, then the badge
+bumps). Stagger copies 40–70ms apart, only the first six offset; distinct parts of one section 80–100ms apart. An
+error shake: translateX 0, −10, 10, −6, 6, −3, 0px over 360ms, with focus moved to the field.
+
+**Reduced motion** keeps the information: rolls and morphs become a cross-fade in place, loops stop on their best
+frame, and only progress indicators keep moving. In Motion wrap the app in `<MotionConfig reducedMotion="user">`.
+
 ## Checklist
 - [ ] Every animation has a written purpose in `.unslop/motion.md`.
 - [ ] Press feedback on pointerdown; frequent interactions under about 300ms.
@@ -125,3 +188,5 @@ Static screenshots can't show motion. Check it like this:
 - [ ] Sound off by default, with a toggle; haptics never relied on.
 - [ ] Reduced motion mapped as in section 6.
 - [ ] Frame strips checked for each interaction.
+- [ ] Product UI follows section 8: no motion on keyboard or all-day actions, curves and durations from its tables,
+      nothing from `scale(0)`, swaps in place, numbers rolling only the digits that changed.

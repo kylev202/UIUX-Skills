@@ -83,7 +83,7 @@ The aesthetic borrows from editorial print, technical white papers,
 and old typewritten correspondence — the goal is *good content on
 good paper*, not *modern app UI*.
 
-> **Design system source of truth:** [`design-systems/kami/DESIGN.md`](../../design-systems/kami/DESIGN.md).
+> **Design system source of truth:** [`design-systems/brand-systems/kami/DESIGN.md`](../../design-systems/brand-systems/kami/DESIGN.md).
 > Read it before shipping. Tokens, type rules, the "ten invariants",
 > and forbidden colors all live there.
 
@@ -158,7 +158,7 @@ chain handles it. Do **not** chain all three families inside one
 
 Output a single file with all CSS inline. Mirror the structure of
 [`example.html`](./example.html) and use only the tokens from
-`design-systems/kami/DESIGN.md`. Do **not** invent new colors,
+`design-systems/brand-systems/kami/DESIGN.md`. Do **not** invent new colors,
 weights, or font families.
 
 Component primitives the agent can drop in (all defined in the
@@ -217,7 +217,7 @@ skills/kami-landing/
   browser per-glyph fallback resolve mixed-script inline content.
 - **Do not** use `rgba()` for tag fills — print renderers
   double-paint alpha tags. Use the pre-blended solid hex from the
-  table in `design-systems/kami/DESIGN.md` §2.
+  table in `design-systems/brand-systems/kami/DESIGN.md` §2.
 - **Do not** add motion beyond the motion layer below. The page is
   paper, not an app: no bounce, no travel, no loops, no pointer effects.
 
@@ -242,7 +242,7 @@ Its stance is restrained ink.
 
 ## See also
 
-- [`design-systems/kami/DESIGN.md`](../../design-systems/kami/DESIGN.md) — the full token spec.
+- [`design-systems/brand-systems/kami/DESIGN.md`](../../design-systems/brand-systems/kami/DESIGN.md) — the full token spec.
 - [`skills/kami-deck/`](../kami-deck/) — sister skill that produces a
   slide deck in the same kami language.
 - Upstream: [`tw93/kami`](https://github.com/tw93/kami) — original

@@ -31,7 +31,7 @@ says something about this product.
    pattern that ranks the items. Saturated patterns need a reason from the brief.
 3. Grid: columns, max width, gutters, breakout rules, alignment axes. Spacing scale (for
    example 4, 8, 12, 16, 24, 40, 64, 104) and how proximity groups things (rule 8). Radius
-   rule, including inner radius equals outer minus padding (rule 14). Density for the register.
+   rule, including inner radius equals outer minus border and padding (rule 14). Density for the register.
 4. Write a text wireframe for every section at desktop and at mobile width: blocks, sizes,
    what aligns to what, where the CTA sits (rule 10).
 5. Responsive: how each section collapses, touch targets of at least 24px (44px preferred),

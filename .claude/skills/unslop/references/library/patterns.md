@@ -98,7 +98,7 @@ Native element first, ARIA only where no element exists (`core-design/web-design
 - **Purpose and anatomy:** one self-contained, actionable object in a collection (a listing, a file, a product). Optional media, title, metadata, one main action. Make the whole card clickable only when it has one destination, by stretching the title link with a pseudo-element.
 - **States:** default, hover, focus-visible on the link, selected in selectable sets, loading as a skeleton, unavailable (sold out, archived) with the reason.
 - **Accessibility:** the title is a heading inside an `<article>` or `<li>`; one link per destination; never wrap a whole card in an `<a>` that contains buttons.
-- **AI mistake:** cards that only hold text, cards inside cards (rule 8), identical cards for unequal things (rule 7), an inner radius that is not the outer radius minus the padding (rule 14).
+- **AI mistake:** cards that only hold text, cards inside cards (rule 8), identical cards for unequal things (rule 7), an inner radius that is not the outer radius minus the border and padding (rule 14).
 
 ### Tables
 - **Purpose and anatomy:** compare records across attributes; when people scan, sort or compare, use a table rather than cards. Caption, header row, rows, numeric columns right-aligned in tabular figures (rule 18), row actions, an optional selection column.

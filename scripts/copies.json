@@ -1,0 +1,51 @@
+[
+  {
+    "why": "Claude Code loads unslop from .claude/skills; frontend-web-design uses that copy. It is core-design/unslop without evals/.",
+    "source": "core-design/unslop",
+    "exclude": ["evals"],
+    "copies": [".claude/skills/unslop"]
+  },
+  {
+    "why": "charles-polish captures and measures with the same scripts as charles-unreasonable-craft. Fix them there, then copy them across.",
+    "source": "charles/charles-unreasonable-craft/scripts/web-frames.mjs",
+    "copies": ["charles/charles-polish/scripts/web-frames.mjs"]
+  },
+  {
+    "why": "Shared by web-frames.mjs, sheet.mjs and edges.mjs.",
+    "source": "charles/charles-unreasonable-craft/scripts/lib.mjs",
+    "copies": ["charles/charles-polish/scripts/lib.mjs"]
+  },
+  {
+    "why": "Contact sheets of a recording, frame by frame.",
+    "source": "charles/charles-unreasonable-craft/scripts/sheet.mjs",
+    "copies": ["charles/charles-polish/scripts/sheet.mjs"]
+  },
+  {
+    "why": "Edge and gap measurements from a capture.",
+    "source": "charles/charles-unreasonable-craft/scripts/edges.mjs",
+    "copies": ["charles/charles-polish/scripts/edges.mjs"]
+  },
+  {
+    "why": "iOS Simulator stills and recordings.",
+    "source": "charles/charles-unreasonable-craft/scripts/sim.sh",
+    "copies": ["charles/charles-polish/scripts/sim.sh"]
+  },
+  {
+    "why": "The capture scripts' dependencies, pinned the same way in both skills.",
+    "source": "charles/charles-unreasonable-craft/scripts/package.json",
+    "copies": ["charles/charles-polish/scripts/package.json"]
+  },
+  {
+    "why": "The capture scripts' lockfile.",
+    "source": "charles/charles-unreasonable-craft/scripts/package-lock.json",
+    "copies": ["charles/charles-polish/scripts/package-lock.json"]
+  },
+  {
+    "why": "One reel frame layout for the editing skills (upstream, charles-claude-editing owns it; it isn't vendored here).",
+    "source": "charles/charles-3d-explainers/reel-spec.json",
+    "copies": [
+      "charles/charles-explainers-assets/reel-spec.json",
+      "charles/charles-arcade-assets/reel-spec.json"
+    ]
+  }
+]

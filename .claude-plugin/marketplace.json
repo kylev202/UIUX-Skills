@@ -1,0 +1,195 @@
+{
+  "name": "uiux-skills",
+  "owner": {
+    "name": "kylev202"
+  },
+  "metadata": {
+    "description": "A curated UI/UX design skill library for Claude Code: taste, motion, design systems, image direction, templates and specialist skills",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "core-design",
+      "description": "Design judgment and taste: unslop (the default UI driver), frontend-web-design, impeccable, frontend-design, critique, web-design-guidelines, ui-ux-pro-max, reference-design-contract",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./core-design/critique",
+        "./core-design/frontend-design",
+        "./core-design/frontend-web-design",
+        "./core-design/impeccable",
+        "./core-design/reference-design-contract",
+        "./core-design/ui-ux-pro-max",
+        "./core-design/unslop",
+        "./core-design/web-design-guidelines"
+      ]
+    },
+    {
+      "name": "motion",
+      "description": "Animation and interaction feel: the official GSAP skills, Emil Kowalski design engineering and animation review",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./motion/emil-design-eng",
+        "./motion/gsap-core",
+        "./motion/gsap-frameworks",
+        "./motion/gsap-performance",
+        "./motion/gsap-plugins",
+        "./motion/gsap-react",
+        "./motion/gsap-scrolltrigger",
+        "./motion/gsap-timeline",
+        "./motion/gsap-utils",
+        "./motion/review-animations"
+      ]
+    },
+    {
+      "name": "styles",
+      "description": "Committed aesthetic directions (industrial brutalist UI)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./styles/industrial-brutalist-ui"
+      ]
+    },
+    {
+      "name": "templates",
+      "description": "Deliverable blueprints: websites, landing pages, dashboards, decks, documents, social graphics, video frames and wireframes",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./templates/article-magazine",
+        "./templates/blog-post",
+        "./templates/card-twitter",
+        "./templates/card-xiaohongshu",
+        "./templates/contact-widget",
+        "./templates/dashboard",
+        "./templates/data-report",
+        "./templates/deck-open-slide-canvas",
+        "./templates/deck-swiss-international",
+        "./templates/doc-kami-parchment",
+        "./templates/docs-page",
+        "./templates/email-marketing",
+        "./templates/faq-page",
+        "./templates/finance-report",
+        "./templates/frame-data-chart-nyt",
+        "./templates/frame-flowchart-sticky",
+        "./templates/frame-glitch-title",
+        "./templates/frame-light-leak-cinema",
+        "./templates/frame-liquid-bg-hero",
+        "./templates/frame-logo-outro",
+        "./templates/frame-macos-notification",
+        "./templates/gamified-app",
+        "./templates/guizang-ppt",
+        "./templates/html-ppt",
+        "./templates/hyperframes",
+        "./templates/image-poster",
+        "./templates/invoice",
+        "./templates/kami-deck",
+        "./templates/kami-landing",
+        "./templates/kanban-board",
+        "./templates/live-dashboard",
+        "./templates/login-flow",
+        "./templates/magazine-poster",
+        "./templates/meeting-notes",
+        "./templates/mobile-app",
+        "./templates/mobile-onboarding",
+        "./templates/mockup-device-3d",
+        "./templates/motion-frames",
+        "./templates/pm-spec",
+        "./templates/poster-hero",
+        "./templates/pricing-page",
+        "./templates/release-notes-one-pager",
+        "./templates/resume-modern",
+        "./templates/saas-landing",
+        "./templates/simple-deck",
+        "./templates/social-carousel",
+        "./templates/social-x-post-card",
+        "./templates/team-okrs",
+        "./templates/video-shortform",
+        "./templates/waitlist-page",
+        "./templates/web-prototype",
+        "./templates/web-prototype-taste-brutalist",
+        "./templates/web-prototype-taste-editorial",
+        "./templates/web-prototype-taste-soft",
+        "./templates/webgl-experience",
+        "./templates/website-library",
+        "./templates/weekly-update",
+        "./templates/wireframe-annotated",
+        "./templates/wireframe-greybox",
+        "./templates/wireframe-mobile-flow",
+        "./templates/wireframe-sketch"
+      ]
+    },
+    {
+      "name": "design-systems",
+      "description": "Tokens, themes and brand identity: theme-factory, stitch-design-taste, brand-extract",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./design-systems/brand-extract",
+        "./design-systems/stitch-design-taste",
+        "./design-systems/theme-factory"
+      ]
+    },
+    {
+      "name": "image-direction",
+      "description": "Image art direction: canvas posters, brand kits, generated web and mobile mockups",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./image-direction/brandkit",
+        "./image-direction/canvas-design",
+        "./image-direction/imagegen-frontend-mobile",
+        "./image-direction/imagegen-frontend-web"
+      ]
+    },
+    {
+      "name": "artifacts",
+      "description": "Building and shipping rich claude.ai artifacts",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./artifacts/artifacts-builder",
+        "./artifacts/full-output-enforcement",
+        "./artifacts/tweaks"
+      ]
+    },
+    {
+      "name": "workflow",
+      "description": "Design process: image-to-code and research synthesis",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./workflow/image-to-code",
+        "./workflow/research-decision-room"
+      ]
+    },
+    {
+      "name": "charles",
+      "description": "Charles Liu specialist skills (MIT): colour critique, product-UI motion, polish, laws of UX, hero effects, liquid glass, store screenshots, posters and motion graphics",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./charles/charles-3d-explainers",
+        "./charles/charles-arcade-assets",
+        "./charles/charles-color-analysis",
+        "./charles/charles-create-graphics",
+        "./charles/charles-create-posters",
+        "./charles/charles-design-laws",
+        "./charles/charles-design-principles",
+        "./charles/charles-design-tips",
+        "./charles/charles-explainers-assets",
+        "./charles/charles-extract-aesthetic",
+        "./charles/charles-hero-effects",
+        "./charles/charles-hero-mockups",
+        "./charles/charles-launch-videos",
+        "./charles/charles-liquid-glass",
+        "./charles/charles-polish",
+        "./charles/charles-store-screenshots",
+        "./charles/charles-unreasonable-craft",
+        "./charles/charles-unslop",
+        "./charles/charles-ux-animation"
+      ]
+    }
+  ]
+}

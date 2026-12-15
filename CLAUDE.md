@@ -11,8 +11,10 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 ## The core loop
 
 1. **Classify the task** — is it design judgment, a specific aesthetic, motion, a
-   design system, image art-direction, a process, a deliverable template, or artifact
-   plumbing? That maps to one group directory.
+   design system, image art-direction, a process, a deliverable template, artifact
+   plumbing, or one specialist job (colour critique, store screenshots, hero effects,
+   posters, motion graphics)? That maps to one group directory; specialist jobs live in
+   `charles/`.
 2. **Pick one primary skill** using the routing table below. Resist loading five
    overlapping skills — they will contradict each other. Pick the best fit.
 3. **Read that skill's full `SKILL.md`** before acting. Some are long
@@ -46,6 +48,17 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 | Hero or section backgrounds, product podium stages, atmosphere images for a site | `templates/website-library/backgrounds/` (`README.md`, `index.json` with text zone, ink, scrim, focal and podium coordinates; `demo.html`) |
 | Build a specific deliverable (deck, dashboard, invoice, wireframe, poster, video frame…) | `templates/<name>` — scan the README template list first |
 | Build a complex claude.ai artifact | `artifacts/artifacts-builder` (+ `full-output-enforcement`) |
+| Colours clash, feel muddy, or a palette or accent needs checking with numbers | `charles/charles-color-analysis` |
+| Product-UI motion in detail (curves, timing, number rolls, text morphs, fluid morphs, async buttons) | `unslop/references/library/motion.md` §8, then `charles/charles-ux-animation` for recipes |
+| Verify motion or alignment frame by frame, measure edges and gaps | `charles/charles-polish/scripts` (`web-frames.mjs`, `frame-diff.mjs`, `edges.mjs`) |
+| A screen or flow is confusing: review it against the laws of UX | `charles/charles-design-laws` |
+| Award-level bar ("Awwwards Site of the Day", "Apple Design Award") | `core-design/unslop` drives; borrow `charles/charles-unreasonable-craft`'s jury critique and verification refs |
+| Live hero effects (grain gradient, depth parallax, god rays) or Apple-style liquid glass | `charles/charles-hero-effects` · `charles/charles-liquid-glass` |
+| Hero concepts as images before building | `charles/charles-hero-mockups` |
+| App Store / Google Play screenshot sets | `charles/charles-store-screenshots` |
+| A poster or stamp in a named look, or a witty one-idea brand poster | `charles/charles-create-graphics` · `charles/charles-create-posters` |
+| Extract a style from examples so it can be recreated | `charles/charles-extract-aesthetic` (for a site's tokens: `design-systems/brand-extract`) |
+| 3D explainers, voiceover-timed explainer visuals, pixel-art motion graphics, software launch films | `charles/charles-3d-explainers` · `charles-explainers-assets` · `charles-arcade-assets` · `charles-launch-videos` |
 
 ## Composition rules (which skills stack, which don't)
 
@@ -57,6 +70,10 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
   valid stack. Read `emil-design-eng` before deciding *whether* to animate.
 - **Templates are starting points, not straitjackets.** A `templates/*` skill gives
   structure; still apply a taste/style skill for visual direction on top of it.
+- **`charles/` skills are specialists, not drivers.** Their core UI rules are already merged
+  into `unslop`'s `craft.md` and `motion.md`. Load one for the job it owns, next to the
+  driver. `charles-unslop`, `charles-design-principles`, `charles-polish` and
+  `charles-unreasonable-craft` overlap `unslop`; don't run them as a second driver.
 - **`brand-systems/` and `ui-ux-pro-max` are references**, consulted mid-task — they
   don't drive a workflow. Pull tokens/rules from them into whatever skill is driving.
 
@@ -64,7 +81,7 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 
 If the task is genuinely off the map of what's here, say so and design directly rather
 than forcing a mismatched skill. A few capabilities were intentionally left as upstream
-pointers (color science, Apple HIG, Three.js, Figma, D3 — see README "Worth installing
+pointers (Apple HIG, Three.js, Figma, D3 — see README "Worth installing
 separately"); if one of those is needed, tell the user to install the upstream rather
 than improvising a weak substitute.
 
@@ -75,10 +92,18 @@ than improvising a weak substitute.
 - Don't invent design rules that contradict a loaded skill's constraints.
 - Don't load a skill's summary and skip its reference docs/scripts when it points to them.
 
+## Checks
+
+Run `node scripts/check.mjs` before committing. It fails on a `SKILL.md` whose frontmatter
+won't parse or whose `name` doesn't match its folder (for skills that set one), a broken
+relative link in a SKILL.md, README or reference doc, a skill missing from `README.md`,
+and a file listed in `scripts/copies.json` that differs from its source (the
+`.claude/skills/unslop` copy). GitHub runs it on every push.
+
 ## Installed tools
 
 - `unslop` is installed for Claude Code at `.claude/skills/unslop` (copied from
   `core-design/unslop` on 2026-12-07, after vendoring heydamir/unslop @ `8091f22`, without
-  `evals/`). Re-copy it whenever `core-design/unslop` changes. The `frontend-web-design`
+  `evals/`). Re-copy it whenever `core-design/unslop` changes (`scripts/check.mjs` fails until you do). The `frontend-web-design`
   skill uses this copy; scripts are run from `core-design/unslop/scripts/` because they
   resolve repo-relative data paths.

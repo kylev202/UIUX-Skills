@@ -30,7 +30,7 @@ serif at one weight, no italic, no cool grays.
 The skill is "agent-driven, no script": there's no `compose.ts`. The
 agent reads `SKILL.md`, gathers the brief, then writes
 `out/index.html` directly using the tokens from
-[`design-systems/kami/DESIGN.md`](../../design-systems/kami/DESIGN.md)
+[`design-systems/brand-systems/kami/DESIGN.md`](../../design-systems/brand-systems/kami/DESIGN.md)
 and the layout primitives in [`example.html`](./example.html).
 
 To preview the canonical Open Design instance:
@@ -65,8 +65,8 @@ skills/kami-deck/
 ## See also
 
 - [`kami-landing`](../kami-landing/) — long-form one-pager sister.
-- [`design-systems/kami/DESIGN.md`](../../design-systems/kami/DESIGN.md) — token spec.
-- [`open-design-landing-deck`](../open-design-landing-deck/) — same
+- [`design-systems/brand-systems/kami/DESIGN.md`](../../design-systems/brand-systems/kami/DESIGN.md) — token spec.
+- `open-design-landing-deck` (upstream Open Design, not in this repo) — same
   swipe nav model, different visual language (Atelier Zero).
 - Upstream: [`tw93/kami`](https://github.com/tw93/kami) — original
   Claude skill (MIT) the design system adapts.

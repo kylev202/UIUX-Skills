@@ -235,6 +235,16 @@ Source: `unslop/references/library/study-instagram-2026-12.md` (@appbrainy, @web
 - Money in the unit people decide on: the total with fees as their own lines, the price after the trial with the charge date, unit prices, the total on the pay button. Cancel is reachable in two taps.
 - Finish check: run the screen-question test in `unslop/references/rubric.md` on each app screen.
 
+## 2h. Specialist skills (charles-skills, vendored Dec 2026)
+The repo's `charles/` folder holds Charles Liu's MIT skills. Their core UI rules are already merged into unslop's `craft.md` and `motion.md` (section 8). Load one of them only for the job it owns, alongside unslop and never as a second driver:
+- Colours clash or feel muddy, or a palette needs checking: `charles-color-analysis` (measured critique, exact OKLCH and hex fixes, before/after previews).
+- A screen or flow is confusing or cluttered: `charles-design-laws` (20 laws, each with a build rule and a check). Use it to deepen section 2f.
+- Product UI motion in detail (number rolls, text morphs, fluid morphs, async buttons): `charles-ux-animation`. Frame-by-frame verification: `charles-polish/scripts`.
+- A hero needs live effects (grain gradient, depth parallax, god rays) or Apple-style liquid glass: `charles-hero-effects`, `charles-liquid-glass`. Section 2b's 20% budget still applies.
+- Landing-page hero concepts as images before building: `charles-hero-mockups`. App Store or Google Play screenshots: `charles-store-screenshots`.
+- A poster or stamp in a named look (Swiss, botanical, space age, magazine cover…): `charles-create-graphics`. A witty one-idea poster for a brand: `charles-create-posters`. Both complement section 2e.
+- Recreating a style from examples: `charles-extract-aesthetic`.
+
 ## 3. Finish
 - Do not report the work as done until unslop's critic gate has passed, or list the gate items still open.
 - Check the rendered page against section 2f and list any rule it still fails.

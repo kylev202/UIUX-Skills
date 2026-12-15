@@ -87,7 +87,7 @@ Crosshair hairlines, corner ticks, dot grids, rotated side text, scroll cues, or
 Every container with the same radius, the same faint shadow, the same 1px border, sometimes a colored left stripe [S11]. Keep when: elevation means something (draggable, modal, selected) and everything else groups by space.
 
 ### SLOP-V07 Radius without a rule
-`rounded-2xl` on everything, pill buttons on square cards, inner corners equal to outer ones so the gap looks uneven. Keep when: any written radius scale, followed everywhere, with inner = outer minus padding.
+`rounded-2xl` on everything, pill buttons on square cards, inner corners equal to outer ones so the gap looks uneven. Keep when: any written radius scale, followed everywhere, with inner = outer minus border and padding.
 
 ## Habits: typography
 
@@ -302,7 +302,7 @@ Sections sized for imagined text; the real copy breaks them later, or never arri
 | SLOP-V04 | Glass by default | RC3, RC11: a saturated trend in the sources | Solid surfaces; glass only over real scrolling content | WCAG 2.2 1.4.3 contrast | grep `backdrop-filter`, `backdrop-blur` | 13, 15 |
 | SLOP-V05 | Decorative chrome | RC11: the "editorial" anti-slop kit | Delete; keep a rule only where it separates real groups | Gestalt proximity | lint (scroll cue); look for lines that bound nothing | 13 |
 | SLOP-V06 | SaaS card kit | RC3, RC4: component defaults [S11] | Group with space first; one elevation level that means something | Gestalt common region | lint (side stripe); grep one shadow class on every container | 8, 13 |
-| SLOP-V07 | Radius without a rule | RC4: library radius tokens left as shipped | Write the radius scale; inner = outer minus padding | Aesthetic-usability effect | lint (more than 5 radii); look at nested corners | 14 |
+| SLOP-V07 | Radius without a rule | RC4: library radius tokens left as shipped | Write the radius scale; inner = outer minus border and padding | Aesthetic-usability effect | lint (more than 5 radii); look at nested corners | 14 |
 | SLOP-T01 | Reflex typeface | RC1, RC4 [S1][S8] | Typographer browses for the voice words; discards a first thought that matches recent projects | Prototypicality vs identity [S2] | grep `font-family`, `next/font`; `log.mjs check --fonts` | new |
 | SLOP-T02 | Eyebrow on every section | RC3, RC7: template grammar | Delete; the heading carries the section; at most one named kicker | Nielsen 8 aesthetic and minimalist design | lint (eyebrow, eyebrow count) | 2 |
 | SLOP-T03 | Random italic or serif word | RC11: an "editorial" escape move | Weight or size in one family, on the word that is the point | Von Restorff | grep `<em>`, `<i>`, `italic` inside headings | 3 |
@@ -376,7 +376,7 @@ Warm off-white ground, high-contrast display serif (often italic), clay or terra
 Small monospace or tracked-caps metadata everywhere: section numbers, founding years, coordinates, build strings, middle-dot strips [S11]. Still right for: a developer tool whose labels are real identifiers (rule 4).
 
 ### SLOP-S03 Double-bezel cards
-A card nested in a card, "a glass plate sitting in an aluminum tray", on every container with large squircle radii; `_archive/retired/high-end-visual-design/SKILL.md` requires it for all major cards, inputs and feature grids. Still right for: one hero object meant to read as hardware, with inner radius = outer minus padding.
+A card nested in a card, "a glass plate sitting in an aluminum tray", on every container with large squircle radii; `_archive/retired/high-end-visual-design/SKILL.md` requires it for all major cards, inputs and feature grids. Still right for: one hero object meant to read as hardware, with inner radius = outer minus border and padding.
 
 ### SLOP-S04 Pill nav and pill everything
 A detached, fully rounded glass nav bar, pill buttons, and a pill eyebrow tag over the H1 (`_archive/retired/high-end-visual-design/SKILL.md`). Still right for: a product whose own interface already speaks that shape language.

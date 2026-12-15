@@ -70,7 +70,11 @@ How to run each role (subagent or solo) is in "Running the specialists" below.
   theme, layout families, imagery, density, motion) and none is the category default. Repeats
   against recent projects are changed or justified. For size L or any brand-register work, show
   the user the three directions (one paragraph each) and let them choose. Otherwise choose,
-  and record why in decisions.md.
+  and record why in decisions.md. Each direction states a one-sentence **concept** that every
+  later choice can be checked against, and it passes two tests: it survives the next state
+  (walk it through empty, in use and done; a concept that only works on the opening frame is a
+  poster) and it rules something out (a concept written to justify what you already wanted
+  filters nothing).
 
 ### Phase 3: System
 - **Who:** typographer, colorist and layout-designer **in parallel**, then the copywriter
@@ -79,11 +83,17 @@ How to run each role (subagent or solo) is in "Running the specialists" below.
   and `tokens.layout.css`, and a revised `content.md`.
 - **Gate 3 (coherence):** the choices agree with the contract and with each other. There is one
   accent with written usage rules, `contrast.mjs` passes for every text pairing, one radius rule
-  (inner = outer minus padding), fonts are available and licensed, no layout family repeats
+  (inner = outer − border − padding, never below half the outer), fonts are available and licensed, no layout family repeats
   across major sections, no row of identical cards, and the copy fits.
 
 ### Phase 4: Build
 - **Who:** frontend-engineer.
+- **Subtract before styling** (redesigns and Polish mode especially). For every element, name
+  what a person would lose without it; if nothing, delete it ("fills space" and "looks nicer"
+  are not losses). Walk twice, because one cut exposes the next. The usual cuts: dividers that
+  spacing can replace, a subtitle or eyebrow restating its heading, containers nested in
+  containers, two mechanisms for one job (a progress bar and a step counter), and controls
+  bolted beside a field that belong inside it. Never fill the gap with new decoration.
 - **First, check the component library** (`references/library/components/README.md`) for every
   interactive component, animated background, text effect or 3D element in the layout plan.
   Install or copy a proven one (React Bits for React projects, `effects/` for any stack,
@@ -114,6 +124,10 @@ How to run each role (subagent or solo) is in "Running the specialists" below.
   least 3, the total is at least 36 of 48, distinctiveness is at least 3, and at least one fix
   loop has run and been re-shot. A first critique that already passes still gets one round of
   P2 polish: a first-pass "ship" from a model judging work it just made is usually lenient.
+- **Stuck between loops?** Name the weakest thing on screen in one sentence first. Then use one
+  move: zoom in on one element at 3×, remove something, list what the world-class version does
+  that yours doesn't, or make three genuinely different versions and keep one. Each change is
+  one nameable move with a reason ("it can be redirected mid-flight"), never "add a spring".
 - **Escalate** after three loops, or immediately when the critic says the problem is the brief
   or the direction. Go back to that phase, or bring the critique to the user. Do not lower the bar.
 
@@ -197,7 +211,7 @@ text, with examples and tests: `references/unslop-rules.md`.
 | 11 | Add an accent colour (one, deliberate) | colorist |
 | 12 | Keep icons consistent | frontend-engineer |
 | 13 | Remove embellishments | art-director |
-| 14 | Inner radius = outer radius minus padding | layout-designer, frontend-engineer |
+| 14 | Inner radius = outer radius minus border and padding | layout-designer, frontend-engineer |
 | 15 | Improve text contrast | colorist |
 | 16 | Wrap headlines properly | typographer, frontend-engineer |
 | 17 | Align by eye, not pixels | layout-designer |
@@ -233,6 +247,8 @@ Read only what the current phase needs. Each role file names its own reading lis
 | `references/library/motion.md` | Motion system for the current style: tokens, spring presets, choreography per pattern, juice layers, reduced-motion map, how to test motion with frame strips | motion-designer, engineer, critic | Phases 4 to 6 |
 | `references/library/craft/jakub-krehel/` | Jakub Krehel's MIT interface skills (better-ui/-motion/-typography/-colors/-layout/-writing/-accessibility, interface reviews, variants, state rendering); its README maps folders to roles | each role, its own folder | when exact values or a review procedure is needed |
 | `references/heydamir/` | Damir Sokolovsky's CC BY 4.0 unslop: the redline pass for Polish mode, a signs-of-slop audit list, per-pass tokens, RTL and CJK rules, hero visual and image-prompt guide, glyph effects, live-site snapshot and story video scripts; its README maps files to roles | you, critic, art-director, engineer | Step 0, Polish mode, Phases 2, 4 and 6 |
+
+| `../../charles/` | Charles Liu's MIT skills, vendored: measured colour critique (`charles-color-analysis`), product-UI motion recipes and number rolls (`charles-ux-animation`), frame-by-frame capture and edge measuring scripts (`charles-polish/scripts`), laws-of-UX reviews (`charles-design-laws`), hero shaders and liquid glass (`charles-hero-effects`, `charles-liquid-glass`), store screenshots, posters | colorist, motion-designer, engineer, critic | when a phase needs that specialist depth; the core rules are already merged into `craft.md` and `motion.md` |
 
 Library entries are **sampling pools, not defaults**. Entries marked `Saturation: high` are
 what generators already over-use. They are allowed only when the brief gives a reason.

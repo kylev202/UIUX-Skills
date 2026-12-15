@@ -12,7 +12,7 @@ This keeps screenshots, the picker preview, and offline use working.
 > **Status — relationship to `skills/live-artifact/`.**
 >
 > The canonical, currently-shipping live-artifact contract lives in
-> [`skills/live-artifact/SKILL.md`](../../live-artifact/SKILL.md): it is
+> `skills/live-artifact/SKILL.md` (upstream Open Design, not in this repo): it is
 > *file-shaped* (`artifact.json` + `template.html` + `data.json` +
 > `provenance.json`) and *CLI-shaped* on the agent side (the agent calls
 > `"$OD_NODE_BIN" "$OD_BIN" tools live-artifacts {create,update}` and
@@ -102,7 +102,7 @@ same shape with provider-specific `endpoint` strings.
 2. Look up `bindings[primary].provider` in the Composio catalog.
 3. Resolve `auth_ref` against the daemon's `media-config.json`. The
    actual lookup is environment-aware (see
-   [`apps/daemon/src/media-config.ts`](../../../apps/daemon/src/media-config.ts),
+   `apps/daemon/src/media-config.ts` (upstream Open Design),
    `configFile()` — precedence high → low):
    - `<OD_MEDIA_CONFIG_DIR>/media-config.json` when that env var is set;
    - else `<OD_DATA_DIR>/media-config.json` when `OD_DATA_DIR` is set

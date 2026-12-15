@@ -97,7 +97,8 @@ How to run each role (subagent or solo) is in "Running the specialists" below.
 - **First, check the component library** (`references/library/components/README.md`) for every
   interactive component, animated background, text effect or 3D element in the layout plan.
   Install or copy a proven one (React Bits for React projects, `effects/` for any stack,
-  ShaderGradient, R3F, the vendored liquid-glass and liquid-logo) and restyle it to the
+  ShaderGradient, R3F, Sculta to model a `.glb` when no 3D asset was supplied, the vendored
+  liquid-glass and liquid-logo) and restyle it to the
   tokens, instead of writing it from scratch. Respect each source's licence and slop-risk
   rating, and list what you used in `build-notes.md`.
 - **Writes:** the code (in the project's stack, or a self-contained `index.html` plus
@@ -238,7 +239,7 @@ Read only what the current phase needs. Each role file names its own reading lis
 | `references/library/typography.md` | Type method, classification, font catalog by voice, pairing, fluid scale, details | typographer | Phase 3 |
 | `references/library/layout.md` | Grids, spacing, composition, hero, story, proof, pricing, CTA, nav, footer and app layout patterns | layout-designer | Phase 3 |
 | `references/library/patterns.md` | Components, states, forms, navigation, data display, flows | ux-strategist, layout-designer, engineer | Phases 1, 3, 4 |
-| `references/library/components/` | Component library: React Bits catalog (222, with role, slop risk, weight, install), our vanilla `effects/`, ShaderGradient, R3F, vendored liquid-glass and liquid-logo, licence rules | engineer, motion-designer, art-director, critic | Phases 2, 4, 5, 6 |
+| `references/library/components/` | Component library: React Bits catalog (222, with role, slop risk, weight, install), our vanilla `effects/`, ShaderGradient, R3F, Sculta (agent-made 3D models), vendored liquid-glass and liquid-logo, licence rules | engineer, motion-designer, art-director, critic | Phases 2, 4, 5, 6 |
 | `references/library/craft.md` | Finishing details as checkable rules: radii, shadows, motion, type, colour, a11y, layout, copy | engineer, motion-designer, critic | Phases 4 to 6 |
 | `../../templates/website-library/backgrounds/` | 18 background images (gradients, podiums, interiors, abstract forms) with `index.json` usage data: suits, palette, text zone, ink, scrim, focal point, podium coordinates; licence unknown, drafts and internal use | art-director, colorist, engineer | Phases 2 to 4, when photos are missing or a section needs atmosphere or a product stage |
 | `references/library/style-board-2026-12.md` | Kyle's Dec 2026 board: bottom-nav variants (anatomy, when each fits) and framed web layouts (notches, edge cut-outs, bento, overlapping hero type), with what to adapt | art-director, layout-designer, critic | Phases 2 to 4 |

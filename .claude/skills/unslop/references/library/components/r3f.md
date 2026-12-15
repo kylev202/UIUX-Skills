@@ -1,6 +1,6 @@
 # React Three Fiber (R3F): 3D in React projects
 
-[R3F](https://r3f.docs.pmnd.rs/getting-started/introduction) ([repo](https://github.com/pmndrs/react-three-fiber), MIT, Poimandres) is a React renderer for Three.js: you write the scene as JSX, and the components map to Three.js objects. Use it when a React project needs real 3D (a product model, an interactive object, a spatial hero). For flat shader backgrounds, `effects/shader-background.html` or a React Bits background is lighter. ShaderGradient (`shadergradient.md`) and React Bits `ModelViewer`, `Lanyard` and `FluidGlass` are built on R3F.
+[R3F](https://r3f.docs.pmnd.rs/getting-started/introduction) ([repo](https://github.com/pmndrs/react-three-fiber), MIT, Poimandres) is a React renderer for Three.js: you write the scene as JSX, and the components map to Three.js objects. Use it when a React project needs real 3D (a product model, an interactive object, a spatial hero). For flat shader backgrounds, `effects/shader-background.html` or a React Bits background is lighter. ShaderGradient (`shadergradient.md`) and React Bits `ModelViewer`, `Lanyard` and `FluidGlass` are built on R3F. No `.glb` to load? Model the object with Sculta (`sculta.md`). Its export is Y-up and in metres, so frame it with drei `<Center>` or `<Bounds>`.
 
 Notes current to R3F 9.x (December 2026). They're our summary of the official docs; read the docs for anything not covered here.
 

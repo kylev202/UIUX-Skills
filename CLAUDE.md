@@ -12,7 +12,8 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 
 1. **Classify the task** — is it design judgment, a specific aesthetic, motion, a
    design system, image art-direction, a process, a deliverable template, artifact
-   plumbing, or one specialist job (colour critique, store screenshots, hero effects,
+   plumbing, production engineering (framework, tokens, accessibility, performance, SEO,
+   launch), or one specialist job (colour critique, store screenshots, hero effects,
    posters, motion graphics)? That maps to one group directory; specialist jobs live in
    `charles/`.
 2. **Pick one primary skill** using the routing table below. Resist loading five
@@ -45,9 +46,17 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 | "Design like Stripe/Apple/Notion…" or study a real system | `design-systems/brand-systems/<brand>/` (reference, not a skill) |
 | Generate images: art, brand identity, web/mobile mockups | `image-direction/*` |
 | Build a full website in the current style (booking, shop, agency, real estate, app landing, cafe, dashboard, fitness studio, florist, salon) | `templates/website-library` as the starting point, with `core-design/unslop` driving |
-| Browse or preview every template and website (websites open as the real site) | the hub: `hub/` (`hub/AGENTS.md`; live at https://kylev202.github.io/UIUX-Skills/ with `manifest.json` and `llms.txt`) |
+| Browse the library (every skill and doc, shelved by stack layer) or preview every template and website | the hub: `hub/` (`hub/AGENTS.md`; live at https://kylev202.github.io/UIUX-Skills/ with `library.json`, `manifest.json` and `llms.txt`; the gallery is `gallery.html`) |
 | Hero or section backgrounds, product podium stages, atmosphere images for a site | `templates/website-library/backgrounds/` (`README.md`, `index.json` with text zone, ink, scrim, focal and podium coordinates; `demo.html`) |
 | Build a specific deliverable (deck, dashboard, invoice, wireframe, poster, video frame…) | `templates/<name>` — scan the README template list first |
+| Before writing any framework, config or browser-feature code: check versions, breaking changes and Baseline support | `production/stack-currency` (run its `versions.mjs` and `baseline.mjs`; read `references/changes-2025-2026.md`) |
+| Pick a stack, start a project, or port a template into Astro / Next.js / Vite | `production/project-scaffold` |
+| Tokens file → CSS variables + Tailwind v4 theme, dark mode, Figma variables | `production/design-tokens` |
+| Tooltips, menus, dialogs, page transitions, scroll effects with native HTML/CSS | `production/web-platform` |
+| Is it accessible / WCAG 2.2 / EAA compliant? | `production/a11y-testing` |
+| Slow page, Lighthouse, Core Web Vitals, images and fonts | `production/web-performance` |
+| SEO, link previews, favicons, structured data, sitemap | `production/seo-metadata` |
+| Getting a site ready to launch or hand over | `production/launch-checklist` (runs the three audits; lists what the library doesn't cover yet) |
 | Build a complex claude.ai artifact | `artifacts/artifacts-builder` (+ `full-output-enforcement`) |
 | Colours clash, feel muddy, or a palette or accent needs checking with numbers | `charles/charles-color-analysis` |
 | Product-UI motion in detail (curves, timing, number rolls, text morphs, fluid morphs, async buttons) | `unslop/references/library/motion.md` §8, then `charles/charles-ux-animation` for recipes |
@@ -75,6 +84,11 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
   into `unslop`'s `craft.md` and `motion.md`. Load one for the job it owns, next to the
   driver. `charles-unslop`, `charles-design-principles`, `charles-polish` and
   `charles-unreasonable-craft` overlap `unslop`; don't run them as a second driver.
+- **`production/` follows the build.** Use `stack-currency` before writing code, the
+  driver (`unslop`) for the design, then `a11y-testing`, `web-performance`, `seo-metadata`
+  and `launch-checklist` on the result. They don't overlap the taste skills.
+- **When notes and the installed package disagree, the package wins.** `production/` notes
+  are dated; re-check with their scripts.
 - **`brand-systems/` and `ui-ux-pro-max` are references**, consulted mid-task — they
   don't drive a workflow. Pull tokens/rules from them into whatever skill is driving.
 

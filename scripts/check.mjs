@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const GROUPS = ['core-design', 'motion', 'styles', 'templates', 'design-systems', 'image-direction', 'artifacts', 'workflow', 'charles'];
+const GROUPS = ['core-design', 'motion', 'styles', 'templates', 'design-systems', 'image-direction', 'artifacts', 'workflow', 'charles', 'production'];
 // Folders inside a group that are reference libraries, not skills.
 const NOT_SKILLS = new Set(['design-systems/brand-systems', 'templates/website-theme-gallery']);
 const DESC_WARN = 500;   // every installed skill shares one listing, so long descriptions cost all of them

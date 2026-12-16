@@ -1,0 +1,68 @@
+<!--
+  name: production head
+  Use: a copy-ready <head> for a static page. Replace every REPLACE marker, delete what the
+  page doesn't need, and run production/seo-metadata/scripts/meta-audit.mjs on the result.
+-->
+<!DOCTYPE html>
+<html lang="en"><!-- REPLACE: the page language, e.g. en-AU, vi, de -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Search -->
+  <title>REPLACE page topic · REPLACE brand</title><!-- about 50-60 characters, unique per page -->
+  <meta name="description" content="REPLACE: 120-160 characters that promise what this page holds.">
+  <link rel="canonical" href="https://REPLACE.example/REPLACE-path/">
+
+  <!-- Share previews (Open Graph is read by most apps; X reads twitter:card then falls back to og:) -->
+  <meta property="og:type" content="website"><!-- article for posts, product for shop items -->
+  <meta property="og:site_name" content="REPLACE brand">
+  <meta property="og:title" content="REPLACE short share title">
+  <meta property="og:description" content="REPLACE one sentence for the share card.">
+  <meta property="og:url" content="https://REPLACE.example/REPLACE-path/">
+  <meta property="og:image" content="https://REPLACE.example/og/REPLACE.jpg"><!-- absolute https, 1200×630 -->
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="REPLACE: what the image shows">
+  <meta property="og:locale" content="en_AU"><!-- REPLACE -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Icons and browser chrome -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"><!-- 180×180 -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#REPLACE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#REPLACE" media="(prefers-color-scheme: dark)">
+
+  <!-- Performance: preload only the one hero image and the one font used above the fold -->
+  <link rel="preload" href="/fonts/REPLACE.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Structured data: describe only what is visible on the page. See references/structured-data.md -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "REPLACE brand",
+    "url": "https://REPLACE.example/",
+    "logo": "https://REPLACE.example/logo.png",
+    "image": "https://REPLACE.example/og/REPLACE.jpg",
+    "telephone": "+61 REPLACE",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "REPLACE",
+      "addressLocality": "REPLACE",
+      "postalCode": "REPLACE",
+      "addressCountry": "AU"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:30" }
+    ],
+    "sameAs": ["https://www.instagram.com/REPLACE"]
+  }
+  </script>
+</head>
+<body>
+  <h1>REPLACE: one H1 that says what the page is</h1>
+</body>
+</html>

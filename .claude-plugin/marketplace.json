@@ -4,7 +4,7 @@
     "name": "kylev202"
   },
   "metadata": {
-    "description": "A curated UI/UX design skill library for Claude Code: taste, motion, design systems, image direction, templates and specialist skills",
+    "description": "A curated UI/UX design skill library for Claude Code: taste, motion, design systems, image direction, templates, specialist skills and production engineering",
     "version": "1.0.0"
   },
   "plugins": [
@@ -189,6 +189,22 @@
         "./charles/charles-unreasonable-craft",
         "./charles/charles-unslop",
         "./charles/charles-ux-animation"
+      ]
+    },
+    {
+      "name": "production",
+      "description": "Shipping a real site: stack currency (live version and Baseline checks), project scaffold, design tokens, native web platform patterns, accessibility testing, web performance, SEO metadata and the launch checklist",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./production/a11y-testing",
+        "./production/design-tokens",
+        "./production/launch-checklist",
+        "./production/project-scaffold",
+        "./production/seo-metadata",
+        "./production/stack-currency",
+        "./production/web-performance",
+        "./production/web-platform"
       ]
     }
   ]

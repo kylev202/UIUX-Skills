@@ -1,0 +1,9 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "surface": { "$type": "color", "$description": "Page background", "$value": "{color.stone.50}" },
+  "card":    { "$type": "color", "$value": "{color.stone.100}" },
+  "ink":     { "$type": "color", "$description": "Body text; 4.5:1 or more on surface and card", "$value": "{color.stone.900}" },
+  "ink-muted": { "$type": "color", "$value": "{color.stone.600}" },
+  "line":    { "$type": "color", "$value": "{color.stone.300}" },
+  "accent":  { "$type": "color", "$description": "The one action colour", "$value": "{color.blue.500}" }
+}

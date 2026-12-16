@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!--
+  name: web platform patterns demo
+  Use: a working page for every pattern in patterns.md (popover + anchor, invoker dialog,
+  enter/exit transitions, scroll-driven reveal, field-sizing, light-dark, colour maths, @scope, text-box).
+  Every pattern degrades to a usable result in browsers without the feature.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native web platform patterns</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(oklch(98.5% 0.005 90), oklch(18% 0.01 90));
+  --card: light-dark(oklch(100% 0 0), oklch(23% 0.01 90));
+  --ink: light-dark(oklch(22% 0.01 90), oklch(94% 0.01 90));
+  --ink-2: light-dark(oklch(45% 0.01 90), oklch(75% 0.01 90));
+  --accent: light-dark(oklch(52% 0.17 255), oklch(74% 0.13 255));
+  --accent-hover: color-mix(in oklch, var(--accent), black 12%);
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, var(--card));
+  --on-accent: white;
+}
+@supports (color: contrast-color(red)) { :root { --on-accent: contrast-color(var(--accent)); } }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 120px; display: grid; gap: 20px; }
+h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 10px; }
+p { margin: 0 0 10px; color: var(--ink-2); }
+section { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: 0 0 0 1px color-mix(in oklch, var(--ink) 10%, transparent); }
+.button { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 0.7em 1.1em; background: var(--accent); color: var(--on-accent); font: 600 15px/1 system-ui, sans-serif; cursor: pointer; }
+.button:hover { background: var(--accent-hover); }
+.button.ghost { background: var(--accent-soft); color: var(--ink); }
+@supports (text-box: trim-both cap alphabetic) { .button { text-box: trim-both cap alphabetic; padding-block: 0.85em; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 1 + 3: popover anchored to its trigger, with enter/exit transitions */
+.anchor { anchor-name: --tip-1; }
+.tip {
+  position-anchor: --tip-1; position-area: block-start; position-try-fallbacks: flip-block;
+  margin: 0 0 8px; inset: auto; max-width: 260px; padding: 10px 12px; border: 0; border-radius: 12px;
+  background: var(--ink); color: var(--surface); font-size: 14px;
+  opacity: 0; translate: 0 4px;
+  transition: opacity 160ms ease-out, translate 160ms ease-out, overlay 160ms allow-discrete, display 160ms allow-discrete;
+}
+.tip:popover-open { opacity: 1; translate: 0 0; }
+@starting-style { .tip:popover-open { opacity: 0; translate: 0 4px; } }
+@supports not (anchor-name: --a) { .tip { inset: auto 16px 16px 16px; margin: 0; max-width: none; } }
+
+/* 2 + 3: dialog opened by invoker commands */
+dialog { border: 0; border-radius: 18px; padding: 22px; max-width: 380px; background: var(--card); color: var(--ink);
+  opacity: 0; translate: 0 8px; transition: opacity 180ms ease-out, translate 180ms ease-out, overlay 180ms allow-discrete, display 180ms allow-discrete; }
+dialog[open] { opacity: 1; translate: 0 0; }
+@starting-style { dialog[open] { opacity: 0; translate: 0 8px; } }
+dialog::backdrop { background: rgb(0 0 0 / 0); transition: background 180ms, overlay 180ms allow-discrete, display 180ms allow-discrete; }
+dialog[open]::backdrop { background: rgb(0 0 0 / 0.45); }
+@starting-style { dialog[open]::backdrop { background: rgb(0 0 0 / 0); } }
+dialog form { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+
+/* 5: scroll-driven reveal and progress bar */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    @keyframes reveal { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+    .progress { position: fixed; inset: 0 0 auto; height: 3px; background: var(--accent); transform-origin: 0 50%; animation: grow linear both; animation-timeline: scroll(root block); }
+    @keyframes grow { from { scale: 0 1; } to { scale: 1 1; } }
+  }
+}
+
+/* 6: auto-growing textarea */
+textarea { width: 100%; field-sizing: content; min-block-size: 3lh; max-block-size: 12lh; padding: 10px 12px; border-radius: 12px; border: 1px solid color-mix(in oklch, var(--ink) 20%, transparent); background: var(--surface); color: var(--ink); font: inherit; }
+
+/* 9: scoped styles */
+@scope (.card) to (.card__slot) {
+  :scope { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--accent-soft); }
+  p { color: var(--ink); margin: 0; }
+}
+.swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.swatches span { width: 56px; height: 40px; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) { .tip, dialog, dialog::backdrop { transition: none; } }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<main>
+  <header>
+    <h1>Native patterns, no libraries</h1>
+    <p>Each block uses a platform feature and still works where that feature is missing.</p>
+    <button class="button ghost" id="theme" type="button">Switch theme</button>
+  </header>
+
+  <section>
+    <h2>1. Popover anchored to its trigger</h2>
+    <p>Opens above the button, flips below when there's no room. Without anchor positioning it opens as a bottom sheet.</p>
+    <button class="button anchor" popovertarget="tip-1" aria-describedby="tip-1">Shipping info</button>
+    <div id="tip-1" popover="auto" role="tooltip" class="tip">Free over €50. Ships in 2 days.</div>
+  </section>
+
+  <section>
+    <h2>2. Dialog opened without JavaScript</h2>
+    <p>The button uses <code>commandfor</code> and <code>command="show-modal"</code>. A ten-line fallback covers older browsers.</p>
+    <button class="button" commandfor="confirm" command="show-modal">Delete project</button>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Delete this project?</h2>
+      <p>This removes 14 files. You can't undo it.</p>
+      <form method="dialog"><button class="button ghost" value="cancel" autofocus>Cancel</button><button class="button" value="delete">Delete</button></form>
+    </dialog>
+    <p id="result" aria-live="polite"></p>
+  </section>
+
+  <section class="reveal">
+    <h2>5. Reveal on scroll</h2>
+    <p>This card fades in as it enters the viewport, driven by scroll position with no script. The bar at the top tracks page progress.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>6. Auto-growing textarea</h2>
+    <label for="note">Note</label>
+    <textarea id="note" placeholder="Type a few lines…"></textarea>
+  </section>
+
+  <section class="reveal">
+    <h2>7 + 8. Theme and colour maths</h2>
+    <p>Every colour comes from three tokens through <code>light-dark()</code>, <code>color-mix()</code> and relative colour.</p>
+    <div class="swatches" aria-hidden="true">
+      <span style="background: var(--accent)"></span>
+      <span style="background: var(--accent-hover)"></span>
+      <span style="background: var(--accent-soft)"></span>
+      <span style="background: oklch(from var(--accent) l c h / 45%)"></span>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>9. Scoped styles</h2>
+    <div class="card"><p>Styled by the card's scope.</p><div class="card__slot"><p>Inside the slot: the scope stops here.</p></div></div>
+  </section>
+</main>
+<script>
+if (!('command' in HTMLButtonElement.prototype)) {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[commandfor]'); if (!b) return;
+    const t = document.getElementById(b.getAttribute('commandfor')); const c = b.getAttribute('command');
+    if (c === 'show-modal') t.showModal(); else if (c === 'close') t.close(); else if (c === 'toggle-popover') t.togglePopover();
+  });
+}
+const dlg = document.getElementById('confirm');
+dlg.addEventListener('close', () => { document.getElementById('result').textContent = dlg.returnValue === 'delete' ? 'Deleted (demo only).' : 'Kept.'; });
+document.getElementById('theme').addEventListener('click', () => {
+  const r = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const cur = r.dataset.theme || (dark ? 'dark' : 'light'); r.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

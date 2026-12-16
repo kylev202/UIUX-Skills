@@ -16,7 +16,8 @@ or `/plugin install charles@uiux-skills`. Pick one way to install: a skill insta
 **Before committing:** `node scripts/check.mjs` checks frontmatter, links, README coverage, the
 plugin list, and that `.claude/skills/unslop` still matches `core-design/unslop`.
 
-**Hub:** https://kylev202.github.io/UIUX-Skills/ previews every template, website, motion
+**Hub:** https://kylev202.github.io/UIUX-Skills/ is a library: every skill and reference doc, readable
+and arranged by stack layer, with the gallery that previews every template, website, motion
 effect and background. Each website opens as the real site, exactly as built. Agents read `manifest.json`, `llms.txt` and `agents.md`
 there. It rebuilds from `hub/` on every push to `main`.
 
@@ -95,6 +96,24 @@ Ready-made, self-contained starting points. Pick by deliverable type:
 - **Documents:** `invoice`, `resume-modern`, `meeting-notes`, `pm-spec`, `weekly-update`, `team-okrs`, `finance-report`, `data-report`, `release-notes-one-pager`, `article-magazine`, `doc-kami-parchment`
 - **Social & graphics:** `card-twitter`, `card-xiaohongshu`, `social-x-post-card`, `social-carousel`, `poster-hero`, `image-poster`, `magazine-poster`, `mockup-device-3d`
 - **Video & motion:** `hyperframes` (HTML video engine), `motion-frames`, `video-shortform`, `webgl-experience`, and single-effect frames: `frame-data-chart-nyt`, `frame-flowchart-sticky`, `frame-glitch-title`, `frame-light-leak-cinema`, `frame-liquid-bg-hero`, `frame-logo-outro`, `frame-macos-notification`
+
+### `production/` — shipping a real site (front-end engineering)
+
+What a professional team checks between "the design is done" and "it is live". Every skill
+was researched from primary sources in December 2026 and only records what a model is likely
+to get wrong from memory: versions, breaking changes, new defaults, browser support, rules
+that changed. Each ships scripts that check the live state instead of trusting the notes.
+
+| Skill | Use when |
+|---|---|
+| `stack-currency` | **Start here for any build.** Check versions and APIs before writing code: a dated digest of 2025-2026 changes (Next.js 16, React 19.3, Vite 8, Astro 7, Tailwind 4.3, TypeScript 7, Storybook 11, Playwright, Lighthouse 13) plus `versions.mjs` (live npm) and `baseline.mjs` (live web-features Baseline data). |
+| `project-scaffold` | Choose the stack (static, Astro, Next.js, Vite + React, SvelteKit, Nuxt), create it with current commands, and port a `website-library` template into components. |
+| `design-tokens` | One DTCG 2025.10 tokens file → CSS variables + Tailwind v4 `@theme`, with a tested Style Dictionary 5 build and the pitfalls found while testing it. |
+| `web-platform` | Native popovers, anchor positioning, invoker commands, view transitions, scroll-driven animation, `field-sizing`, `@scope`, `light-dark()`: a Baseline table from live data and tested patterns with fallbacks. |
+| `a11y-testing` | WCAG 2.2 AA (the EAA / EN 301 549 v4.1.1 baseline): axe-core scan at two widths, keyboard focus check, and a manual screen-reader pass. |
+| `web-performance` | Core Web Vitals: a throttled lab script (LCP element, CLS, blocking time, bytes), an AVIF/WebP image-variant script, and field measurement with `web-vitals` 6. |
+| `seo-metadata` | Titles, canonicals, Open Graph, icons, JSON-LD, sitemap and robots, which rich results Google retired, and a head audit script. |
+| `launch-checklist` | The ordered pre-launch pass, the stack map of what the library covers and what is still a gap, and `prelaunch.mjs` that runs the SEO, accessibility and performance checks together. |
 
 ### `artifacts/` — building and shipping rich HTML output
 

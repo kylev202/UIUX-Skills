@@ -1,0 +1,9 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "surface": { "$type": "color", "$value": "{color.stone.900}" },
+  "card":    { "$type": "color", "$value": "{color.stone.800}" },
+  "ink":     { "$type": "color", "$value": "{color.stone.50}" },
+  "ink-muted": { "$type": "color", "$value": "{color.stone.300}" },
+  "line":    { "$type": "color", "$value": "{color.stone.600}" },
+  "accent":  { "$type": "color", "$value": "{color.blue.300}" }
+}

@@ -9,6 +9,8 @@ project's `.claude/skills/`), or point Claude at this library and let it read th
 relevant `SKILL.md` by path. Folder groups below are for organization; each skill
 works independently.
 
+**What it adds:** `CAPABILITIES.md` lists what an agent can do with this library that it can't do well from memory, and what is still missing.
+
 **As Claude Code plugins:** each group is a plugin in `.claude-plugin/marketplace.json`. Run
 `/plugin marketplace add kylev202/UIUX-Skills`, then e.g. `/plugin install core-design@uiux-skills`
 or `/plugin install charles@uiux-skills`. Pick one way to install: a skill installed both ways loads twice.
@@ -66,7 +68,7 @@ or `critique`; for lookups → `ui-ux-pro-max`.
 | `theme-factory` | 10 ready color/font themes + on-the-fly theme generation for any artifact (slides, docs, pages). |
 | `stitch-design-taste` | Generates an agent-friendly `DESIGN.md` design system file enforcing premium UI standards. |
 | `brand-extract` | Extracts a complete brand kit (tokens, type, color) from a live website. |
-| `brand-systems/` | **Reference library, not a skill.** 24 real-world design systems (Apple, Stripe, Linear-adjacent brands: Airbnb, Notion, Vercel, Spotify, Nike, OpenAI, GitHub…). Each folder has `DESIGN.md` (the system described for agents), `design-tokens.json`, `tokens.css`, `tailwind-v4.css`, `components.html`, and previews. Use when asked to "design like X" or to study how strong systems make decisions. |
+| `brand-systems/` | **Reference library, not a skill.** 164 real-world design systems (Apple, Stripe, Linear-adjacent brands: Airbnb, Notion, Vercel, Spotify, Nike, OpenAI, GitHub…). Each folder has `DESIGN.md` (the system described for agents), `design-tokens.json`, `tokens.css`, `tailwind-v4.css`, `components.html`, and previews. Use when asked to "design like X" or to study how strong systems make decisions. |
 
 ### `image-direction/` — visual asset creation and art direction
 

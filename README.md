@@ -59,7 +59,7 @@ or `critique`; for lookups → `ui-ux-pro-max`.
 |---|---|
 | `gsap-core` / `gsap-timeline` / `gsap-scrolltrigger` / `gsap-plugins` / `gsap-react` / `gsap-frameworks` / `gsap-utils` / `gsap-performance` | Official GSAP skills. Start at `gsap-core`; the others cover sequencing, scroll animation, plugins, React/Vue/Svelte integration, utils, and performance. |
 | `emil-design-eng` | Emil Kowalski's philosophy on UI polish, component feel, and when/how to animate. Read before adding motion. |
-| `scroll-3d-story` | Websites where one live 3D scene changes as you scroll. Reusable three.js stage, Blender-to-web export, bundler, scene tests, and a finished example (a lamp that lets you read the wall). |
+| `scroll-3d-story` | Websites where one live 3D scene changes as you scroll. Reusable three.js stage, Blender-to-web export, bundler, scene tests. |
 | `motion-graphics-film` | Make short brand films in code, with synthesised sound: idea, beat sheet, renderer choice, 2D, 3D, checks. Includes a sound and encoding kit and the source of eleven films. |
 | `review-animations` | Reviews existing animation code against a high craft bar. Use after motion is written. |
 
@@ -93,7 +93,7 @@ or `critique`; for lookups → `ui-ux-pro-max`.
 
 Ready-made, self-contained starting points. Pick by deliverable type:
 
-- **Full websites (Dec 2026 style):** `website-library`: eleven working sites (booking, SaaS dashboard, shop, agency, real estate, app landing, cafe, pilates studio, florist, hair salon, scroll-driven 3D product) with interactive components and photo slots, plus a `backgrounds/` library of 18 hero and section images with usage data (text zone, ink, scrim, podium position)
+- **Full websites (Dec 2026 style):** `website-library`: twelve working sites (booking, SaaS dashboard, shop, agency, real estate, app landing, cafe, pilates studio, florist, hair salon, two scroll-driven 3D products) with interactive components and photo slots, plus a `backgrounds/` library of 18 hero and section images with usage data (text zone, ink, scrim, podium position)
 - **Web pages:** `saas-landing`, `pricing-page`, `waitlist-page`, `docs-page`, `blog-post`, `faq-page`, `contact-widget`, `email-marketing`
 - **Product UI:** `dashboard`, `live-dashboard`, `kanban-board`, `mobile-app`, `mobile-onboarding`, `login-flow`, `gamified-app`
 - **Prototyping:** `web-prototype` (+ `web-prototype-taste-brutalist` / `web-prototype-taste-editorial` / `web-prototype-taste-soft`), `wireframe-sketch`, `wireframe-greybox`, `wireframe-annotated`, `wireframe-mobile-flow`

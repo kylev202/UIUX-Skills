@@ -1,11 +1,11 @@
 """Rail lamp: a wall rail, a carriage that slides, an arm, a head that tilts, and words raised out of the plaster.
-Run: python3 model.py raw.glb   then   ../../kit/build.sh . raw.glb"""
+Run: python3 model.py raw.glb   then   ../../../motion/scroll-3d-story/kit/build.sh . raw.glb"""
 import bpy, math, os, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '../../kit'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '../../../motion/scroll-3d-story/kit'))
 from export_glb import export
 bpy.ops.wm.read_factory_settings(use_empty=True); SC = bpy.context.scene; C = SC.collection
 M = {n: bpy.data.materials.new(n) for n in ('wall', 'enamel', 'inner', 'brass', 'glass')}
-FONT = bpy.data.fonts.load(os.path.join(HERE, '../../../../image-direction/canvas-design/canvas-fonts/YoungSerif-Regular.ttf'))
+FONT = bpy.data.fonts.load(os.path.join(HERE, '../../../image-direction/canvas-design/canvas-fonts/YoungSerif-Regular.ttf'))
 def add(name, data, mat, loc=(0, 0, 0), rot=(0, 0, 0), bevel=0):
     o = bpy.data.objects.new(name, data); C.objects.link(o); o.location = loc; o.rotation_euler = rot; data.materials.append(M[mat])
     if bevel: b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 3; b.limit_method = 'ANGLE'

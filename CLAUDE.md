@@ -48,7 +48,7 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 | "Design like Stripe/Apple/Notion…" or study a real system | `design-systems/brand-systems/<brand>/` (reference, not a skill) |
 | Generate images: art, brand identity, web/mobile mockups | `image-direction/*` |
 | Build a full website in the current style (booking, shop, agency, real estate, app landing, cafe, dashboard, fitness studio, florist, salon, 3D product story) | `templates/website-library` as the starting point, with `core-design/unslop` driving |
-| Scroll-driven 3D website or interactive 3D product story | `motion/scroll-3d-story` (reusable stage, model export, tests), with `core-design/unslop` driving the look. `templates/website-library/11-forma-camera` is a finished example, not a layout to refill |
+| Scroll-driven 3D website or interactive 3D product story | `motion/scroll-3d-story` (reusable stage, model export, tests), with `core-design/unslop` driving the look. `templates/website-library/11-forma-camera` and `12-sill-lamp` are finished examples, not layouts to refill |
 | Any creative build, or "make it new / more creative / different" | `workflow/keep-inventing` first (past ideas, sparks, repeat check), and again at the end to record it |
 | A short motion-graphics or brand film made in code, with sound | `motion/motion-graphics-film` |
 | Browse the library (every skill and doc, shelved by stack layer) or preview every template and website | the hub: `hub/` (`hub/AGENTS.md`; live at https://kylev202.github.io/UIUX-Skills/ with `library.json`, `manifest.json` and `llms.txt`; the gallery is `gallery.html`) |

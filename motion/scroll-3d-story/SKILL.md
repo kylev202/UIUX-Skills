@@ -18,7 +18,7 @@ between poses. `kit/stage.js` does that part for any object. **Your job is the i
 3. **Storyboard** 4 to 6 sections, each with one change, one short text and at most one control. Write the
    ending first: it should turn over what the opening said.
 4. **Model** in code with Blender (`pip install bpy`), or take a supplied `.glb`. Group objects by part,
-   give moving parts a pivot, bevel edges. `examples/rail-lamp/model.py` is a short full example.
+   give moving parts a pivot, bevel edges. `templates/website-library/12-sill-lamp/model.py` is a short full example.
    Modelling and light advice: `motion/motion-graphics-film/references/lessons.md`, section 5.
 5. **Export and bundle**
    ```bash
@@ -73,7 +73,7 @@ and resizing. It throws when WebGL is missing: catch that and add `no3d` to `<ht
 | Example | Mechanism | Because |
 |---|---|---|
 | `templates/website-library/11-forma-camera` | A drawing turns into the object, then opens into parts | Every line in the drawing ends up in the camera |
-| `examples/rail-lamp` | Letters the colour of the wall appear only where the lamp shines; its light then becomes morning | A lamp's job is to let you read |
+| `templates/website-library/12-sill-lamp` | Letters the colour of the wall appear only where the lamp shines; its light then becomes morning | A lamp's job is to let you read |
 
 They show how far apart two ideas can be on the same method. Don't make a third version of either.
-Fonts in `rail-lamp`: Young Serif and Work Sans (SIL OFL).
+Fonts in `12-sill-lamp`: Young Serif and Work Sans (SIL OFL).

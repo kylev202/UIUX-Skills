@@ -172,7 +172,7 @@ if (lint.status) errors.push(`workflow/keep-inventing/journal.jsonl: ${(lint.std
 else {
   const recorded = read(path.join(invent, 'journal.jsonl'));
   const made = [];
-  for (const d of ['templates/website-library', 'motion/scroll-3d-story/examples', 'motion/motion-graphics-film/films']) {
+  for (const d of ['templates/website-library', 'motion/motion-graphics-film/films']) {
     for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) if (e.isDirectory() && (d !== 'templates/website-library' || (/^\d\d-/.test(e.name) && parseInt(e.name, 10) >= 11))) made.push(`${d}/${e.name}`);
   }
   for (const m of made) if (!recorded.includes(`"${m}"`)) errors.push(`${m} isn't in the creative journal: run workflow/keep-inventing/journal.mjs add ... --path ${m}`);

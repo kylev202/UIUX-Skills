@@ -1,10 +1,10 @@
 ---
 name: website-library
 description: |
-  Eleven complete, working website templates in the Dec 2026 style (edge-to-edge
+  Twelve complete, working website templates in the Dec 2026 style (edge-to-edge
   pages, glass panels over photos, bento grids, pill navigation, two-tone hero
   headlines, muted natural palettes with one accent). Each is one self-contained
-  index.html plus a fonts/ folder (11 also has scripts and a 3D model), with real
+  index.html plus a fonts/ folder (11 and 12 also have scripts and a 3D model), with real
   interactive components and labelled photo slots. Use when the brief asks for a full marketing site, landing page,
   shop, booking site, dashboard, agency site, app landing page, cafe site,
   fitness or pilates studio, florist or hair salon site, or a scroll-driven 3D product page, and
@@ -37,7 +37,7 @@ od:
 
 # Website library
 
-Eleven full sites, each a different business type, layout, palette and font, built
+Twelve full sites, each a different business type, layout, palette and font, built
 and checked at 390, 820 and 1440 px with no console errors. Start from the closest
 one, then restyle it for the new brand.
 
@@ -54,6 +54,7 @@ one, then restyle it for the new brand.
 | 09 | `09-larkspur-florist` | Florist / flower delivery | Butter cream + deep green, cornflower accent, Hanken Grotesk | Live same-day cut-off countdown in Melbourne time, postcode delivery checker that lights up the zone, occasion filter with Classic/Grand sizes, order popover, bouquet builder with live price and a 160-character card message, subscription frequency toggle |
 | 10 | `10-marlo-salon` | Hair salon / barber / beauty | Cool stone + near-black, fuchsia accent, Onest | Bento hero with a live next-free-chair card and opening hours, service menu priced by hair length, stylist levels that change the price, booking with services, stylist, day and duration-aware slots, patch-test rule for new colour clients, lookbook filter |
 | 11 | `11-forma-camera` | 3D product story / scroll experience | Drafting paper and ink that turn to metal and leather, orange accent, Jost | One live 3D camera behind the whole page: line drawing with a movable glass that shows the finished object, ink-to-metal wipe, exploded view with selectable parts, working aperture that changes the background lights, leather colours, drag to turn, shutter that saves a print |
+| 12 | `12-sill-lamp` | 3D product story / scroll experience | Plum plaster wall at night, blue enamel, brass, Young Serif | Raised letters readable only where a sliding 3D lamp shines, lamp switch, pointer-steered light, dimmer, night turning into morning |
 
 Previews of each first screen are in `previews/`.
 
@@ -103,6 +104,9 @@ reusable version of this code, and find a new idea instead of refilling this one
 from a double click, honours reduced motion, lowers its own resolution on slow devices, and shows
 `fallback.webp` where 3D isn't available. `app.js` is about 1.6 MB, most of it the model and three.js (MIT).
 
+`12-sill-lamp` is built on `motion/scroll-3d-story`. Edit `src/main.js`, then run
+`motion/scroll-3d-story/kit/build.sh templates/website-library/12-sill-lamp`; `model.py` makes the 3D model.
+
 ## Backgrounds
 
 `backgrounds/` is the shared image library for these templates. Pick by tone, mood and
@@ -122,5 +126,5 @@ table above and a preview in `previews/NN-name.jpg`. Details: `hub/AGENTS.md`.
 
 Fonts are self-hosted WOFF2 files from Fontsource, all under the SIL Open Font License 1.1
 (Inter Tight, Manrope, Plus Jakarta Sans, Geist, Urbanist, Sora, Albert Sans,
-Instrument Sans, Hanken Grotesk, Onest, Jost). Keep this
+Instrument Sans, Hanken Grotesk, Onest, Jost, Young Serif, Work Sans). Keep this
 note with the files when you copy them.

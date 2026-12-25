@@ -52,6 +52,7 @@ film uses them), Node with Playwright for the canvas films, and ffmpeg.
 
 ## Hard rules
 
+- Abstract or flat style: read `references/abstract.md` first. Draw the force, not the object; no icons in empty space.
 - The final frame is a poster: brand, line and image readable as a still, held at least 0.5 s.
 - Text slides, wipes or is built from the idea. Only characters and objects squash.
 - Know where the viewer is looking at every cut. Run `M.eyeTrace` on the thing they follow (lessons, section 8).
@@ -69,6 +70,8 @@ For a new one, use `motion/scroll-3d-story`.
 ## Files
 
 - `references/lessons.md`: ideas, timing, sound, type, cartoon, 3D, web export, mistakes to avoid
+- `references/abstract.md`: how to build abstract frames, four styles and when to use each, the squint test
+- `studies/abstract/`: the same two scenes in those four styles (`art.js`, `render.cjs`, `stills.webp`)
 - `references/films.md`: each film's idea, technique, how to run it, and limits
 - `kit/motion.js`, `kit/render.cjs`: easing, springs, paths, transitions and motion blur for canvas films; parallel frame renderer
 - `kit/sound.py`, `kit/finish.sh`, `kit/check.py`: synth and mix, encode, measure

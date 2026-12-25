@@ -10,13 +10,14 @@
   "plugins": [
     {
       "name": "core-design",
-      "description": "Design judgment and taste: unslop (the default UI driver), frontend-web-design, impeccable, frontend-design, critique, web-design-guidelines, ui-ux-pro-max, reference-design-contract",
+      "description": "Design judgment and taste: unslop (the default UI driver), frontend-web-design, icon-library, impeccable, frontend-design, critique, web-design-guidelines, ui-ux-pro-max, reference-design-contract",
       "source": "./",
       "strict": false,
       "skills": [
         "./core-design/critique",
         "./core-design/frontend-design",
         "./core-design/frontend-web-design",
+        "./core-design/icon-library",
         "./core-design/impeccable",
         "./core-design/reference-design-contract",
         "./core-design/ui-ux-pro-max",

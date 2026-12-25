@@ -6,7 +6,7 @@
     { "id": "direction", "title": "Brief and direction", "blurb": "Turn a vague ask, research or reference images into a brief and a direction worth building.",
       "items": ["core-design/reference-design-contract", "workflow/research-decision-room", "workflow/image-to-code", "charles/charles-hero-mockups", "charles/charles-extract-aesthetic"] },
     { "id": "design", "title": "Visual design", "blurb": "The drivers. Pick one per project: it owns the process from brief to render-and-critique.",
-      "items": ["core-design/unslop", "core-design/frontend-web-design", "core-design/impeccable", "core-design/frontend-design", "styles/industrial-brutalist-ui"] },
+      "items": ["core-design/unslop", "core-design/frontend-web-design", "core-design/icon-library", "core-design/impeccable", "core-design/frontend-design", "styles/industrial-brutalist-ui"] },
     { "id": "system", "title": "Design system and tokens", "blurb": "Colour, type, spacing and brand as a system: one source of truth that builds to code.",
       "items": ["production/design-tokens", "design-systems/theme-factory", "design-systems/stitch-design-taste", "design-systems/brand-extract", "design-systems/brand-systems", "core-design/ui-ux-pro-max", "charles/charles-color-analysis"] },
     { "id": "project", "title": "Project and framework", "blurb": "From a single-file template to a real project: the stack, the scaffold, the port.",

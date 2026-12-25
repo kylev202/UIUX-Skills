@@ -4,7 +4,7 @@ A plain list of what an agent can do with this repo that it can't do well from m
 `README.md` routes a task to a skill and `CLAUDE.md` says how to work. This page answers a different
 question: *what does loading these skills add?*
 
-Counts are from December 2026: 119 skills in 10 groups.
+Counts are from December 2026: 120 skills in 10 groups.
 
 ## 1. Taste it wouldn't have by default
 
@@ -38,6 +38,8 @@ three feature cards, Inter. These skills replace that average with a process and
 
 - **The React Bits catalog**: all 222 components, each rated for slop risk.
 - **Original effects**: 16 vanilla effect demos (tab bars, FAB menus, notch frames, juice and more).
+- **14,263 icons** (`core-design/icon-library`): four open-source sets searchable offline, measured
+  rules for drawing a missing icon to match, and ten icon motions.
 - **3D and shaders**: ShaderGradient, React Three Fiber, and liquid glass.
 - **Sculta**: models a `.glb` 3D object with no GPU or API key.
 - **Ten working websites** (`templates/website-library`) in the current style: booking, SaaS

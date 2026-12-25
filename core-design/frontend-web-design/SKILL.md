@@ -132,7 +132,7 @@ Sources: Sagi Haviv / Chermayeff & Geismar & Haviv, Apple HIG (App icons, Icons)
 - Never copy or closely echo an existing logo. Use references only to learn principles.
 
 **UI icons**
-- Use an existing set first (Lucide, Phosphor, Material Symbols, SF Symbols). Draw a custom icon only when the set lacks it, and match the set's stroke, caps and radius.
+- Use an existing set first (`core-design/icon-library`, Lucide, Phosphor, Material Symbols, SF Symbols). Draw a custom icon only when the set lacks it, and match the set's stroke, caps and radius.
 - Grid: a 24×24 canvas, a 20×20 live area and 2px padding. Dense size: a 20 canvas with a 16 live area.
 - Keylines: circle 20 across, square 18, rectangles 16×20 and 20×16. Tall or wide shapes may push into the padding for optical balance.
 - Stroke: one weight for the whole set (2px at 24, or 1.5px for a lighter style), the same on curves and on inner and outer lines. Pick round or square caps and joins and keep them. Keep one exterior corner radius (for example 2px).

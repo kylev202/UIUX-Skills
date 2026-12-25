@@ -11,6 +11,7 @@ Before you hand-write an interactive component, animated background, text effect
 | `shadergradient.md` | ShaderGradient 3D mesh gradients for React/Vue: install, props, presets, rules | MIT: npm install |
 | `r3f.md` | React Three Fiber: when 3D earns its weight, setup, hooks, performance, a11y | MIT: npm install |
 | `sculta.md` | Sculta: write the 3D model yourself (script → watertight mesh → preview PNG → `.glb`), for products, podiums and brand objects when no model was supplied | GPL-3.0: run via `npx`, never copy its source here; exported models are yours |
+| `core-design/icon-library/` (repo root) | 14,263 icons in four sets: search, export, draw a missing one, animate | Solar CC BY 4.0: **credit it**; the rest MIT |
 | `vendor/liquid-logo/` | Liquid-metal logo shader + our production embed | MIT: copy, keep `LICENSE.txt` |
 | `vendor/liquid-glass-js/` | Apple-style refractive glass panels/buttons, vanilla WebGL | MIT: copy, keep `LICENSE` |
 | `../craft.md` and `../craft/jakub-krehel/` | The finishing details (radii, shadows, motion, type, colour, a11y, copy) and Jakub Krehel's MIT skills for exact values and reviews | ours / MIT |

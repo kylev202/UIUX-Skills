@@ -1,0 +1,165 @@
+{
+  "source": "@icons-d2/mcp@0.1.1",
+  "sets": [
+    {
+      "id": "solar",
+      "label": "Solar",
+      "subpath": "",
+      "prefix": "solar",
+      "version": "1.2.14",
+      "defaultStrokeWidth": 1.5,
+      "multicolor": false,
+      "modified": true,
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "title": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "author": "480 Design",
+        "authorUrl": "https://www.figma.com/community/file/1166831539721848736",
+        "attributionRequired": true
+      },
+      "styles": [
+        {
+          "id": "linear",
+          "label": "Linear",
+          "suffix": "linear",
+          "stroked": true
+        },
+        {
+          "id": "line-duotone",
+          "label": "Line Duotone",
+          "suffix": "line-duotone",
+          "stroked": true
+        },
+        {
+          "id": "line-dual",
+          "label": "Line Dual",
+          "suffix": "line-dual",
+          "stroked": true
+        },
+        {
+          "id": "broken",
+          "label": "Broken",
+          "suffix": "broken",
+          "stroked": true
+        },
+        {
+          "id": "outline",
+          "label": "Outline",
+          "suffix": "outline",
+          "stroked": false
+        },
+        {
+          "id": "bold",
+          "label": "Bold",
+          "suffix": "bold",
+          "stroked": false
+        },
+        {
+          "id": "bold-duotone",
+          "label": "Bold Duotone",
+          "suffix": "bold-duotone",
+          "stroked": false
+        }
+      ],
+      "count": 10157,
+      "file": "solar.json.gz"
+    },
+    {
+      "id": "pixelarticons",
+      "label": "Pixelarticons",
+      "subpath": "pixelarticons",
+      "prefix": "px",
+      "version": "1.2.10",
+      "defaultStrokeWidth": 1.5,
+      "multicolor": false,
+      "modified": false,
+      "license": {
+        "spdx": "MIT",
+        "title": "MIT",
+        "url": "https://github.com/halfmage/pixelarticons/blob/master/LICENSE",
+        "author": "Gerrit Halfmann",
+        "authorUrl": "https://github.com/halfmage/pixelarticons",
+        "attributionRequired": false
+      },
+      "styles": [
+        {
+          "id": "regular",
+          "label": "Regular",
+          "suffix": "",
+          "stroked": false
+        },
+        {
+          "id": "sharp",
+          "label": "Sharp",
+          "suffix": "sharp",
+          "stroked": false
+        },
+        {
+          "id": "solid",
+          "label": "Solid",
+          "suffix": "solid",
+          "stroked": false
+        }
+      ],
+      "count": 1036,
+      "file": "pixelarticons.json.gz"
+    },
+    {
+      "id": "withicons-sticker",
+      "label": "withicons Sticker",
+      "subpath": "sticker",
+      "prefix": "wis",
+      "version": "1.2.0",
+      "defaultStrokeWidth": 2,
+      "multicolor": true,
+      "modified": false,
+      "license": {
+        "spdx": "MIT",
+        "title": "MIT",
+        "url": "https://github.com/withevergrow/withicons/blob/main/LICENSE",
+        "author": "Evergrow",
+        "authorUrl": "https://github.com/withevergrow/withicons",
+        "attributionRequired": false
+      },
+      "styles": [
+        {
+          "id": "sticker",
+          "label": "Sticker",
+          "suffix": "",
+          "stroked": true
+        }
+      ],
+      "count": 1000,
+      "file": "withicons-sticker.json.gz"
+    },
+    {
+      "id": "vadivam",
+      "label": "Vadivam",
+      "subpath": "vadivam",
+      "prefix": "vad",
+      "version": "1.2.10",
+      "defaultStrokeWidth": 2,
+      "multicolor": false,
+      "modified": false,
+      "license": {
+        "spdx": "MIT",
+        "title": "MIT",
+        "url": "https://github.com/praveenjuge/vadivam/blob/main/LICENSE",
+        "author": "Praveen Juge",
+        "authorUrl": "https://github.com/praveenjuge/vadivam",
+        "attributionRequired": false
+      },
+      "styles": [
+        {
+          "id": "outline",
+          "label": "Outline",
+          "suffix": "",
+          "stroked": true
+        }
+      ],
+      "count": 2070,
+      "file": "vadivam.json.gz"
+    }
+  ]
+}

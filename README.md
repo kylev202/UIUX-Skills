@@ -38,6 +38,7 @@ there. It rebuilds from `hub/` on every push to `main`.
 | `web-design-guidelines` | Vercel's Web Interface Guidelines — review/audit UI code for compliance (layout, a11y, motion, typography). Review-only. |
 | `critique` | Fast 5-dimension expert design review of any HTML artifact. Use as a scoring gate. |
 | `ui-ux-pro-max` | Searchable design database: 50+ styles, 161 palettes, 57 font pairings, UX guidelines across 10 stacks. Use as a reference/lookup engine, not a workflow. |
+| `icon-library` | 14,263 open-source SVG icons vendored offline (Solar, Pixelarticons, Sticker, Vadivam, from [icons-d2](https://icons.d2studio.dev)): search and export script, measured rules for drawing a missing icon to match, and ten icon motions. |
 | `reference-design-contract` | Turns vague taste ("make it feel like this" + screenshots/URLs) into an explicit design contract before building. |
 
 **Overlap rule:** for a build → `unslop` (default) or `frontend-design`; for a

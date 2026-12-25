@@ -115,7 +115,7 @@ function mdFilesOf(dir) {
   return out;
 }
 
-const linkFiles = ['README.md', 'CLAUDE.md', 'charles/README.md'].map((f) => path.join(ROOT, f)).filter(fs.existsSync);
+const linkFiles = ['README.md', 'CLAUDE.md', 'AGENTS.md', 'charles/README.md'].map((f) => path.join(ROOT, f)).filter(fs.existsSync);
 for (const s of skills) linkFiles.push(...mdFilesOf(s.dir));
 for (const file of linkFiles) {
   for (const { target, line } of relativeTargets(read(file))) {

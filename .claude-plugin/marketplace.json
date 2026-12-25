@@ -159,13 +159,14 @@
     },
     {
       "name": "workflow",
-      "description": "Design process: image-to-code and research synthesis",
+      "description": "Design process: the studio (start here), creative memory, image-to-code and research synthesis",
       "source": "./",
       "strict": false,
       "skills": [
         "./workflow/image-to-code",
         "./workflow/keep-inventing",
-        "./workflow/research-decision-room"
+        "./workflow/research-decision-room",
+        "./workflow/studio"
       ]
     },
     {

@@ -1,5 +1,8 @@
 # Running the studio in Claude Code
 
+**Default: one role at a time in the main conversation, no subagents** (see "Running the specialists" in
+SKILL.md). Everything below about spawning and parallel work applies only when the user asks for subagents.
+
 How the unslop team maps onto Claude Code features, and why it is shaped this way. Read this
 when setting up the studio for a project, choosing between subagents and agent teams, or
 adding hooks. Facts about Claude Code features come from the official docs listed in Sources

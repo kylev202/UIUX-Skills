@@ -12,7 +12,7 @@ Without these skills, a model falls back on the average of the web: centred hero
 three feature cards, Inter. These skills replace that average with a process and rules.
 
 - **A design studio, not one pass** (`core-design/unslop`). Claude acts as creative director over
-  nine specialist subagents: UX strategist, art director, copywriter, typographer, colorist, layout
+  nine specialist roles: UX strategist, art director, copywriter, typographer, colorist, layout
   designer, frontend engineer, motion designer and critic. The work moves through set stages:
   - a brief;
   - three divergent directions from random seeds;

@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const FILE = process.env.INVENT_JOURNAL || join(dirname(fileURLToPath(import.meta.url)), 'journal.jsonl');
-const NEED = ['project', 'kind', 'idea', 'mechanism', 'look', 'new_move', 'learned', 'weak', 'next'], ALSO = ['fonts', 'path', 'tried'];
+const NEED = ['project', 'kind', 'idea', 'mechanism', 'look', 'new_move', 'learned', 'weak', 'next'], ALSO = ['fonts', 'path', 'tried', 'style', 'skills'];
 const [cmd, ...rest] = process.argv.slice(2), a = {};
 for (let i = 0; i < rest.length; i++) if (rest[i].startsWith('--')) a[rest[i].slice(2).replace(/-/g, '_')] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true;
 const bad = [], log = !existsSync(FILE) ? [] : readFileSync(FILE, 'utf8').split('\n').flatMap((l, i) => { if (!l.trim()) return []; try { return [JSON.parse(l)]; } catch { bad.push(`line ${i + 1} isn't JSON`); return []; } });
@@ -24,7 +24,7 @@ const DECK = {
 
 if (cmd === 'recent') {
   if (!log.length) console.log('nothing recorded yet');
-  for (const r of log.slice(-(Number(a.n) || 12))) console.log(`${r.date}  ${r.project} (${r.kind})\n    idea: ${r.idea}\n    mechanism: ${r.mechanism}\n    look: ${r.look}\n    new move: ${r.new_move}`);
+  for (const r of log.slice(-(Number(a.n) || 12))) console.log(`${r.date}  ${r.project} (${r.kind})\n    idea: ${r.idea}\n    mechanism: ${r.mechanism}\n    look: ${r.look}${r.style ? ` [${r.style}]` : ''}\n    new move: ${r.new_move}`);
 } else if (cmd === 'open') {
   const done = log.map((r) => r.tried).filter(Boolean);
   console.log('Not tried yet (newest first):'); for (const r of [...log].reverse()) if (!done.some((d) => shared(d, r.next).share >= 0.7)) console.log(`  - ${r.next}   [from ${r.project}]`);
@@ -40,6 +40,7 @@ if (cmd === 'recent') {
   log.forEach((r, i) => { const near = i >= log.length - 5;
     for (const [k, min, on] of [['mechanism', 0.5, true], ['look', 0.5, near]]) if (on && typeof a[k] === 'string') { const { s, share } = shared(a[k], r[k]); if (s.length > 1 && share >= min) { n++; console.log(`repeat  ${k} is close to "${r.project}" (${s.join(', ')}): ${r[k]}`); } }
     if (near && typeof a.fonts === 'string') for (const f of a.fonts.split(',')) if (String(r.fonts || '').toLowerCase().split(',').map((x) => x.trim()).includes(f.trim().toLowerCase())) { n++; console.log(`repeat  font ${f.trim()} was used in "${r.project}"`); } });
+  if (typeof a.style === 'string') for (const r of log.slice(-5)) if (r.style && shared(a.style, r.style).share >= 0.6) { n++; console.log(`repeat  style is close to "${r.project}": ${r.style}`); }
   if (n) { console.log(`\n${n} repeat(s). Change them, or tell the user why the repeat is right.`); process.exit(1); }
   console.log(`no wording overlap with ${log.length} past projects. It compares words, not meaning, so read \`recent\` too.`);
 } else if (cmd === 'add') {

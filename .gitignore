@@ -5,3 +5,4 @@ __pycache__/
 
 # hub build output (built by .github/workflows/hub.yml)
 _site/
+.studio/

@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Run frontend web design as a structured studio of senior designers so the result never looks AI-generated. Use this skill whenever the user asks to design, build, redesign, restyle, polish or review a website, landing page, web app, dashboard, component or any UI, or says output looks generic, templated, "AI-made" or like slop, even if they do not name a skill. It gives Claude an ordered process (brief, divergent directions, design system, build, render-and-critique loop, learning log), nine specialist roles as Claude Code subagents, a research-based rubric and AI-slop atlas, libraries for color, typography, layout, UI patterns, 60+ aesthetics, ready-made components (React Bits catalog, vanilla effects, shader gradients, 3D, liquid glass) and craft details, heydamir's redline polish pass with RTL and CJK rules, and scripts for random direction seeds, contrast checks, linting, screenshots, live-site snapshots, before/after story videos and cross-project memory.
+description: Run frontend web design as a structured studio of senior designers so the result never looks AI-generated. Use this skill whenever the user asks to design, build, redesign, restyle, polish or review a website, landing page, web app, dashboard, component or any UI, or says output looks generic, templated, "AI-made" or like slop, even if they do not name a skill. It gives Claude an ordered process (brief, divergent directions, design system, build, render-and-critique loop, learning log), nine specialist roles played one at a time, a research-based rubric and AI-slop atlas, libraries for color, typography, layout, UI patterns, 60+ aesthetics, ready-made components (React Bits catalog, vanilla effects, shader gradients, 3D, liquid glass) and craft details, heydamir's redline polish pass with RTL and CJK rules, and scripts for random direction seeds, contrast checks, linting, screenshots, live-site snapshots, before/after story videos and cross-project memory.
 ---
 
 # unslop: a design studio in a skill
@@ -52,7 +52,7 @@ All project artifacts go in a `.unslop/` folder at the project root.
 ## The phases
 
 Each phase lists who does it, what they write, and the gate you check before moving on.
-How to run each role (subagent or solo) is in "Running the specialists" below.
+How to run each role (in turn, or as subagents if the user asks) is in "Running the specialists" below.
 
 ### Phase 1: Discover
 - **Who:** ux-strategist, then the copywriter's first draft.
@@ -77,7 +77,7 @@ How to run each role (subagent or solo) is in "Running the specialists" below.
   filters nothing).
 
 ### Phase 3: System
-- **Who:** typographer, colorist and layout-designer **in parallel**, then the copywriter
+- **Who:** typographer, colorist and layout-designer, one after another, then the copywriter
   fits the copy to the layout's length budgets.
 - **Writes:** `type.md` and `tokens.type.css`, `color.md` and `tokens.color.css`, `layout.md`
   and `tokens.layout.css`, and a revised `content.md`.
@@ -119,7 +119,7 @@ How to run each role (subagent or solo) is in "Running the specialists" below.
 - **Writes:** `.unslop/critique-<n>.md` and `.unslop/shots/<n>/`.
 - **Loop:** the critic renders at 390, 820 and 1440 wide, looks at every screenshot, runs lint
   and contrast, scores the 12 rubric dimensions with evidence, and routes each finding to an
-  owner. You dispatch the fixes (in parallel when owners touch different files) and run the
+  owner. You work through the fixes owner by owner and run the
   critic again.
 - **Stop when** (from `references/rubric.md`): no P0 or P1 is open, every dimension scores at
   least 3, the total is at least 36 of 48, distinctiveness is at least 3, and at least one fix
@@ -145,13 +145,18 @@ How to run each role (subagent or solo) is in "Running the specialists" below.
 Role files live in `<unslop>/agents/`: `ux-strategist`, `art-director`, `copywriter`,
 `typographer`, `colorist`, `layout-designer`, `frontend-engineer`, `motion-designer`,
 `design-critic`. Each says what to read, the method, the deliverable format, a self-check and
-a short hand-back. Use whichever way to run them fits the surface:
+a short hand-back.
+
+**Default: in turn.** Play the roles yourself, one after another, in the main conversation: read a role
+file, write its artifact, move on. Before judging your own build, re-read `rubric.md` from the top and
+look at the screenshots as if someone else made them. Subagents each start cold and cost far more
+tokens, so use one of these two ways only when the user asks for subagents:
 
 1. **Installed subagents.** If `unslop-<role>` agents exist (`.claude/agents/` or
    `~/.claude/agents/`), spawn them by name. To install them for repeat use, run
    `bash <unslop>/scripts/install-agents.sh`, but ask the user first because it writes into
    their config.
-2. **Role-file subagents (default when the Agent tool is available).** Spawn a general-purpose
+2. **Role-file subagents.** Spawn a general-purpose
    subagent with this prompt:
    ```
    You are the unslop studio's <role>. Read <unslop>/agents/<role>.md and follow it.
@@ -161,12 +166,8 @@ a short hand-back. Use whichever way to run them fits the surface:
    Director's notes: <decisions, constraints, user preferences>.
    Return a summary of at most 120 words.
    ```
-3. **Solo.** With no subagents (claude.ai, or size S), read each role file in turn and produce
-   the same artifacts yourself. Before judging your own build, re-read `rubric.md` from the top
-   and look at the screenshots as if someone else made them.
 
-Spawn independent roles in one message so they run in parallel (Phase 3, fix rounds). Never
-have two roles write the same file at once. Keep their replies short and read their files
+With subagents, never have two roles write the same file at once. Keep their replies short and read their files
 when you need detail. `references/agent-architecture.md` covers the hierarchy, handoffs,
 memory, optional hooks (automatic lint and a stop gate that enforces the critique loop) and
 the experimental agent-teams mode.

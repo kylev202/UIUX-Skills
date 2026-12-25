@@ -56,6 +56,8 @@ Run `add`, always, including for work that failed. Useful entries are specific:
   things to try grows with each project
 - `--tried`: the open experiment this project carried out, copied from `open`, so it's ticked off
 
+- `--style` and `--skills`: a short name for the look, and the skill paths used, so the next job starts elsewhere
+
 When the same lesson appears in three entries, move it into the skill it belongs to. When code gets used
 twice, move it into that skill's `kit/`. Commit the journal with the work.
 Never put client secrets or personal details in it.

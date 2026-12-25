@@ -8,6 +8,19 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 
 `README.md` is the human-facing index. This file tells you how to operate.
 
+## Start here: the studio
+
+For anything someone will look at and judge (a site, app, film, poster, brand, deck), run the studio:
+read `workflow/studio/SKILL.md`, then `node workflow/studio/studio.mjs next` from the project's folder. You play a
+director, a style lead and a UX lead who agree on a plan, a worker who builds it with the right skill, then a
+critic and a customer who send it back until it's right.
+
+- **One role at a time, in this conversation. No subagents** unless the user asks, even if a skill suggests them.
+- **Ask the user** when a fact that would change the design is missing. Never invent it.
+- **Never repeat a recent style.** The journal remembers; the studio checks.
+
+Small edits, bugs, questions and reviews skip the studio: use the core loop below with one skill.
+
 ## The core loop
 
 1. **Classify the task** — is it design judgment, a specific aesthetic, motion, a
@@ -31,7 +44,8 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 
 | The task is… | Load |
 |---|---|
-| Any UI build, redesign or "this looks AI-made" fix (default driver) | `core-design/unslop`: a design studio (creative director + 9 specialist subagents, brief, divergent directions, system, build, render-and-critique loop, design log) with libraries for color, type, layout, patterns, 60+ aesthetics, components (React Bits catalog, vanilla effects, shaders, 3D) and craft details |
+| **Any design job from scratch, or no idea where to start** | `workflow/studio` (it picks the skills below) |
+| Any UI build, redesign or "this looks AI-made" fix (default driver) | `core-design/unslop`: a design studio (creative director + 9 specialist roles, brief, divergent directions, system, build, render-and-critique loop, design log) with libraries for color, type, layout, patterns, 60+ aesthetics, components (React Bits catalog, vanilla effects, shaders, 3D) and craft details |
 | UI work or a logo, icon, poster or graphic, with Kyle's house style and usability rules on top of `unslop` | `core-design/frontend-web-design` (installs and runs `unslop`) |
 | Build a new frontend/landing/app UI from scratch | `core-design/unslop` (default) or `core-design/frontend-design` (lighter, single pass) |
 | A full design pass: design **and** critique/polish/harden/animate | `core-design/impeccable` (flagship, lifecycle) |
@@ -79,6 +93,8 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 
 ## Composition rules (which skills stack, which don't)
 
+- **The studio directs, one skill drives.** `workflow/studio` chooses the direction and the driver, then follows that
+  driver's own steps for the build.
 - **One taste skill at a time.** `unslop`, `frontend-design` and `impeccable` overlap
   heavily. Choose one as the driver (default: `unslop`).
 - **Build → then review.** A build skill (taste or template) pairs well with a review

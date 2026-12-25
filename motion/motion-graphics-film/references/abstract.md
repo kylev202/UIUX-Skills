@@ -43,7 +43,8 @@ Learn the principle; never copy a named artist's picture or claim their style in
 
 ## Make it move
 
-`films/13-made-of-watching` uses the first three in the `tension` style. `cut`, `rhythm` and `gesture` haven't been tried in motion.
+`films/13-made-of-watching` uses the first three in the `tension` style. `films/14-heard-a-painting` uses `gesture`. `cut` and
+`rhythm` haven't been tried in motion.
 
 - Move the force: planes slide and pivot, sheets part, the disturbance travels through the bands, the field turns.
 - Set up a steady state, disturb it, let it settle. Riley described her early work as repose, disturbance, repose.
@@ -53,6 +54,14 @@ Learn the principle; never copy a named artist's picture or claim their style in
 - Give every shape a track of poses that arrive on beats, and let the followed dot be moved by the shapes: it rolls on
   one, slides down another, is thrown by a third. Check contact frame by frame; the bar first swung through the dot.
 - Let a camera crop in. The first pass had correct shapes, small and centred with empty margins.
+- For `gesture`, paint with bristles, not a blurred shape (`films/14-heard-a-painting/paint.py`). Each bristle has a colour,
+  a height, and its own point where it runs dry. Light the height map from one side. Three faults made it look fake:
+  - A brush that picks up its own fresh paint goes grey: sample the canvas as it was before the stroke.
+  - Round line caps leave beads: draw square-ended strips and keep the highest relief.
+  - Bristles that swap order between steps leave dashes: fix each one's layer for the whole stroke.
+- Compose the strokes as long arcs that lean on each other, then cross them with one much larger stroke. The first pass
+  had small straight dabs scattered evenly and looked like confetti.
+- Let the paint be the score: one table of notes drives both, so nothing needs syncing by hand.
 - For `gesture`, hold each drawing for two frames and keep the same seed, or the marks boil.
 
 ## Check

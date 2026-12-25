@@ -61,7 +61,7 @@ or `critique`; for lookups → `ui-ux-pro-max`.
 | `gsap-core` / `gsap-timeline` / `gsap-scrolltrigger` / `gsap-plugins` / `gsap-react` / `gsap-frameworks` / `gsap-utils` / `gsap-performance` | Official GSAP skills. Start at `gsap-core`; the others cover sequencing, scroll animation, plugins, React/Vue/Svelte integration, utils, and performance. |
 | `emil-design-eng` | Emil Kowalski's philosophy on UI polish, component feel, and when/how to animate. Read before adding motion. |
 | `scroll-3d-story` | Websites where one live 3D scene changes as you scroll. Reusable three.js stage, Blender-to-web export, bundler, scene tests. |
-| `motion-graphics-film` | Make short brand films in code, with synthesised sound: idea, beat sheet, renderer choice, 2D, 3D, checks. Includes a canvas motion kit, a sound and encoding kit and the source of thirteen films. |
+| `motion-graphics-film` | Make short brand films in code, with synthesised sound: idea, beat sheet, renderer choice, 2D, 3D, checks. Includes a canvas motion kit, a sound and encoding kit and the source of fourteen films. |
 | `review-animations` | Reviews existing animation code against a high craft bar. Use after motion is written. |
 
 ### `design-systems/` — tokens, themes, brand identity

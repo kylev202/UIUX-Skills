@@ -1,4 +1,4 @@
-# The thirteen films
+# The fourteen films
 
 The finished videos were delivered in chat and aren't stored here. Each folder has the source and a
 `stills.webp` with four frames. The code is kept as it was written: dense, single-purpose and meant to be
@@ -20,6 +20,7 @@ generated, so run the steps in order from inside a copy of the folder.
 | `11-every-line-matters` | A drawing becomes a camera | Procedural hard-surface model, passes to line art, exploded view | `rend.py p`, `rend.py b`, `comp.py`, `audio.py` |
 | `12-never-looked-away` | Your eye follows what moves: one dot crosses eight scenes, and its path is an eye | Eye trace across cuts, a melody read from the dot's height, iris, whip and dive transitions, `kit/motion.js` | `python3 audio.py a.wav`, `node ../../kit/render.cjs . <out>`, then `kit/finish.sh` at 60 fps, 14 s |
 | `13-made-of-watching` | Film 12 remade abstract: one cast of shapes climbs, drops, is thrown, pressed and spun, and turns out to be the parts of an eye | Pose-to-pose tracks for each shape, a chosen colour for every overlap, a camera that keeps masses cropped, no cuts | As film 12, then `kit/finish.sh` with `60 14 21` |
+| `14-heard-a-painting` | Every note is one brush stroke, so the finished abstract painting is the whole song; then a lamp crosses it and plays it back | Wet paint from bristles (picked-up colour, relief lit from the side), one `score.py` read by both picture and sound | `python3 paint.py frames --part 0/4` … `3/4` at once, `python3 audio.py a.wav`, then `kit/finish.sh` with `60 16 20` (needs opencv-python-headless, scipy, Pillow) |
 
 ## Fonts
 - 01 and 02 expect `font.ttf`: Bricolage Grotesque. 04, 06, 07, 08 and 12 use Inter (12 needs it installed; 07 and 08 read it from

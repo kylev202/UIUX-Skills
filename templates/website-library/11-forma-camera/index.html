@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORMA 35: a film camera, drawn line by line</title>
+<meta name="description" content="Scroll to turn a technical drawing into a 35mm film camera, open it into its parts, try the aperture and take a picture. An interactive 3D concept.">
+<meta name="theme-color" content="#E6EBE9">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stage" role="img" aria-label="A 35mm film camera that changes from a line drawing into a finished object as you scroll"></canvas>
+<img id="fallback" src="fallback.webp" alt="Line drawing of the camera with a round glass showing the finished lens" loading="lazy" hidden>
+<svg id="dims" aria-hidden="true"><g><path id="dw"/><path id="dh"/></g><text id="tw">138 mm</text><text id="th">76 mm</text></svg>
+<div id="flash" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="#top">FORMA</a>
+  <nav aria-label="Main">
+    <a href="#parts">Parts</a><a href="#lens">Lens</a><a href="#leather">Leather</a>
+    <a class="btn" href="#shoot">Try the shutter</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="top" data-s="hero" style="--len:130">
+    <div class="hold">
+      <div class="intro">
+        <h1>A film camera, drawn line by line</h1>
+        <p>FORMA 35 is a concept 35mm camera. Move the round glass over the drawing to see the finished one, then scroll to build it.</p>
+      </div>
+      <p id="load" role="status">Loading the 3D camera…</p>
+    </div>
+  </section>
+
+  <section id="build" data-s="wipe" style="--len:230">
+    <div class="hold">
+      <div class="block">
+        <h2>The drawing becomes the object</h2>
+        <p>Both sides come from one 3D model, so every ink line lands exactly on a real edge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="parts" data-s="parts" style="--len:280">
+    <div class="hold">
+      <div class="block tall">
+        <h2>156 pieces, pulled apart</h2>
+        <p id="partText" aria-live="polite">Choose a part. It stays solid while everything else goes back to ink.</p>
+        <div class="list" role="group" aria-label="Camera parts">
+          <button data-p="glass">Front glass</button>
+          <button data-p="focus">Focus ring</button>
+          <button data-p="aperture">Aperture</button>
+          <button data-p="mount">Lens mount</button>
+          <button data-p="film">Film</button>
+          <button data-p="top">Top controls</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lens" data-s="lens" style="--len:210">
+    <div class="hold right">
+      <div class="block">
+        <h2>Turn the aperture, change the light</h2>
+        <p id="fText">Wide open, distant lights melt into big soft shapes.</p>
+        <label class="range" for="f"><span>Aperture</span><output id="fOut" for="f">f/2</output></label>
+        <input id="f" type="range" min="0" max="6" step="1" value="0" aria-valuetext="f/2">
+        <div class="ends" aria-hidden="true"><span>Open</span><span>Closed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leather" data-s="leather" style="--len:190">
+    <div class="hold" id="drag">
+      <div class="block wide">
+        <h2>Pick the leather</h2>
+        <fieldset>
+          <legend>Colour</legend>
+          <label><input type="radio" name="c" value="ember" checked><i style="--c:#D8431F"></i>Ember</label>
+          <label><input type="radio" name="c" value="ink"><i style="--c:#20233F"></i>Ink</label>
+          <label><input type="radio" name="c" value="moss"><i style="--c:#47592B"></i>Moss</label>
+          <label><input type="radio" name="c" value="bone"><i style="--c:#CDBE9F"></i>Bone</label>
+        </fieldset>
+        <div class="turn">
+          <label class="range" for="turn"><span>Turn the camera</span></label>
+          <input id="turn" type="range" min="-180" max="180" value="0" step="1">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shoot" data-s="shoot" style="--len:150">
+    <div class="hold">
+      <div class="block">
+        <h2>Half drawing, half camera. Your shot.</h2>
+        <label class="range" for="split"><span>Slide between ink and metal</span></label>
+        <input id="split" type="range" min="0" max="100" value="50">
+        <button class="btn big" id="shutter">Take the picture</button>
+        <p class="note">Plays a short shutter sound.</p>
+      </div>
+      <figure id="print" hidden>
+        <img alt="Your picture of the camera, as a print">
+        <figcaption><a class="save" download="forma-35.jpg">Save the print</a><button id="again">Close</button></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<footer><p>FORMA 35 is an invented concept camera and isn’t for sale. The drawing, model and page were all made in code.</p><a href="#top">Back to the drawing</a></footer>
+</body>
+</html>

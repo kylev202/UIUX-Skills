@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sill, the lamp that comes to you</title>
+<meta name="description" content="A concept wall lamp on a rail. The words on this page are raised plaster: you can read them only where the lamp shines.">
+<meta name="theme-color" content="#0e0408">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#read">Skip to the lamp</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<div id="flood" aria-hidden="true"></div>
+<header><a href="#top">Sill</a></header>
+<main>
+  <section id="top" data-s="night"><div class="copy">
+    <h1>There are words on this wall</h1>
+    <p>They are the same colour as the plaster. You need a light to read them.</p>
+    <button id="switch" type="button" aria-pressed="false">Turn on the lamp</button>
+  </div></section>
+  <section id="read" data-s="read"><div class="copy">
+    <h2>Read</h2>
+    <p>Sill hangs on a brass rail and slides to where you sit. For a book it stays close, at a soft white.</p>
+  </div></section>
+  <section id="work" data-s="work"><div class="copy">
+    <h2>Work</h2>
+    <p>Push it along to the desk. The light turns cooler and wider, so your hands throw less shadow.</p>
+  </div></section>
+  <section id="rest" data-s="rest"><div class="copy">
+    <h2>Rest</h2>
+    <p>By the bed it drops to candle colour.</p>
+    <label for="dim">Dim it</label>
+    <input id="dim" type="range" min="4" max="100" value="70">
+  </div></section>
+  <section id="morning" data-s="morning"><div class="copy">
+    <h2>Now it’s morning</h2>
+    <p>Daylight reads the whole wall at once. Until tonight, you won’t need the lamp.</p>
+    <a class="btn" href="#top" id="off">Back to the dark</a>
+    <p class="note">Sill is an invented lamp, made to show what a page can do with light.</p>
+  </div></section>
+</main>
+</body>
+</html>

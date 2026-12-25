@@ -5,6 +5,7 @@
 // Adapted from charles-skills' scripts/check.mjs (MIT, Charles Liu) for this repo's layout.
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -161,6 +162,20 @@ for (const group of fs.existsSync(copiesFile) ? JSON.parse(read(copiesFile)) : [
       errors.push(`${copy} differs from ${group.source}: change the source, then ${hint}`);
     }
   }
+}
+
+// --- creative journal --------------------------------------------------------------------------------------------
+// workflow/keep-inventing is only useful if it's complete: entries parse, and every website from 11 on is recorded.
+const invent = path.join(ROOT, 'workflow/keep-inventing');
+const lint = spawnSync(process.execPath, [path.join(invent, 'journal.mjs'), 'lint'], { encoding: 'utf8', env: { ...process.env, INVENT_JOURNAL: '' } });
+if (lint.status) errors.push(`workflow/keep-inventing/journal.jsonl: ${(lint.stdout || lint.stderr).trim().split('\n').join('; ')}`);
+else {
+  const recorded = read(path.join(invent, 'journal.jsonl'));
+  const made = [];
+  for (const d of ['templates/website-library', 'motion/motion-graphics-film/films']) {
+    for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) if (e.isDirectory() && (d !== 'templates/website-library' || (/^\d\d-/.test(e.name) && parseInt(e.name, 10) >= 11))) made.push(`${d}/${e.name}`);
+  }
+  for (const m of made) if (!recorded.includes(`"${m}"`)) errors.push(`${m} isn't in the creative journal: run workflow/keep-inventing/journal.mjs add ... --path ${m}`);
 }
 
 if (!quiet) for (const w of warnings) console.log(`warning  ${w}`);

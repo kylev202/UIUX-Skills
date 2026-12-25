@@ -1,0 +1,8 @@
+const {chromium}=require('playwright'),fs=require('fs');const [,,out,list,sub='6',type='jpeg']=process.argv;
+(async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+const f=w=>fs.readFileSync(require('child_process').execSync(`find / -name 'InterDisplay-${w}.otf' 2>/dev/null | head -1`).toString().trim()).toString('base64');
+await p.setContent(`<style>@font-face{font-family:Inter;font-weight:700;src:url(data:font/otf;base64,${f('Bold')})}@font-face{font-family:Inter;font-weight:800;src:url(data:font/otf;base64,${f('ExtraBold')})}</style><canvas id=c width=1920 height=1080></canvas>`);
+await p.addScriptTag({content:fs.readFileSync(__dirname+'/film.js','utf8')});await p.evaluate(async()=>{await document.fonts.load('700 40px Inter');await document.fonts.load('800 40px Inter');await init();window.o=document.createElement('canvas');o.width=1920;o.height=1080;window.oc=o.getContext('2d',{willReadFrequently:true});window.cc=c.getContext('2d',{willReadFrequently:true})});
+for(const i of eval(list)){const d=await p.evaluate(([i,n,type])=>{const acc=new Float32Array(1920*1080*4);for(let k=0;k<n;k++){let t=(i+.5*((k+.5)/n))/30;const cut=Math.round(i/18)*18===i&&i<=108;oc.save();draw(oc,Math.max(0,t));oc.restore();if(n===1){return o.toDataURL('image/'+type,.95).split(',')[1]}const a=oc.getImageData(0,0,1920,1080).data;for(let j=0;j<a.length;j++)acc[j]+=a[j]}
+const m=cc.createImageData(1920,1080);for(let j=0;j<acc.length;j++)m.data[j]=acc[j]/n+.5;cc.putImageData(m,0,0);return c.toDataURL('image/'+type,.97).split(',')[1]},[i,+sub,type]);fs.writeFileSync(`${out}/${String(i).padStart(4,'0')}.${type==='png'?'png':'jpg'}`,Buffer.from(d,'base64'))}
+await b.close()})()

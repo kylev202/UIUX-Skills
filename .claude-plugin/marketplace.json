@@ -39,6 +39,7 @@
         "./motion/gsap-scrolltrigger",
         "./motion/gsap-timeline",
         "./motion/gsap-utils",
+        "./motion/motion-graphics-film",
         "./motion/review-animations"
       ]
     },

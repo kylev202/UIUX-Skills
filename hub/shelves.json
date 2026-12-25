@@ -15,7 +15,7 @@
       "items": ["production/web-platform", "charles/charles-liquid-glass", "charles/charles-hero-effects",
         { "gap": "Component kit", "note": "A shadcn-based kit with every state (hover, focus, disabled, loading, error, empty) documented and tested." }] },
     { "id": "motion", "title": "Motion", "blurb": "Whether to animate, how it should feel, and how to build it without hurting performance.",
-      "items": ["motion/emil-design-eng", "charles/charles-ux-animation", "motion/gsap-core", "motion/gsap-timeline", "motion/gsap-scrolltrigger", "motion/gsap-plugins", "motion/gsap-react", "motion/gsap-frameworks", "motion/gsap-utils", "motion/gsap-performance", "motion/review-animations"] },
+      "items": ["motion/emil-design-eng", "charles/charles-ux-animation", "motion/gsap-core", "motion/gsap-timeline", "motion/gsap-scrolltrigger", "motion/gsap-plugins", "motion/gsap-react", "motion/gsap-frameworks", "motion/gsap-utils", "motion/gsap-performance", "motion/motion-graphics-film", "motion/review-animations"] },
     { "id": "images", "title": "Images and graphics", "blurb": "Art direction, generated imagery, posters, brand identity and store assets.",
       "items": ["image-direction/imagegen-frontend-web", "image-direction/imagegen-frontend-mobile", "image-direction/brandkit", "image-direction/canvas-design", "charles/charles-create-graphics", "charles/charles-create-posters", "charles/charles-store-screenshots"] },
     { "id": "a11y", "title": "Accessibility", "blurb": "WCAG 2.2 AA, the level current EU law points to: automated scan, keyboard and screen-reader pass.",

@@ -17,8 +17,8 @@ width outside its path, so the path has to sit inside that box:
 | Solar `outline` | fills, about 1.39 thick | 2.06 / 21.94 | 19.9 | 19.9 |
 | Pixelarticons | fills, 2-unit strips on whole units | 2 / 22 | 20 (up to 22) | 20 |
 
-That is why Solar's `home-linear` and `home-bold` can swap without a jump. Drawing a line icon's
-path from 2 to 22 is the usual mistake: it comes out 1.5 units too big.
+That is why Solar's `home-linear` and `home-bold` can swap without a jump. Drawing a Solar line
+icon's path from 2 to 22 is the usual mistake: it comes out 1.5 units too big.
 
 ## Attributes
 

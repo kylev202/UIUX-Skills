@@ -80,7 +80,7 @@ function problems(kind, text, r, m) {
 function* turns() {
   yield ['0-brief', 'brief'];
   for (let m = 1, r = 0; ; m++) {
-    yield [`${m}-0-style`, 'style']; yield [`${m}-0-ux`, 'ux']; yield [`${m}-0-plan`, 'plan'];
+    yield [`${m}-0-style`, 'style']; yield [`${m}-0-ux`, 'ux']; yield [`${m}-0-plan`, 'plan', 0, m];
     for (let fixes = '', d = 'fix'; ;) {
       r++;
       for (const k of ['work', 'critic', 'customer', 'call']) yield [`${m}-${r}-${k}`, k, r, m, fixes];

@@ -37,7 +37,7 @@ od:
 
 # Website library
 
-Twelve full sites, each a different business type, layout, palette and font, built
+Thirteen full sites, each a different business type, layout, palette and font, built
 and checked at 390, 820 and 1440 px with no console errors. Start from the closest
 one, then restyle it for the new brand.
 
@@ -55,6 +55,7 @@ one, then restyle it for the new brand.
 | 10 | `10-marlo-salon` | Hair salon / barber / beauty | Cool stone + near-black, fuchsia accent, Onest | Bento hero with a live next-free-chair card and opening hours, service menu priced by hair length, stylist levels that change the price, booking with services, stylist, day and duration-aware slots, patch-test rule for new colour clients, lookbook filter |
 | 11 | `11-forma-camera` | 3D product story / scroll experience | Drafting paper and ink that turn to metal and leather, orange accent, Jost | One live 3D camera behind the whole page: line drawing with a movable glass that shows the finished object, ink-to-metal wipe, exploded view with selectable parts, working aperture that changes the background lights, leather colours, drag to turn, shutter that saves a print |
 | 12 | `12-sill-lamp` | 3D product story / scroll experience | Plum plaster wall at night, blue enamel, brass, Young Serif | Raised letters readable only where a sliding 3D lamp shines, lamp switch, pointer-steered light, dimmer, night turning into morning |
+| 13 | `13-hem-popup` | 3D paper story / scroll experience | Screen-print pop-up book, one drenched colour world per hour, Phudu and Be Vietnam Pro | Scroll turns the pages of a working 3D pop-up book (real V-fold geometry), a pull tab per page, five times of day, live-made sound, timetable that turns the book, printable A4 pop-up |
 
 Previews of each first screen are in `previews/`.
 
@@ -106,6 +107,11 @@ from a double click, honours reduced motion, lowers its own resolution on slow d
 
 `12-sill-lamp` is built on `motion/scroll-3d-story`. Edit `src/main.js`, then run
 `motion/scroll-3d-story/kit/build.sh templates/website-library/12-sill-lamp`; `model.py` makes the 3D model.
+
+`13-hem-popup` has no model file. `src/fold.js` works out where folded paper goes from the angle of the pages (`node src/fold.test.mjs`
+proves it), `src/art.js` draws every piece in code, `src/sound.js` makes the sound and `src/sheet.js` lays the cart out for printing. Reuse the
+fold maths for anything that opens and shuts; don't refill the alley. Rebuild with
+`motion/scroll-3d-story/kit/build.sh templates/website-library/13-hem-popup`. `stills/` are shown where 3D isn't available.
 
 ## Backgrounds
 

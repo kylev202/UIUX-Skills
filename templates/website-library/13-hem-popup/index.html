@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-now="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hẻm: a pop-up book you turn by scrolling</title>
+<meta name="description" content="One Saigon alley at five hours of the day, as a paper pop-up book. Scroll to turn the pages, pull the tabs, then print a page and fold it yourself.">
+<meta name="theme-color" content="#e4572e">
+<meta property="og:title" content="Hẻm: a pop-up book you turn by scrolling">
+<meta property="og:description" content="One Saigon alley, five hours, the same walls.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kylev202.github.io/UIUX-Skills/templates/website-library/13-hem-popup/stills/1930.jpg">
+<meta property="og:image:alt" content="A paper pop-up street at 19:30: a man sings karaoke over two tables, on a red page">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e4572e' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M4 25 16 6v19z'/%3E%3Cpath fill='%23ffcf5c' d='M28 25 16 6v19z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#h1">Skip to the first hour</a>
+<canvas id="book" aria-hidden="true"></canvas>
+<header>
+  <button id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Sound off</span></button>
+</header>
+<main>
+  <section data-h class="cover" id="top"><div class="copy">
+    <h1>One alley. Five hours. The same walls.</h1>
+    <p>A pop-up book about a hẻm, the kind of narrow lane Saigon lives in. Scroll to turn the page.</p>
+  </div></section>
+
+  <section data-h id="h1"><div class="copy">
+    <p class="hour"><time>5:40</time></p>
+    <h2>The soup is up before the sun</h2>
+    <p>Cô Ba had the pot on by four. The stools are filling and nobody has said much yet.</p>
+    <button type="button" class="tab" data-pull="0" aria-pressed="false" data-off="Lift the lid" data-on="Put the lid back"><span>Lift the lid</span></button>
+  </div></section>
+
+  <section data-h id="h2"><div class="copy">
+    <p class="hour"><time>12:10</time></p>
+    <h2>At noon the alley shuts its eyes</h2>
+    <p>Too hot to sell anything. The hammock goes to whoever finds it first.</p>
+    <button type="button" class="tab" data-pull="1" aria-pressed="false" data-off="Close the shutters" data-on="Open the shutters"><span>Close the shutters</span></button>
+  </div></section>
+
+  <section data-h id="h3"><div class="copy">
+    <p class="hour"><time>16:20</time></p>
+    <h2>Then the rain comes, right on time</h2>
+    <p>For half an hour the pavement is a harbour. Boats are folded from yesterday’s paper.</p>
+    <button type="button" class="tab" data-pull="2" aria-pressed="false" data-off="Pull out the awnings" data-on="Roll the awnings up"><span>Pull out the awnings</span></button>
+  </div></section>
+
+  <section data-h id="h4"><div class="copy">
+    <p class="hour"><time>19:30</time></p>
+    <h2>By evening it is one long table</h2>
+    <p>The same stools as this morning. Someone has found the microphone.</p>
+    <button type="button" class="tab" data-pull="3" aria-pressed="false" data-off="Turn the singing up" data-on="Turn the singing down"><span>Turn the singing up</span></button>
+  </div></section>
+
+  <section data-h id="h5"><div class="copy">
+    <p class="hour"><time>23:50</time></p>
+    <h2>Last, it belongs to the cat</h2>
+    <p>Stools stacked, shutters down. The pot goes back on in four hours.</p>
+    <button type="button" class="tab" data-pull="4" aria-pressed="false" data-off="Switch off the lamp" data-on="Switch on the lamp"><span>Switch off the lamp</span></button>
+  </div></section>
+
+  <div class="after">
+    <section class="day" aria-labelledby="day-t">
+      <h2 id="day-t">Nobody moved a wall. They moved the stools.</h2>
+      <p>The pavement’s whole day, four in the morning to four in the morning. Choose a bar to turn the book to that hour.</p>
+      <div class="chart"><div class="ticks" aria-hidden="true"></div><ul id="rows"></ul></div>
+    </section>
+    <section class="fold" aria-labelledby="fold-t">
+      <div><h2 id="fold-t">Now fold one yourself</h2>
+        <p>This is the phở cart from 5:40, laid flat. Print it on A4, on the thickest paper your printer takes. You need scissors, glue and about fifteen minutes.</p>
+        <p>It stands up by the same geometry as the book above: two flat panels, one crease, glued at an angle to the spine.</p>
+        <button id="print" type="button">Print the sheet</button></div>
+      <svg id="sheet" viewBox="0 0 210 297" role="img" aria-label="Printable sheet with a card, a phở cart to cut out, and three folding steps"></svg>
+    </section>
+    <footer>
+      <p>The alley and everyone in it are imagined. The drawing, folding, sound and type are all made by the page itself, with no photos or recordings.</p>
+      <p>Set in Phudu, drawn from Vietnamese street signs, and Be Vietnam Pro.</p>
+      <a href="#top">Close the book</a>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

@@ -44,6 +44,8 @@ const list = (s) => s.split(',').map((x) => x.trim().replace(/`/g, '').replace(/
 function problems(kind, text, r, m) {
   const p = [], todo = (text.match(/TODO/g) || []).length;
   if (todo) p.push(`${todo} TODO left on the page`);
+  const need = (T[kind](r, '').match(/^(## .*|[A-Z][^:\n]*:(?= TODO))/gm) || []).filter((l) => !/^## (Fixes asked|What was built)/.test(l) && !text.split('\n').some((t) => t.startsWith(l)));
+  if (need.length) p.push(`missing from the page: ${need.map((l) => l.replace('## ', '')).join(', ')}`);
   if (/^A:[ \t]*(waiting.*)?$/mi.test(text)) p.push('ASK: a question to the user has no answer yet. Ask them, stop, and fill in "A:" when they reply');
   if (p.length) return p;
   const is = (f, re, say) => { if (!re.test(field(text, f))) p.push(`"${f}:" must be ${say}`); };
@@ -51,7 +53,8 @@ function problems(kind, text, r, m) {
   if (kind === 'plan') {
     for (const s of [field(text, 'Driver'), ...list(field(text, 'Helpers'))].map((x) => x.replace(/`/g, '').trim()).filter((x) => x && !/^none/i.test(x))) if (!existsSync(join(LIB, s, 'SKILL.md'))) p.push(`"${s}" isn't a skill here. Use a path from \`map\`, or "none"`);
     if (/^L/.test(field(read('0-brief'), 'Size')) && /^(not needed|none|n\/a|$)/i.test(field(text, 'User approval'))) p.push('ASK: size L needs the user to pick. Show them the pitches and write their choice in "User approval:"');
-    if (/^(no repeat|none|$)/i.test(field(text, 'Repeat is right because'))) {
+    const begun = readdirSync(DIR).some((f) => new RegExp(`^${m}-[1-9]\\d*-work`).test(f));   // once building starts the plan is settled; later its own journal entry would look like a repeat
+    if (!begun && /^(no repeat|none|$)/i.test(field(text, 'Repeat is right because'))) {
       const c = spawnSync(process.execPath, [JOURNAL, 'check', ...['mechanism', 'look', 'fonts', 'style'].flatMap((k) => ['--' + k, field(text, k[0].toUpperCase() + k.slice(1))])], { encoding: 'utf8' });
       if (c.status) p.push('this repeats recent work. Change it, or fill in "Repeat is right because:"\n' + (c.stdout + c.stderr).trim().replace(/^/gm, '      '));
     }

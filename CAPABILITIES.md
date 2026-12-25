@@ -42,8 +42,9 @@ three feature cards, Inter. These skills replace that average with a process and
   rules for drawing a missing icon to match, and ten icon motions.
 - **3D and shaders**: ShaderGradient, React Three Fiber, and liquid glass.
 - **Sculta**: models a `.glb` 3D object with no GPU or API key.
-- **Twelve working websites** (`templates/website-library`) in the current style: booking, SaaS
-  dashboard, shop, agency, real estate, app landing, cafe, pilates, florist, salon, two scroll-driven 3D products.
+- **Thirteen working websites** (`templates/website-library`) in the current style: booking, SaaS
+  dashboard, shop, agency, real estate, app landing, cafe, pilates, florist, salon, two scroll-driven
+  3D products, a 3D pop-up book.
 - **18 hero and section backgrounds**: each records its text zone, ink colour, scrim, focal point and
   podium position, so text placement isn't guesswork.
 - **61 deliverable templates**: landing and pricing pages, dashboards, decks (`html-ppt` with 36

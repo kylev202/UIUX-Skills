@@ -68,12 +68,15 @@ and resizing. It throws when WebGL is missing: catch that and add `no3d` to `<ht
 - Sound only after a click. No more than three flashes in any second.
 - Software rendering can't prove smoothness. Say so, and ask for a check on a real phone.
 
-## Two examples, two mechanisms
+## Three examples, three mechanisms
 
 | Example | Mechanism | Because |
 |---|---|---|
 | `templates/website-library/11-forma-camera` | A drawing turns into the object, then opens into parts | Every line in the drawing ends up in the camera |
 | `templates/website-library/12-sill-lamp` | Letters the colour of the wall appear only where the lamp shines; its light then becomes morning | A lamp's job is to let you read |
+| `templates/website-library/13-hem-popup` | Scroll turns the pages of a pop-up book; the page angle folds every piece. Own stage, flat drawn card instead of a model | One street becomes five places and no wall moves |
 
-They show how far apart two ideas can be on the same method. Don't make a third version of either.
+They show how far apart ideas can be on the same method. Don't make another version of any of them.
+Two lessons from the third: give each scene its own camera height and crop, or the page turns into a slideshow; and let a click on the scene do
+what its button does, because people reach for the object first.
 Fonts in `12-sill-lamp`: Young Serif and Work Sans (SIL OFL).

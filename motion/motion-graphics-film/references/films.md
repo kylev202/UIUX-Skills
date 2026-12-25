@@ -20,8 +20,11 @@ generated, so run the steps in order from inside a copy of the folder.
 | `11-every-line-matters` | A drawing becomes a camera | Procedural hard-surface model, passes to line art, exploded view | `rend.py p`, `rend.py b`, `comp.py`, `audio.py` |
 
 ## Fonts
-- 01 and 02 expect `font.ttf`: Bricolage Grotesque. 04 and 06 use Inter. 09 expects `titan.woff`: Titan One.
-  They aren't stored here; get them from their open-licence sources.
+- 01 and 02 expect `font.ttf`: Bricolage Grotesque. 04, 06, 07 and 08 use Inter (07 and 08 read it from
+  `/usr/share/fonts/opentype/inter`). 09 expects `titan.woff` (Titan One); 10 expects that plus `bang.woff`
+  (Bangers) and `pix.woff` (Press Start 2P). None of these are stored with the films: get them from their
+  open-licence sources.
+- 05 finds Bricolage Grotesque Bold in `image-direction/canvas-design/canvas-fonts`.
 - 03 uses Lora from `image-direction/canvas-design/canvas-fonts`.
 - 11 includes `jost.ttf` and `jostb.ttf` (Jost, SIL Open Font License 1.1).
 

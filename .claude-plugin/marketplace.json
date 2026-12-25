@@ -40,6 +40,7 @@
         "./motion/gsap-timeline",
         "./motion/gsap-utils",
         "./motion/motion-graphics-film",
+        "./motion/scroll-3d-story",
         "./motion/review-animations"
       ]
     },
@@ -162,6 +163,7 @@
       "strict": false,
       "skills": [
         "./workflow/image-to-code",
+        "./workflow/keep-inventing",
         "./workflow/research-decision-room"
       ]
     },

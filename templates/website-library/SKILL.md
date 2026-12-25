@@ -98,8 +98,8 @@ Previews of each first screen are in `previews/`.
 
 `11-forma-camera` is a scroll-driven 3D page, not a photo-slot layout. Text sits in solid title blocks so it
 stays readable over any scene. Edit `src/main.js` (poses, parts, colours and stops are tables at the top),
-then rebuild `app.js` with `build.mjs`. To use another product, export a `.glb` whose meshes are named
-`part|material`; `motion/motion-graphics-film/references/lessons.md`, section 6, has the steps. It opens
+then rebuild `app.js` with `build.mjs`. For another product, start from `motion/scroll-3d-story`, which has the
+reusable version of this code, and find a new idea instead of refilling this one. It opens
 from a double click, honours reduced motion, lowers its own resolution on slow devices, and shows
 `fallback.webp` where 3D isn't available. `app.js` is about 1.6 MB, most of it the model and three.js (MIT).
 

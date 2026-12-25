@@ -59,6 +59,7 @@ or `critique`; for lookups → `ui-ux-pro-max`.
 |---|---|
 | `gsap-core` / `gsap-timeline` / `gsap-scrolltrigger` / `gsap-plugins` / `gsap-react` / `gsap-frameworks` / `gsap-utils` / `gsap-performance` | Official GSAP skills. Start at `gsap-core`; the others cover sequencing, scroll animation, plugins, React/Vue/Svelte integration, utils, and performance. |
 | `emil-design-eng` | Emil Kowalski's philosophy on UI polish, component feel, and when/how to animate. Read before adding motion. |
+| `scroll-3d-story` | Websites where one live 3D scene changes as you scroll. Reusable three.js stage, Blender-to-web export, bundler, scene tests, and a finished example (a lamp that lets you read the wall). |
 | `motion-graphics-film` | Make short brand films in code, with synthesised sound: idea, beat sheet, renderer choice, 2D, 3D, checks. Includes a sound and encoding kit and the source of eleven films. |
 | `review-animations` | Reviews existing animation code against a high craft bar. Use after motion is written. |
 
@@ -85,6 +86,7 @@ or `critique`; for lookups → `ui-ux-pro-max`.
 | Skill | Use when |
 |---|---|
 | `image-to-code` | Generate design images first, analyze them, then implement the site to match. |
+| `keep-inventing` | The creative memory: past ideas, random starting points, a repeat check, and a journal of what was learned and what to try next. Used at the start and end of every creative build. |
 | `research-decision-room` | Synthesize messy user research (notes, tickets, surveys) into decisions. |
 
 ### `templates/` — deliverable blueprints (61)

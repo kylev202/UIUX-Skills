@@ -21,6 +21,8 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 3. **Read that skill's full `SKILL.md`** before acting. Some are long
    (`unslop` ships 11 reference docs, 9 role files, a component library and a craft library, `impeccable` ships 27 reference docs) —
    read the whole thing; the value is in the specifics, not the summary.
+   For creative work (sites, films, posters, campaigns), run `workflow/keep-inventing` first: a new
+   project needs an idea and one move that aren't in its journal, and it adds an entry when done.
 4. **Follow the skill's own workflow and constraints.** These skills carry hard rules
    (banned fonts, required audit steps, output formats). Honor them over your defaults.
 5. **Layer a review skill at the end** when quality matters (see Composition below).
@@ -46,7 +48,8 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 | "Design like Stripe/Apple/Notion…" or study a real system | `design-systems/brand-systems/<brand>/` (reference, not a skill) |
 | Generate images: art, brand identity, web/mobile mockups | `image-direction/*` |
 | Build a full website in the current style (booking, shop, agency, real estate, app landing, cafe, dashboard, fitness studio, florist, salon, 3D product story) | `templates/website-library` as the starting point, with `core-design/unslop` driving |
-| Scroll-driven 3D website (product that assembles, explodes or changes material on scroll) | `templates/website-library/11-forma-camera` as the starting point, with `core-design/unslop` driving |
+| Scroll-driven 3D website or interactive 3D product story | `motion/scroll-3d-story` (reusable stage, model export, tests), with `core-design/unslop` driving the look. `templates/website-library/11-forma-camera` is a finished example, not a layout to refill |
+| Any creative build, or "make it new / more creative / different" | `workflow/keep-inventing` first (past ideas, sparks, repeat check), and again at the end to record it |
 | A short motion-graphics or brand film made in code, with sound | `motion/motion-graphics-film` |
 | Browse the library (every skill and doc, shelved by stack layer) or preview every template and website | the hub: `hub/` (`hub/AGENTS.md`; live at https://kylev202.github.io/UIUX-Skills/ with `library.json`, `manifest.json` and `llms.txt`; the gallery is `gallery.html`) |
 | Hero or section backgrounds, product podium stages, atmosphere images for a site | `templates/website-library/backgrounds/` (`README.md`, `index.json` with text zone, ink, scrim, focal and podium coordinates; `demo.html`) |

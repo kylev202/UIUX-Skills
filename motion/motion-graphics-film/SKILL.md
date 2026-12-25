@@ -13,7 +13,7 @@ closest to the job before writing code.
 
 1. **Brief.** Brand, product, the one thing to feel, where it plays, length and frame rate.
    No brand given? Say so, invent a neutral one and mark it as invented.
-2. **Idea first** (`references/lessons.md`, section 1). Write one sentence that is true of the
+2. **Idea first**, with `workflow/keep-inventing` and `references/lessons.md`, section 1. Write one sentence that is true of the
    brand. List the obvious pictures and skip them. The film must be clear in three seconds
    with the text covered. One idea per film.
 3. **Beat sheet.** Pick a tempo whose beats fall on whole frames: 120 BPM at 30 fps is 15 frames a
@@ -32,7 +32,8 @@ closest to the job before writing code.
    python3 kit/check.py out.mp4 --hits 1.0,1.5,2.0 --sheet sheet.png
    ```
    Look at the sheet and at full-size frames around every transition.
-9. **Deliver** the film and a still poster. Say what was measured, that you can't hear the
+9. **Record** the film in the `keep-inventing` journal.
+10. **Deliver** the film and a still poster. Say what was measured, that you can't hear the
    sound, that there is a flash if there is one, and that names and slogans need a trademark check.
 
 ## Which renderer
@@ -62,7 +63,7 @@ film uses them), Node with Playwright for the canvas films, and ffmpeg.
 
 The same model can drive a page. `templates/website-library/11-forma-camera` is film 11's camera,
 exported to a 0.7 MB `.glb`, with the ink-to-metal change moved into a shader and tied to scroll.
-Export steps are in `references/lessons.md`, section 6.
+For a new one, use `motion/scroll-3d-story`.
 
 ## Files
 

@@ -1,6 +1,6 @@
 # UIUX Skills library: guide for AI agents
 
-The site has two parts. The **library** (the front page) shelves every skill in the repo in the order a website gets made, with its `SKILL.md` and every reference doc as a readable page. The **gallery** (`gallery.html`) lists every design template in the repo: website templates, deliverable templates (decks, posters, dashboards, wireframes, video frames and more), motion and effect demos, and background images. It's rebuilt from the repo on every push to `main`, so it always matches the code.
+The site has three parts. The **library** (the front page) shelves every skill in the repo in the order a website gets made, with its `SKILL.md` and every reference doc as a readable page. The **gallery** (`gallery.html`) lists every design template in the repo: website templates, deliverable templates (decks, posters, dashboards, wireframes, video frames and more), motion and effect demos, and background images. The **icon browser** (`icons.html`) searches every icon in `core-design/icon-library` and copies the SVG; agents should run that skill's script instead. It's all rebuilt from the repo on every push to `main`, so it always matches the code.
 
 ## Where to read
 | What | URL (relative to the hub) | Use it for |

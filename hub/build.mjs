@@ -5,6 +5,8 @@
 // The front page is the library (hub/library.mjs): every skill and reference doc as a readable
 // page, on the shelves in hub/shelves.json. The template gallery is gallery.html.
 //
+// The icon browser is icons.html (hub/icons.html, with the data from core-design/icon-library).
+//
 // It scans the repo, so new templates appear without editing the hub:
 //   templates/website-library/NN-name/index.html      -> Websites (meta from website-library/SKILL.md table)
 //   templates/<name>/SKILL.md + an .html example      -> Templates (category from name, or `hub-category:` in frontmatter)
@@ -17,7 +19,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSy
 import { join, dirname, relative, resolve, basename, extname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
-import { buildLibrary } from './library.mjs';
+import { buildLibrary, shell } from './library.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -139,6 +141,16 @@ writeFileSync(join(OUT, '.nojekyll'), '');
 const lib = buildLibrary({ ROOT, OUT, REPO, BRANCH, SITE });
 warn.push(...lib.warn);
 
+/* icon browser: the page, plus the icon data and search code it loads */
+const IC = join(ROOT, 'core-design/icon-library');
+const iconSets = JSON.parse(read(join(IC, 'data/sets.json'))).sets;
+const iconCount = iconSets.reduce((n, s) => n + s.count, 0).toLocaleString('en');
+cpSync(join(IC, 'data'), join(OUT, 'hub', 'icons'), { recursive: true });
+for (const f of ['search.js', 'related.js', 'motions.js', 'LICENSE']) copyFileSync(join(IC, 'vendor/icons-d2', f), join(OUT, 'hub', 'icons', f));
+copyFileSync(join(IC, 'LICENSE-ICONS.md'), join(OUT, 'hub', 'icons', 'LICENSE-ICONS.md'));
+writeFileSync(join(OUT, 'icons.html'), shell({ title: 'Icons · UIUX Skills library', description: `Search ${iconCount} open-source icons and copy the SVG.`, depth: 0,
+  body: read(join(ROOT, 'hub', 'icons.html')).replace('{{COUNT}}', iconCount).replace('{{SETS}}', iconSets.length).replace('{{REPO}}', REPO) }));
+
 /* thumbnails */
 if (THUMBS) {
   let chromium; try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { try { ({ chromium } = createRequire(join(process.cwd(), 'x.js'))('playwright')); } catch { console.warn('playwright not found: skipping thumbnails'); } }
@@ -168,6 +180,7 @@ writeFileSync(join(OUT, 'llms.txt'), `# UIUX Skills library
 
 - Library index for agents: ${SITE}library.json (shelves, skills, every doc with its page and raw URL)
 - Start any build with production/stack-currency: it checks versions and browser support live
+- Icons: ${SITE}icons.html (${iconCount} icons, for people); agents use the script in core-design/icon-library
 - Template gallery index: ${SITE}manifest.json (all items, paths and previews)
 - How agents should use the templates: ${SITE}agents.md
 - Repo: https://github.com/${REPO} (branch ${BRANCH}); raw files: https://raw.githubusercontent.com/${REPO}/${BRANCH}/<path>

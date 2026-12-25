@@ -147,7 +147,7 @@ export function collectSkills(ROOT) {
 
 /* ---------- page shell ---------- */
 const FONT = 'templates/website-library/08-torsa-pilates/fonts/instrument-sans-latin-wght-normal.woff2';
-function shell({ title, description, depth, body, extraHead = '' }) {
+export function shell({ title, description, depth, body, extraHead = '' }) {
   const up = '../'.repeat(depth);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -163,7 +163,7 @@ ${extraHead}</head>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <a class="mark" href="${up}index.html"><span aria-hidden="true">UI</span>UIUX Skills library</a>
-  <nav aria-label="Site"><a href="${up}index.html">Shelves</a><a href="${up}gallery.html">Gallery</a><a href="${up}agents.md">For agents</a><a href="${up}library.json">library.json</a></nav>
+  <nav aria-label="Site"><a href="${up}index.html">Shelves</a><a href="${up}gallery.html">Gallery</a><a href="${up}icons.html">Icons</a><a href="${up}agents.md">For agents</a><a href="${up}library.json">library.json</a></nav>
 </header>
 ${body}
 <script>
@@ -256,7 +256,7 @@ export function buildLibrary({ ROOT, OUT, REPO, BRANCH, SITE }) {
     <h1>Everything a website needs, shelved in the order it gets made.</h1>
     <p>Each entry is a skill an agent can load: its <code>SKILL.md</code> and every reference doc, readable here. The production shelves were researched from primary sources and record what changed recently, so an agent checks instead of guessing. Shelves marked <em>not written yet</em> are the parts of a real stack this library doesn't cover.</p>
     <div class="tools"><label class="search"><span class="vh">Filter skills</span><input id="q" type="search" placeholder="Filter: tokens, wcag, motion, next.js…" autocomplete="off"></label>
-    <a class="pill" href="gallery.html">Template gallery</a><a class="pill" href="library/production/launch-checklist/SKILL.html">Launch checklist</a></div>
+    <a class="pill" href="gallery.html">Template gallery</a><a class="pill" href="icons.html">Icons</a><a class="pill" href="library/production/launch-checklist/SKILL.html">Launch checklist</a></div>
   </div>
   <nav class="shelf-index" aria-label="Shelves"><ol>${shelves.map((s, n) => `<li><a href="#${s.id}"><span>${String(n + 1).padStart(2, '0')}</span>${esc(s.title)}</a></li>`).join('')}</ol><p>${gaps} gaps listed</p></nav>
   <div class="shelves">${shelfHtml}</div>

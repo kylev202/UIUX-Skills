@@ -4,7 +4,7 @@ A plain list of what an agent can do with this repo that it can't do well from m
 `README.md` routes a task to a skill and `CLAUDE.md` says how to work. This page answers a different
 question: *what does loading these skills add?*
 
-Counts are from December 2026: 120 skills in 10 groups.
+Counts are from December 2026: 123 skills in 10 groups.
 
 ## 1. Taste it wouldn't have by default
 

@@ -31,6 +31,8 @@ lost at small sizes. `outline` is `linear` converted to fills.
 
 ## 2. Find and export
 
+People can browse and copy icons at https://kylev202.github.io/UIUX-Skills/icons.html. Agents use the script.
+
 Run from this folder. Node only, no install, no network.
 
 ```bash

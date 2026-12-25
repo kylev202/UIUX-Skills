@@ -262,6 +262,7 @@ what generators already over-use. They are allowed only when the brief gives a r
 | `scripts/log.mjs add\|check\|recent\|lessons` | Cross-project memory: logs choices and findings, flags repeats, surfaces recurring problems | you, art-director, critic |
 | `scripts/contrast.mjs "<fg> on <bg>"` or `--css tokens.css` | WCAG contrast computed, not guessed (hex, rgb, oklch) | colorist, critic |
 | `scripts/shoot.mjs <file-or-url> <outdir>` | Full-page screenshots at 390, 820 and 1440 wide, with overflow warnings | engineer, critic |
+| `scripts/spring.mjs --duration 0.35 --bounce 0.2 [--name pop]` or `--k 520 --c 40` | Any spring as a CSS `linear()` token with its matching length, plus stiffness, damping, overshoot | motion-designer, engineer |
 | `scripts/frames.mjs <file> <out.png> <selector> "<js>" [n] [gap]` | Motion strip: screenshots one element every few ms after a trigger and tiles them, to check movement, overshoot and rest state | motion-designer, critic |
 | `scripts/lint.mjs <files or dir>` | Static checks for mechanical slop (gradient text, filler badges, buzzwords, em dashes, eyebrows, 100vh, missing reduced motion and others) | engineer, critic |
 | `scripts/install-agents.sh [--user]` | Installs the nine roles as `unslop-*` Claude Code subagents | user's choice |

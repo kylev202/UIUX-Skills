@@ -1,6 +1,6 @@
 # Motion for the current style
 
-How things move in the December 2026 style (`style-board-2026-12.md`) and in playful, Not Boring-style products (`not-boring.md`). Read it with `craft.md` (motion rules) and `../../../../motion/emil-design-eng/` (whether to animate at all). Working code for every pattern is in `components/effects/`: `tab-bars.html`, `fab-and-menus.html`, `notch-frame.html`, `juice.html`.
+How things move in the December 2026 style (`style-board-2026-12.md`) and in playful, Not Boring-style products (`not-boring.md`). Read it with `craft.md` (motion rules) and `../../../../motion/emil-design-eng/` (whether to animate at all). Working code for every pattern is in `components/effects/`: `tab-bars.html`, `fab-and-menus.html`, `notch-frame.html`, `juice.html`, and for section 9 `gesture-physics.html`, `kinetic-type.html`, `image-transitions.html`, `scroll-scenes.html`.
 
 ## 1. Principles
 1. **Every animation has a job:** show where something went, confirm an action, explain a relationship or reward a routine. If none applies, don't animate.
@@ -178,6 +178,61 @@ error shake: translateX 0, −10, 10, −6, 6, −3, 0px over 360ms, with focus 
 **Reduced motion** keeps the information: rolls and morphs become a cross-fade in place, loops stop on their best
 frame, and only progress indicators keep moving. In Motion wrap the app in `<MotionConfig reducedMotion="user">`.
 
+## 9. Springs in CSS, releases, attention and page effects (added 2026-12-25)
+
+**Springs without JavaScript.** `linear()` easing is Widely available, so a real spring can be a CSS token:
+`node scripts/spring.mjs --duration 0.35 --bounce 0.2 --name pop` prints the easing, its matching length, and the
+stiffness and damping for the rAF helper.
+- Think in **duration and bounce**: `k = (2π / duration)²`, `c = 2 · (1 − bounce) · √k`. SwiftUI and Motion use the
+  same idea, though Motion's plain `duration` means time to settle, so its numbers don't transfer one to one.
+  Section 2's presets are: snappy 0.28s / 0.12, bouncy 0.31s / 0.41, smooth 0.39s / 0.
+- The CSS duration is the settle time, longer than the feel (0.35s of feel is about half a second). Always set the two together.
+- It is still a recording of a spring: retargeted mid-flight it starts again from zero speed. Use it for toggles and
+  one-shot moves, and the rAF spring for anything a finger can grab.
+- Never put an overshooting curve on `opacity` or colour.
+
+**Letting go** (`gesture-physics.html`; Apple, WWDC18 session 803).
+1. Project first: `coast = v / 1000 · rate / (1 − rate)` px. Choose the stop nearest to where the throw *would* end,
+   not to where the finger left. Rate .998 suits a full screen, .995 to .996 a small box.
+2. Hand the finger's speed to the spring, so nothing changes speed at the moment of release.
+3. Bounce only if the finger had speed. Tapped: bounce 0. Thrown: 0.15 to 0.2.
+4. Measure speed over the last 80ms, and treat a finger that rested 60ms before lifting as still.
+5. Wait about 10px before calling it a drag, then lock the direction.
+6. Things leave the way they came. Something that slides in from the right and exits downward feels sent away.
+
+**Where the eye is.** Before animating, write down what the viewer is looking at, then start the next event there or
+have the current one travel to it. Two things starting at once in different places means one is missed.
+Stagger is style, not clarity: in controlled tests, staggering many moving items had a negligible or even negative
+effect on people's ability to follow them (Chevalier, Dragicevic, Franconeri, 2014). For lists that *arrive*, a short
+stagger is fine. For items that *change places* (sort, filter), move them together with an ease-in-out, and move
+related items as a group.
+
+**Strobing.** A big object that moves far between frames breaks into copies. Slow it, shorten the distance, or stretch
+or blur it along its path. On a 60Hz screen, check anything faster than about 40px a frame in a frame strip.
+
+**Page effects: pick by what the page has to say.**
+| Need | Use | Limit |
+|---|---|---|
+| A headline that arrives | masked line rise (`kinetic-type.html` 1), split on real line breaks | once, on display type |
+| One word that is the message | the word acts its meaning (`kinetic-type.html` 3): weight, drift, shake | one to three words |
+| A playful wordmark | weight wave with fixed letter cells (`kinetic-type.html` 2) | needs a variable font |
+| Moving between pictures | one shader transition tied to the subject (`image-transitions.html`) | one kind per site, about 1.1s |
+| Entering a place or product | the window that opens to full bleed (`scroll-scenes.html`) | one per page |
+| A sequence of moments | sideways walk, or a marker riding a drawn route (`scroll-scenes.html`) | 200 to 300vh each, three at most |
+| A band of energy between sections | ticker that leans with scroll speed (`scroll-scenes.html`) | one, with a pause button |
+
+- A shader transition must be interruptible: copy the current frame to a texture and leave from it.
+- Scroll scenes in CSS (`view-timeline` plus the `contain` range on a sticky child) need no listeners. Write the static
+  layout first and put the scene inside `@supports` and `prefers-reduced-motion: no-preference`.
+- Scroll-*triggered* CSS (`animation-trigger`) is Chromium only: see `production/web-platform/references/patterns.md`.
+
+Sources: [WWDC18 Designing Fluid Interfaces](https://developer.apple.com/videos/play/wwdc2018/803/),
+[Chrome's linear() guide](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/physics-based-easing),
+[Motion's spring source](https://github.com/motiondivision/motion/blob/main/packages/motion-dom/src/animation/generators/spring.ts),
+[staggering study](https://ieeexplore.ieee.org/document/6876010/) (abstract and introduction read, not the full paper),
+[School of Motion on eye tracing](https://www.schoolofmotion.com/tutorials/eye-tracing-animation). The numbers in the
+page-effects table, the 60 and 80ms windows and the 40px strobing limit are ours, set by building and testing the demos.
+
 ## Checklist
 - [ ] Every animation has a written purpose in `.unslop/motion.md`.
 - [ ] Press feedback on pointerdown; frequent interactions under about 300ms.
@@ -187,6 +242,7 @@ frame, and only progress indicators keep moving. In Motion wrap the app in `<Mot
 - [ ] At most one signature juice moment per screen, with cancel and payoff.
 - [ ] Sound off by default, with a toggle; haptics never relied on.
 - [ ] Reduced motion mapped as in section 6.
+- [ ] Releases project the throw, keep its speed, and bounce only when thrown (section 9).
 - [ ] Frame strips checked for each interaction.
 - [ ] Product UI follows section 8: no motion on keyboard or all-day actions, curves and durations from its tables,
       nothing from `scale(0)`, swaps in place, numbers rolling only the digits that changed.

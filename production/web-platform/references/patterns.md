@@ -145,6 +145,29 @@ content is visible without them.
 - Never hide content in the base style and reveal it only by animation: without support it
   stays hidden.
 
+### Triggered, not driven
+
+A scroll-*driven* animation is scrubbed by the scrollbar. A scroll-*triggered* one plays at its own speed once a line is
+crossed. The CSS for it (`timeline-trigger`, `animation-trigger`) is **Limited**: Chrome and Edge 146, not Firefox or
+Safari (checked 2026-12-25). Use it over an IntersectionObserver version, or let other browsers show the content still.
+
+```css
+@supports (animation-trigger: --t play-forwards) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      timeline-trigger: --t view() entry 100% exit 0% / entry 0% exit 100%;  /* starts when fully in, resets when fully out */
+      trigger-scope: --t;                                                    /* needed when several elements share the rule */
+      animation: rise 400ms cubic-bezier(.23, 1, .32, 1) both;
+      animation-trigger: --t play-forwards play-backwards;
+    }
+    @keyframes rise { from { opacity: 0; translate: 0 16px; } }
+  }
+}
+```
+
+Source: [Chrome for Developers](https://developer.chrome.com/blog/scroll-triggered-animations). For pinned scenes built
+from `view-timeline`, see `core-design/unslop/references/library/components/effects/scroll-scenes.html`.
+
 ## 6. Auto-growing textarea
 
 `field-sizing` is Newly available (2026-06). Without it, the textarea keeps its rows.

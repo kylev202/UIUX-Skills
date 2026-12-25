@@ -1,4 +1,4 @@
-# Lessons from eleven films
+# Lessons from twelve films
 
 ## 1. Finding the idea
 1. Start from a truth, not an effect: "gentle can beat hard".
@@ -83,6 +83,25 @@ Shapes of idea that worked:
 - Quoting a sync figure for sounds that sit under louder ones.
 - Claiming research from search summaries as if the articles were read.
 
+## 8. Several scenes in one film
+- **Eye trace.** The viewer looks at the moving, brightest or newest thing. Put the next scene's subject where the last
+  one left it, moving the same way. One constant object lets eight scenes fit in ten seconds and still be followed.
+- **Give the motion a reason in each scene.** The same arc was a toss, a sun and a basketball shot; the return swing was a
+  pendulum. A path that the scene doesn't explain (a marble rolling uphill) looks wrong at once.
+- **Choose the join by meaning.** Hard cut on a hit: impact. Match cut: same thing, new world. Iris from the subject:
+  attention. Whip: change of place. Dive: going inside. Three kinds are plenty in one film. Dissolves say time has passed.
+- **Moving joins finish on the beat**: 12 frames at 60 fps, fastest in the middle, with the swoosh peaking there.
+- **Draw the followed object last, on top of the join**, at a constant size and colour.
+- **Blur needs enough samples.** Eight sub-frames show ghosts in a whip; use about one per 3 to 4 px moved, added as floats.
+- **Pay it off.** A device used for ten seconds should turn out to mean something at the end.
+- **Add one instrument per scene,** then cut all of them for the reveal. Reusing the tune, faster, tells the ear what the
+  eye is seeing.
+- The pictures in a script are cheap to swap: two of the eight scenes were redrawn after the first contact sheet.
+
+Further reading: School of Motion on [six transitions](https://www.schoolofmotion.com/blog/six-essential-motion-design-transitions-tutorial)
+and [eye tracing](https://www.schoolofmotion.com/tutorials/eye-tracing-animation). For product launch films, use
+`charles/charles-launch-videos` (`grammar.md`, `cinematic.md`).
+
 ## Known limits
-Character acting is the weakest skill here. All films are five seconds; pacing over 30 seconds is
-untested. None was made for a real client brief.
+Character acting is the weakest skill here. Eleven films are five seconds and one is fourteen; pacing over
+30 seconds is untested. None was made for a real client brief.

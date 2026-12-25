@@ -56,7 +56,7 @@ Copy-ready code, each with its fallback: [references/patterns.md](references/pat
 
 Use only as enhancement: customizable `<select>` (`appearance: base-select`; no Firefox),
 interest invokers (`interestfor`; Chromium only), `<dialog closedby>` (no Safari),
-`calc-size()`/`interpolate-size` (Chromium only), `corner-shape`, `if()`, typed `attr()`,
+`calc-size()`/`interpolate-size` (Chromium only), scroll-triggered animations (`animation-trigger`; Chromium only), `corner-shape`, `if()`, typed `attr()`,
 `reading-flow`, scroll markers, scroll-state container queries, speculation rules
 (Chromium only; harmless elsewhere), `text-wrap: pretty` (no Firefox; falls back cleanly),
 `hidden="until-found"` (no Safari), grid lanes/masonry (Safari only).

@@ -1,4 +1,4 @@
-# The eleven films
+# The twelve films
 
 The finished videos were delivered in chat and aren't stored here. Each folder has the source and a
 `stills.webp` with four frames. The code is kept as it was written: dense, single-purpose and meant to be
@@ -18,9 +18,10 @@ generated, so run the steps in order from inside a copy of the folder.
 | `09-change-state-cartoon` | The same words as one cartoon character | Ink outline, halftone, faces on type | `sim.py`, `toon.py`, `audio.py` |
 | `10-same-hero` | One run cycle through eight art styles | One pose class drawn by eight renderers | `film.py` (uses `core`, `w1`, `w2`), `audio.py` |
 | `11-every-line-matters` | A drawing becomes a camera | Procedural hard-surface model, passes to line art, exploded view | `rend.py p`, `rend.py b`, `comp.py`, `audio.py` |
+| `12-never-looked-away` | Your eye follows what moves: one dot crosses eight scenes, and its path is an eye | Eye trace across cuts, a melody read from the dot's height, iris, whip and dive transitions, `kit/motion.js` | `python3 audio.py a.wav`, `node ../../kit/render.cjs . <out>`, then `kit/finish.sh` at 60 fps, 14 s |
 
 ## Fonts
-- 01 and 02 expect `font.ttf`: Bricolage Grotesque. 04, 06, 07 and 08 use Inter (07 and 08 read it from
+- 01 and 02 expect `font.ttf`: Bricolage Grotesque. 04, 06, 07, 08 and 12 use Inter (12 needs it installed; 07 and 08 read it from
   `/usr/share/fonts/opentype/inter`). 09 expects `titan.woff` (Titan One); 10 expects that plus `bang.woff`
   (Bangers) and `pix.woff` (Press Start 2P). None of these are stored with the films: get them from their
   open-licence sources.

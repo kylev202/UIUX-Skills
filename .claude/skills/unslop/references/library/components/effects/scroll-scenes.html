@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  scroll-scenes: pinned scroll scenes in CSS alone: a window that opens to full bleed, a sideways walk, an object that rides a drawn route, and a ticker that reacts to scroll speed (the one part in JavaScript).
+  Original implementation for the unslop library (MIT).
+  Use: one or two scenes on a story page. Give each scene one idea and 200 to 300vh of scroll. Don't chain more than three.
+  Knobs: height on .scene (scroll length), animation-range on each part (when it plays), the offset-path route, MAX and GAIN in the ticker.
+  How: each .scene is a named view-timeline; the sticky .pin inside animates over the "contain" range, which is exactly the time it is stuck. No scroll listeners, so it stays smooth while the main thread is busy.
+  A11y: without support (Firefox before 159, Safari before 26) and with reduced motion, scenes collapse to normal, readable sections. No scroll-jacking: the page scrolls at its own speed. The ticker pauses with its button.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scroll-scenes</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef0e6; color: #14281d; font: 18px/1.5 system-ui, sans-serif; }
+  h2 { margin: 0; font-size: clamp(2.2rem, 6.4vw, 6rem); line-height: 1.02; letter-spacing: -.03em; font-weight: 650; text-wrap: balance; }
+  .intro { min-height: 70vh; display: grid; place-content: center start; padding: 10vh clamp(16px, 6vw, 96px); }
+  .pin { padding: 10vh clamp(16px, 6vw, 96px); position: relative; }
+
+  /* a place to look into: drawn with gradients so the file has no assets */
+  .valley { background:
+      radial-gradient(circle at 70% 30%, #fff6d8 0 5%, #fff6d800 5.3%),
+      radial-gradient(120% 60% at 20% 108%, #10261b 0 60%, #0000 60.3%),
+      radial-gradient(90% 60% at 92% 104%, #1c4030 0 62%, #0000 62.3%),
+      radial-gradient(110% 62% at 48% 100%, #38684d 0 64%, #0000 64.3%),
+      radial-gradient(90% 74% at 10% 100%, #7ea07c 0 66%, #0000 66.3%),
+      linear-gradient(#f0a868, #f7dba6 62%); }
+  .window { display: grid; place-items: center; min-height: 70vh; padding: 24px; text-align: center; color: #fffaf0; border-radius: 12px; }
+  .window h2 { color: #10261b; }
+
+  .walk { display: flex; flex-wrap: wrap; gap: 24px; list-style: none; margin: 32px 0 0; padding: 0; }
+  .walk li { flex: 1 1 260px; min-height: 280px; padding: 24px; border-radius: 12px; background: var(--c); color: var(--i, #14281d); display: flex; flex-direction: column; justify-content: space-between; font-size: 20px; line-height: 1.3; }
+  .walk b { font-size: clamp(3rem, 7vw, 6rem); line-height: 1; letter-spacing: -.04em; font-weight: 650; }
+
+  .route svg { width: 100%; height: auto; max-height: 74vh; display: block; overflow: visible; }
+  .route .way { fill: none; stroke: #14281d; stroke-width: 5; stroke-linecap: round; }
+  .route .ghost { stroke: #14281d2b; stroke-dasharray: 1 14; }
+
+  .ticker { overflow: clip; padding: 6vh 0; background: #14281d; color: #eef0e6; }
+  .ticker div { display: flex; width: max-content; will-change: transform; }
+  .ticker span { flex: none; padding-right: .5em; font-size: clamp(3rem, 11vw, 10rem); font-weight: 650; line-height: 1.1; letter-spacing: -.04em; white-space: nowrap; }
+  .ticker button { margin: 24px clamp(16px, 6vw, 96px) 0; font: inherit; color: inherit; background: #eef0e622; border: 0; border-radius: 6px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+  .ticker button:focus-visible { outline: 2px solid; outline-offset: 2px; }
+
+  /* effect */
+  @supports ((animation-timeline: view()) and (animation-range: contain)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scene { height: 260vh; view-timeline: --scene block; }
+      .scene > .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; display: grid; align-content: center; }
+      .scene .on { animation: linear both; animation-timeline: --scene; }
+
+      /* window: a small round-cornered view opens until it is the page, while the picture inside settles back */
+      .window { position: absolute; inset: 0; border-radius: 0; min-height: 0; }
+      .window.on { animation-name: open; animation-range: contain 0% contain 62%; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+      @keyframes open { from { clip-path: inset(24% 31% 24% 31% round 28px); scale: 1.18; } to { clip-path: inset(0 0 0 0 round 0px); scale: 1; } }
+      .window h2.on { animation-name: rise; animation-range: contain 58% contain 80%; }
+      @keyframes rise { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+
+      /* sideways walk: moves by its own overflow, so any number of cards works */
+      .walk { flex-wrap: nowrap; width: max-content; }
+      .walk li { flex: none; width: min(74vw, 420px); height: 54vh; min-height: 0; }
+      .walk.on { animation-name: walk; animation-range: contain 6% contain 94%; }
+      @keyframes walk { to { translate: calc(-100% + 100vw - 2 * clamp(16px, 6vw, 96px)) 0; } }
+
+      /* route: the line draws at the same rate as the marker travels, because both use one timeline and one path */
+      .route .draw.on { stroke-dasharray: 1; animation-name: draw; animation-range: contain 4% contain 92%; }
+      @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      .route .rider.on { animation-name: ride; animation-range: contain 4% contain 92%; }
+      @keyframes ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+    }
+  }
+  .route .rider { offset-path: path("M60 420 C220 420 240 130 420 130 S610 470 780 470 S930 90 1120 90 S1290 300 1440 300"); offset-distance: 100%; offset-rotate: auto; }
+</style>
+</head>
+<body>
+<section class="intro"><h2>Scroll to open the window</h2></section>
+
+<section class="scene"><div class="pin"><div class="window valley on"><h2 class="on">Now you are standing in it</h2></div></div></section>
+
+<section class="scene" style="--n:5"><div class="pin"><div><h2>One day on the ridge</h2>
+  <ul class="walk on">
+    <li style="--c:#f3c58b"><b>5:40</b>First light, still cold enough for gloves</li>
+    <li style="--c:#e58a55"><b>7:15</b>Coffee behind the big rock</li>
+    <li style="--c:#7ea07c"><b>10:30</b>The meadow, and the bees that own it</li>
+    <li style="--c:#38684d;--i:#eef0e6"><b>13:05</b>Forest, shade, lunch</li>
+    <li style="--c:#14281d;--i:#eef0e6"><b>18:50</b>Down again with muddy boots</li>
+  </ul></div></div></section>
+
+<section class="scene route"><div class="pin"><div><h2>Twelve kilometres, two climbs</h2>
+  <svg viewBox="0 0 1500 560" role="img" aria-label="Route profile with two climbs and two valleys">
+    <path class="way ghost" d="M60 420 C220 420 240 130 420 130 S610 470 780 470 S930 90 1120 90 S1290 300 1440 300"/>
+    <path class="way draw on" pathLength="1" d="M60 420 C220 420 240 130 420 130 S610 470 780 470 S930 90 1120 90 S1290 300 1440 300"/>
+    <g class="rider on"><g transform="translate(0 -26)"><circle r="26" fill="#d9542b"/><path d="M-14 0 H12 M3 -9 L13 0 L3 9" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  </svg></div></div></section>
+
+<section class="ticker" aria-label="Boots off, kettle on"><div id="tick" aria-hidden="true"><span>Boots off, kettle on.</span></div><button id="stop" aria-pressed="false">Pause</button></section>
+<section class="intro"><h2>Home before dark</h2></section>
+
+<script>
+/* Ticker: base speed plus the page's scroll speed, and a lean that follows it. Everything returns to rest on its own. */
+(() => {
+  const row = document.getElementById('tick'), btn = document.getElementById('stop'), BASE = 70, GAIN = .55, MAX = 1400;
+  const one = row.firstElementChild; while (row.children.length < 8) row.append(one.cloneNode(true));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.remove(); return; }
+  let x = 0, v = 0, y = scrollY, last = 0, raf = 0, paused = false, seen = false, width = one.offsetWidth;
+  new ResizeObserver(() => width = one.offsetWidth).observe(one);
+  const tick = (now) => {
+    const dt = Math.min(.05, Math.max(.001, (now - last) / 1000)), s = (scrollY - y) / dt; last = now; y = scrollY;
+    v += (Math.max(-MAX, Math.min(MAX, s)) - v) * (1 - Math.exp(-dt * 7));                      // smoothed scroll speed
+    x = (x + (BASE + v * GAIN) * dt) % width; if (x < 0) x += width;
+    row.style.transform = `translate3d(${-x}px,0,0) skewX(${(-v / MAX * 14).toFixed(2)}deg)`;
+    raf = requestAnimationFrame(tick);
+  };
+  const set = () => { cancelAnimationFrame(raf); if (seen && !paused) { last = performance.now(); y = scrollY; raf = requestAnimationFrame(tick); } };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; set(); }).observe(row);
+  btn.onclick = () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-pressed', paused); set(); };
+})();
+</script>
+</body>
+</html>

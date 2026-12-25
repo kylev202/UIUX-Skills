@@ -1,11 +1,11 @@
 ---
 name: motion-graphics-film
-description: "Make short motion-graphics films (about 5 seconds, 1080p, with synthesised sound) entirely in code, with no AI video generator, stock or connector. Use for brand films, product teasers, logo or tagline stings, kinetic type, cartoon or multi-style animation, liquid, smoke and material effects, and 2D-drawing-to-3D product films. Covers finding the idea, timing picture to sound, choosing a renderer (canvas, numpy, Blender through pip), modelling, checking and encoding, with the source of eleven finished films."
+description: "Make short motion-graphics films (5 to 15 seconds, 1080p, with synthesised sound) entirely in code, with no AI video generator, stock or connector. Use for brand films, product teasers, logo or tagline stings, kinetic type, cartoon or multi-style animation, liquid, smoke and material effects, and 2D-drawing-to-3D product films. Covers finding the idea, timing picture to sound, choosing a renderer (canvas, numpy, Blender through pip), modelling, checking and encoding, with a canvas motion kit and the source of twelve finished films."
 ---
 
 # Motion graphics film
 
-Everything here was learned by making eleven films. Each one's code is in `films/`; what it
+Everything here was learned by making twelve films. Each one's code is in `films/`; what it
 taught is in `references/lessons.md`. Read that file before designing, and open the film
 closest to the job before writing code.
 
@@ -22,7 +22,7 @@ closest to the job before writing code.
 4. **Pick the renderer** (table below) and make it a pure function of the frame number, so any
    frame can be rendered alone, in any order, in parallel. Simulations bake to disk first.
 5. **Rough pass.** Small, every frame or every third, on one contact sheet. Fix framing,
-   overlaps and poses here. Never start a long render before this pass looks right.
+   overlaps and poses here. Canvas films: `node kit/render.cjs films/<name> out --every 6 --sub 1`. Never start a long render before this pass looks right.
 6. **Sound** with `kit/sound.py`: one event per visible hit, tuned to the music's key.
 7. **Full render**, split into parallel jobs that don't exceed the machine's cores. Give the
    user a time estimate from one real frame, and send a preview if it will take long.
@@ -40,7 +40,7 @@ closest to the job before writing code.
 
 | The film is… | Use | Start from |
 |---|---|---|
-| Flat shapes, kinetic type | Canvas 2D in headless Chromium | `films/01-keep-moving`, `films/02-look-closer` |
+| Flat shapes, kinetic type, several scenes | Canvas 2D in headless Chromium, with `kit/motion.js` and `kit/render.cjs` | `films/12-never-looked-away` (uses the kit), `films/01-keep-moving`, `films/02-look-closer` |
 | Custom letters that act | Canvas, parametric letter skeletons | `films/06-ma` |
 | Painterly, texture, 2D cartoon, many styles | numpy + OpenCV, supersampled | `films/03-lang`, `films/09-change-state-cartoon`, `films/10-same-hero` |
 | Liquid, smoke, particles | numba simulation, then numpy | `films/08-change-state` |
@@ -54,6 +54,7 @@ film uses them), Node with Playwright for the canvas films, and ffmpeg.
 
 - The final frame is a poster: brand, line and image readable as a still, held at least 0.5 s.
 - Text slides, wipes or is built from the idea. Only characters and objects squash.
+- Know where the viewer is looking at every cut. Run `M.eyeTrace` on the thing they follow (lessons, section 8).
 - Measure, then claim. Never say a sound is in sync, or a film is good to hear, without the reading.
 - Fonts need an open licence. Sounds are synthesised, never sampled from someone's recording.
 - Study a reference for its principles. Don't copy its character, set or story.
@@ -69,5 +70,6 @@ For a new one, use `motion/scroll-3d-story`.
 
 - `references/lessons.md`: ideas, timing, sound, type, cartoon, 3D, web export, mistakes to avoid
 - `references/films.md`: each film's idea, technique, how to run it, and limits
+- `kit/motion.js`, `kit/render.cjs`: easing, springs, paths, transitions and motion blur for canvas films; parallel frame renderer
 - `kit/sound.py`, `kit/finish.sh`, `kit/check.py`: synth and mix, encode, measure
 - `films/<name>/`: source and `stills.webp` for each film

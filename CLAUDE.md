@@ -65,7 +65,8 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 | Getting a site ready to launch or hand over | `production/launch-checklist` (runs the three audits; lists what the library doesn't cover yet) |
 | Build a complex claude.ai artifact | `artifacts/artifacts-builder` (+ `full-output-enforcement`) |
 | Colours clash, feel muddy, or a palette or accent needs checking with numbers | `charles/charles-color-analysis` |
-| Product-UI motion in detail (curves, timing, number rolls, text morphs, fluid morphs, async buttons) | `unslop/references/library/motion.md` §8, then `charles/charles-ux-animation` for recipes |
+| Product-UI motion in detail (curves, timing, number rolls, text morphs, fluid morphs, async buttons) | `unslop/references/library/motion.md` §8 and §9 (springs as CSS with `unslop/scripts/spring.mjs`, throws and sheets), then `charles/charles-ux-animation` for recipes |
+| Shader image transitions, kinetic type, pinned scroll scenes, gesture physics | `unslop/references/library/motion.md` §9, with the four matching demos in `components/effects/` |
 | Verify motion or alignment frame by frame, measure edges and gaps | `charles/charles-polish/scripts` (`web-frames.mjs`, `frame-diff.mjs`, `edges.mjs`) |
 | A screen or flow is confusing: review it against the laws of UX | `charles/charles-design-laws` |
 | Award-level bar ("Awwwards Site of the Day", "Apple Design Award") | `core-design/unslop` drives; borrow `charles/charles-unreasonable-craft`'s jury critique and verification refs |

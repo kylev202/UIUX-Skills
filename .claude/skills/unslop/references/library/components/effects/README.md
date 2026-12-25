@@ -23,6 +23,10 @@ Every effect handles `prefers-reduced-motion`, touch devices (no hover-only mean
 | `fab-and-menus.html` | centre create fan, glow action pill, expandable menu panel, compose-in-place, AI listening pill | the one primary action beside a bottom bar; overflow tools | none |
 | `notch-frame.html` | inverted-corner notches, edge cut-outs with parallax swap, corner-notch product cards, slide rail, rotating ring badge, hotspots | framed heroes and product grids in the Dec 2026 style | CircularText (ring only) |
 | `juice.html` | Not Boring-style game feel: WebAudio sound variants, haptics, hold-to-check with windup, cancel and burst, tilting keypad, swipe-to-set ruler with detents, rotate-and-scale skins | one signature interaction in a playful product | none |
+| `image-transitions.html` | five interruptible shader transitions (melt, ripple, slats, ink, whip) and a liquid pointer trail | one hero gallery, project index or product switcher | none |
+| `kinetic-type.html` | masked line rise, weight wave, words that act their meaning, text on a path | one display line per page | SplitText (rise), VariableProximity (wave), CurvedLoop (path) |
+| `scroll-scenes.html` | CSS-only pinned scenes: opening window, sideways walk, marker on a drawn route; plus a scroll-speed ticker | one or two scenes on a story page | ScrollVelocity (ticker only) |
+| `gesture-physics.html` | throw to a corner with projection, sheet that keeps the finger's speed, spring tuner that prints CSS | cards, sheets, swipes; choosing spring presets | none |
 
 ## Rules when using them
 

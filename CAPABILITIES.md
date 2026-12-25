@@ -57,6 +57,8 @@ three feature cards, Inter. These skills replace that average with a process and
 - Spring presets, timing tokens, choreography for each pattern, and product-UI motion recipes:
   number rolls, text morphs, async buttons (`unslop/references/library/motion.md`,
   `charles/charles-ux-animation`).
+- Any spring as a pure CSS token (`unslop/scripts/spring.mjs`), and four demos to copy: gesture physics,
+  kinetic type, shader image transitions and CSS-only scroll scenes.
 - The official GSAP skills (core, timeline, ScrollTrigger, plugins, React, frameworks, utils,
   performance).
 - Emil Kowalski's rules on *whether* to animate, and a skill that reviews animation code.

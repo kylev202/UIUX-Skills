@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!--
+  gesture-physics: what happens when a finger lets go. A card thrown to the corner it was heading for, a sheet that keeps its speed, and a spring tuner that prints CSS.
+  Original implementation for the unslop library (MIT).
+  Use: draggable cards, picture-in-picture, bottom sheets, carousels, swipe actions; and picking a product's spring presets.
+  Knobs: RATE (how far a throw carries: .998 is scroll-like and suits a full screen, .995 to .996 suits a small box), the spring feel {duration, bounce} per release, SLOP (px before a drag counts), the sheet's stops.
+  How: on release, project where the throw would coast to, choose the stop nearest to THAT point, then hand the finger's speed to the spring. Bounce only when the finger had speed.
+  A11y: the card moves with arrow keys and the sheet has a button, Escape and focus return. Reduced motion: drags still follow the finger, releases jump to the stop.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gesture-physics</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #dfe6ee; color: #101c2c; font: 16px/1.45 system-ui, sans-serif; display: grid; place-items: center; padding: 24px; }
+  main { width: min(1120px, 100%); display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .demo { display: grid; grid-template-rows: auto 460px; gap: 12px; } h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 650; }
+  .box { position: relative; overflow: hidden; border-radius: 16px; background: #f8fafc; }
+  button { font: inherit; font-weight: 600; min-height: 44px; border: 0; border-radius: 8px; padding: 0 18px; background: #101c2c; color: #f8fafc; cursor: pointer; }
+  :focus-visible { outline: 3px solid #1f5fd0; outline-offset: 2px; }
+
+  /* throw */
+  .card { position: absolute; left: 0; top: 0; width: 132px; height: 176px; border-radius: 14px; background: #e4572e; color: #fff6ef; display: grid; place-content: center; text-align: center; font-weight: 600; touch-action: none; cursor: grab; user-select: none; will-change: transform; }
+  .card:active { cursor: grabbing; }
+  .ghost { position: absolute; left: 0; top: 0; width: 132px; height: 176px; border-radius: 14px; border: 2px dashed #101c2c55; opacity: 0; transition: opacity 500ms 500ms; pointer-events: none; }
+  .ghost.on { opacity: 1; transition: none; }
+
+  /* sheet */
+  .scrim { position: absolute; inset: 0; background: #101c2c; opacity: 0; pointer-events: none; }
+  .sheet { position: absolute; inset: auto 0 -60px; height: 420px; padding: 28px 20px 0; border-radius: 20px 20px 0 0; background: #101c2c; color: #f8fafc; touch-action: none; user-select: none; will-change: transform; }
+  .sheet::before { content: ""; position: absolute; left: 50%; top: 10px; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: #f8fafc66; }
+  .sheet p { margin: 0 0 12px; max-width: 30ch; } .sheet button { background: #f8fafc; color: #101c2c; }
+  .under { padding: 20px; }
+
+  /* tuner */
+  .tune { padding: 20px; display: grid; align-content: start; gap: 14px; } .tune svg { width: 100%; height: 150px; overflow: visible; }
+  .tune label { display: grid; grid-template-columns: 1fr auto; font-weight: 600; } .tune input { grid-column: 1 / -1; width: 100%; height: 28px; accent-color: #1f5fd0; }
+  .rail { height: 32px; border-radius: 16px; background: #dfe6ee; position: relative; } .rail i { position: absolute; left: 0; width: 32px; height: 32px; border-radius: 50%; background: #1f5fd0; }
+  output { font-variant-numeric: tabular-nums; font-weight: 500; }
+</style>
+</head>
+<body>
+<main>
+  <section class="demo"><h2>Throw it. It goes where you aimed.</h2>
+    <div class="box" id="pen"><div class="ghost" id="ghost"></div><div class="card" id="card" tabindex="0" role="group" aria-label="Card. Arrow keys move it between corners.">Throw<br>me</div></div></section>
+  <section class="demo"><h2>Flick the sheet. It keeps your speed.</h2>
+    <div class="box" id="room"><div class="under"><button id="open" aria-expanded="false" aria-controls="sheet">Open the sheet</button></div><div class="scrim" id="scrim"></div>
+      <div class="sheet" id="sheet" role="region" aria-label="Sheet" inert><p>Drag down slowly and it stays. Flick, even a short one, and it leaves.</p><button id="close">Close</button></div></div></section>
+  <section class="demo"><h2>Tune a spring, then copy it as CSS.</h2>
+    <div class="box tune"><svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40H300" stroke="#101c2c33" vector-effect="non-scaling-stroke"/><path id="curve" fill="none" stroke="#1f5fd0" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+      <label>Duration <output id="dOut"></output><input id="d" type="range" min=".15" max=".9" step=".01" value=".4"></label>
+      <label>Bounce <output id="bOut"></output><input id="b" type="range" min="0" max=".6" step=".01" value=".25"></label>
+      <div class="rail" id="rail"><i id="dot"></i></div>
+      <div style="display:flex;gap:8px;align-items:center"><button id="copy">Copy CSS</button><output id="stat" aria-live="polite"></output></div></div></section>
+</main>
+<script>
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* effect: the four functions worth copying */
+const RATE = .996, SLOP = 10;
+// Where a throw would coast to with scroll-like friction. v in px/s, result in px from here.
+const project = (v, rate = RATE) => v / 1000 * rate / (1 - rate);
+// Past an edge the thing follows less and less, and never gets further than size away.
+const rubber = (over, size, k = .55) => Math.sign(over) * (1 - 1 / (Math.abs(over) * k / size + 1)) * size;
+// Exact spring, so frame rate can't change it. Feel is {duration, bounce}; v carries over from the finger or the last move.
+class Spring {
+  constructor(x, draw) { this.x = this.to = x; this.v = 0; this.draw = draw; this.raf = 0; draw(x); }
+  set(x) { cancelAnimationFrame(this.raf); this.raf = 0; this.x = this.to = x; this.v = 0; this.draw(x); }
+  go(to, { duration = .4, bounce = 0, v = this.v } = {}) {
+    cancelAnimationFrame(this.raf); this.to = to; if (calm.matches) return this.set(to);
+    const w = 2 * Math.PI / duration, z = Math.min(1, 1 - bounce), d = w * Math.sqrt(1 - z * z), a = this.x - to, b = d ? (v + z * w * a) / d : v + w * a, t0 = performance.now();
+    const step = (now) => {
+      const t = Math.max(0, now - t0) / 1000, e = Math.exp(-z * w * t), c = Math.cos(d * t), s = Math.sin(d * t);
+      const y = d ? a * c + b * s : a + b * t; this.x = to + e * y; this.v = e * ((d ? d * (b * c - a * s) : b) - z * w * y);
+      if (Math.abs(this.x - to) < .1 && Math.abs(this.v) < 5) return this.set(to);
+      this.draw(this.x); this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+}
+// Pointer speed over the last 80ms, not the last event: one late event would otherwise decide the throw.
+class Speed { constructor() { this.p = []; } add(x, y) { const t = performance.now(); this.p.push([t, x, y]); while (t - this.p[0][0] > 80) this.p.shift(); }
+  get() { const t = performance.now(), a = this.p[0], b = this.p.at(-1); if (!a || t - b[0] > 60 || b[0] - a[0] < 8) return [0, 0]; const s = (b[0] - a[0]) / 1000; return [(b[1] - a[1]) / s, (b[2] - a[2]) / s]; } }
+function drag(el, { start, move, end, skip }) {
+  let from = null, live = false, sp;
+  el.addEventListener('pointerdown', (e) => { if (e.button || skip?.(e)) return; from = [e.clientX, e.clientY]; live = false; sp = new Speed(); sp.add(...from); el.setPointerCapture(e.pointerId); start(); });
+  el.addEventListener('pointermove', (e) => { if (!from) return; sp.add(e.clientX, e.clientY); if (!live) { if (Math.hypot(e.clientX - from[0], e.clientY - from[1]) < SLOP) return; live = true; from = [e.clientX, e.clientY]; } move(e.clientX - from[0], e.clientY - from[1]); });
+  const up = () => { if (!from) return; from = null; end(live ? sp.get() : [0, 0]); }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+}
+
+/* 1. throw to a corner */
+{ const pen = document.getElementById('pen'), card = document.getElementById('card'), ghost = document.getElementById('ghost'), PAD = 16, W = 132, H = 176; let at = [0, 0], g = [0, 0];
+  const place = () => card.style.transform = `translate3d(${sx.x}px,${sy.x}px,0)`, sx = { x: PAD }, sy = { x: PAD };
+  const X = new Spring(PAD, (x) => { sx.x = x; place(); }), Y = new Spring(PAD, (y) => { sy.x = y; place(); });
+  const stops = () => [[PAD, pen.clientWidth - W - PAD], [PAD, pen.clientHeight - H - PAD]];
+  const near = (list, x) => list[0] + list[1] > 2 * x ? 0 : 1;
+  const land = ([vx, vy] = [0, 0]) => { const s = stops(), fast = Math.hypot(vx, vy) > 250, feel = { duration: .45, bounce: fast ? .2 : 0 }; X.go(s[0][at[0]], { ...feel, v: vx }); Y.go(s[1][at[1]], { ...feel, v: vy }); };
+  drag(card, { start() { X.go(X.x, { v: 0 }); Y.go(Y.x, { v: 0 }); X.set(X.x); Y.set(Y.x); g = [X.x, Y.x]; },
+    move(dx, dy) { const s = stops(), f = (x, [lo, hi]) => x < lo ? lo + rubber(x - lo, 60) : x > hi ? hi + rubber(x - hi, 60) : x; X.set(f(g[0] + dx, s[0])); Y.set(f(g[1] + dy, s[1])); },
+    end(v) { const p = [X.x + project(v[0]), Y.x + project(v[1])], s = stops(); at = [near(s[0], p[0]), near(s[1], p[1])];
+      ghost.style.transform = `translate(${p[0]}px,${p[1]}px)`; ghost.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => ghost.classList.remove('on'))); land(v); } });
+  card.addEventListener('keydown', (e) => { const k = { ArrowLeft: [0, 0], ArrowRight: [0, 1], ArrowUp: [1, 0], ArrowDown: [1, 1] }[e.key]; if (!k) return; e.preventDefault(); at[k[0]] = k[1]; land(); });
+  new ResizeObserver(() => { const s = stops(); X.set(s[0][at[0]]); Y.set(s[1][at[1]]); }).observe(pen);
+}
+
+/* 2. sheet */
+{ const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim'), open = document.getElementById('open'), SHUT = 362; let g = 0, on = false;
+  const Y = new Spring(SHUT, (y) => { sheet.style.transform = `translate3d(0,${y}px,0)`; scrim.style.opacity = .35 * Math.max(0, Math.min(1, 1 - y / SHUT)); });
+  const set = (to, v = 0) => { on = to; sheet.inert = !to; open.setAttribute('aria-expanded', to); Y.go(to ? 0 : SHUT, { duration: .4, bounce: Math.abs(v) > 250 && !to ? .15 : 0, v }); };
+  drag(sheet, { skip: (e) => e.target.closest('button'), start() { Y.set(Y.x); g = Y.x; }, move(dx, dy) { const y = g + dy; Y.set(y < 0 ? rubber(y, 50) : y); }, end([, v]) { set(Y.x + project(v, .995) < SHUT / 2, v); if (!on) open.focus({ preventScroll: true }); } });
+  open.onclick = () => { set(!on); if (on) document.getElementById('close').focus({ preventScroll: true }); };
+  document.getElementById('close').onclick = () => { set(false); open.focus({ preventScroll: true }); };
+  sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); open.focus({ preventScroll: true }); } });
+}
+
+/* 3. tuner: same maths as scripts/spring.mjs, sampled evenly */
+{ const $ = (i) => document.getElementById(i), at = (t, w, z) => { const d = w * Math.sqrt(1 - z * z); return z < 1 ? 1 - Math.exp(-z * w * t) * (Math.cos(d * t) + z * w / d * Math.sin(d * t)) : 1 - Math.exp(-w * t) * (1 + w * t); };
+  let css = '', side = 0, ani;
+  const update = () => {
+    const D = +$('d').value, B = +$('b').value, w = 2 * Math.PI / D, z = 1 - B; let T = 0, top = 0; for (let t = 0; t < 6; t += .002) { const e = at(t, w, z) - 1; if (Math.abs(e) > .002) T = t; top = Math.max(top, e); }
+    $('dOut').value = D.toFixed(2) + 's'; $('bOut').value = B.toFixed(2);
+    $('curve').setAttribute('d', 'M' + Array.from({ length: 121 }, (_, i) => `${i * 2.5} ${(150 - at(i / 120 * 1.4, w, z) * 110).toFixed(1)}`).join('L'));
+    const ease = `linear(${Array.from({ length: 41 }, (_, i) => i === 40 ? 1 : +at(i / 40 * T, w, z).toFixed(3)).join(', ')})`, ms = Math.round(T * 1000);
+    css = `--spring: ${ease};\n--spring-t: ${ms}ms;`; $('stat').value = `${ms}ms, overshoots ${(top * 100).toFixed(0)}%`; return { ease, ms };
+  };
+  const play = () => { const { ease, ms } = update(); side ^= 1; const w = $('rail').clientWidth - 32, now = getComputedStyle($('dot')).translate; ani?.cancel(); $('dot').style.translate = `${side * w}px 0`; if (!calm.matches) ani = $('dot').animate([{ translate: now === 'none' ? '0 0' : now }, { translate: `${side * w}px 0` }], { duration: ms, easing: ease }); };
+  $('d').oninput = $('b').oninput = play; update();
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(css); $('stat').value = 'Copied'; } catch { $('stat').value = 'Copy was blocked by the browser'; } };
+}
+</script>
+</body>
+</html>

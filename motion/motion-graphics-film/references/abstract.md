@@ -43,11 +43,16 @@ Learn the principle; never copy a named artist's picture or claim their style in
 
 ## Make it move
 
-These are design rules drawn from the stills, not yet proven in a finished film.
+`films/13-made-of-watching` uses the first three in the `tension` style. `cut`, `rhythm` and `gesture` haven't been tried in motion.
 
 - Move the force: planes slide and pivot, sheets part, the disturbance travels through the bands, the field turns.
 - Set up a steady state, disturb it, let it settle. Riley described her early work as repose, disturbance, repose.
 - Transform one composition into the next. A heavy arc can become an eyelid, so no cut is needed.
+- **Keep one cast.** Film 13 has two masses, two beams, a bar, ticks and a dot. They only change role: the hill becomes
+  the upper lid, climb marks become iris lines. The ending then feels earned.
+- Give every shape a track of poses that arrive on beats, and let the followed dot be moved by the shapes: it rolls on
+  one, slides down another, is thrown by a third. Check contact frame by frame; the bar first swung through the dot.
+- Let a camera crop in. The first pass had correct shapes, small and centred with empty margins.
 - For `gesture`, hold each drawing for two frames and keep the same seed, or the marks boil.
 
 ## Check

@@ -1,11 +1,11 @@
 ---
 name: motion-graphics-film
-description: "Make short motion-graphics films (5 to 15 seconds, 1080p, with synthesised sound) entirely in code, with no AI video generator, stock or connector. Use for brand films, product teasers, logo or tagline stings, kinetic type, cartoon or multi-style animation, liquid, smoke and material effects, and 2D-drawing-to-3D product films. Covers finding the idea, timing picture to sound, choosing a renderer (canvas, numpy, Blender through pip), modelling, checking and encoding, with a canvas motion kit and the source of twelve finished films."
+description: "Make short motion-graphics films (5 to 15 seconds, 1080p, with synthesised sound) entirely in code, with no AI video generator, stock or connector. Use for brand films, product teasers, logo or tagline stings, kinetic type, cartoon or multi-style animation, liquid, smoke and material effects, and 2D-drawing-to-3D product films. Covers finding the idea, timing picture to sound, choosing a renderer (canvas, numpy, Blender through pip), modelling, checking and encoding, with a canvas motion kit and the source of thirteen finished films."
 ---
 
 # Motion graphics film
 
-Everything here was learned by making twelve films. Each one's code is in `films/`; what it
+Everything here was learned by making thirteen films. Each one's code is in `films/`; what it
 taught is in `references/lessons.md`. Read that file before designing, and open the film
 closest to the job before writing code.
 
@@ -40,7 +40,7 @@ closest to the job before writing code.
 
 | The film is… | Use | Start from |
 |---|---|---|
-| Flat shapes, kinetic type, several scenes | Canvas 2D in headless Chromium, with `kit/motion.js` and `kit/render.cjs` | `films/12-never-looked-away` (uses the kit), `films/01-keep-moving`, `films/02-look-closer` |
+| Flat shapes, kinetic type, several scenes | Canvas 2D in headless Chromium, with `kit/motion.js` and `kit/render.cjs` | `films/13-made-of-watching` (abstract, no cuts), `films/12-never-looked-away` (both use the kit), `films/01-keep-moving`, `films/02-look-closer` |
 | Custom letters that act | Canvas, parametric letter skeletons | `films/06-ma` |
 | Painterly, texture, 2D cartoon, many styles | numpy + OpenCV, supersampled | `films/03-lang`, `films/09-change-state-cartoon`, `films/10-same-hero` |
 | Liquid, smoke, particles | numba simulation, then numpy | `films/08-change-state` |

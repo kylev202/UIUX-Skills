@@ -1,4 +1,4 @@
-# Lessons from twelve films
+# Lessons from thirteen films
 
 ## 1. Finding the idea
 1. Start from a truth, not an effect: "gentle can beat hard".
@@ -103,5 +103,5 @@ and [eye tracing](https://www.schoolofmotion.com/tutorials/eye-tracing-animation
 `charles/charles-launch-videos` (`grammar.md`, `cinematic.md`).
 
 ## Known limits
-Character acting is the weakest skill here. Eleven films are five seconds and one is fourteen; pacing over
+Character acting is the weakest skill here. Eleven films are five seconds and two are fourteen; pacing over
 30 seconds is untested. None was made for a real client brief.

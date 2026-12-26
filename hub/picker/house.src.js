@@ -1,0 +1,66 @@
+import {Scene,PerspectiveCamera,WebGLRenderer,Group,Mesh,BoxGeometry,CylinderGeometry,IcosahedronGeometry,SphereGeometry,PlaneGeometry,CircleGeometry,MeshStandardMaterial,MeshPhysicalMaterial,DirectionalLight,HemisphereLight,PointLight,Color,Vector3,Raycaster,Vector2,ACESFilmicToneMapping,CanvasTexture,RepeatWrapping,SRGBColorSpace} from 'three';
+const box=new BoxGeometry(1,1,1),M=(c,r=.8,o={})=>new MeshStandardMaterial({color:c,roughness:r,...o});
+// board texture, so timber reads as timber
+function boards(a,b,n,rep){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');for(let i=0;i<n;i++){const t=((i*37)%11)/11;x.fillStyle=i%2?a:b;x.fillRect(0,i*256/n,256,256/n);x.fillStyle=`rgba(0,0,0,${.03+t*.09})`;x.fillRect(0,i*256/n,256,256/n);for(let k=0;k<5;k++){x.fillStyle='rgba(60,30,10,.07)';x.fillRect((i*71+k*53)%256,i*256/n+k*3%(256/n),90,1)}x.fillStyle='rgba(0,0,0,.28)';x.fillRect(0,i*256/n,256,1);x.fillRect((i*97)%256,i*256/n,1,256/n)}const t=new CanvasTexture(c);t.wrapS=t.wrapT=RepeatWrapping;t.repeat.set(...rep);t.colorSpace=SRGBColorSpace;return t}
+export const ROOMS=[['living','Living room','6.1 × 4.4 m',0,[-1.9,1.0]],['kitchen','Kitchen','4.0 × 4.4 m',0,[3.1,1.0]],['bed','Main bedroom','5.1 × 4.4 m',1,[-2.4,1.0]],['bath','Bathroom','2.9 × 2.6 m',1,[3.6,-2.1]],['study','Study','4.9 × 4.4 m',1,[2.7,1.0]]];
+export function make(canvas,opt={}){
+ const R=new WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:!!opt.still});R.shadowMap.enabled=true;R.toneMapping=ACESFilmicToneMapping;
+ const S=new Scene,cam=new PerspectiveCamera(32,1,.1,120),pop=new Color(opt.pop||'#d4562a');
+ const wood=boards('#a9764a','#b98556',12,[1.4,1.4]),floorT=boards('#caa57a','#d6b48a',16,[2,2]);
+ const m={wall:M('#f1ece3',.9),inn:M('#faf7f1',.95),clad:M('#fff',.75,{map:wood}),floor:M('#fff',.55,{map:floorT}),dark:M('#2d2f33',.5),tile:M('#d9dedc',.4),grass:M('#6f9150',1),stone:M('#c9c4b8',.9),deck:M('#fff',.8,{map:wood}),cloth:M('#e9e3d8',1),pop:M(pop,.8),popd:M(pop.clone().multiplyScalar(.6),.8),oak:M('#b98a5a',.6),white:M('#ffffff',.5),leaf:M('#4f7a45',1,{flatShading:true}),leaf2:M('#678f4c',1,{flatShading:true}),bark:M('#6b513b',1),water:new MeshPhysicalMaterial({color:'#3fa9c4',roughness:.08,transparent:true,opacity:.86}),glass:new MeshPhysicalMaterial({color:'#a9c9d6',roughness:.05,transparent:true,opacity:.3,metalness:.1}),rug:M('#d8c3a5',1),steel:M('#b9bdc1',.3,{metalness:.6})};
+ const put=(g,mat,x,y,z,w,h,d,ry=0)=>{const b=new Mesh(box,mat);b.position.set(x,y+h/2,z);b.scale.set(w,h,d);b.rotation.y=ry;b.castShadow=mat!==m.glass;b.receiveShadow=true;g.add(b);return b};
+ const cyl=(g,mat,x,y,z,r,h,r2=r)=>{const b=new Mesh(new CylinderGeometry(r2,r,h,24),mat);b.position.set(x,y+h/2,z);b.castShadow=b.receiveShadow=true;g.add(b);return b};
+ // a wall along x or z with holes in it: [from,to,low,high]
+ const T=.18,H=2.7;const wall=(g,ax,at,a,b,holes=[],mat=m.wall)=>{const p=(s,e,lo,hi,mt=mat,t=T)=>{if(e-s<.01||hi-lo<.01)return;const c=(s+e)/2;ax=='x'?put(g,mt,c,lo,at,e-s,hi-lo,t):put(g,mt,at,lo,c,t,hi-lo,e-s)};let s=a;for(const[f,t,lo,hi,o]of holes){p(s,f,0,H);p(f,t,0,lo);p(f,t,hi,H);if(!o){p(f,t,lo,hi,m.glass,.04);const n=Math.max(1,Math.round((t-f)/1.4));for(let i=0;i<=n;i++){const q=f+(t-f)*i/n;p(q-.03,q+.03,lo,hi,m.dark,.09)}p(f,t,hi-.06,hi,m.dark,.09);p(f,t,lo,lo+.06,m.dark,.09)}s=t}p(s,b,0,H)};
+ const lot=new Group,G=new Group,U=new Group,Rf=new Group;S.add(lot,G,U,Rf);
+ // garden
+ const disc=new Mesh(new CylinderGeometry(11.4,11.1,.5,80),m.grass);disc.position.y=-.33;disc.receiveShadow=true;lot.add(disc);
+ put(lot,m.stone,0,-.1,.2,11.6,.14,8.6);put(lot,m.deck,-1.4,-.06,5.0,8.6,.14,2.6);
+ put(lot,m.stone,-2.2,-.12,7.7,6.8,.16,2.7);put(lot,m.water,-2.2,-.05,7.7,6.2,.12,2.1);
+ for(let i=0;i<5;i++)put(lot,m.stone,4.2,-.08,5.2+i*.95,1.5,.09,.68);
+ const tree=(x,z,s)=>{cyl(lot,m.bark,x,-.1,z,.12*s,1.7*s,.08*s);for(const[a,b,c,r,k]of[[0,2.4,0,1.05,0],[.55,2,.3,.75,1],[-.5,2.05,-.25,.8,1],[.1,3.1,-.1,.7,0]]){const l=new Mesh(new IcosahedronGeometry(r*s,2),k?m.leaf2:m.leaf);l.position.set(x+a*s,b*s,z+c*s);l.castShadow=true;lot.add(l)}};
+ tree(-8.4,-2.4,1.15);tree(7.9,-3.6,1.3);tree(8.4,3.2,.8);tree(-7.7,4.2,.75);tree(-3,-6.9,1);
+ for(let i=0;i<7;i++){const l=new Mesh(new IcosahedronGeometry(.42+.08*(i%3),2),i%2?m.leaf:m.leaf2);l.position.set(6.6+(i%2)*.4,.2,-2+i*.75);l.castShadow=true;lot.add(l)}
+ for(const x of[-4.5,-3.2]){put(lot,m.oak,x,.06,5.2,.72,.2,1.7);put(lot,m.cloth,x,.26,5.3,.66,.1,1.45);const b=put(lot,m.cloth,x,.36,4.6,.66,.08,.6);b.rotation.x=.7}
+ // ground floor: living and kitchen at the front, hall behind
+ put(G,m.floor,0,0,0,10.6,.08,7);
+ wall(G,'x',3.41,-5.3,5.3,[[-4.8,.9,.05,2.45],[1.9,4.8,.95,2.3]]);wall(G,'x',-3.41,-5.3,5.3,[[-.4,.8,.05,2.2],[2.6,4.2,1.2,2.2]]);wall(G,'z',-5.21,-3.4,3.4,[[-.4,2.6,.6,2.3]]);wall(G,'z',5.21,-3.4,3.4,[[-.2,2.2,1,2.3]]);
+ wall(G,'x',-1.2,-5.3,5.3,[[-1.4,.2,0,2.25,1],[2,3,0,2.2,1]],m.inn);wall(G,'z',1.1,-1.2,3.4,[[.3,2.5,0,2.3,1]],m.inn);
+ put(G,m.pop,.2,.05,-3.41,1.1,2.1,.12);
+ put(G,m.rug,-2.3,.08,1.1,3.6,.03,2.5);put(G,m.cloth,-2.3,.12,-.35,2.9,.42,.95);put(G,m.cloth,-2.3,.5,-.75,2.9,.5,.25);for(const x of[-3.7,-.9])put(G,m.cloth,x,.12,-.35,.25,.62,.95);for(const[x,q]of[[-3.2,m.pop],[-2.5,m.popd],[-1.4,m.pop]])put(G,q,x,.56,-.5,.46,.38,.16,.15);
+ put(G,m.oak,-2.3,.32,1.2,1.4,.07,.75);for(const[a,b]of[[-.6,-.3],[.6,-.3],[-.6,.3],[.6,.3]])put(G,m.dark,-2.3+a,.08,1.2+b,.05,.26,.05);cyl(G,m.white,-2,.39,1.2,.1,.2,.13);
+ put(G,m.pop,-4.4,.12,2.1,.85,.42,.85,.7);put(G,m.pop,-4.62,.5,2.3,.8,.5,.2,.7+1.57);cyl(G,m.dark,-4.7,.08,-.7,.16,.04);cyl(G,m.dark,-4.7,.1,-.7,.02,1.5);cyl(G,m.cloth,-4.7,1.5,-.7,.27,.32,.19);
+ cyl(G,m.white,.5,.08,2.8,.2,.4,.25);for(let i=0;i<4;i++){const l=new Mesh(new IcosahedronGeometry(.27,1),m.leaf);l.position.set(.5+Math.sin(i*2)*.17,.75+i*.2,2.8+Math.cos(i*2)*.17);l.castShadow=true;G.add(l)}
+ put(G,m.dark,3.2,.08,-.8,3.7,.86,.62);put(G,m.white,3.2,.94,-.8,3.75,.06,.66);put(G,m.steel,4.6,.08,-.8,.8,2,.68);put(G,m.steel,2.6,.4,-.48,.6,.45,.03);put(G,m.oak,2.8,1.6,-1,2.2,.06,.28);for(let i=0;i<5;i++)cyl(G,i%2?m.pop:m.white,2+i*.38,1.66,-1,.06,.16+.05*(i%3));
+ put(G,m.oak,3.2,.08,.85,2.3,.86,.85);put(G,m.white,3.2,.94,.85,2.45,.07,1);for(const x of[2.4,3.2,4]){cyl(G,m.pop,x,.6,1.65,.18,.07);cyl(G,m.dark,x,.08,1.65,.02,.52);cyl(G,m.dark,x,.08,1.65,.15,.03)}for(const x of[2.7,3.7]){cyl(G,m.dark,x,2,.85,.01,.7);cyl(G,m.pop,x,1.78,.85,.2,.22,.07)}
+ for(let i=0;i<12;i++)put(G,m.oak,-4.9+i*.26,.08+i*.21,-2.6,.28,.08,1.2);
+ // first floor
+ U.position.y=H;put(U,m.floor,0,0,0,10.9,.16,7.2);const W=(...a)=>wall(U,...a);
+ W('x',3.51,-5.45,5.45,[[-4.6,-.6,.5,2.35],[.9,4.5,.9,2.35]],m.clad);W('x',-3.51,-5.45,5.45,[[-2.2,.4,.9,2.2],[3.2,4.4,1.3,2.2]],m.clad);W('z',-5.36,-3.5,3.5,[[-.2,2.4,.8,2.3]],m.clad);W('z',5.36,-3.5,3.5,[[.3,2.4,.9,2.3]],m.clad);
+ W('x',-1.2,-5.3,5.3,[[-1.2,-.2,.1,2.2,1],[.7,1.7,.1,2.2,1]],m.inn);W('z',.15,-1.2,3.4,[],m.inn);W('z',2.1,-3.4,-1.2,[[-2.9,-2,.1,2.2,1]],m.inn);
+ put(U,m.rug,-2.7,.16,1.3,3.6,.03,2.4);put(U,m.oak,-2.7,.16,.4,2.1,.28,2.3);put(U,m.white,-2.7,.44,.45,2,.24,2.15);put(U,m.pop,-2.7,.5,1.0,2.06,.2,1.2);put(U,m.oak,-2.7,.16,-.86,2.5,1.1,.12);for(const x of[-3.2,-2.2]){const q=put(U,m.white,x,.68,-.45,.72,.16,.42);q.rotation.x=.25}for(const x of[-4.15,-1.25]){put(U,m.oak,x,.16,-.65,.5,.48,.42);cyl(U,m.white,x,.64,-.65,.08,.16);cyl(U,m.cloth,x,.8,-.65,.17,.2,.12)}
+ put(U,m.oak,-.35,.16,1.9,.55,2,1.6);
+ put(U,m.oak,2.9,.82,-.65,2,.06,.75);for(const x of[2,3.8])put(U,m.dark,x,.16,-.65,.05,.68,.6);put(U,m.dark,2.9,1,-.85,.8,.46,.04);put(U,m.pop,2.9,.5,.2,.5,.1,.5);put(U,m.pop,2.9,.6,.45,.5,.5,.07);cyl(U,m.dark,2.9,.16,.2,.03,.36);put(U,m.oak,.42,.16,1.5,.36,2,2.6);for(let i=0;i<4;i++)for(let j=0;j<8;j++)put(U,[m.pop,m.white,m.dark,m.cloth,m.popd][(i*3+j)%5],.52,.3+i*.46,.4+j*.29,.24,.24+.05*((i+j)%3),.1);
+ put(U,m.rug,3.1,.16,1.6,2.4,.03,1.8);put(U,m.cloth,4.4,.19,1.7,.9,.4,1.7);put(U,m.cloth,4.8,.5,1.7,.25,.5,1.7);
+ put(U,m.tile,3.72,.165,-2.3,3.1,.02,2.1);put(U,m.white,4.75,.17,-2.35,.8,.55,1.75);put(U,m.water,4.75,.68,-2.35,.6,.05,1.5);put(U,m.oak,3.2,.17,-1.5,1.3,.75,.45);put(U,m.white,3.2,.92,-1.5,1.34,.08,.48);put(U,m.white,2.6,.17,-3,.42,.42,.55);
+ // roof
+ Rf.position.y=H*2;put(Rf,m.dark,0,0,.1,12,.2,8.3);put(Rf,m.stone,0,.2,.1,11.7,.06,8);put(Rf,m.dark,2.4,.24,-.6,2.6,.08,1.7);put(Rf,m.dark,-1.2,.24,-.6,2.6,.08,1.7);put(Rf,m.wall,-4.4,.2,-2,.9,1,.7);
+ // light
+ const sun=new DirectionalLight('#fff',3);sun.castShadow=true;sun.shadow.mapSize.set(opt.still?2048:1536,opt.still?2048:1536);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:60});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;S.add(sun);const sky=new HemisphereLight('#cfe4f5','#8a8a6a',1.3);S.add(sky);
+ const lamps=[[-2.3,2.1,1,G],[3.2,2,.9,G],[-2.7,2,.6,U],[2.9,2,.6,U]].map(([x,y,z,g])=>{const l=new PointLight('#ffb765',0,6.5,1.5);l.position.set(x,y,z);g.add(l);return l});
+ let hour=opt.hour??14,mode='out',room=null,ang=opt.ang??-.62,vel=0,want={r:26,h:.36,y:2.2,x:0,z:0},cur={...want},lift=[0,0],dirty=true,dead=false,raf=0,last=0,idle=opt.spin!==false;
+ const C=(a,b,t)=>new Color(a).lerp(new Color(b),t);
+ function light(){const t=(hour-6)/14,el=Math.sin(Math.PI*Math.min(1,Math.max(0,t))),a=-1.9+t*3.4,night=Math.max(0,Math.min(1,(hour-18.2)/1.8));sun.position.set(Math.sin(a)*22,4+el*21,Math.cos(a)*16);sun.color.copy(C('#ff9a4d','#fff3df',Math.min(1,el*1.7)));sun.intensity=(1.2+2.4*el)*(1-night*.93);sky.intensity=1.45-night*1.0;sky.color.copy(C('#d6e8f6','#5a6fb4',night));lamps.forEach(l=>l.intensity=2+night*26);R.toneMappingExposure=1.02+night*.12;dirty=true}
+ function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return false;const k=opt.scale||Math.min(devicePixelRatio||1,opt.max||1.6),W=Math.round(w*k),H=Math.round(h*k);if(canvas.width!=W||canvas.height!=H){R.setSize(W,H,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true}return true}
+ function target(){const p=ROOMS.find(q=>q[0]==room),wide=Math.min(1.35,Math.max(.62,cam.aspect));if(p)want={r:13.5/Math.pow(wide,.55),h:.86,y:p[3]?3.1:.4,x:p[4][0],z:p[4][1]};else want=mode=='out'?{r:cam.aspect>1.2?31:32/wide,h:.33,y:cam.aspect>1.2?3.3:2.6,x:0,z:.8}:{r:cam.aspect>1.2?25:26/wide,h:.8,y:mode=='up'?3:.4,x:0,z:.2}}
+ function frame(t){if(dead)return;raf=requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(!canvas.isConnected)return api.stop();if(!canvas.offsetParent||document.hidden||!api.seen)return;if(!size())return;step(dt)}
+ function step(dt){target();if(idle&&!api.hold)ang+=dt*.1,dirty=true;if(Math.abs(vel)>.0004){ang+=vel;vel*=.93;dirty=true}
+  const k=1-Math.exp(-dt*4.6);for(const q in want){const d=want[q]-cur[q];if(Math.abs(d)>.002){cur[q]+=d*k;dirty=true}}
+  const L=[mode=='down'?1:0,mode!='out'?1:0];for(const i of[0,1]){const d=L[i]-lift[i];if(Math.abs(d)>.001){lift[i]+=d*k;dirty=true}else lift[i]=L[i]}
+  U.position.y=H+lift[0]*lift[0]*15;Rf.position.y=H*2+Math.max(lift[1]*lift[1],lift[0]*lift[0]*1.2)*15;U.visible=lift[0]<.93;Rf.visible=lift[1]<.93;
+  if(dirty){const r=cur.r,e=cur.h;cam.position.set(cur.x+Math.sin(ang)*Math.cos(e)*r,cur.y+Math.sin(e)*r,cur.z+Math.cos(ang)*Math.cos(e)*r);cam.lookAt(cur.x,cur.y,cur.z);R.render(S,cam);dirty=false}}
+ let px=null,py=0,moved=0;const down=e=>{px=e.clientX;py=e.clientY;moved=0;idle=false},move=e=>{if(px===null)return;const d=(e.clientX-px)/Math.max(200,canvas.getBoundingClientRect().width);moved+=Math.abs(e.clientX-px);ang-=d*4;vel=-d*2;px=e.clientX;dirty=true},up=e=>{if(px!==null&&moved<6&&e.type=='pointerup'&&mode!='out'){const b=canvas.getBoundingClientRect(),q=new Raycaster;q.setFromCamera(new Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);const y=mode=='up'?H+.2:.1,o=q.ray.origin,d=q.ray.direction,t=(y-o.y)/d.y,x=o.x+d.x*t,z=o.z+d.z*t;let best=null,bd=9;for(const p of ROOMS)if(p[3]==(mode=='up'?1:0)){const s=Math.hypot(x-p[4][0],z-p[4][1]);if(s<bd){bd=s;best=p[0]}}if(best&&bd<3.4)opt.pick?.(best)}px=null};
+ if(!opt.still){canvas.style.touchAction='pan-y';canvas.addEventListener('pointerdown',down);addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+ const api={seen:true,hold:false,set(o){if('hour'in o){hour=o.hour;light()}if('mode'in o){mode=o.mode;room=null;dirty=true}if('room'in o){room=o.room;const p=ROOMS.find(q=>q[0]==room);if(p){mode=p[3]?'up':'down';idle=false}dirty=true}if('ang'in o){ang=o.ang;dirty=true}},turn(d){vel=d*.05;idle=false},stop(){dead=true;cancelAnimationFrame(raf);io?.disconnect();removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);R.dispose();R.forceContextLoss()},
+  still(w,h,o={}){canvas.width=w;canvas.height=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();api.set(o);target();cur={...want};lift=[mode=='down'?1:0,mode!='out'?1:0];dirty=true;idle=false;step(.001);return canvas.toDataURL('image/webp',.86)}};
+ const io=opt.still||!('IntersectionObserver'in window)?null:new IntersectionObserver(e=>api.seen=e.at(-1).isIntersecting);io?.observe(canvas);light();if(!opt.still)raf=requestAnimationFrame(frame);return api}

@@ -147,7 +147,13 @@ export function collectSkills(ROOT) {
 
 /* ---------- page shell ---------- */
 const FONT = 'templates/website-library/08-torsa-pilates/fonts/instrument-sans-latin-wght-normal.woff2';
-export function shell({ title, description, depth, body, extraHead = '' }) {
+// What a tab, a phone's home screen and a shared link show. gallery.html gets the same lines from hub/build.mjs.
+const SITE_URL = 'https://kylev202.github.io/UIUX-Skills/';
+export const share = ({ title, description, up = '', url }) => `<link rel="canonical" href="${esc(url)}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description).slice(0, 200)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${SITE_URL}picker/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="${up}picker/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}picker/icon-180.png">
+`;
+export function shell({ title, description, depth, body, page, extraHead = '' }) {
   const up = '../'.repeat(depth);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -156,14 +162,14 @@ export function shell({ title, description, depth, body, extraHead = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description).slice(0, 300)}">
-<link rel="stylesheet" href="${up}hub/library.css">
+${share({ title, description, up, url: SITE_URL + (page || '') })}<link rel="stylesheet" href="${up}hub/library.css">
 <link rel="alternate" type="application/json" href="${up}library.json" title="Library index for agents">
 ${extraHead}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <a class="mark" href="${up}index.html"><span aria-hidden="true">UI</span>UIUX Skills library</a>
-  <nav aria-label="Site"><a href="${up}index.html">Shelves</a><a href="${up}gallery.html">Gallery</a><a href="${up}icons.html">Icons</a><a href="${up}agents.md">For agents</a><a href="${up}library.json">library.json</a></nav>
+  <a class="mark" href="${up}library.html"><span aria-hidden="true">UI</span>Library</a>
+  <nav aria-label="Site"><a href="${up}gallery.html">Websites</a><a href="${up}icons.html">Icons</a><a href="${up}library.html#guides">Guides</a><a class="find" href="${up}index.html">Find your website</a></nav>
 </header>
 ${body}
 <script>
@@ -214,62 +220,80 @@ export function buildLibrary({ ROOT, OUT, REPO, BRANCH, SITE }) {
       const h1 = (body.match(/^#\s+(.+)$/m) || [])[1];
       const docTitle = doc === sk.entry ? (h1 ? h1.replace(/[`*]/g, '') : sk.name) : (h1 ? h1.replace(/[`*]/g, '') : basename(doc, '.md'));
       const shelf = shelves.find(s => s.items.includes(sk.path));
-      const nav = all.map(d => `<li><a href="${up}${pageOf(sk.path, d)}"${d === doc ? ' aria-current="page"' : ''}>${esc(d === sk.entry ? (sk.isSkill ? 'SKILL.md' : 'README.md') : d.replace(/\.md$/, ''))}</a></li>`).join('');
+      const nav = all.map(d => `<li><a href="${up}${pageOf(sk.path, d)}"${d === doc ? ' aria-current="page"' : ''}>${esc(d === sk.entry ? 'Start here' : d.replace(/\.md$/, ''))}</a></li>`).join('');
       const agentLine = `Read ${srcRel} from ${REPO} (raw: ${RAW}${srcRel}) and follow it.`;
       const bodyHtml = `
 <div class="doc">
   <aside class="side" aria-label="${esc(sk.name)} documents">
-    <p class="crumb"><a href="${up}index.html#${shelf ? shelf.id : ''}">${esc(shelf ? shelf.title : 'Library')}</a></p>
+    <p class="crumb"><a href="${up}library.html#${shelf ? shelf.id : 'guides'}">${esc(shelf ? shelf.title : 'Library')}</a></p>
     <p class="skill-name">${esc(sk.name)}</p>
-    <p class="skill-path"><code>${esc(sk.path)}</code></p>
-    <ol class="docs">${nav}</ol>
+    ${all.length > 1 ? `<details class="pages" open><summary>${all.length} pages</summary><ol class="docs">${nav}</ol></details><script>if (innerWidth < 821) document.querySelector('.pages').open = false</script>` : ''}
   </aside>
   <main id="main" class="prose">
-    <div class="doc-meta"><span>${esc(srcRel)}</span><span class="acts"><a href="${GH}${srcRel}" rel="noopener">GitHub</a><a href="${RAW}${srcRel}" rel="noopener">Raw</a><button type="button" data-copy="${esc(agentLine)}">Copy for agent</button></span></div>
+    <div class="doc-meta"><span>${esc(sk.name)}</span><span class="acts"><button type="button" data-copy="${esc(agentLine)}">Copy for Claude</button></span></div>
     ${doc === sk.entry && fm.description ? (/<\/h1>/.test(html) ? html.replace(/<\/h1>/, `</h1>\n<p class="lede">${esc(fm.description)}</p>`) : `<p class="lede">${esc(fm.description)}</p>\n${html}`) : html}
   </main>
-  ${toc.length > 2 ? `<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${toc.map(t => `<li class="l${t.lvl}"><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></nav>` : '<div></div>'}
+  ${toc.length > 2 ? `<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${toc.map(t => `<li class="l${t.lvl}"><a href="#${t.id}">${esc(t.text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))}</a></li>`).join('')}</ol></nav>` : '<div></div>'}
 </div>`;
       mkdirSync(join(OUT, dirname(outRel)), { recursive: true });
-      writeFileSync(join(OUT, outRel), shell({ title: `${docTitle} · ${sk.name} · UIUX Skills library`, description: fm.description || `${sk.path}/${doc}`, depth, body: bodyHtml }));
+      writeFileSync(join(OUT, outRel), shell({ title: `${docTitle} · ${sk.name} · Library`, description: fm.description || `${sk.path}/${doc}`, depth, page: outRel, body: bodyHtml, extraHead: `<link rel="alternate" type="text/markdown" href="${RAW}${srcRel}">\n` }));
       docPages.push({ skill: sk.path, doc, page: outRel, source: srcRel, raw: RAW + srcRel });
     }
   }
 
   /* home: the shelves */
   const countDocs = sk => 1 + sk.docs.length;
-  const shelfHtml = shelves.map((s, n) => {
+  const shown = shelves.filter(s => s.items.some(x => typeof x === 'string'));
+  const shelfHtml = shown.map((s, n) => {
     const rows = s.items.map(x => {
-      if (typeof x !== 'string') return `<li class="row gap"><span class="r-name">${esc(x.gap)}</span><span class="r-path">not written yet</span><span class="r-desc">${esc(x.note)}</span><span class="r-docs"></span></li>`;
+      if (typeof x !== 'string') return ''; // parts nobody has written yet: agents find them in library.json
       const sk = byPath.get(x); if (!sk) return '';
-      return `<li class="row" data-q="${esc((sk.path + ' ' + sk.description).toLowerCase())}"><a class="r-name" href="${pageOf(sk.path, sk.entry)}">${esc(sk.name)}</a><span class="r-path">${esc(sk.group)}${sk.isSkill ? '' : ' · reference'}</span><span class="r-desc">${esc(sk.description.replace(/\s+/g, ' ').slice(0, 260))}${sk.description.length > 260 ? '…' : ''}</span><span class="r-docs">${countDocs(sk)} ${countDocs(sk) === 1 ? 'doc' : 'docs'}</span></li>`;
+      return `<li class="row" data-q="${esc((sk.path + ' ' + sk.description).toLowerCase())}"><a class="r-name" href="${pageOf(sk.path, sk.entry)}">${esc(sk.name)}</a><span class="r-desc">${esc(sk.description.replace(/\s+/g, ' ').slice(0, 260))}${sk.description.length > 260 ? '…' : ''}</span><span class="r-docs">${countDocs(sk)} ${countDocs(sk) === 1 ? 'page' : 'pages'}</span></li>`;
     }).join('');
     return `<section class="shelf" id="${s.id}" aria-labelledby="h-${s.id}"><div class="shelf-head"><span class="no">${String(n + 1).padStart(2, '0')}</span><div><h2 id="h-${s.id}">${esc(s.title)}</h2><p>${esc(s.blurb)}</p></div></div><ul class="rows">${rows}</ul></section>`;
   }).join('\n');
-  const gaps = shelves.flatMap(s => s.items.filter(x => typeof x !== 'string')).length;
-  const home = shell({ title: 'UIUX Skills library', depth: 0,
-    description: `A reference library for AI agents and designers: ${skills.length} design and front-end skills with ${docPages.length} documents, shelved in the order a website gets made.`,
-    body: `
+  // The library's front door: everything in one search, six doors, then the guides on their shelves.
+  // Written last, because the pictures on the doors can be thumbnails the build has just made.
+  const writeHome = ({ items, iconCount, iconSvgs }) => {
+    const of = g => items.filter(i => i.group === g), pic = l => l.filter(i => i.thumb).slice(0, 3).map(i => `<img src="${esc(i.thumb)}" alt="" loading="lazy">`).join('');
+    const pick = (g, names) => { const l = of(g), first = names.map(n => l.find(i => i.id.endsWith(n))).filter(Boolean); return [...first, ...l.filter(i => !first.includes(i))]; };
+    const door = (cls, href, name, n, line, art) => `<li><a class="door ${cls}" href="${href}"><span class="art" aria-hidden="true">${art}</span><b>${name}</b><span>${line.replace('#', n)}</span></a></li>`;
+    const doors = [
+      door('wide', 'gallery.html#/show/Websites', 'Websites', of('Websites').length, '# finished ones to click through', ['13-hem', '15-twelve-eighty', '03-mossa'].map(n => `<img src="picker/pic/lib-${n}.webp" alt="">`).join('')),
+      door('', 'gallery.html#/show/Templates', 'Templates', of('Templates').length, '#, from posters to dashboards', pic(pick('Templates', ['magazine-poster', 'dashboard', 'simple-deck']))),
+      door('', 'gallery.html#/show/Effects', 'Effects', of('Effects').length, '# moving parts to try', pic(pick('Effects', ['tab-bars', 'juice', 'fab-and-menus']))),
+      door('', 'gallery.html#/show/Backgrounds', 'Backgrounds', of('Backgrounds').length, '# pictures to put words on', pic(of('Backgrounds'))),
+      door('ic', 'icons.html', 'Icons', iconCount, '# to search and copy', iconSvgs.join('')),
+      door('gd', '#guides', 'Guides', skills.length, '# on how good websites get made', '<i></i><i></i><i></i>')].join('');
+    const index = [...items.map(i => [i.title, i.group.replace(/s$/, ''), i.group === 'Websites' && i.entry ? i.entry : 'gallery.html#/view/' + encodeURIComponent(i.id), `${i.category} ${i.subtitle || ''} ${i.description} ${i.tags || ''}`.toLowerCase().slice(0, 260)]),
+      ...shown.flatMap(s => s.items.filter(x => typeof x === 'string' && byPath.get(x)).map(x => { const k = byPath.get(x); return [k.name, 'Guide', pageOf(k.path, k.entry), (s.title + ' ' + k.description).toLowerCase().slice(0, 260)]; }))];
+    writeFileSync(join(OUT, 'library.html'), shell({ title: 'Browse the library', depth: 0, page: 'library.html',
+      description: `${of('Websites').length} finished websites, ${of('Templates').length} templates, ${of('Effects').length} effects, ${iconCount} icons and ${skills.length} guides on how good websites get made.`,
+      body: `
 <main id="main" class="home">
   <div class="intro">
-    <p class="kicker">Reference library · ${skills.length} skills · ${docPages.length} documents · updated ${new Date().toISOString().slice(0, 10)}</p>
-    <h1>Everything a website needs, shelved in the order it gets made.</h1>
-    <p>Each entry is a skill an agent can load: its <code>SKILL.md</code> and every reference doc, readable here. The production shelves were researched from primary sources and record what changed recently, so an agent checks instead of guessing. Shelves marked <em>not written yet</em> are the parts of a real stack this library doesn't cover.</p>
-    <div class="tools"><label class="search"><span class="vh">Filter skills</span><input id="q" type="search" placeholder="Filter: tokens, wcag, motion, next.js…" autocomplete="off"></label>
-    <a class="pill" href="gallery.html">Template gallery</a><a class="pill" href="icons.html">Icons</a><a class="pill" href="library/production/launch-checklist/SKILL.html">Launch checklist</a></div>
+    <h1>Browse the library</h1>
+    <p>Open anything and try it. Everything here is free to look through.</p>
+    <label class="search"><span class="vh">Search the library</span><input id="q" type="search" placeholder="Search: florist, menu, poster, color" autocomplete="off"></label>
+    <p class="vh" id="found" role="status"></p>
   </div>
-  <nav class="shelf-index" aria-label="Shelves"><ol>${shelves.map((s, n) => `<li><a href="#${s.id}"><span>${String(n + 1).padStart(2, '0')}</span>${esc(s.title)}</a></li>`).join('')}</ol><p>${gaps} gaps listed</p></nav>
-  <div class="shelves">${shelfHtml}</div>
+  <ul class="hits" id="hits" hidden></ul>
+  <ul class="doors" id="doors">${doors}</ul>
+  <section class="guides" id="guides" aria-labelledby="h-guides"><h2 id="h-guides">Guides</h2><p>Claude reads these while it builds. They are written for it, so some get technical.</p>
+  <div class="shelves">${shelfHtml}</div></section>
 </main>
 <script>
-const q = document.getElementById('q');
-q.addEventListener('input', () => { const w = q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);
-  document.querySelectorAll('.row').forEach(r => { r.hidden = w.length && !(r.dataset.q && w.every(x => r.dataset.q.includes(x))); });
-  document.querySelectorAll('.shelf').forEach(s => { s.hidden = w.length && !s.querySelector('.row:not([hidden])'); }); });
+const ALL = ${JSON.stringify(index).replace(/</g, '\\u003c')}, $ = s => document.getElementById(s), h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+$('q').addEventListener('input', () => { const w = $('q').value.trim().toLowerCase().split(/\\s+/).filter(Boolean), on = w.length > 0;
+  $('hits').hidden = !on; $('doors').hidden = $('guides').hidden = on; if (!on) { $('found').textContent = ''; return; }
+  const score = x => { const t = x[0].toLowerCase(); return w.every(v => (t + ' ' + x[1].toLowerCase() + ' ' + x[3]).includes(v)) ? 1 + w.filter(v => t.includes(v)).length * 2 + (x[1] === 'Guide' ? 0 : 1) : 0; };
+  const l = ALL.map(x => [score(x), x]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 60);
+  $('found').textContent = l.length + ' found';
+  $('hits').innerHTML = l.map(([, x]) => '<li><a href="' + h(x[2]) + '"><b>' + h(x[0]) + '</b><span>' + h(x[1]) + '</span></a></li>').join('') || '<li class="none">Nothing for that word. Try a simpler one, like shop or menu.</li>'; });
 if (/^#\\/view\\//.test(location.hash)) location.replace('gallery.html' + location.hash);
-</script>` });
-  writeFileSync(join(OUT, 'index.html'), home);
+</script>` }));
+  };
   writeFileSync(join(OUT, 'library.json'), JSON.stringify({ name: 'UIUX Skills library', repo: REPO, branch: BRANCH, site: SITE, generatedAt: new Date().toISOString(),
     shelves: shelves.map(s => ({ id: s.id, title: s.title, blurb: s.blurb, items: s.items.map(x => typeof x === 'string' ? { skill: x, description: byPath.get(x)?.description || '', page: byPath.get(x) ? pageOf(x, byPath.get(x).entry) : null, docs: byPath.get(x) ? [byPath.get(x).entry, ...byPath.get(x).docs].map(d => ({ doc: d, page: pageOf(x, d), raw: RAW + x + '/' + d })) : [] } : { gap: x.gap, note: x.note }) })) }, null, 2));
-  return { skills, shelves, docPages, warn };
+  return { skills, shelves, docPages, warn, writeHome };
 }

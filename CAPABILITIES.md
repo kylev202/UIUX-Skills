@@ -108,8 +108,10 @@ checks the live state, so stale notes get caught.
 
 ## 7. A library it can read and navigate
 
-- **The hub** (https://kylev202.github.io/UIUX-Skills/): every skill and reference doc as a readable
-  page, shelved in the order a site gets built. Shelves that are still gaps are marked as gaps.
+- **The website picker** (https://kylev202.github.io/UIUX-Skills/): 27 working example websites for nine kinds
+  of business. People choose, try, and copy instructions for Claude.
+- **The library** (`library.html`): one search over everything, and every skill and reference doc as a readable
+  page, shelved in the order a site gets built. Gaps are listed in `library.json`.
 - **Machine-readable indexes**: `library.json`, `manifest.json`, `llms.txt` and `agents.md`, so an
   agent can find the right doc without crawling.
 - **The gallery** (`gallery.html`): previews every template, website, effect and background.
@@ -119,7 +121,7 @@ checks the live state, so stale notes get caught.
 
 ## What it doesn't give yet
 
-These are marked *not written yet* on the hub:
+These are listed as gaps in `library.json`:
 
 - a component kit (shadcn 4 / Base UI / React Aria);
 - forms and data states;

@@ -22,10 +22,11 @@ or `/plugin install charles@uiux-skills`. Pick one way to install: a skill insta
 **Before committing:** `node scripts/check.mjs` checks frontmatter, links, README coverage, the
 plugin list, and that `.claude/skills/unslop` still matches `core-design/unslop`.
 
-**Hub:** https://kylev202.github.io/UIUX-Skills/ is a library: every skill and reference doc, readable
-and arranged by stack layer, with the gallery that previews every template, website, motion
-effect and background. Each website opens as the real site, exactly as built. Agents read `manifest.json`, `llms.txt` and `agents.md`
-there. It rebuilds from `hub/` on every push to `main`.
+**Website:** https://kylev202.github.io/UIUX-Skills/ helps anyone who wants a website. The main page has two
+ways in: **find your website** (pick what it's for, a style, colors and pages, try it, then copy the
+instructions for Claude) and **the library** (`library.html`: one search over every website, template, effect,
+background, icon and guide). Agents read `library.json`, `manifest.json`, `llms.txt` and `agents.md` there.
+It rebuilds from `hub/` on every push to `main`; the picker is `hub/picker/`.
 
 ---
 

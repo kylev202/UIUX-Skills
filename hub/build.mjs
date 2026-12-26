@@ -2,8 +2,9 @@
 // hub/build.mjs: builds the all-in-one template hub into _site/ (deployed to GitHub Pages by
 // .github/workflows/hub.yml on every push to main).
 //
-// The front page is the library (hub/library.mjs): every skill and reference doc as a readable
-// page, on the shelves in hub/shelves.json. The template gallery is gallery.html.
+// The front page (index.html) is the website picker, from hub/picker/. The library is library.html
+// (hub/library.mjs): one search over everything, and every skill and reference doc as a readable page,
+// on the shelves in hub/shelves.json. Websites, templates, effects and backgrounds are in gallery.html.
 //
 // The icon browser is icons.html (hub/icons.html, with the data from core-design/icon-library).
 //
@@ -14,12 +15,15 @@
 //   templates/website-library/backgrounds/index.json  -> Backgrounds
 //
 // Usage: node hub/build.mjs [--thumbs] [--out _site]
+//   --thumbs-from <dir>  reuse thumbnails from an earlier build (quick local rebuilds)
 //   --thumbs  render a thumbnail for every page without one (needs Playwright + Chromium)
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync, cpSync, rmSync, copyFileSync } from 'node:fs';
 import { join, dirname, relative, resolve, basename, extname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { gunzipSync } from 'node:zlib';
+import { buildPicker } from './picker/build.mjs';
 import { createRequire } from 'node:module';
-import { buildLibrary, shell } from './library.mjs';
+import { buildLibrary, shell, share } from './library.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -134,10 +138,13 @@ const manifest = { name: 'UIUX Skills hub', repo: REPO, branch: BRANCH, site: SI
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 for (const p of ['templates', 'core-design/unslop/references/library/components/effects']) cpSync(join(ROOT, p), join(OUT, p), { recursive: true, filter: s => !/\/(\.unslop|node_modules)(\/|$)/.test(s) });
 mkdirSync(join(OUT, 'hub', 'thumbs'), { recursive: true });
-copyFileSync(join(ROOT, 'hub', 'index.html'), join(OUT, 'gallery.html')); copyFileSync(join(ROOT, 'hub', 'library.css'), join(OUT, 'hub', 'library.css')); copyFileSync(join(ROOT, 'hub', 'AGENTS.md'), join(OUT, 'agents.md'));
+{ const g = read(join(ROOT, 'hub', 'index.html')); const of = re => g.match(re)[1]; writeFileSync(join(OUT, 'gallery.html'), g.replace('</title>', '</title>\n' + share({ title: of(/<title>(.*?)</), description: of(/name="description" content="(.*?)"/), url: SITE + 'gallery.html' }))); } copyFileSync(join(ROOT, 'hub', 'library.css'), join(OUT, 'hub', 'library.css')); copyFileSync(join(ROOT, 'hub', 'AGENTS.md'), join(OUT, 'agents.md'));
 writeFileSync(join(OUT, '.nojekyll'), '');
 
-/* library: skills and docs as pages; writes index.html and library.json */
+/* main page: the website picker */
+buildPicker({ OUT, SITE });
+
+/* library: skills and docs as pages, and library.json; library.html is written last */
 const lib = buildLibrary({ ROOT, OUT, REPO, BRANCH, SITE });
 warn.push(...lib.warn);
 
@@ -148,10 +155,12 @@ const iconCount = iconSets.reduce((n, s) => n + s.count, 0).toLocaleString('en')
 cpSync(join(IC, 'data'), join(OUT, 'hub', 'icons'), { recursive: true });
 for (const f of ['search.js', 'related.js', 'motions.js', 'LICENSE']) copyFileSync(join(IC, 'vendor/icons-d2', f), join(OUT, 'hub', 'icons', f));
 copyFileSync(join(IC, 'LICENSE-ICONS.md'), join(OUT, 'hub', 'icons', 'LICENSE-ICONS.md'));
-writeFileSync(join(OUT, 'icons.html'), shell({ title: 'Icons · UIUX Skills library', description: `Search ${iconCount} open-source icons and copy the SVG.`, depth: 0,
+writeFileSync(join(OUT, 'icons.html'), shell({ title: 'Icons · Library', description: `Search ${iconCount} free icons, pick a style, and copy or download the one you need.`, depth: 0, page: 'icons.html',
   body: read(join(ROOT, 'hub', 'icons.html')).replace('{{COUNT}}', iconCount).replace('{{SETS}}', iconSets.length).replace('{{REPO}}', REPO) }));
 
 /* thumbnails */
+const FROM = process.argv.includes('--thumbs-from') && process.argv[process.argv.indexOf('--thumbs-from') + 1];
+if (FROM) for (const it of items) { const f = it.id.replace(/[^a-z0-9]+/gi, '-') + '.jpg'; if (!it.thumb && existsSync(join(FROM, f))) { copyFileSync(join(FROM, f), join(OUT, 'hub/thumbs', f)); it.thumb = 'hub/thumbs/' + f; } }
 if (THUMBS) {
   let chromium; try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { try { ({ chromium } = createRequire(join(process.cwd(), 'x.js'))('playwright')); } catch { console.warn('playwright not found: skipping thumbnails'); } }
   if (chromium) {
@@ -169,6 +178,10 @@ if (THUMBS) {
   }
 }
 
+/* library front door, once the thumbnails exist */
+const solar = JSON.parse(gunzipSync(readFileSync(join(IC, 'data/solar.json.gz'))).toString());
+const iconSvgs = ['cup-hot', 'camera', 'leaf', 'rocket-2', 'heart', 'bell', 'sun', 'plane'].map(n => solar.find(r => r[1] === n && r[2] === 'bold')).filter(Boolean).map(r => `<svg viewBox="0 0 24 24">${r[5]}</svg>`);
+lib.writeHome({ items, iconCount, iconSvgs });
 writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2));
 writeFileSync(join(OUT, 'hub', 'manifest.js'), '// Generated by hub/build.mjs\nwindow.HUB = ' + JSON.stringify(manifest) + ';\n');
 const line = it => `- [${it.title}](${SITE}${it.group === 'Websites' && it.entry ? it.entry : 'gallery.html#/view/' + encodeURIComponent(it.id)}) (${it.category}): ${it.description} Source: ${it.path}`;
@@ -176,7 +189,7 @@ const libEntry = s => (lib.skills.find(k => k.path === s) || { entry: 'SKILL.md'
 const libLine = s => `- [${s}](${SITE}library/${s}/${libEntry(s).replace(/\.md$/, '.html')}): raw https://raw.githubusercontent.com/${REPO}/${BRANCH}/${s}/${libEntry(s)}`;
 writeFileSync(join(OUT, 'llms.txt'), `# UIUX Skills library
 
-> A reference library of design and front-end skills for AI agents, in ${REPO}: ${lib.skills.length} skills and ${lib.docPages.length} documents, shelved in the order a website gets made, plus a gallery of every template. Generated ${manifest.generatedAt.slice(0, 10)} from the repo, so it always matches main.
+> The front page (${SITE}) helps people without design words pick a website and copies instructions for Claude. The rest is a reference library of design and front-end skills for AI agents, in ${REPO}: ${lib.skills.length} skills and ${lib.docPages.length} documents, shelved in the order a website gets made, plus a gallery of every template. Generated ${manifest.generatedAt.slice(0, 10)} from the repo, so it always matches main.
 
 - Library index for agents: ${SITE}library.json (shelves, skills, every doc with its page and raw URL)
 - Start any build with production/stack-currency: it checks versions and browser support live

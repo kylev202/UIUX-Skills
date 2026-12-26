@@ -1,0 +1,41 @@
+Fonts in this folder, all under the SIL Open Font License 1.1 (https://openfontlicense.org), taken from Fontsource.
+
+alfa-slab-one: Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jmsole.cl), with Reserved Font Name "Alfa Slab".
+anton: Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+barlow: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+barlow-condensed: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+bodoni-moda: Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+bowlby-one: Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk),
+cabin: Copyright 2018 The Cabin Project Authors (https://github.com/impallari/Cabin.git)
+caprasimo: Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts/caprasimo-fonts).
+chivo-mono: Copyright 2019 The Chivo Project Authors (https://github.com/Omnibus-Type/Chivo)
+dela-gothic-one: Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
+familjen-grotesk: Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
+federo: Copyright (c) 2011, Cyreal (www.cyreal.org),
+figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+gabarito: Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito)
+gloock: Copyright 2022 The Gloock Project Authors (https://github.com/duartp/gloock)
+grandstander: Copyright 2020 The Grandstander Project Authors (https://github.com/Etcetera-Type-Co/Grandstander)
+instrument-sans: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+italiana: Copyright (c) 2011, Santiago Orozco (hi@typemade.mx), with Reserved Font Name "Italiana".
+karla: Copyright 2019 The Karla Project Authors (https://github.com/googlefonts/karla)
+krona-one: Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),
+libre-caslon-display: Copyright 2012 The Libre Caslon Display Authors (https://github.com/impallari/Libre-Caslon-Display)
+libre-franklin: Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin)
+lilita-one: Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), 
+mulish: Copyright 2016 The Mulish Project Authors (https://github.com/googlefonts/mulish)
+nunito: Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+oleo-script: Copyright (c) 2012, Soytutype (contact@soytutype.com.ar|soytutype@gmail.com), with Reserved Font Name "Oleo Script"
+outfit: Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+red-hat-display: Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
+shrikhand: Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com)
+sniglet: Copyright (c) 2008, Haley Fiege (haley@kingdomofawesome.com), Copyright (c) 2012, Brenda Gallo (gbrenda1987@gmail.com), Copyright (c) 2013, Pablo Impallari (www.impallari.com|impallari@gmail.com)
+sora: Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+spectral: Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)
+tenor-sans: Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com>,
+unbounded: Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+varela-round: Copyright 2023 The Varela Round Project Authors (https://github.com/alefalefalef/Varela-Round-Hebrew/), with Reserved Font Names 'Varela' and ‘Varela Round’.
+wix-madefor-display: Copyright 2023 The Wix Madefor Project Authors (https://github.com/wix/wixmadefor)
+yeseva-one: Copyright 2012 The Yeseva One Project Authors (lemonad@jovanny.ru), with Reserved Font Name "Yeseva".
+young-serif: Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)
+zilla-slab: Copyright 2017, The Mozilla Foundation

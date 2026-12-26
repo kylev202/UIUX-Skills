@@ -178,6 +178,11 @@ else {
   for (const m of made) if (!recorded.includes(`"${m}"`)) errors.push(`${m} isn't in the creative journal: run workflow/keep-inventing/journal.mjs add ... --path ${m}`);
 }
 
+// --- website picker (the main page) -------------------------------------------------------------------------------
+// Every kind of business has its own styles, every preview has working parts, no missing pictures, no agent links in menus.
+const { checkPicker } = await import('../hub/picker/test/styles.mjs');
+for (const b of checkPicker().bad) errors.push(`hub/picker: ${b}`);
+
 if (!quiet) for (const w of warnings) console.log(`warning  ${w}`);
 for (const e of errors) console.log(`error    ${e}`);
 console.log(`\n${skills.length} skills in ${GROUPS.length} groups: ${errors.length} errors, ${warnings.length} warnings`);

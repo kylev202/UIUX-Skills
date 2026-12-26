@@ -1,12 +1,14 @@
 # UIUX Skills library: guide for AI agents
 
-The site has three parts. The **library** (the front page) shelves every skill in the repo in the order a website gets made, with its `SKILL.md` and every reference doc as a readable page. The **gallery** (`gallery.html`) lists every design template in the repo: website templates, deliverable templates (decks, posters, dashboards, wireframes, video frames and more), motion and effect demos, and background images. The **icon browser** (`icons.html`) searches every icon in `core-design/icon-library` and copies the SVG; agents should run that skill's script instead. It's all rebuilt from the repo on every push to `main`, so it always matches the code.
+The site's front page is for people: it helps them pick a website and copies instructions for Claude (source: `hub/picker/`, see its README). If someone pastes those instructions, build what they chose: the style line describes a real brief, not a template to copy.
+
+The rest is the library. **`library.html`** searches everything and shelves every skill in the repo in the order a website gets made, with its `SKILL.md` and every reference doc as a readable page. The **gallery** (`gallery.html`) lists every design template in the repo: website templates, deliverable templates (decks, posters, dashboards, wireframes, video frames and more), motion and effect demos, and background images. The **icon browser** (`icons.html`) searches every icon in `core-design/icon-library` and copies the SVG; agents should run that skill's script instead. It's all rebuilt from the repo on every push to `main`, so it always matches the code.
 
 ## Where to read
 | What | URL (relative to the hub) | Use it for |
 |---|---|---|
 | `library.json` | `./library.json` | Every shelf, skill and document, with its page and raw URL, plus the gaps the library doesn't cover yet. Start here to find a skill |
-| Library pages | `./library/<group>/<skill>/SKILL.html` | The skill's docs, readable; each page links the raw Markdown |
+| Library pages | `./library/<group>/<skill>/SKILL.html` | The skill's docs, readable; each page names its raw Markdown in `<link rel="alternate" type="text/markdown">` |
 | `manifest.json` | `./manifest.json` | Every item with its group, category, description, repo path, preview entry, SKILL.md and thumbnail |
 | `llms.txt` | `./llms.txt` | A short text index with one line per item |
 | Viewer | `./gallery.html#/view/<id>` | A human-facing preview for templates, effects and backgrounds (website cards open the real site page directly; `#/view/website:…` redirects there); ids look like `website:08-torsa-pilates`, `template:pricing-page`, `effect:tab-bars`, `background:grain-ember` |

@@ -31,7 +31,7 @@ const T = {
   brief: () => `# Brief\nProject: TODO\nSize: TODO (M or L)\nMaking: TODO (what, format, where it will be seen)\nGoal: TODO (what should change after someone sees it)\nTrue sentence: TODO (a fact about the subject people recognise)\n\n## The customer\nTODO (one person: who, what moment, what mood, what doubt)\n\n## What we have\nTODO (brand, assets, facts, words, tech; or "nothing yet")\n\n## Done means\nTODO (two to four checks you can make by looking)\n\n## Assumptions\nTODO (or "none")\n\n## Questions for the user\nTODO ("none", or lines of "Q: ..." each followed by "A: waiting")\n`,
   style: () => `# Style lead\nBanned pictures: TODO (the five obvious ones)\n\n## Pitch A\nTODO\n\n## Pitch B\nTODO\n\n## Pitch C\nTODO\n\n## I'd fight for\nTODO (which, and why)\n`,
   ux: () => `# UX lead\n\n## Pitch A\nTODO\n\n## Pitch B\nTODO\n\n## Pitch C\nTODO\n\n## I disagree\nTODO (with what, why, and the repair)\n\n## Skills I'd use\nTODO (paths, with a reason each)\n\n## Ranking\nTODO\n`,
-  plan: () => `# Plan\nIdea: TODO\nStyle: TODO (a short name for the look, for the journal)\nLook: TODO (type, colour, material, light)\nMechanism: TODO (what physically happens)\nFonts: TODO\nInterface: TODO (letters, buttons, labels, layout: for each, the thing in the subject's own world it's made from)\nNew move: TODO (one thing the journal doesn't have)\nDriver: TODO (one skill path, such as motion/motion-graphics-film)\nHelpers: TODO (skill paths, or "none")\nChecks: TODO (what the critic measures with)\nUser approval: TODO (size L: their pick; size M: "not needed")\nRepeat is right because: no repeat\n\n## The discussion\nTODO (each lead's strongest point, the answer to it, what you chose)\n\n## Orders for the worker\nTODO (every decision, in the order to build)\n\n## Will not\nTODO\n`,
+  plan: () => `# Plan\nIdea: TODO\nStyle: TODO (a short name for the look, for the journal)\nLook: TODO (type, colour, material, light)\nMechanism: TODO (what physically happens)\nFonts: TODO\nInterface: TODO (letters, buttons, labels, layout: for each, the thing in the subject's own world it's made from)\nNew move: TODO (one thing the journal doesn't have)\nDriver: TODO (one skill path, such as motion/motion-graphics-film)\nHelpers: TODO (skill paths, or "none")\nLessons: TODO (each rule in lessons.md this work touches, and how it's met)\nChecks: TODO (what the critic measures with)\nUser approval: TODO (size L: their pick; size M: "not needed")\nRepeat is right because: no repeat\n\n## The discussion\nTODO (each lead's strongest point, the answer to it, what you chose)\n\n## Orders for the worker\nTODO (every decision, in the order to build)\n\n## Will not\nTODO\n`,
   work: (r, fixes) => `# Work, round ${r}\nFiles: TODO\nOpen with: TODO\nPictures: TODO (paths, separated by commas)\n\n## ${fixes ? 'Fixes asked for' : 'What was built'}\n${fixes ? fixes + '\n\nWhat was done for each: TODO' : 'TODO'}\n\n## What I'd question\nTODO\n`,
   critic: (r) => `# Critic, round ${r}\nLooked at: TODO (picture paths, separated by commas)\nWeakest thing: TODO\nCompared with last round: ${r > 1 ? 'TODO' : 'first round'}\nLikeness: TODO (the web page's path, which gets measured against recent sites; or "not a web page")\nVerdict: TODO (pass or fail)\n\n## Measured\nTODO (numbers, and what wasn't measured)\n\n## Problems, worst first\nTODO (where, what, fix)\n`,
   customer: (r) => `# Customer, round ${r}\nLooked at: TODO (picture paths, separated by commas)\nKeep: TODO\nWould change my mind: TODO\nVerdict: TODO (yes or no)\n\n## In my words\nTODO\n`,
@@ -67,9 +67,10 @@ function problems(kind, text, r, m) {
     is('Verdict', /^(pass|fail)\b/i, 'pass or fail'); const f = field(text, 'Likeness').replace(/`/g, ''), at = resolve(process.cwd(), f);
     if (!/^not a web page/i.test(f)) {
       if (!existsSync(at)) p.push('"Likeness:" must be the path of the page, or "not a web page"');
-      else if (/^pass/i.test(field(text, 'Verdict')) && /^(no repeat|none|$)/i.test(field(read(`${m}-0-plan`), 'Repeat is right because'))) {
-        const c = spawnSync(process.execPath, [join(HERE, 'likeness.mjs'), at], { encoding: 'utf8' });
-        if (c.status === 1) p.push('can\'t pass: this is a recent site with a new picture\n' + (c.stdout + c.stderr).trim().replace(/^/gm, '      ')); else if (c.status) p.push('likeness could not be measured: ' + (c.stderr || '').trim().slice(0, 300));
+      else if (/^pass/i.test(field(text, 'Verdict')) && !existsSync(page(`${m}-${r}-customer`))) {      // measured once, when the critic hands over
+        const run = (file, bad) => { const c = spawnSync(process.execPath, [join(HERE, file), at], { encoding: 'utf8' }); if (c.status === 1) p.push(`can't pass: ${bad}\n` + (c.stdout + c.stderr).trim().replace(/^/gm, '      ')); else if (c.status) p.push(`${file} could not run: ` + (c.stderr || '').trim().slice(0, 300)); };
+        if (/^(no repeat|none|$)/i.test(field(read(`${m}-0-plan`), 'Repeat is right because'))) run('likeness.mjs', 'this is a recent site with a new picture');
+        run('scroll-feel.mjs', 'scrolling it feels uneven');
       }
     }
   }
@@ -105,7 +106,7 @@ if (cmd === 'next') {
     const made = !existsSync(page(name));
     if (made) { mkdirSync(DIR, { recursive: true }); writeFileSync(page(name), T[kind](r, fixes)); }
     const p = problems(kind, read(name), r, m); if (!p.length) continue;
-    if (made) console.log(`${readFileSync(join(HERE, 'roles', CARD[kind] + '.md'), 'utf8').trim()}\n\n---\nFill in ${page(name)}, then run next again.\nPages so far: ${readdirSync(DIR).filter((f) => f.endsWith('.md')).sort((x, y) => x.localeCompare(y, 'en', { numeric: true })).join(', ')}\nLibrary: ${LIB}`);
+    if (made) console.log(`${readFileSync(join(HERE, 'roles', CARD[kind] + '.md'), 'utf8').trim()}${['brief', 'plan', 'critic'].includes(kind) ? '\n\n---\n' + readFileSync(join(HERE, 'lessons.md'), 'utf8').trim() : ''}\n\n---\nFill in ${page(name)}, then run next again.\nPages so far: ${readdirSync(DIR).filter((f) => f.endsWith('.md')).sort((x, y) => x.localeCompare(y, 'en', { numeric: true })).join(', ')}\nLibrary: ${LIB}`);
     else console.log(`Not finished: ${page(name)}\n${p.map((x) => '  - ' + x).join('\n')}\nRole card: ${join(HERE, 'roles', CARD[kind] + '.md')}`);
     process.exit(0);
   }

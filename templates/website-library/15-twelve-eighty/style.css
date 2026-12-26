@@ -5,7 +5,7 @@
   --under:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7C20 2 38 3 58 6s40 4 61-2c-14 8-38 8-61 6S20 6 1 9z'/%3E%3C/svg%3E");
   --round:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='4' vector-effect='non-scaling-stroke' d='M96 9C72 1 24 2 9 18-3 36 16 55 56 57c42 1 62-13 59-31C112 11 82 4 50 7'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0}
-html{background:var(--room);scroll-behavior:smooth}
+html{background:var(--room)}
 body{font:clamp(1.2rem,1rem + .72vw,1.95rem)/1.36 Fondamento,"Lucida Calligraphy",cursive;color:var(--text);overflow-x:clip}
 h1,h2{font-weight:400;line-height:1.02;text-wrap:balance}
 h2{font-size:clamp(2.5rem,5.2vw,6.4rem)}h1{font-size:clamp(3rem,8vw,9rem)}
@@ -129,7 +129,7 @@ footer{opacity:.999} /* not 1: Chromium cuts the wrong edge off a live 3D canvas
 @media (max-width:360px){body{font-size:1.06rem}}
 @media (max-height:700px) and (max-aspect-ratio:95/100){body{font-size:1rem;line-height:1.24}.phone h2,.kiln h2{font-size:1.6rem}.dial{height:14svh;min-height:96px}.phone .words{gap:.2em}#rpmSays{min-height:2.5em}.words[data-side]{inset-block:66svh 58px}}
 @media (max-height:520px) and (min-aspect-ratio:1/1){body{font-size:1.02rem;line-height:1.25}.phone h2,.kiln h2{font-size:1.7rem;padding:0}.phone .why{padding:0}.phone .words{padding-block:14px}.dial canvas,.dial input{bottom:64px;height:80px}output{font-size:2.4rem}.phone .how{min-height:0}.feet svg{height:26px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}
 /* scripts off or no WebGL: a plain page with the still */
 .needs3d{display:none}
 .plain .scene,.plain [data-pin]{height:auto;position:static}.plain .words{position:static;display:block!important;padding:70px var(--edge)!important;max-width:60rem;margin:auto;text-align:left!important}.plain .words::before{display:none}.plain #stages{gap:.6em}.plain #stages li{grid-area:auto;opacity:1;min-height:0}.plain .needs3d{display:block}.plain :is(.dial,.how,.make,.cones,#buy,.swipe,.slot,.room,.feet,form fieldset){display:none}.plain .flow{min-height:0;grid-template-columns:1fr}.plain .scene:first-child{background:url(pot.jpg) bottom/100% auto no-repeat;padding-bottom:62.5vw}

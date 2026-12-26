@@ -35,7 +35,8 @@ node $S next            # says whose turn it is, shows only that role's card, an
 node $S map             # every skill in the library, one line each, read live from the files
 node $S cast "words"    # the skills that best match a need
 node $S deal            # random style seeds and story sparks that skip recent looks and fonts
-node <library>/workflow/studio/likeness.mjs <site>    # measures a built page against the last sites: letters, boxes, layout, header, controls
+node <library>/workflow/studio/scroll-feel.mjs <site>    # turns a wheel down the page: dead stretches, lurches, length, racing links (about a minute)
+node <library>/workflow/studio/likeness.mjs <site>       # measures a built page against the last sites: letters, boxes, layout, header, controls
 ```
 
 Run `next`, do what the card says, replace every TODO on the page, run `next` again. It won't move on while a page is

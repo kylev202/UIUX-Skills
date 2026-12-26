@@ -19,6 +19,8 @@ critic and a customer who send it back until it's right.
 - **Ask the user** when a fact that would change the design is missing. Never invent it.
 - **Never repeat a recent style.** The journal remembers; the studio checks. That covers fonts, buttons, boxes and layout, not only
   the picture: take them from the subject, then run `node workflow/studio/likeness.mjs <site>`.
+- **Learn from every correction.** Read `workflow/studio/lessons.md` before any design work, small jobs included. When the user corrects
+  something, fix it, add it there, and add a check that fails if it comes back (`scroll-feel.mjs` came from one).
 
 Small edits, bugs, questions and reviews skip the studio: use the core loop below with one skill.
 

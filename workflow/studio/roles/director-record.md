@@ -4,4 +4,6 @@
 2. Record it with `journal.mjs add` in `workflow/keep-inventing/`, with `--style` and `--skills`. Be specific in `--learned`, honest in `--weak`, and
    make `--next` something bolder than this. That entry is what stops the next job from looking like this one.
 3. Did a skill mislead you, or did the same lesson turn up a third time? Fix the skill it belongs to, and say so.
-4. No client secrets or personal details in the journal.
+4. The user corrected something, now or after delivery? Fix it, then follow the top of `lessons.md`: a line there, and a check that can fail.
+   A fix that only changes this project isn't finished.
+5. No client secrets or personal details in the journal.

@@ -62,6 +62,7 @@ and resizing. It throws when WebGL is missing: catch that and add `no3d` to `<ht
 
 ## Rules
 
+- Scrolling must feel steady: follow the scrolling rules in `workflow/studio/lessons.md` and pass `node workflow/studio/scroll-feel.mjs <site>`.
 - Text is real HTML, readable over every scene and with 3D off. The canvas is `aria-hidden`.
 - Never take over the scroll wheel. Every drag or pointer action also has a button or slider.
 - Pointer effects are a bonus: the story must work on a phone.

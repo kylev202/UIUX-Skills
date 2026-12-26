@@ -16,7 +16,7 @@
   const between = (a, b, t) => { const o = {}; for (const k in a) o[k] = mix(a[k], b[k], t); return o; };
   // the kiln, 0..1: how hot, how melted, how much daylight
   const fire = (q) => { const heat = mix(20, 1280, Math.pow(cl(q / .74), .82)); return { heat, blue: soft(1090, 1275, heat), light: mix(1, .03, soft(0, .09, q)) }; };
-  const cool = (q) => ({ heat: mix(1280, 20, soft(0, .8, q)), blue: 1, light: mix(.05, 1, soft(.35, 1, q)) });
+  const cool = (q) => ({ heat: mix(1280, 20, cl(q / .92)), blue: 1, light: mix(.05, 1, soft(.2, 1, q)) });
   const rgb = (c) => `rgb(${c.map(Math.round).join()})`, unit = (c) => c.map((v) => (v / 255) ** 2.2);
   root.Scene = { WORDS, ROOM, kiln, lum, pose, between, fire, cool, mix, mixc, soft, cl, rgb, unit };
 })(typeof window === 'undefined' ? globalThis : window);

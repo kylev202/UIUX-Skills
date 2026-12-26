@@ -45,6 +45,8 @@ One plain script, no dependencies. Copy it next to the page.
   `view` has `w`, `h`, `t` (seconds), `still` (reduced motion is on) and `box(el, pad)`, the place where a piece of text really is.
 - `sections(list, still)`: `level` is 0, 1, 2… as each tall section takes over; `open[i]` is how readable block `i` should be.
   Each section holds one `data-pin` element with `position: sticky`.
+- `follow()` and `glide(u)`: `follow` gives how far the picture trails the scroll; pass it to `sections` as the third value. `glide` is an even ease.
+  `sections` also returns `through[i]`, 0 to 1 through each pin.
 - `play(canvas, film, options)`: runs a whole film. `clock` is `'loop'` or `'scroll'`. `audio` follows a playing sound.
   It crops like `object-fit: cover`, and `focus(t)` (by default the film's own `dot`) keeps what the eye follows inside a phone's narrow crop.
   With reduced motion it shows one still, `poster` seconds in.
@@ -53,7 +55,8 @@ One plain script, no dependencies. Copy it next to the page.
 ## Rules
 
 - **The picture moves for the words.** Text is HTML on top, never drawn into the canvas, except a logo that is also in the page as text.
-- **Hold still to read.** Change scenes between pins, when no text is open. A film can cut every two seconds; a page can't.
+- **Steady under the hand.** Change scenes between pins, when no text is open, but spread each change over a whole screen with `glide()`, and keep a
+  slow drift while words are up. A picture that freezes and then lurches feels like the scroll is speeding up. Rules: `workflow/studio/lessons.md`.
 - **Design the phone's own version.** A wide frame cropped to a phone loses the end title (film 13's is cut at both sides).
   Rung splits its word over two rows and bows its strings.
 - **Sound only after a click**, with an off switch that's always visible. Make every sound come from something that visibly moves.
@@ -64,6 +67,7 @@ One plain script, no dependencies. Copy it next to the page.
 
 ## Check before you call it done
 
+- `node workflow/studio/scroll-feel.mjs <site>` says ok on every line
 - Words stay inside their shape and the screen at 320, 390, 820, 1440 and 2560 px wide, and on a phone turned sideways
 - Contrast, worked out from the colours: automatic checkers can't see text over a canvas
 - Every Tab stop lands on something visible, even if its scene is closed

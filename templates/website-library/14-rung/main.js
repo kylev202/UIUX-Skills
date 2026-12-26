@@ -1,23 +1,23 @@
 (async () => {
-  const { stage, sections, soft, clamp } = PageFilm, S = RungSound, $ = (q) => document.querySelector(q), all = (q) => [...document.querySelectorAll(q)];
+  const { stage, sections, follow, glide, soft, clamp } = PageFilm, S = RungSound, $ = (q) => document.querySelector(q), all = (q) => [...document.querySelectorAll(q)];
   const secs = all('section'), words = secs.map((s) => s.querySelector('.words')), pick = $('#pick'), boxes = all('input[name=n]');
   // which of the strings at each level carries the words: [wide, narrow]
   const CARRY = [[19, 20], [11, 11], [0, 0], [1, 1], [7, 7], [11, 11]];
-  let waves = [], queue = [], on = [1, 1, 1, 1], show = [...on], at = 0, letters = null, made = -1, now = 0, solved = null, scene = null, intro = null; const met = [];
+  const trail = follow(), even = (u) => glide(u, .3); let waves = [], queue = [], on = [1, 1, 1, 1], show = [...on], at = 0, letters = null, made = -1, now = 0, solved = null, scene = null, intro = null; const met = [];
   await Promise.race([document.fonts.load('640 100px Anybody'), new Promise((r) => setTimeout(r, 2500))]);
 
   /* ---- the picture reads the page, and the page follows the picture ---- */
   const film = stage($('#strings'), (g, v) => {
     const { w, h } = v, slim = w < 700, dt = Math.min(.05, Math.max(0, v.t - now)); now = v.t; intro ??= v.still ? -9 : v.t + .15;
-    const { level, open } = sections(secs, v.still); at = Math.round(level);
+    const behind = trail(v.t, v.still), { level, open } = sections(secs, v.still, behind); at = Math.round(level);
     if (made !== v.size) { made = v.size; const b = v.box(words[0], 0), tall = w / h < .8, top = tall ? 92 : 74; letters = Rung.word(tall ? ['RU', 'NG'] : ['RUNG'], { x: w * .03, y: top, w: w * .94, h: b.y - top - h * (tall && w < 700 ? .015 : .06) }, w, h, '640 300px Anybody'); }
     while (queue.length && queue[0].t <= v.t) { const q = queue.shift(); if (!v.still) touch(q.id, q.x, q.v, q.t); }
     for (let i = 1; i < 5; i++) { if (open[i] > .5 && !met[i]) { met[i] = 1; if (!v.still && !queue.length) queue.push(...(i === 1 ? [0] : i === 2 ? [1, 0] : i === 3 ? [3, 2, 0] : [12, 10, 5, 3]).map((n, k) => ({ t: v.t + .15 + k * .09, id: `${i - 1}:${n}`, x: .7, v: .8 }))); } else if (!open[i]) met[i] = 0; }   // a night opens with one quiet touch
-    waves = waves.filter((q) => v.t - q.t < 2.6); let busy = waves.length || queue.length;
+    waves = waves.filter((q) => v.t - q.t < 2.6); let busy = behind !== 0 || waves.length || queue.length;
     show = show.map((s, i) => { const n = v.still ? on[i] : s + (on[i] - s) * (1 - Math.exp(-dt * 9)); if (Math.abs(n - on[i]) > .002) busy = 1; else return on[i]; return n; });
     const grown = v.still ? 1 : soft((v.t - intro) / 1.1); if (grown < 1) busy = 1;
     const holds = words.map((el, i) => { const b = v.box(el, 0), p = slim ? 18 : 40, py = slim ? 22 : i ? 34 : 18, n = CARRY[i][+slim]; return { i, x: b.x - p, y: b.y - py, w: b.w + p * 2, h: b.h + py * 2, k: open[i], n, bow: slim ? (i ? Math.min(64, b.y * .4) : 26) : 0 }; }).filter((o) => o.k > 0);
-    scene = { w, h, t: v.t, level, holds, waves, on: show, word: level < 1 ? { at: letters, k: grown * (1 - soft(level * 2.2)) } : null };
+    scene = { w, h, t: v.t, level, even, holds, waves, on: show, word: level < 1 ? { at: letters, k: grown * (1 - soft(level * 2.2)) } : null };
     solved = Rung.solve(scene); Rung.draw(g, scene, solved);
     words.forEach((el, i) => { const o = holds.find((q) => q.i === i), k = o ? o.k : 0; if (!k && el.dataset.k === '0') return; el.dataset.k = k ? '1' : '0';
       if (o && k < 1) { const m = o.x + o.w / 2, [a, c] = solved.edges(solved.out[Math.min(solved.out.length - 1, o.n)], m), t = o.y + (slim ? 22 : 34); el.style.clipPath = `inset(${Math.max(0, a - t + 4)}px -40px ${Math.max(0, t + el.offsetHeight - c + 4)}px)`; } else el.style.clipPath = k ? 'none' : 'inset(50%)';

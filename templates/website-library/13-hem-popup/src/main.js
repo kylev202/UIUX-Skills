@@ -6,7 +6,7 @@ import { printSheet } from './sheet.js';
 import { timetable } from './day.js';
 
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => ((t = clamp(t)), t * t * t * (t * (6 * t - 15) + 10));
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, ease = (t, r = 0.25, v = 1 / (1 - r)) => ((t = clamp(t)), t < r ? v * t * t / (2 * r) : t > 1 - r ? 1 - v * (1 - t) ** 2 / (2 * r) : v * (t - r / 2));   // soft ends, even middle: a page turns at the speed you scroll
 const still = matchMedia('(prefers-reduced-motion: reduce)'), root = document.documentElement;
 const PW = 9.4, PD = 10.6, TH = 0.05, N = HOURS.length, UP = new T.Vector3(0, 1, 0);
 const sound = createSound(), pull = HOURS.map(() => 0), pulled = HOURS.map(() => 0);
@@ -21,11 +21,12 @@ $$('[data-h]').forEach((s, i) => i && s.addEventListener('click', (e) => { if (!
 const mute = $('#sound'); mute.addEventListener('click', async () => { const on = await sound.toggle(); mute.setAttribute('aria-pressed', String(on)); mute.querySelector('span').textContent = on ? 'Sound on' : 'Sound off'; });
 $('#print').addEventListener('click', () => print());
 
-const secs = $$('[data-h]'); let tops = [], want = 0, pos = 0, now = -1;
+const secs = $$('[data-h]'); let tops = [], lean = 0, want = 0, pos = 0, now = -1;
 function measure() { tops = secs.map((e) => { const y = e.getBoundingClientRect().top + scrollY; return { a: y, b: y + e.offsetHeight - innerHeight }; }); read(); }
 function read() {
-  const y = scrollY; let k = 0; tops.forEach((s, j) => { if (y >= s.a) k = j; }); const s = tops[k], n = tops[k + 1];
-  want = still.matches || !n ? (n && y > (s.b + n.a) / 2 ? k + 1 : k) : k + clamp((y - s.b * 0.55 - s.a * 0.45) / (n.a + (n.b - n.a) * 0.12 - s.b * 0.55 - s.a * 0.45));
+  const y = scrollY; let k = 0; tops.forEach((s, j) => { if (y >= s.a) k = j; }); const s = tops[k], n = tops[k + 1], go = k ? 0.5 : 0.1;
+  want = still.matches || !n ? (n && y > (s.b + n.a) / 2 ? k + 1 : k) : k + clamp((y - mix(s.a, s.b, go)) / (mix(n.a, n.b, 0.2) - mix(s.a, s.b, go)));
+  lean = still.matches ? 0 : clamp((y - s.a) / Math.max(1, s.b - s.a)) - 0.5;   // the camera keeps moving a little while the words are read
   const at = clamp(Math.round(want), 0, N); if (at !== now) { now = at; root.dataset.now = at; root.style.setProperty('--table', at ? HOURS[at - 1].table : HOURS[0].cover); root.style.setProperty('--on', at === 0 || at === 2 ? '#150d2b' : '#fffaf0'); sound.scene(at - 1); }
   secs.forEach((s, i) => s.classList.toggle('away', Math.abs(want - i) > (i > want ? 0.12 : 0.3)));   // words never cross the paper while a page turns
   root.classList.toggle('past', y > tops[N].b + innerHeight * 0.5); wake();
@@ -81,13 +82,14 @@ function start() {
 
   const AJAR = 0.4, COVER = { az: -14, el: 33, z: 1, x: 3.1, y: 1.9 }, look = { x: 0, y: 0 }, now2 = { x: 0, y: 0 };
   addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || still.matches) return; look.x = e.clientX / innerWidth - 0.5; look.y = e.clientY / innerHeight - 0.5; wake(); }, { passive: true });
-  let W = 1, H = 1, narrow = false, q = 1, slow = 0, last = 0, running = false, clock = 0, turned = -1;
+  let W = 1, H = 1, narrow = false, q = 1, slow = 0, last = 0, running = false, clock = 0, turned = -1, leant = 0;
   const cA = new T.Color(), cB = new T.Color(), tgt = new T.Vector3();
   function size() { W = innerWidth; H = innerHeight; narrow = W < 760 || H > W * 1.05; gl.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75) * q); gl.setSize(W, H, false); wake(); }
   function tick(t) {
     const raw = t - last, dt = clamp(raw / 1000, 0, 0.05); last = t; clock += dt;
     if (raw > 0 && raw < 300) { slow = raw > 34 ? slow + 1 : Math.max(0, slow - 1); if (slow > 30 && q > 0.6 && !window.__lock) { q *= 0.8; slow = 0; size(); } }
-    let busy = false; const d = want - pos; if (Math.abs(d) < 2e-4) pos = want; else { pos += d * (still.matches ? 1 : 1 - Math.exp(-dt * 7)); busy = true; }
+    let busy = false; const d = want - pos; if (Math.abs(d) < 2e-4) pos = want; else { pos += d * (still.matches ? 1 : 1 - Math.exp(-dt * 10)); busy = true; }
+    const dl = lean - leant; if (Math.abs(dl) > 1e-3) { leant += dl * (still.matches ? 1 : 1 - Math.exp(-dt * 5)); busy = true; }
     for (const a of ['x', 'y']) { const e = look[a] - now2[a]; if (Math.abs(e) > 1e-3) { now2[a] += e * (1 - Math.exp(-dt * 4)); busy = true; } }
     pull.forEach((v, i) => { const e = pulled[i] - v; if (Math.abs(e) > 1e-3) { pull[i] += e * (still.matches ? 1 : 1 - Math.exp(-dt * 6)); busy = true; } else pull[i] = pulled[i]; });
     const phi = leaves.map((_, i) => (i === N ? 0 : Math.PI * mix(i ? 0 : AJAR, 1, ease(pos - i)))); leaves.forEach((l, i) => { l.rotation.z = phi[i]; });
@@ -109,7 +111,7 @@ function start() {
     // camera: fit the open book into the free part of the screen
     const o = ease(pos), view = narrow ? { r: [mix(0.02, -0.06, o), mix(0.38, 0.42, o), mix(1, 1.06, o), 0.98], box: [mix(13, 13.8, o), mix(11.5, 9.5, o)] } : { r: [mix(0.36, 0.27, o), 0.1, mix(1.0, 1.03, o), mix(0.98, 1.02, o)], box: [mix(16, 18.6, o), mix(12.5, 11.6, o)] };
     const seat = (k) => (k < 1 ? COVER : HOURS[k - 1].view), k0 = clamp(Math.floor(pos), 0, N), va = seat(k0), vb = seat(Math.min(k0 + 1, N)), e0 = ease(pos - k0), V = (q) => mix(va[q], vb[q], e0), zoom = mix(V('z'), 1, narrow ? 0.55 : 0);
-    const az = V('az') + now2.x * 5, el = V('el') + now2.y * 2.5, D = 34, ra = Math.PI / 180;
+    const az = V('az') + leant * 4 + now2.x * 5, el = V('el') + now2.y * 2.5, D = 34, ra = Math.PI / 180;
     tgt.set(narrow ? V('x') * 0.2 + (pos < 1 ? 2.4 * (1 - e0) : 0) : V('x'), V('y'), 0); cam.position.set(tgt.x + Math.sin(az * ra) * Math.cos(el * ra) * D, tgt.y + Math.sin(el * ra) * D, Math.cos(az * ra) * Math.cos(el * ra) * D); cam.up.copy(UP); cam.lookAt(tgt);
     const [l, tp, r, bt] = view.r, unit = Math.min((r - l) * W / view.box[0], (bt - tp) * H / view.box[1]) / zoom; cam.aspect = W / H; cam.fov = 2 * Math.atan(H / unit / 2 / D) / ra; cam.near = 8; cam.far = 90; cam.setViewOffset(W, H, (0.5 - (l + r) / 2) * W, (0.5 - (tp + bt) / 2) * H, W, H);
     gl.render(scene, cam); if (busy && !document.hidden && !root.classList.contains('past')) requestAnimationFrame(tick); else running = false;

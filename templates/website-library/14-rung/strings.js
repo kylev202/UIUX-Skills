@@ -1,5 +1,5 @@
 /* The picture: twenty-three strings. Pure functions of what they're given, so the page and the film (film/film.js) share every line.
-   A scene is { w, h, level, holds, word, waves, t, on }. Level 0 all strings and the word, 1 to 4 the nights, 5 all strings again. */
+   A scene is { w, h, level, holds, word, waves, t, on }, plus even, the page's steadier ease (the film keeps its snappy one). Level 0 all strings and the word, 1 to 4 the nights, 5 all strings again. */
 (function (root) {
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u, soft = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
   const GROUND = ['#15101c', '#b0122c', '#005660', '#40298f', '#0a5636', '#15101c'], PALE = ['#ffc4c0', '#d9e64a', '#ffb066', '#ccb6f7'], INK = '#15101c';
@@ -14,7 +14,7 @@
 
   // The strings at a level, top to bottom: [{ id, g, a, b, c }] with a and b the edges, and where the next ground breaks in.
   function strings(s) {
-    const { h } = s, L = clamp(s.level, 0, 5), i = Math.min(4, Math.max(0, Math.ceil(L) - 1)), u = clamp(L - i), p = u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2; let out, slits;
+    const { h } = s, L = clamp(s.level, 0, 5), i = Math.min(4, Math.max(0, Math.ceil(L) - 1)), u = clamp(L - i), p = s.even ? s.even(u) : u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2; let out, slits;
     if (i === 0) {                                                                    // twenty-two leave, one stays and grows
       const from = row(23, .17, h), [[A, B]] = REST[1](h);
       out = PLACE.map((q, k) => { const [a, b] = from[k], d = k - 11; if (!d) return { ...q, many: p < .5, a: lerp(a, A, p), b: lerp(b, B, p), c: PALE[0] }; const o = d < 0 ? A - h * .5 + d * 30 : B + h * .5 + d * 30; return { ...q, many: 1, a: lerp(a, o - 6, p), b: lerp(b, o + 6, p), c: PALE[q.g] }; });

@@ -13,7 +13,7 @@ An agent can't press play, so each film is stored three ways in `films/<name>/wa
 |---|---|---|
 | `01-keep-moving` | A dot stretches into a line, a square, a cube, then a spiral of cubes, and lands as the full stop of "Keep moving." | One shape that carries through every section and ends as punctuation in the last headline. Only the changed word of a sentence moves |
 | `02-look-closer` | One zoom through an eye, a record, an orange, a clock, a speaker, an egg and a sunset, into an eye again; the word "Look" uses two of them as its o's | Scroll as zoom: the centre of each scene is already the next one, so nothing needs a transition |
-| `03-lang` | A lacquer painting is polished until gold appears and water mirrors it | A surface that reveals more the more it's rubbed: pointer or scroll as the polishing cloth |
+| `03-lang` | A gold drop falls on dark lacquer; from its ripple the lacquer wears away to a mountain lake, a gold-leaf moon rises and cranes cross it: "Lặng" (still) | A dark surface that wears away from the point you touch, with a torn gold edge, until the page is underneath |
 | `04-new-angle` | One stacked sculpture reads "?" from the front and "!" from the side; then a field of them turns together | One object that answers when you turn it. Text that slides in as horizontal slices, like the object |
 | `05-soft-wins` | A balloon lands on nails, and the nails bend | A soft thing and a hard thing meeting is a whole brand. Physics that breaks the expected outcome |
 | `06-ma` | "ma" in six tones is a ghost, a mother, "but", a grave, a horse and a rice seedling; then all six sit in a grid | Letters that act out their meaning with a flat colour world each; scenes that shrink into the navigation or a grid at the end |
@@ -35,3 +35,5 @@ because the originals were only sent in chat. The 3D ones are lighter than the o
 - `04-new-angle`: 1280x720, 30 frames a second instead of 60, half the light samples
 - `05-soft-wins`: 960x540, 30 frames a second instead of 60
 - `07-jump-in`: 1280x720
+
+Still rendering, added when done: 04, 05, 07 and 11. Until then, use their `stills.webp`.

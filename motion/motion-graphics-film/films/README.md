@@ -32,8 +32,8 @@ An agent can't press play, so each film is stored three ways in `films/<name>/wa
 12, 13 and 14 are made from the finished videos. The others were rendered again from their source in December 2026,
 because the originals were only sent in chat. The 3D ones are lighter than the originals:
 
-- `04-new-angle`: 1280x720, 30 frames a second instead of 60, half the light samples
-- `05-soft-wins`: 960x540, 30 frames a second instead of 60
-- `07-jump-in`: 1280x720
+- `04-new-angle`: rendered at 1280x720
+- `05-soft-wins`: rendered at 960x540, 30 frames a second instead of 60
+- `07-jump-in`: rendered at 1280x720
 
-Still rendering, added when done: 04, 05, 07 and 11. Until then, use their `stills.webp`.
+Still rendering, added when done: 04, 05 and 11. Until then, use their `stills.webp`.

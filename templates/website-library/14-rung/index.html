@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rung: five nights, twenty-three strings</title>
+<meta name="description" content="A string series that starts with one string and ends with twenty-three. An invented event, made to show a page and a film drawn by the same code.">
+<meta name="theme-color" content="#15101c">
+<meta property="og:title" content="Rung: five nights, twenty-three strings">
+<meta property="og:description" content="Nothing happens on a string until something touches it.">
+<meta property="og:image" content="https://kylev202.github.io/UIUX-Skills/templates/website-library/14-rung/still.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2315101c' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffc4c0' d='M0 5h32v5H0z'/%3E%3Cpath fill='%23d9e64a' d='M0 14h32v5H0z'/%3E%3Cpath fill='%23ccb6f7' d='M0 23h32v5H0z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.replace('flat', 'live')</script>
+</head>
+<body>
+<a class="skip" href="#nights">Skip to choosing nights</a>
+<canvas id="strings" aria-hidden="true"></canvas>
+<button id="sound" type="button" aria-pressed="false">Sound is off</button>
+<main>
+  <section data-night="0">
+    <div class="pin" data-pin>
+      <div class="words lead">
+        <h1><span class="sr">Rung. </span>Five nights. <span class="keep">Twenty-three</span> strings.</h1>
+        <p><i lang="vi">Rung</i> is Vietnamese for “to vibrate”. It also means to be moved.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-night="1">
+    <div class="pin" data-pin>
+      <div class="words left">
+        <p class="who">Night one, <span lang="vi">đàn bầu</span></p>
+        <h2>One <br>string</h2>
+        <p>That is the whole instrument. One hand plucks. The other bends a bamboo rod and the note bends with it.</p>
+        <button type="button" data-hear="0">Hear one string</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-night="2">
+    <div class="pin" data-pin>
+      <div class="words right">
+        <p class="who">Night two, <span lang="vi">đàn nhị</span></p>
+        <h2>Two <br>strings</h2>
+        <p>The bow can’t leave. Its hair is threaded between the two strings, so you push for one and pull for the other.</p>
+        <button type="button" data-hear="1">Hear two strings</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-night="3">
+    <div class="pin" data-pin>
+      <div class="words left">
+        <p class="who">Night three, cello</p>
+        <h2>Four <br>strings</h2>
+        <p>It sits close to the range of a human voice, which may be why it sounds like someone talking in the next room.</p>
+        <button type="button" data-hear="2">Hear four strings</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-night="4">
+    <div class="pin" data-pin>
+      <div class="words right">
+        <p class="who">Night four, <span lang="vi">đàn tranh</span></p>
+        <h2>Sixteen <br>strings</h2>
+        <p>One hand plucks. The other presses the same string past its bridge, and the note changes its mind after it has started.</p>
+        <button type="button" data-hear="3">Hear sixteen strings</button>
+      </div>
+    </div>
+  </section>
+
+  <section data-night="5" id="nights">
+    <div class="pin" data-pin>
+      <form class="words mid" id="pick">
+        <h2>All of them <br>at once</h2>
+        <fieldset>
+          <legend>Night five is everyone. Which others will you come to?</legend>
+          <label><input type="checkbox" name="n" value="0" checked><span lang="vi">Đàn bầu</span><b>1</b></label>
+          <label><input type="checkbox" name="n" value="1" checked><span lang="vi">Đàn nhị</span><b>2</b></label>
+          <label><input type="checkbox" name="n" value="2" checked><span>Cello</span><b>4</b></label>
+          <label><input type="checkbox" name="n" value="3" checked><span lang="vi">Đàn tranh</span><b>16</b></label>
+        </fieldset>
+        <div class="row"><button type="button" id="hear">Hear 23 strings</button><button type="submit" class="line">Keep these nights</button></div>
+        <p id="said" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="film" href="film/rung.mp4">Watch it in fifteen seconds</a>
+  <p>Rung is an invented series. There are no tickets, dates or venue, and nothing you choose is sent anywhere.</p>
+  <p>The strings, the sound and the film come from the same code. Type is Anybody and Hanken Grotesk, both under the SIL Open Font License.</p>
+</footer>
+<script src="page-film.js"></script><script src="strings.js"></script><script src="sound.js"></script><script src="main.js"></script>
+</body>
+</html>

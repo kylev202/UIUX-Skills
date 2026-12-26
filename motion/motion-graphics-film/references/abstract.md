@@ -44,7 +44,7 @@ Learn the principle; never copy a named artist's picture or claim their style in
 ## Make it move
 
 `films/13-made-of-watching` uses the first three in the `tension` style. `films/14-heard-a-painting` uses `gesture`. `cut` and
-`rhythm` haven't been tried in motion.
+`rhythm` moves on a page and in a trailer in `templates/website-library/14-rung`.
 
 - Move the force: planes slide and pivot, sheets part, the disturbance travels through the bands, the field turns.
 - Set up a steady state, disturb it, let it settle. Riley described her early work as repose, disturbance, repose.

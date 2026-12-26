@@ -47,5 +47,10 @@
       "charles/charles-explainers-assets/reel-spec.json",
       "charles/charles-arcade-assets/reel-spec.json"
     ]
+  },
+  {
+    "why": "14-rung opens from disk on its own, so it carries the film-on-web kit.",
+    "source": "motion/film-on-web/kit/page-film.js",
+    "copies": ["templates/website-library/14-rung/page-film.js"]
   }
 ]

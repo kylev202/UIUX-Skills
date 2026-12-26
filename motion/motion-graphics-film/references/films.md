@@ -1,14 +1,14 @@
 # The fourteen films
 
-The finished videos were delivered in chat and aren't stored here. Each folder has the source and a
-`stills.webp` with four frames. The code is kept as it was written: dense, single-purpose and meant to be
+To watch a film, open `films/<name>/watch/watch.webp` (see `films/README.md`). Each folder has the source, a
+`stills.webp` with four frames and a `watch/` folder with a small playable copy. The code is kept as it was written: dense, single-purpose and meant to be
 read and borrowed from. Only `kit/` is tidied and tested. Frames, simulations and sound files are
 generated, so run the steps in order from inside a copy of the folder.
 
 | Film | Idea | Technique worth borrowing | Order to run |
 |---|---|---|---|
 | `01-keep-moving` | Point, line, plane, cube: each made by moving the last | Canvas renderer with real motion blur | `audio.py`, `node render.cjs full <out>` |
-| `02-look-closer` | One endless zoom, each object hides the next world | Nested zoom, sound driven by the picture's own motion, reversed rewind | same as 01 |
+| `02-look-closer` | One endless zoom, each object hides the next world | Nested zoom, sound driven by the picture's own motion, reversed rewind | `node curves.cjs` (writes `k.json`), then same as 01 |
 | `03-lang` | A lacquer painting revealed by polishing | Layered texture, gold leaf, water mirror, pentatonic score | `tex.py`, `film.py`, `audio.py` |
 | `04-new-angle` | One object reads "?" and "!" | Stacked-layer sculpture, C++ path tracer, voice-like synthesis | build `rt.cpp`, `post.py`, `audio.py` |
 | `05-soft-wins` | A balloon beats a bed of nails | Soft contact simulation, Blender materials | `sim.py`, `scene.py`, `title.py`, `audio.py` |

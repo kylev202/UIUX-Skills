@@ -40,6 +40,7 @@
         "./motion/gsap-scrolltrigger",
         "./motion/gsap-timeline",
         "./motion/gsap-utils",
+        "./motion/film-on-web",
         "./motion/motion-graphics-film",
         "./motion/scroll-3d-story",
         "./motion/review-animations"

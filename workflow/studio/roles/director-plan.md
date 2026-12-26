@@ -9,6 +9,7 @@ pitch, or one pitch plus a repair. Don't average them: mixed directions are how 
 |---|---|---|---|
 | Website, landing page, app, dashboard | `core-design/unslop` | `templates/website-library`, `core-design/icon-library`, `production/stack-currency` | `core-design/unslop/references/rubric.md`, and its shoot, lint and contrast scripts |
 | Site with a live 3D scene | `motion/scroll-3d-story` | `core-design/unslop` for the look | its own scene tests, plus the rubric |
+| Site that moves like a film, in 2D | `motion/film-on-web` | `core-design/unslop` for the look | the skill's own check list, plus the rubric |
 | Brand film, motion graphic, title | `motion/motion-graphics-film` | `charles/charles-launch-videos` for software | `motion/motion-graphics-film/kit/check.py` and frame sheets |
 | Poster, social graphic, stamp | `charles/charles-create-graphics` or `charles/charles-create-posters` | `image-direction/canvas-design` | `charles/charles-color-analysis` |
 | Logo, identity, brand board | `image-direction/brandkit` | `design-systems/theme-factory` | `charles/charles-color-analysis` |

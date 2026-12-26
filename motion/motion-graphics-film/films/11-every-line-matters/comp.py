@@ -1,6 +1,6 @@
 import sys,json,pickle,os,numpy as np,cv2,OpenEXR,anim
 from PIL import Image,ImageDraw,ImageFont
-W,H=1920,1080;cv2.setNumThreads(1);yy,xx=np.mgrid[0:H,0:W].astype('f4');IDX,WIRE=pickle.load(open('wire2.pkl','rb'))
+W,H=1920,1080;cv2.setNumThreads(1);yy,xx=np.mgrid[0:H,0:W].astype('f4');IDX,WIRE=pickle.load(open('wire.pkl','rb'))
 hx=lambda h:np.array([int(h[i:i+2],16) for i in(0,2,4)],'f4');ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1));eo=lambda t:1-(1-np.clip(t,0,1))**3
 MIX=lambda im,a,c:im+(np.asarray(c,'f4')-im)*(np.asarray(a,'f4')[...,None] if np.ndim(a)==2 else a)
 rng=np.random.default_rng(3);PAPER,INK,RED,BLUE=hx('F3ECDD'),hx('1B2150'),hx('E8502A'),hx('3D6BD6')

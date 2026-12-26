@@ -65,7 +65,9 @@ Small edits, bugs, questions and reviews skip the studio: use the core loop belo
 | Build a full website in the current style (booking, shop, agency, real estate, app landing, cafe, dashboard, fitness studio, florist, salon, 3D product story) | `templates/website-library` as the starting point, with `core-design/unslop` driving |
 | Scroll-driven 3D website or interactive 3D product story | `motion/scroll-3d-story` (reusable stage, model export, tests), with `core-design/unslop` driving the look. `templates/website-library/11-forma-camera` and `12-sill-lamp` are finished examples, not layouts to refill |
 | Any creative build, or "make it new / more creative / different" | `workflow/keep-inventing` first (past ideas, sparks, repeat check), and again at the end to record it |
-| A short motion-graphics or brand film made in code, with sound | `motion/motion-graphics-film` |
+| A short motion-graphics or brand film made in code, with sound | `motion/motion-graphics-film` (watch the finished films first: `films/README.md`) |
+| A site that should feel like a film, a film that needs a page, or one drawing engine for both | `motion/film-on-web`, with `core-design/unslop` driving. `templates/website-library/14-rung` is the finished example, not a layout to refill |
+| Read or study any video file | `motion/motion-graphics-film/kit/read_film.py film.mp4 out` (one picture with timed frames and sound, plus notes) |
 | Browse the library (every skill and doc, shelved by stack layer) or preview every template and website | the hub: `hub/` (`hub/AGENTS.md`; live at https://kylev202.github.io/UIUX-Skills/ with `library.json`, `manifest.json` and `llms.txt`; the gallery is `gallery.html`) |
 | Hero or section backgrounds, product podium stages, atmosphere images for a site | `templates/website-library/backgrounds/` (`README.md`, `index.json` with text zone, ink, scrim, focal and podium coordinates; `demo.html`) |
 | Build a specific deliverable (deck, dashboard, invoice, wireframe, poster, video frame…) | `templates/<name>` — scan the README template list first |

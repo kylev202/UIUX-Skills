@@ -1,0 +1,1 @@
+{ "scripts": ["../strings.js"], "fonts": [{ "family": "Anybody", "file": "../fonts/anybody-latin.woff2", "weight": "100 900", "stretch": "50% 150%" }] }

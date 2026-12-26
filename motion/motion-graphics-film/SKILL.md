@@ -6,8 +6,8 @@ description: "Make short motion-graphics films (5 to 15 seconds, 1080p, with syn
 # Motion graphics film
 
 Everything here was learned by making fourteen films. Each one's code is in `films/`; what it
-taught is in `references/lessons.md`. Read that file before designing, and open the film
-closest to the job before writing code.
+taught is in `references/lessons.md`. Read that file before designing, and watch the films
+closest to the job (`films/<name>/watch/watch.webp`) before writing code.
 
 ## Workflow
 
@@ -32,7 +32,7 @@ closest to the job before writing code.
    python3 kit/check.py out.mp4 --hits 1.0,1.5,2.0 --sheet sheet.png
    ```
    Look at the sheet and at full-size frames around every transition.
-9. **Record** the film in the `keep-inventing` journal.
+9. **Record** the film in the `keep-inventing` journal, and store its `watch/` files with `kit/read_film.py`.
 10. **Deliver** the film and a still poster. Say what was measured, that you can't hear the
    sound, that there is a flash if there is one, and that names and slogans need a trademark check.
 
@@ -63,6 +63,8 @@ film uses them), Node with Playwright for the canvas films, and ffmpeg.
 
 ## Beyond video
 
+A canvas film can run live in a page, or share its drawing code with one: `motion/film-on-web`.
+
 The same model can drive a page. `templates/website-library/11-forma-camera` is film 11's camera,
 exported to a 0.7 MB `.glb`, with the ink-to-metal change moved into a shader and tied to scroll.
 For a new one, use `motion/scroll-3d-story`.
@@ -75,4 +77,5 @@ For a new one, use `motion/scroll-3d-story`.
 - `references/films.md`: each film's idea, technique, how to run it, and limits
 - `kit/motion.js`, `kit/render.cjs`: easing, springs, paths, transitions and motion blur for canvas films; parallel frame renderer
 - `kit/sound.py`, `kit/finish.sh`, `kit/check.py`: synth and mix, encode, measure
-- `films/<name>/`: source and `stills.webp` for each film
+- `kit/read_film.py`: turns any video, yours or a reference, into a picture and notes an agent can read
+- `films/README.md`, `films/<name>/`: what to take from each film; source, `stills.webp` and `watch/` (timed frames with sound, notes, small copy)

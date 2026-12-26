@@ -1,10 +1,10 @@
 ---
 name: website-library
 description: |
-  Twelve complete, working website templates in the Dec 2026 style (edge-to-edge
+  Fourteen complete, working website templates in the Dec 2026 style (edge-to-edge
   pages, glass panels over photos, bento grids, pill navigation, two-tone hero
   headlines, muted natural palettes with one accent). Each is one self-contained
-  index.html plus a fonts/ folder (11 and 12 also have scripts and a 3D model), with real
+  index.html plus a fonts/ folder (11 to 14 also have scripts; 11 and 12 a 3D model), with real
   interactive components and labelled photo slots. Use when the brief asks for a full marketing site, landing page,
   shop, booking site, dashboard, agency site, app landing page, cafe site,
   fitness or pilates studio, florist or hair salon site, or a scroll-driven 3D product page, and
@@ -37,7 +37,7 @@ od:
 
 # Website library
 
-Thirteen full sites, each a different business type, layout, palette and font, built
+Fourteen full sites, each a different business type, layout, palette and font, built
 and checked at 390, 820 and 1440 px with no console errors. Start from the closest
 one, then restyle it for the new brand.
 
@@ -56,6 +56,7 @@ one, then restyle it for the new brand.
 | 11 | `11-forma-camera` | 3D product story / scroll experience | Drafting paper and ink that turn to metal and leather, orange accent, Jost | One live 3D camera behind the whole page: line drawing with a movable glass that shows the finished object, ink-to-metal wipe, exploded view with selectable parts, working aperture that changes the background lights, leather colours, drag to turn, shutter that saves a print |
 | 12 | `12-sill-lamp` | 3D product story / scroll experience | Plum plaster wall at night, blue enamel, brass, Young Serif | Raised letters readable only where a sliding 3D lamp shines, lamp switch, pointer-steered light, dimmer, night turning into morning |
 | 13 | `13-hem-popup` | 3D paper story / scroll experience | Screen-print pop-up book, one drenched colour world per hour, Phudu and Be Vietnam Pro | Scroll turns the pages of a working 3D pop-up book (real V-fold geometry), a pull tab per page, five times of day, live-made sound, timetable that turns the book, printable A4 pop-up |
+| 14 | `14-rung` | Concert series / scroll experience in 2D | Op-art string field, one drenched colour pair per night, Anybody and Hanken Grotesk | Strings that split 1, 2, 4, 16, 23 as you scroll and swell to hold the words, strings you can pluck, sound made in the page, night picker that thins the picture, trailer film from the same code |
 
 Previews of each first screen are in `previews/`.
 
@@ -113,6 +114,9 @@ proves it), `src/art.js` draws every piece in code, `src/sound.js` makes the sou
 fold maths for anything that opens and shuts; don't refill the alley. Rebuild with
 `motion/scroll-3d-story/kit/build.sh templates/website-library/13-hem-popup`. `stills/` are shown where 3D isn't available.
 
+`14-rung` has no build step. `strings.js` draws, `sound.js` makes the notes, `main.js` joins them to the page. Its method is
+`motion/film-on-web`; the trailer is in `film/` (rendered with `motion/motion-graphics-film/kit/render.cjs`).
+
 ## Backgrounds
 
 `backgrounds/` is the shared image library for these templates. Pick by tone, mood and
@@ -132,5 +136,5 @@ table above and a preview in `previews/NN-name.jpg`. Details: `hub/AGENTS.md`.
 
 Fonts are self-hosted WOFF2 files from Fontsource, all under the SIL Open Font License 1.1
 (Inter Tight, Manrope, Plus Jakarta Sans, Geist, Urbanist, Sora, Albert Sans,
-Instrument Sans, Hanken Grotesk, Onest, Jost, Young Serif, Work Sans). Keep this
+Instrument Sans, Hanken Grotesk, Onest, Jost, Young Serif, Work Sans, Anybody). Keep this
 note with the files when you copy them.

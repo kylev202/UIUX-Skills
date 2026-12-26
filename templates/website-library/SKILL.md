@@ -1,7 +1,7 @@
 ---
 name: website-library
 description: |
-  Fourteen complete, working website templates in the Dec 2026 style (edge-to-edge
+  Fifteen complete, working website templates in the Dec 2026 style (edge-to-edge
   pages, glass panels over photos, bento grids, pill navigation, two-tone hero
   headlines, muted natural palettes with one accent). Each is one self-contained
   index.html plus a fonts/ folder (11 to 14 also have scripts; 11 and 12 a 3D model), with real
@@ -37,7 +37,7 @@ od:
 
 # Website library
 
-Fourteen full sites, each a different business type, layout, palette and font, built
+Fifteen full sites, each a different business type, layout, palette and font, built
 and checked at 390, 820 and 1440 px with no console errors. Start from the closest
 one, then restyle it for the new brand.
 
@@ -57,6 +57,7 @@ one, then restyle it for the new brand.
 | 12 | `12-sill-lamp` | 3D product story / scroll experience | Plum plaster wall at night, blue enamel, brass, Young Serif | Raised letters readable only where a sliding 3D lamp shines, lamp switch, pointer-steered light, dimmer, night turning into morning |
 | 13 | `13-hem-popup` | 3D paper story / scroll experience | Screen-print pop-up book, one drenched colour world per hour, Phudu and Be Vietnam Pro | Scroll turns the pages of a working 3D pop-up book (real V-fold geometry), a pull tab per page, five times of day, live-made sound, timetable that turns the book, printable A4 pop-up |
 | 14 | `14-rung` | Concert series / scroll experience in 2D | Op-art string field, one drenched colour pair per night, Anybody and Hanken Grotesk | Strings that split 1, 2, 4, 16, 23 as you scroll and swell to hold the words, strings you can pluck, sound made in the page, night picker that thins the picture, trailer film from the same code |
+| 15 | `15-twelve-eighty` | Pottery shop / scroll experience, live 3D | Kiln-light porcelain: cobalt and white, then the whole page takes the colour of the heat, Dela Gothic One and Zen Kaku Gothic New | A pot that is a film: twelve painted fish that swim at 120 turns a minute and slide at any other speed, a speed dial, painting and firing told by scroll, a tile where the visitor draws one mark and fires it, order form with three shapes |
 
 Previews of each first screen are in `previews/`.
 
@@ -116,6 +117,10 @@ fold maths for anything that opens and shuts; don't refill the alley. Rebuild wi
 
 `14-rung` has no build step. `strings.js` draws, `sound.js` makes the notes, `main.js` joins them to the page. Its method is
 `motion/film-on-web`; the trailer is in `film/` (rendered with `motion/motion-graphics-film/kit/render.cjs`).
+
+`15-twelve-eighty` has no build step either, and no model or 3D library. `paint.js` paints the picture, `pot.js` turns it into a glazed pot in
+about 100 lines of WebGL2, `scene.js` holds the camera poses and kiln colours, `film/` cuts the trailer. Reuse the wheel-against-camera
+idea for anything round that turns; don't refill the fish.
 
 ## Backgrounds
 

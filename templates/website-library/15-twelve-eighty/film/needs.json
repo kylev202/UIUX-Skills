@@ -1,0 +1,1 @@
+{ "scripts": ["../paint.js", "../pot.js", "../scene.js"], "fonts": [{ "family": "Dela Gothic One", "file": "../fonts/dela-gothic-one-latin.woff2" }] }

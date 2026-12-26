@@ -7,10 +7,10 @@
   const calm = root.matchMedia('(prefers-reduced-motion: reduce)');
 
   // frame(g, view) draws one frame and returns true while it wants another. Call wake() after anything changes.
-  function stage(canvas, frame, { maxPixels = 3.2e6 } = {}) {
-    const g = canvas.getContext('2d'), view = { w: 0, h: 0, t: 0, still: calm.matches, size: 0 }; let q = 0, seen = true, due = false, slow = 0, k = 1, last = 0;
+  function stage(canvas, frame, { maxPixels = 3.2e6, flat = true } = {}) {      // flat: false leaves the canvas free for WebGL, and frame gets null
+    const g = flat ? canvas.getContext('2d') : null, view = { w: 0, h: 0, t: 0, still: calm.matches, size: 0 }; let q = 0, seen = true, due = false, slow = 0, k = 1, last = 0;
     const fit = () => { const r = canvas.getBoundingClientRect(), d = Math.min(root.devicePixelRatio || 1, 2, Math.sqrt(maxPixels / Math.max(1, r.width * r.height))) * k, W = Math.round(r.width * d), H = Math.round(r.height * d); view.w = r.width; view.h = r.height; view.scale = d; if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } view.size++; wake(); };
-    const run = (now) => { q = 0; if (!seen || document.hidden) { due = true; return; } view.t = now / 1000; view.still = calm.matches; g.setTransform(view.scale, 0, 0, view.scale, 0, 0);
+    const run = (now) => { q = 0; if (!seen || document.hidden) { due = true; return; } view.t = now / 1000; view.still = calm.matches; g?.setTransform(view.scale, 0, 0, view.scale, 0, 0);
       const a = performance.now(), more = frame(g, view); slow = performance.now() - a > 12 ? slow + 1 : Math.max(0, slow - 1); if (slow > 20 && k > .5) { k *= .75; slow = 0; fit(); }   // too slow here: fewer pixels
       last = now; if (more) wake(); };
     const wake = () => { if (!q) q = requestAnimationFrame(run); };

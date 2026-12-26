@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" class="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve Eighty: pots that are films</title>
+<meta name="description" content="Twelve fish painted round a pot. Spin it in front of a camera and they swim. See one painted, buried in white and fired to 1,280 degrees, then draw your own.">
+<meta property="og:title" content="This pot is a film.">
+<meta property="og:description" content="Twelve painted fish, one turn of the wheel. Draw one mark and fire your own.">
+<meta property="og:image" content="still.jpg">
+<meta name="theme-color" content="#0b1d8c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1d8c'/%3E%3Cpath d='M11 5h10l-1 4c5 2 7 6 7 10 0 4-3 7-6 9H11c-3-2-6-5-6-9 0-4 2-8 7-10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.remove('plain')</script>
+</head>
+<body>
+<a class="skip" href="#yours">Skip to drawing your own</a>
+<div class="room" aria-hidden="true"><b id="degrees">20°</b><canvas id="pot"></canvas></div>
+
+<header>
+  <a class="mark" href="#top">Twelve Eighty</a>
+  <div class="switches">
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+    <button type="button" id="wheel" aria-pressed="true">Wheel</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="scene" style="--tall:190"><div data-pin><div class="words">
+    <h1>This pot <br>is a film.</h1>
+    <p>Twelve fish, painted once each. The wheel turns, and they swim.</p>
+    <p class="do"><a class="go" href="#yours">Paint your own</a></p>
+  </div></div></section>
+
+  <section class="scene" style="--tall:220"><div data-pin><div class="words">
+    <h2>Your phone is the projector.</h2>
+    <p>By eye, a spinning pot is a blur. A phone filming 24 pictures a second catches one fish at a time, if the wheel turns at exactly the right speed.</p>
+    <div class="speed">
+      <label for="rpm">Turns a minute <output id="rpmOut" for="rpm">104</output></label>
+      <input id="rpm" type="range" min="90" max="150" value="104">
+      <div class="row"><button type="button" id="find">Find the speed</button><button type="button" id="eye" aria-pressed="false">Look by eye</button></div>
+      <p id="rpmSays" role="status"></p>
+    </div>
+  </div></div></section>
+
+  <section class="scene" style="--tall:260"><div data-pin><div class="words">
+    <h2>None of it goes on blue.</h2>
+    <p>Cobalt goes on the clay dull and dark. The painter works from memory: how thin is a pale blue, how thick is nearly black. Only the fire will say if they were right.</p>
+  </div></div></section>
+
+  <section class="scene right" style="--tall:230"><div data-pin><div class="words">
+    <h2>Then we bury it.</h2>
+    <p>A coat of raw glaze, white as flour, poured over the whole painting. It’s all still under there. Nobody can check it, and nobody can change it.</p>
+  </div></div></section>
+
+  <section class="scene kiln" id="fire" style="--tall:460"><div data-pin><div class="words">
+    <h2>Now wait.</h2>
+    <ol id="stages">
+      <li>The kiln is closed. Nobody will see the pot again until it’s over.</li>
+      <li>At about 600 degrees it starts to glow, a red so dull you’d miss it by daylight.</li>
+      <li>Then orange, then yellow. The white coat begins to melt.</li>
+      <li>At 1,280 the coat is clear glass, and the pot is the same colour as the fire.</li>
+    </ol>
+  </div></div></section>
+
+  <section class="scene" style="--tall:260"><div data-pin><div class="words">
+    <h2>And there’s the blue.</h2>
+    <p>It takes about a day to cool. Sometimes the glaze pings as it shrinks, and a fine net of cracks spreads under the shine. Then the wheel turns again.</p>
+  </div></div></section>
+
+  <section class="flow" id="yours">
+    <p class="needs3d">Drawing and firing your own pot needs a browser with scripts and 3D graphics switched on.</p>
+    <div class="make">
+      <h2>Draw one mark.</h2>
+      <p>We’ll paint it twelve times and the wheel will do the rest. It doesn’t have to be good.</p>
+      <div class="bench">
+        <canvas id="tile" width="720" height="720" role="img" aria-label="A clay tile to draw on. If you’d rather not draw, use the ready marks."></canvas>
+        <div class="tools">
+          <fieldset><legend>How it moves</legend><div class="opts" id="how">
+            <label><input type="radio" name="how" value="hop" checked><span>Hop</span></label><label><input type="radio" name="how" value="swim"><span>Swim</span></label><label><input type="radio" name="how" value="spin"><span>Spin</span></label><label><input type="radio" name="how" value="grow"><span>Grow</span></label>
+          </div></fieldset>
+          <div class="ready"><p id="readyL">Or start from</p><div class="row" role="group" aria-labelledby="readyL"><button type="button" data-mark="bird">A bird</button><button type="button" data-mark="star">A star</button></div></div>
+          <div class="row"><button type="button" id="undo">Undo</button><button type="button" id="wipe">Wipe clean</button></div>
+        </div>
+      </div>
+      <p class="do"><button type="button" class="go" id="fireIt">Fire it</button></p>
+      <p id="fireSays" role="status"></p>
+    </div>
+    <div class="slot" data-slot></div>
+  </section>
+
+  <section class="flow order" id="order">
+    <div class="slot" data-slot></div>
+    <form id="form">
+      <h2>Take it home.</h2>
+      <p>Thrown, painted and fired by hand. It comes with a card that says what speed to spin it at.</p>
+      <fieldset><legend>Shape</legend><div class="shapes">
+        <label><input type="radio" name="shape" value="2" data-name="cup" data-price="60"><span><b>Cup</b> 9 cm tall <i>$60</i></span></label>
+        <label><input type="radio" name="shape" value="1" data-name="bowl" data-price="140"><span><b>Bowl</b> 24 cm across <i>$140</i></span></label>
+        <label><input type="radio" name="shape" value="0" data-name="jar" data-price="480" checked><span><b>Jar</b> 34 cm tall <i>$480</i></span></label>
+      </div></fieldset>
+      <fieldset><legend>Painting</legend><div class="opts">
+        <label><input type="radio" name="paint" value="river" checked><span>The twelve fish</span></label><label><input type="radio" name="paint" value="mine"><span>Your mark</span></label>
+      </div></fieldset>
+      <p class="do"><button class="go" id="buy">Order the jar, $480</button></p>
+      <p id="buySays" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <h2>What’s true here</h2>
+  <p>Twelve Eighty is made up. The trick isn’t. Potters and animators spin painted pots in front of cameras, and one of them, Jim Le Fevre, <a href="https://en.wikipedia.org/wiki/Phonotrope">named it the phonotrope</a>. Long before that, someone in what is now Iran painted a goat in five positions round a bowl, about 5,200 years ago. <a href="https://www.openculture.com/2022/10/behold-the-worlds-oldest-animation-made-on-a-vase-in-iran-5200-years-ago.html">Many people call it the first animation</a>. Some historians aren’t so sure.</p>
+</footer>
+<script src="page-film.js"></script><script src="paint.js"></script><script src="pot.js"></script><script src="scene.js"></script><script src="sound.js"></script><script src="main.js"></script>
+</body>
+</html>

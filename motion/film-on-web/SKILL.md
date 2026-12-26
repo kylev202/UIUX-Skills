@@ -9,7 +9,7 @@ A canvas film here is one function, `draw(g, t)`: give it a time, it paints that
 900 times to make a video. A web page can call the same function with the scroll position, a finger or a
 sound instead. So one drawing engine gives you the site, the trailer, the share image and the still.
 
-For a live 3D object use `motion/scroll-3d-story`. To make a film on its own use `motion/motion-graphics-film`.
+For a live 3D model use `motion/scroll-3d-story`; one simple object you can write as a shader works here (see Twelve Eighty below). To make a film on its own use `motion/motion-graphics-film`.
 
 ## Choose how they meet
 
@@ -48,6 +48,7 @@ One plain script, no dependencies. Copy it next to the page.
 - `play(canvas, film, options)`: runs a whole film. `clock` is `'loop'` or `'scroll'`. `audio` follows a playing sound.
   It crops like `object-fit: cover`, and `focus(t)` (by default the film's own `dot`) keeps what the eye follows inside a phone's narrow crop.
   With reduced motion it shows one still, `poster` seconds in.
+- **Live 3D:** pass `{ flat: false }` to `stage` when the canvas is WebGL: it still does the timing and sizing, and hands your function `null` for `g`.
 
 ## Rules
 
@@ -71,8 +72,16 @@ One plain script, no dependencies. Copy it next to the page.
 - The film: `kit/check.py` with the beat times. Bowed or swelling notes have no sharp start, so they read as "weak"
 - Say that nobody has judged the sound by ear, until someone has
 
-## Worked example
+## Worked examples
 
 `templates/website-library/14-rung`: `strings.js` draws, `sound.js` plays, `main.js` connects them to the page, `film/film.js` cuts the
 trailer. What it taught: rounded shapes read as type only when each letter sits on whole rows; a shape as wide as the
 screen looks like a flat block until its edge bends; and hiding a line break glues two words together unless there's a space before it.
+
+`templates/website-library/15-twelve-eighty`: `paint.js` paints, `pot.js` is a raw WebGL2 pot, `scene.js` holds poses and kiln colours that the
+page and the trailer share. What it taught:
+- **Step the motion, don't smooth it.** The wheel jumps a twelfth of a turn per picture, so twelve still drawings swim. Any other step makes them slide.
+- **Draw for the closest shot.** A drawing that's fine on a small pot looks like clip art a metre high. Redraw it before polishing anything else.
+- **Let the page's words clear the picture by measurement**: a pose can name the object's left edge instead of its centre, so no screen width pushes it into the text.
+- **A solid block over a live WebGL canvas can cut it at the wrong edge in Chromium.** Give that block `opacity: .999`.
+- With scripts off nothing runs, so start with a `plain` class on `<html>` and let the first script take it away.

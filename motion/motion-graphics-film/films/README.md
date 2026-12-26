@@ -26,6 +26,7 @@ An agent can't press play, so each film is stored three ways in `films/<name>/wa
 | `13-made-of-watching` | The same idea with no scenes: big shapes roll, press and spin, and turn out to be the parts of an eye | Runs live in a page as it is. Shapes that build the final picture while seeming to do something else |
 | `14-heard-a-painting` | Each note is a brush stroke; the finished painting is the whole song; then a light crosses it and plays it back | A picture that is also a player: move across it to hear it |
 | `../../../templates/website-library/14-rung/film` | One string becomes two, four, sixteen, then twenty-three that spell the name | The page and the film are the same code. See `motion/film-on-web` |
+| `../../../templates/website-library/15-twelve-eighty/film` | A painted pot spins and its fish swim; it goes dull, gets buried, burns, and comes out blue | One cut that lands because the four seconds before it only get brighter. Watch files sit in its own `watch/` |
 
 ## About these copies
 

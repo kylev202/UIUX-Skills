@@ -49,8 +49,8 @@
     ]
   },
   {
-    "why": "14-rung opens from disk on its own, so it carries the film-on-web kit.",
+    "why": "14-rung and 15-twelve-eighty open from disk on their own, so they carry the film-on-web kit.",
     "source": "motion/film-on-web/kit/page-film.js",
-    "copies": ["templates/website-library/14-rung/page-film.js"]
+    "copies": ["templates/website-library/14-rung/page-film.js", "templates/website-library/15-twelve-eighty/page-film.js"]
   }
 ]

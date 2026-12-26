@@ -4,6 +4,7 @@
    pitch    how far we look down, in radians                 form    [jar, bowl, cup] weights
    turn     how far the wheel has turned (1 = once round)    smear   blur along the turn, as a slow shutter would see it
    paint    0..1 brushwork laid on    coat  0..1 white glaze poured over    blue  0..1 fired    heat  degrees    light  room light 0..1
+   word 0..1 the headline written on the shoulder, wordAt how far it has turned with the pot (see words())
    own      0 river painting, 1 the visitor's    crack 0..1 fine crackle    room  [r,g,b] colour reflected from around it    wheel 0..1 */
 (function (root) {
   const TAU = Math.PI * 2, SEG = 144, OUT = 96, IN = 26, mix = (a, b, t) => a + (b - a) * t;
@@ -24,7 +25,7 @@
     float k=1./(1.-p.z/8.5); vec2 q=(mid+vec2(p.x,-p.y)*r*k)/size*2.-1.; gl_Position=vec4(q.x,-q.y,-p.z/12.,1.); }`;
   const FS = `#version 300 es
   precision highp float; in vec3 N,P,O; in vec2 uv; flat in int kind; out vec4 col;
-  uniform sampler2D river, mine; uniform float kind0, turn, smear, laid, coat, blue, heat, light, own, crack, wheel; uniform vec3 room;
+  uniform sampler2D river, mine, words; uniform float word, wordAt, kind0, turn, smear, laid, coat, blue, heat, light, own, crack, wheel; uniform vec3 room;
   float h1(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
   float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
   float fb(vec2 p){ return vn(p)*.55+vn(p*2.1+7.)*.3+vn(p*4.3+3.)*.15; }
@@ -46,9 +47,11 @@
     vec2 cell=vec2(q.x*6.2831853,uv.y*2.95); float gr=fb(cell*26.);
     if(kind==1){ vec3 w=mix(vec3(.60,.52,.48),vec3(.80,.85,.90),max(blue,coat)); c=w*lit*light*mix(.75,.10,smoothstep(0.,.55,uv.y)); c+=hot*1.15; col=vec4(pow(1.-exp(-c*1.25),vec3(1./2.2)),1.); return; }
     float d; if(smear>.0005){ d=0.; float j=h1(gl_FragCoord.xy); for(int i=0;i<14;i++) d+=ink(q+vec2((float(i)+j-7.)/14.*smear,0.),1.); d/=14.; } else { vec2 dx=dFdx(uv),dy=dFdy(uv); d=mix(textureGrad(river,q,dx,dy).a,textureGrad(mine,q,dx,dy).a,own); }
-    float halo=ink(q,4.5); 
+    float halo=ink(q,4.5), wrote=0.;
     // the brush goes round and down
-    float path=(uv.y*6.+fract(q.x))/7., on=1.-smoothstep(laid*1.06-.05,laid*1.06,path+gr*.03); d*=on; halo*=on;
+    if(word>.001){ // the headline: same brush, same cobalt, so it is buried and fired like the rest
+      vec2 w=vec2((fract(uv.x+.5-wordAt)-.5)/.40+.5,(uv.y-.187)/.285); if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.){ vec2 k=vec2(1./.40,1./.285); float at=(floor(w.y*2.)+w.x)*.5, up=1.-smoothstep(word*1.05-.03,word*1.05,at+gr*.012); wrote=textureGrad(words,w,dFdx(uv)*k,dFdy(uv)*k).a*up; } }
+    float path=(uv.y*6.+fract(q.x))/7., on=1.-smoothstep(laid*1.06-.05,laid*1.06,path+gr*.03); d*=on; halo*=on; d=max(d,wrote*.97);
     d*=.72+.55*gr;                                              // cobalt settles unevenly
     // clay with throwing rings
     float ringN=sin(uv.y*210.+sin(uv.y*37.)*3.)*.5+.5; vec3 clay=vec3(.60,.515,.475)*(.90+.12*ringN)*(.93+.14*fb(cell*vec2(9.,60.)))*(1.-.10*step(.93,h1(floor(cell*190.))));
@@ -62,7 +65,7 @@
     if(crack>.001){ vec2 g=cell*8.5+vec2(fb(cell*5.),fb(cell*5.+4.))*1.3, ip=floor(g), fp=fract(g); float a1=9.,a2=9.; vec2 id; for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 o=vec2(x,y); vec2 e=o+h2(ip+o)-fp; float l=length(e); if(l<a1){a2=a1;a1=l;id=ip+o;}else if(l<a2)a2=l; } float ln=smoothstep(.030,.004,a2-a1)*smoothstep(0.,.08,crack-h1(id+3.)); fired*=1.-ln*vec3(.20,.17,.12)*f; }
     vec3 al=mix(raw,fired,f); gloss=f; c=al*mix(lit,lit*1.12+.05,f)*light; 
     float nv=max(0.,dot(n,V)); vec3 nn=normalize(n+vec3(vn(cell*3.)-.5,vn(cell*3.+9.)-.5,0.)*.018); vec3 R=reflect(-V,nn); float F=.045+.80*pow(1.-nv,5.);
-    c+=env(R)*F*gloss*light*1.25; c+=lipE*.05*light; c+=al*(1.-gloss)*pow(1.-nv,3.)*room*.25*light;
+    c+=env(R)*F*gloss*light*(1.25-1.15*wrote); c+=lipE*.05*light; c+=al*(1.-gloss)*pow(1.-nv,3.)*room*.25*light;
     // heat: the whole body glows; cobalt glows a little more; edges a little less
     float g0=mix(1.10,.40,pow(1.-nv,1.5))*(.84+.24*uv.y)*(1.+d*.10*(1.-f)-d*.42*f)*(.96+.08*gr); c+=hot*g0*1.15;
     c=1.-exp(-c*mix(1.25,2.05,f)); col=vec4(pow(c,vec3(1./2.2)),1.);
@@ -71,9 +74,9 @@
     const gl = canvas.getContext('webgl2', { antialias: anti, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true }); if (!gl) return null;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); gl.useProgram(pr);
-    const U = {}; for (const n of ['size', 'mid', 'r', 'pitch', 'river', 'mine', 'turn', 'smear', 'laid', 'coat', 'blue', 'heat', 'light', 'own', 'crack', 'wheel', 'room', 'kind0']) U[n] = gl.getUniformLocation(pr, n);
+    const U = {}; for (const n of ['size', 'mid', 'r', 'pitch', 'river', 'mine', 'words', 'word', 'wordAt', 'turn', 'smear', 'laid', 'coat', 'blue', 'heat', 'light', 'own', 'crack', 'wheel', 'room', 'kind0']) U[n] = gl.getUniformLocation(pr, n);
     tex = Math.min(tex, gl.getParameter(gl.MAX_TEXTURE_SIZE)); const max = gl.getExtension('EXT_texture_filter_anisotropic');
-    const T = {}; ['river', 'mine'].forEach((n, i) => { const t = T[n] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (max) gl.texParameterf(gl.TEXTURE_2D, max.TEXTURE_MAX_ANISOTROPY_EXT, 4); gl.uniform1i(U[n], i); });
+    const T = {}; ['river', 'mine', 'words'].forEach((n, i) => { const t = T[n] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (max) gl.texParameterf(gl.TEXTURE_2D, max.TEXTURE_MAX_ANISOTROPY_EXT, 4); gl.uniform1i(U[n], i); });
     const cv = document.createElement('canvas'), vb = gl.createBuffer(), ib = gl.createBuffer(); let key = '', count = 0, foot = 0;
     gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
     function build(w) {
@@ -86,10 +89,12 @@
       return len;
     }
     return { gl,
+      words(lines, font = 'Fondamento') { const c = document.createElement('canvas'), W = c.width = 2048, H = c.height = 760, g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'alphabetic'; lines.forEach((l, i) => { let s = 372; g.font = `${s}px ${font}`; s *= Math.min(1, (i ? 1690 : 1760) / g.measureText(l).width); g.font = `${s}px ${font}`; g.fillText(l, W / 2, H * (i + .5) / lines.length + s * .27); g.lineWidth = s * .018; g.lineJoin = 'round'; g.strokeText(l, W / 2, H * (i + .5) / lines.length + s * .27); });
+        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, T.words); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); },
       paint(which, fn, form = [1, 0, 0]) { const aspect = (tex / 2 / profile(form).len) / (tex / TAU); cv.width = tex; cv.height = tex / 2; fn(cv, aspect); const i = which === 'river' ? 0 : 1; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, T[which]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.generateMipmap(gl.TEXTURE_2D); },
       draw(s, W, H) { const f = s.form || [1, 0, 0], k = f.map((x) => x.toFixed(3)).join(); if (k !== key) { key = k; build(f); }
         gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniform2f(U.size, W, H); gl.uniform2f(U.mid, s.x, s.y); gl.uniform1f(U.kind0, foot); gl.uniform3fv(U.room, s.room || [.5, .55, .7]);
-        const v = { r: s.r, pitch: s.pitch ?? .12, turn: s.turn || 0, smear: s.smear || 0, laid: s.paint ?? 1, coat: s.coat ?? 1, blue: s.blue ?? 1, heat: s.heat ?? 20, light: s.light ?? 1, own: s.own || 0, crack: s.crack || 0, wheel: s.wheel ?? 1 }; for (const n in v) gl.uniform1f(U[n], v[n]); gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0); } };
+        const v = { r: s.r, pitch: s.pitch ?? .12, turn: s.turn || 0, smear: s.smear || 0, laid: s.paint ?? 1, coat: s.coat ?? 1, blue: s.blue ?? 1, heat: s.heat ?? 20, light: s.light ?? 1, own: s.own || 0, word: s.word || 0, wordAt: s.wordAt || 0, crack: s.crack || 0, wheel: s.wheel ?? 1 }; for (const n in v) gl.uniform1f(U[n], v[n]); gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0); } };
   }
-  root.Pot = { create, FORMS };
+  root.Pot = { create, FORMS, profile };
 })(window);

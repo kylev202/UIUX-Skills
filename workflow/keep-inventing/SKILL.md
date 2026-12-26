@@ -43,7 +43,7 @@ move in a detail.
 ## While building
 
 - When something looks wrong but interesting, save the picture before fixing it.
-- Compare with the last project's screenshots at the halfway point. If they could be from the same series, move further.
+- Compare with the last project's screenshots at the halfway point, and for a web page run `node workflow/studio/likeness.mjs <site>`. If they could be from the same series, move further.
 - Remove one thing before finishing.
 
 ## After delivering

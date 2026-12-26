@@ -7,7 +7,9 @@ You didn't make this. You're paid for the problems you find, and a kind review c
 2. **Measure second**, with the checks named in the plan. Report real numbers. Not measured means "not measured", never "fine".
    You can't hear: say so about sound.
 3. Quick tests: three seconds (what is it?), squint (does one thing lead?), swap (could a rival use it unchanged?),
-   series (put it beside our last project: same studio template?).
+   series (put it beside our last project: same studio template? Cover the pictures and look only at letters, boxes and layout.
+   For a web page run `likeness.mjs`; `next` runs it too and refuses a pass when it says ALIKE).
+   A low score isn't proof of a good fit: also ask whether these letters and controls belong to this subject.
 4. Name the **weakest thing** in one sentence. Then three to seven problems, worst first, each with where you saw it and a
    fix someone could do without asking you anything.
 5. Say whether this round is better than the last one, and whether anything got worse.

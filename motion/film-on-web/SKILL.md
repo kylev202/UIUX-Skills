@@ -83,5 +83,8 @@ page and the trailer share. What it taught:
 - **Step the motion, don't smooth it.** The wheel jumps a twelfth of a turn per picture, so twelve still drawings swim. Any other step makes them slide.
 - **Draw for the closest shot.** A drawing that's fine on a small pot looks like clip art a metre high. Redraw it before polishing anything else.
 - **Let the page's words clear the picture by measurement**: a pose can name the object's left edge instead of its centre, so no screen width pushes it into the text.
+- **Words can be part of the object.** `pot.words()` puts a headline in the same shader as the painting, so it's written, buried and fired with it. Keep the
+  real heading in the page for screen readers, keep small text off the object, and clear a band of the picture for it.
+- **Text can follow a live object's outline**: a float with `shape-outside` built from the object's own profile (`hug()` in `main.js`).
 - **A solid block over a live WebGL canvas can cut it at the wrong edge in Chromium.** Give that block `opacity: .999`.
 - With scripts off nothing runs, so start with a `plain` class on `<html>` and let the first script take it away.

@@ -49,12 +49,6 @@
     for (const [t0, x0] of [[.02, -a], [.78, a]]) { const u = (p - t0 + 1) % 1 / .42; if (u > 0 && u < 1) for (let i = 0; i < 9; i++) { const vx = (i - 4) * .085 + (rnd(i + t0 * 90) - .5) * .06, vy = 1.5 + rnd(i * 3 + t0 * 50) * 1.15; dab(x0 + vx * u * 1.2, -vy * u + 2.1 * u * u, .014 * (1 - u * .55) * (.5 + rnd(i * 7)), .85); } }
   }
 
-  function swallow(p) {
-    const f = Math.sin(p * TAU), y = -Math.cos(p * TAU) * .07; g.save(); g.translate(0, y); g.rotate(-.2);
-    for (const s of [-1, 1]) { const up = f * .3 * (s < 0 ? 1 : .8); for (let i = 0; i < 4; i++) stroke([[.02 + s * .02, 0], [s * .17 - .02 * i, -.1 - up * .75 + i * .028], [s * (.43 - i * .055) - .05 * i, .02 - up * 1.2 + i * .05]], .085 - i * .012, i ? .45 : .92, TAIL); }
-    stroke([[.17, -.03], [.06, -.015], [-.12, .03]], .105, .95); for (const s of [-1, 1]) stroke([[-.08, .02], [-.21, .05 + s * .02], [-.38, .1 + s * .09]], .032, .9, TAIL); dab(.165, -.035, .036, .95); g.restore();
-  }
-
   // one breaking wave, about one unit wide
   function wave(k, big) {
     const B = [[-.62, .34], [-.36, .22], [-.16, -.06], [.02, -.33], [.2, -.4], [.33, -.29], [.33, -.14], [.24, -.09]].map(([x, y]) => [x * k, y * k * big]);
@@ -72,10 +66,9 @@
     ring(W, H * .018, H * .012, .95); ring(W, H * .04, H * .004, .8);
     round(W, 24, H * .055, U / 2, V / 2, (k) => { const p = (k % 12) / 12, l = .62 + .34 * Math.sin(p * TAU); stroke([[0, 0], [.02, l * .5], [0, l]], .34, .5, (t) => Math.sin(Math.PI * (1 - t) ** .75 * .92 + .1)); stroke([[-.3, 0], [-.27, l * .6], [0, l * 1.12], [.27, l * .6], [.3, 0]], .055, .92, EVEN); });
     ring(W, H * .172, H * .005, .85); ring(W, H * .184, H * .011, .95);
-    round(W, 12, H * .262, U * 1.0, V * 1.0, (k) => swallow(k / 12));
-    round(W, 13, H * .335, U * .9, V * .9, () => { stroke([[-.42, .03], [-.2, -.03], [.02, .02], [.24, -.02], [.4, .02]], .018, .4, TIP); stroke([[-.16, .09], [.04, .05], [.26, .1]], .014, .32, TIP); });
     round(W, 11, H * .70, U * 1.06, V * 1.06, () => wave(.72, .8), .4);
-    round(W, 12, H * .72, U, V, (k) => fish(k / 12));
+    round(W, 12, H * .755, U * .9, V * .82, (k) => fish(k / 12));
+    // the shoulder is left bare: that is where the headline goes
     // a clean gap in front of the fish, then the near waves
     round(W, 13, H * .80, U * 1.02, V * 1.02, () => { g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .82; g.beginPath(); curve([[-.6, .34], [-.36, .22], [-.16, -.06], [.02, -.33], [.2, -.4], [.36, -.26], [.3, .1], [.6, .4]].map(([x, y]) => [x, y * .95]), 6).forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.fill(); g.globalCompositeOperation = 'source-over'; wave(1, .95); });
     round(W, 23, H * .895, U * .55, V * .55, () => { stroke([[-.55, .1], [-.25, -.12], [.05, .1], [.3, -.08], [.55, .1]], .05, .8, TIP); stroke([[-.4, .28], [-.1, .1], [.2, .28], [.45, .16]], .035, .55, TIP); });
@@ -96,9 +89,11 @@
       for (const s0 of mark) { const q = s0.map(([x, yy]) => f(x, yy)); if (q.length < 2) dab(q[0][0], q[0][1], .05, .92); else stroke(q, .082, .92, EVEN, 3); } });
     ring(W, H * .925, H * .005, .85); ring(W, H * .955, H * .02, .95);
   }
+  // small pictures for the test tiles, shards and dishes: a fish, or the visitor's mark
+  function small(cv, what, mark = []) { const w = cv.width; g = cv.getContext('2d'); g.clearRect(0, 0, w, w); g.fillStyle = g.strokeStyle = '#0b1d8c'; g.save(); g.translate(w / 2, w / 2); seed = 7; if (what === 'fish') { g.translate(0, w * .62); g.scale(w * .62, w * .62); fish(.42); } else { g.scale(w * .8, w * .8); for (const s of mark) s.length < 2 ? dab(s[0][0], s[0][1], .05, .95) : stroke(s, .1, .95, EVEN, 3); } g.restore(); }
   const MARKS = {
     bird: [[[-.42, -.16], [-.22, -.24], [-.04, .04]], [[.42, -.16], [.22, -.24], [.04, .04]], [[0, -.04], [0, .12], [-.06, .3]], [[0, .1], [.05, .2], [.09, .3]]],
     star: [[[0, -.42], [0, .42]], [[-.4, -.14], [.4, .14]], [[-.36, .24], [.36, -.24]]],
   };
-  root.Paint = { river, own, MARKS, N };
+  root.Paint = { river, own, small, MARKS, N };
 })(typeof window === 'undefined' ? globalThis : window);

@@ -35,6 +35,7 @@ node $S next            # says whose turn it is, shows only that role's card, an
 node $S map             # every skill in the library, one line each, read live from the files
 node $S cast "words"    # the skills that best match a need
 node $S deal            # random style seeds and story sparks that skip recent looks and fonts
+node <library>/workflow/studio/likeness.mjs <site>    # measures a built page against the last sites: letters, boxes, layout, header, controls
 ```
 
 Run `next`, do what the card says, replace every TODO on the page, run `next` again. It won't move on while a page is
@@ -56,7 +57,8 @@ Tell the user in a line or two when the plan is decided and after each round. Do
    design are assumptions: write them down and carry on.
 2. **Each lead must disagree at least once**, with a reason. A meeting where everyone agrees produced the average.
 3. **Never the same style twice in a row.** The last looks, fonts and mechanisms are off the table unless the brand
-   needs them. Every project has one move the journal hasn't seen.
+   needs them. Every project has one move the journal hasn't seen. A new picture on the same interface is the same
+   style: letters, buttons, labels and layout come from the subject each time, and `likeness.mjs` checks the built page.
 4. **Judge the result, not the intention.** Critic and customer open the rendered thing. They don't read the plan first.
 5. **The first version never ships.** Round one always goes back at least once.
 6. **The loop ends.** Ship when critic and customer both say yes. After every third round without that, show the user

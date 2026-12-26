@@ -1,105 +1,136 @@
-@font-face{font-family:"Dela Gothic One";src:url(fonts/dela-gothic-one-latin.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Zen Kaku Gothic New";src:url(fonts/zen-kaku-gothic-new-latin-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Zen Kaku Gothic New";src:url(fonts/zen-kaku-gothic-new-latin-700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--room:#0b1d8c;--glow:#1a33b8;--text:#fff;--ink:#0a0e1f;--hot:#ff7f1f;--cobalt:#0b1d8c;--clay:#c3b1a7;--edge:clamp(20px,4.6vw,88px);--step:clamp(14px,1.6vw,22px);color-scheme:light}
+@font-face{font-family:Fondamento;src:url(fonts/fondamento-latin.woff2) format("woff2");font-display:swap}
+/* One hand writes everything. Nothing here is a box: controls are things from the studio. */
+:root{--room:#0b1d8c;--glow:#1a33b8;--text:#fff;--ink:#0a0e1f;--cobalt:#0b1d8c;--glaze:#f3f6fb;--clay:#c3b1a7;--edge:clamp(20px,4vw,80px);--gap:clamp(18px,2.2vw,40px);color-scheme:light;
+  --swipe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80' preserveAspectRatio='none'%3E%3Cpath d='M5 25C32 9 84 6 146 7c58 0 112-3 136 8 11 5 5 10 14 15-9 3 2 9-5 14 7 3-1 9-9 14-29 15-85 15-141 15-60 1-105 4-128-9-9-6 0-9-9-14 8-4-5-10 3-14-6-3-9-7-2-11z'/%3E%3C/svg%3E");
+  --under:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7C20 2 38 3 58 6s40 4 61-2c-14 8-38 8-61 6S20 6 1 9z'/%3E%3C/svg%3E");
+  --round:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='4' vector-effect='non-scaling-stroke' d='M96 9C72 1 24 2 9 18-3 36 16 55 56 57c42 1 62-13 59-31C112 11 82 4 50 7'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0}
 html{background:var(--room);scroll-behavior:smooth}
-body{font:500 clamp(1.125rem,1rem + .42vw,1.5rem)/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;color:var(--text);overflow-x:clip}
-h1,h2,.mark,.room b,.go{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400}
-h1,h2{line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
-h1{line-height:1.12;font-size:clamp(3.1rem,8.1vw,10rem)}
-h2{font-size:clamp(2.3rem,5vw,6rem)}
-p{text-wrap:pretty}
-a{color:inherit;text-underline-offset:.18em}
-.skip{position:fixed;left:var(--edge);top:-6rem;z-index:9;background:#fff;color:var(--ink);padding:.6em 1em}
-.skip:focus{top:1rem}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+body{font:clamp(1.2rem,1rem + .72vw,1.95rem)/1.36 Fondamento,"Lucida Calligraphy",cursive;color:var(--text);overflow-x:clip}
+h1,h2{font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.2vw,6.4rem)}h1{font-size:clamp(3rem,8vw,9rem)}
+p{text-wrap:pretty}a{color:inherit;text-underline-offset:.16em}
+button,input,label,legend{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+.skip{position:fixed;left:var(--edge);top:-6rem;z-index:9;background:#fff;color:var(--ink);padding:.6em 1em}.skip:focus{top:1rem}
+:focus-visible{outline:3px solid currentColor;outline-offset:6px;border-radius:50%/40%}
 
-.room{position:fixed;inset:0;height:100lvh;z-index:-1;background:radial-gradient(circle at var(--px,70%) var(--py,50%),var(--glow),var(--room) min(70vw,70vh))}
+/* words sitting on a stroke of glaze; words with a stroke under them; a ring painted round the chosen one */
+.swipe{position:relative;isolation:isolate;display:inline-block;color:var(--room);font-size:1.32em;line-height:1.1;padding:.52em 1.15em .6em;margin:.1em -.35em;text-decoration:none}
+.swipe::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--text);mask:var(--swipe) center/100% 100% no-repeat;transition:scale .25s cubic-bezier(.2,.8,.2,1)}
+.swipe:hover::before{scale:1.05 1.14}.swipe:active::before{scale:.98 .92}
+.ink{position:relative;min-height:46px;padding:.25em .1em .4em;margin-right:.9em}
+.ink::after{content:"";position:absolute;left:0;right:0;bottom:.22em;height:.3em;background:currentColor;mask:var(--under) center/100% 100% no-repeat;transition:height .2s}
+.ink:hover::after{height:.5em}
+.ink[aria-pressed=true]::after,.test input:checked~span::after,.shelf input:checked~span::after{content:"";position:absolute;inset:-.1em -.55em -.05em;height:auto;background:currentColor;mask:var(--round) center/100% 100% no-repeat}
+
+.room{position:fixed;inset:0;height:100lvh;z-index:-1;background:radial-gradient(circle at var(--px,60%) var(--py,50%),var(--glow),var(--room) min(70vw,70vh))}
 .room canvas{position:absolute;inset:0;width:100%;height:100%}
-.room b{position:absolute;left:50%;top:0;translate:-50% 0;font-size:min(24vw,60vh);line-height:1.15;letter-spacing:-.04em;font-variant-numeric:tabular-nums;opacity:0;color:var(--text);white-space:nowrap}
+.room i{font-style:normal;font-size:.42em;vertical-align:1.05em;margin-left:.06em}
+.room b{position:absolute;left:50%;top:0;translate:-50% 0;font-weight:400;font-size:min(27vw,62vh);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums;opacity:0;white-space:nowrap}
 
-header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:clamp(12px,1.6vw,24px) var(--edge);pointer-events:none}
-header>*,header button{pointer-events:auto}
-.mark,.switches button:not([aria-pressed=true]){background:var(--room)}
-.mark{font-size:clamp(1.05rem,1.35vw,1.5rem);text-decoration:none;padding:.55em .7em;margin-left:-.7em}
-.switches{display:flex;gap:8px}
-button{font:700 1rem/1 "Zen Kaku Gothic New",system-ui,sans-serif;color:inherit;background:none;border:2px solid currentColor;padding:.8em 1.05em;min-height:46px;cursor:pointer;touch-action:manipulation}
-button:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
-button:active{translate:0 1px}
-button[aria-pressed=true]{background:var(--text);color:var(--room);border-color:var(--text)}
-.switches button::after{content:" off"}.switches button[aria-pressed=true]::after{content:" on"}
+/* the wheel's pedal and the bell: small brush marks at the foot of the screen */
+.feet{position:fixed;right:calc(var(--edge)*.6);bottom:clamp(8px,1.6vw,24px);z-index:5;display:grid;gap:.5em;justify-items:center;font-size:max(1.05rem,.78em)}
+.feet button{display:grid;justify-items:center;line-height:1.1;min-width:48px;opacity:1}
+.feet svg{width:44px;height:40px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-dasharray:120;transition:stroke-dashoffset .5s}
+.feet [aria-pressed=false] svg{stroke-dashoffset:96}
+.feet button::after{content:"off"}.feet [aria-pressed=true]::after{content:"on"}
+
+.late .feet{background:radial-gradient(closest-side,var(--room) 55%,transparent)}
+.feet.low{color:#fff;background:none!important}
 
 .scene{height:calc(var(--tall)*1lvh)}
-[data-pin]{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:80px var(--edge) 40px;overflow:clip}
-.words{width:min(39vw,46rem);display:grid;gap:var(--step);opacity:var(--open,1)}
-.scene:first-child .words{width:min(42vw,62rem)}
-.words p{max-width:30em}
-.right .words{margin-left:auto}
-.kiln .words{align-self:flex-end;width:min(27vw,26rem)}
-.kiln h2{font-size:clamp(2rem,3.4vw,4rem)}
-#stages{list-style:none;padding:0;display:grid}
-#stages li{grid-area:1/1;opacity:0;transition:opacity .35s}
-#stages li.on{opacity:1}
-.do{margin-top:.4em}
-.go{display:inline-block;background:var(--hot);color:var(--ink);border:0;font-size:clamp(1.15rem,1.5vw,1.6rem);line-height:1.1;padding:.85em 1.2em;text-decoration:none}
-.go:hover{background:#ff9a4a}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-.speed{display:grid;gap:14px;max-width:31rem}
-.speed label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
-output{font:400 clamp(1.8rem,2.6vw,3rem)/1 "Dela Gothic One",Impact,sans-serif;font-variant-numeric:tabular-nums}
-#rpmSays{min-height:3em}
-input[type=range]{appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:4px;background:currentColor}
-input[type=range]::-moz-range-track{height:4px;background:currentColor}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-15px;border-radius:50%;background:var(--hot);border:0}
-input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--hot);border:0}
+[data-pin]{position:sticky;top:0;height:100svh;overflow:clip}
+.words{position:absolute;opacity:var(--open,1)}
+.words p+p{margin-top:.6em}
+html:not(.plain) .onpot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.words[data-side]::before{content:"";width:var(--wide,0);height:100%;shape-outside:var(--curve,none)}      /* the pot's outline, so the lines follow it */
+.words[data-side=left]{text-align:right}.words[data-side=left]::before{float:right}.words[data-side=right]::before{float:left}
+.words .swipe{margin-top:.25em}
 
-.flow{min-height:100lvh;padding:clamp(88px,9vw,150px) var(--edge);display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,5vw,96px);align-items:center}
-.make,form{display:grid;gap:var(--step);min-width:0}
-.slot{height:min(74svh,48vw)}
-.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,40px);align-items:start}
-#tile{width:100%;height:auto;display:block;background:var(--clay);cursor:crosshair;touch-action:none}
-.tools{display:grid;gap:18px}
-fieldset{border:0;padding:0;min-width:0}
-legend,.ready p{font-weight:700;padding:0;margin-bottom:8px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opts label,.shapes label{position:relative;display:block;cursor:pointer}
-.opts input,.shapes input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.opts span{display:grid;place-items:center;min-height:46px;padding:.3em .6em;border:2px solid currentColor;font-weight:700;font-size:1rem;text-align:center}
-.opts input:checked+span{background:var(--text);color:var(--room);border-color:var(--text)}
-input:focus-visible+span{outline:3px solid currentColor;outline-offset:4px}
-#fireSays,#buySays{min-height:3em;max-width:32em}
-.shapes{border-top:2px solid}
-.shapes span{display:grid;grid-template-columns:4.2em 1fr auto;align-items:baseline;gap:12px;padding:.7em .8em;border-bottom:2px solid}
-.shapes b{font:400 1.3em/1.1 "Dela Gothic One",Impact,sans-serif}.shapes i{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
-.shapes input:checked+span{background:var(--text);color:var(--room)}
-.shapes input:focus-visible+span{outline-offset:-6px}
-.order{grid-template-columns:1fr 1fr}
-footer{position:relative;background:var(--cobalt);color:#fff;padding:clamp(56px,7vw,120px) var(--edge)}
-footer h2{font-size:clamp(1.6rem,2.6vw,3rem);margin-bottom:.5em}
-footer p{max-width:44em}
+.phone .words{inset:0;padding:clamp(20px,4vh,56px) var(--edge);display:grid;grid-template:1fr auto/1fr min(46vw,860px) 1fr;column-gap:var(--gap)}
+.phone h2{align-self:start;font-size:clamp(2.2rem,3.7vw,4.6rem);padding-top:6vh}
+.phone .why{grid-area:1/3;align-self:start;padding-top:7vh}
+.phone .how{grid-area:2/1/3/2;align-self:end;min-height:11em}
+.dial{grid-area:1/2/3/3;align-self:end;position:relative;text-align:center;padding-bottom:1vh}
+.dial label{position:absolute;inset:auto 0 0;line-height:1.1}
+output{display:block;font-size:clamp(3rem,6.4vw,7rem);line-height:.95;font-variant-numeric:lining-nums tabular-nums}
+.dial canvas,.dial input{position:absolute;left:0;bottom:clamp(110px,17vh,210px);width:100%;height:clamp(110px,24vh,240px)}
+.dial input{appearance:none;margin:0;background:none;opacity:.001;cursor:grab;z-index:1}.dial input:active{cursor:grabbing}
+.dial input::-webkit-slider-thumb{appearance:none;width:46px;height:200px}.dial input::-moz-range-thumb{width:46px;height:200px;border:0}
+.dial:has(input:focus-visible) output{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.08em}
+
+.kiln .words{inset:auto calc(var(--edge) + 70px) clamp(20px,5vh,60px);display:grid;grid-template-columns:min(25vw,400px) 1fr min(27vw,28rem);align-items:end}
+.kiln h2{grid-area:1/3;font-size:clamp(2.2rem,3.6vw,4.4rem);margin-bottom:.2em}
+.cones{grid-area:1/1/3/2;width:100%;overflow:visible}.cones path{fill:var(--text)}
+#stages{grid-area:2/3;list-style:none;padding:0;display:grid}
+#stages li{grid-area:1/1;opacity:0}#stages li.on{opacity:1;transition:opacity .35s}
+
+.flow{min-height:100lvh;padding:clamp(44px,5vw,96px) var(--edge) clamp(90px,9vw,150px);display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,4vw,80px);align-items:center}
+@media (min-aspect-ratio:95/100){.flow{padding-right:calc(var(--edge) + 72px)}}
+.slot{height:min(80svh,48vw)}
+.make{display:grid;grid-template:repeat(4,auto) 1fr/1.12fr 1fr;column-gap:clamp(20px,3.4vw,64px);row-gap:var(--gap);min-width:0;align-items:start}
+.make h2,.make .say{grid-column:1/-1}.make .say{margin-top:calc(var(--gap)*-.6)}
+.slab{grid-row:3/5}
+#tile{width:100%;height:auto;display:block;cursor:crosshair;touch-action:none;border-radius:51% 49% 50% 50%/49% 51% 49% 51%;background:radial-gradient(circle at 42% 36%,#d3c2b8,var(--clay) 60%,#a8968c);box-shadow:inset 0 0 0 .3em #b7a499,0 .5em 1.4em -.6em #0a0e1f66}
+.wash{text-align:center;margin-top:.3em}.wash .ink{margin:0 .5em}
+fieldset{border:0;padding:0;min-width:0}legend{padding:0;margin-bottom:.35em}
+label{cursor:pointer}label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+label input:focus-visible~span{outline:3px solid currentColor;outline-offset:8px;border-radius:50%}
+/* test tiles, the way potters try a glaze: a tongue of clay with a hole, dipped at one end, hung on a wire */
+.rack>div{display:flex;gap:clamp(8px,1.2vw,22px);padding-top:16px;background:linear-gradient(currentColor,currentColor) 0 14px/100% 2px no-repeat}
+.test{--dip:52%;position:relative;flex:0 1 5.6em;display:grid;justify-items:center;gap:.35em;text-align:center;transform-origin:50% 14px;transition:rotate .5s cubic-bezier(.3,1.8,.5,1)}
+.test::before{content:"";width:100%;max-width:92px;aspect-ratio:7/9;border-radius:46% 48% 16% 20%/34% 32% 9% 12%;background:linear-gradient(transparent var(--dip),#5670dd calc(var(--dip) + 1%),var(--cobalt) 96%),var(--clay);mask:radial-gradient(circle at 50% 13%,#0000 7px,#000 8px);transition:background-position .3s}
+.test:nth-child(2){--dip:44%}.test:nth-child(3){--dip:60%}.test:nth-child(4){--dip:36%}
+.test:nth-child(odd){rotate:-2.5deg}.test:nth-child(even){rotate:1.6deg}.test:hover{rotate:5deg}
+.test span,.shelf span{position:relative;line-height:1.15}.test span::after{z-index:-1}
+.test canvas{position:absolute;top:28px;width:min(76px,72%);height:auto}
+.test:has(canvas){flex-basis:7.4em}.test:has(canvas)::before{max-width:112px;background:linear-gradient(transparent 24%,var(--glaze) 25.5%),var(--clay)}.test:has(canvas) canvas{width:min(88px,72%);top:34px}
+/* broken pieces of older pots */
+.shards{display:flex;flex-wrap:wrap;align-items:end;gap:.2em 1.1em}.shards p{flex:1 0 100%}
+.shards button{display:grid;justify-items:center;line-height:1.1}.shards canvas{width:clamp(84px,7.4vw,124px);background:var(--glaze);clip-path:polygon(9% 24%,38% 5%,72% 12%,96% 40%,84% 78%,55% 96%,20% 86%,3% 58%);transition:rotate .3s}
+.shards button+button canvas{clip-path:polygon(22% 8%,60% 3%,90% 24%,97% 62%,70% 95%,34% 90%,5% 70%,12% 38%)}.shards button:hover canvas{rotate:-8deg}
+/* the kiln's spy-hole */
+.spy{display:contents}#fireIt{grid-area:5/2;margin-top:-.4em}#fireSays{grid-area:5/1;text-align:center}
+#fireIt{width:6.9em;aspect-ratio:1;border-radius:50%;color:#fff3d6;font-size:1.05em;line-height:1.05;padding:1em;background:radial-gradient(circle at 50% 50%,#8a1703 0 26%,#b92f04 40%,#5a0f05 50%,#1a0a0a 54%,#1a0a0a 62%,#0000 63%),repeating-conic-gradient(#8d5a45 0 28deg,#5b3527 28deg 30deg);box-shadow:0 0 2.4em -.4em #ff7f1f;transition:box-shadow .3s,scale .3s}
+#fireIt:hover{box-shadow:0 0 4.4em 0 #ff7f1f;scale:1.04}#fireIt:active{scale:.97}
+/* the shelf: every pot at its true size next to the others */
+form{display:grid;gap:var(--gap)}form h2+p{margin-top:calc(var(--gap)*-.6)}
+.shelf{--cm:clamp(6px,.62vw,13px);display:grid;grid-template-columns:1fr 1.45fr 1.45fr;align-items:end;gap:0 clamp(8px,1.6vw,28px)}
+.shelf label{position:relative;display:grid;justify-items:center;text-align:center}
+.shelf svg{height:auto;overflow:visible;color:var(--cobalt);transition:translate .3s cubic-bezier(.2,.8,.2,1)}.shelf label:hover svg{translate:0 -6px}
+.shelf span{padding-top:1em}.shelf label::before{content:"";position:absolute;order:2}
+.shelf small{display:block;white-space:nowrap;font-size:.84em}
+.shelf input:checked~span::after{inset:.42em -.95em -.5em}
+.shelf svg{margin-bottom:0}.shelf span::before{content:"";position:absolute;left:-50vw;right:-50vw;top:0;height:5px;background:currentColor;border-radius:3px}
+.shelf{overflow:clip;overflow-clip-margin:0;padding:8px 6px 20px}
+#buySays,#fireSays{min-height:2.8em}
+.order{grid-template-columns:.9fr 1.1fr}
+footer{position:relative;background:var(--cobalt);color:#fff;padding:clamp(56px,7vw,120px) var(--edge) clamp(110px,9vw,150px);display:grid;grid-template-columns:min(30vw,420px) 1fr;gap:clamp(28px,6vw,110px);align-items:center}
+footer h2{font-size:clamp(2rem,3.2vw,3.8rem);margin-bottom:.35em}footer p{max-width:36em}
+.foot{width:100%}.foot .belly{fill:var(--glaze)}.foot .ring{fill:var(--clay);stroke:#a08d82;stroke-width:15}.foot text{font:54px Fondamento,cursive;fill:#23202c;text-anchor:middle}
 footer{opacity:.999} /* not 1: Chromium cuts the wrong edge off a live 3D canvas when a solid block covers part of it */
 
 @media (max-aspect-ratio:95/100){
-  [data-pin]{align-items:flex-end;padding:0 var(--edge) max(28px,4svh)}
-  .words,.scene:first-child .words,.right .words,.kiln .words{width:100%;max-width:36rem;margin:0;align-content:start;min-height:35svh}
-  h1{font-size:clamp(2.9rem,14.4vw,7.4rem)}h2,.kiln h2{font-size:clamp(2rem,9vw,4.6rem)}
-  .room b{font-size:24vw;top:9lvh}
-  :has(.firing) .room b{top:44lvh}
-  /* the picture melts into the room before the words begin */
-  .room canvas{mask-image:linear-gradient(#000 52%,rgb(0 0 0/calc(1 - var(--cut,1))) 61%)}
-  .flow,.order{grid-template-columns:1fr;align-items:start;gap:20px}
-  .flow .slot{order:-1;height:32svh}
-
-  .speed{gap:6px}#rpmSays{min-height:4.4em}
+  .words[data-side]{inset:65svh var(--edge) 76px;display:grid;align-content:center;text-align:center}.words[data-side]::before{display:none}
+  .room b{font-size:35vw;top:5lvh}:has(.firing) .room b{top:40lvh}
+  .room canvas{mask-image:linear-gradient(#000 60%,rgb(0 0 0/calc(1 - var(--cut,1))) 68%)}
+  .feet,.late .feet{left:0;right:0;padding:14px var(--edge) 6px;display:flex;justify-content:space-between;bottom:0;background:none}.late .feet{background:linear-gradient(transparent,var(--room) 30%)}.feet button{grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:center;column-gap:.35em;min-height:46px;justify-items:start}.feet svg{grid-row:1/3;width:34px;height:32px}
+  .phone .words{padding:0 var(--edge) max(76px,10svh);display:grid;grid-template:none;align-content:end;gap:.35em;text-align:center}.phone .words>*{grid-area:auto;padding:0;min-height:0}
+  .phone h2{font-size:clamp(1.9rem,8.4vw,4.4rem)}.dial{order:3;height:15.5svh;min-height:118px}.dial canvas,.dial input{bottom:auto;top:0;height:62%}.dial label{bottom:0}output{display:inline;font-size:1.7em}
+  .phone .how{order:4;align-self:auto}#rpmSays{min-height:2.75em}.phone .ink{margin:0 .5em}
+  .kiln .words{inset:auto var(--edge) max(84px,11svh);grid-template-columns:.8fr 1.6fr;column-gap:18px}.kiln h2{grid-area:1/2}#stages{grid-area:2/2}.cones{grid-area:1/1/3/2}#stages li{min-height:7.6em}
+  .flow,.order{grid-template-columns:minmax(0,1fr);align-items:start;gap:20px}.flow .slot{order:-1;height:36svh}
+  .make{grid-template:none;grid-template-columns:minmax(0,1fr)}.make>*,#fireIt,#fireSays{grid-area:auto;margin-inline:auto}.make>*{margin-inline:0}.make .slab{width:min(100%,27rem);margin-inline:auto}
+  .shelf{--cm:1.16vw}.rack>div{justify-content:space-between}.rack .test:has(canvas){flex-basis:46%}
+  footer{grid-template-columns:1fr}.foot{width:min(62vw,340px);margin:auto}
 }
-@media (max-aspect-ratio:95/100) and (min-width:700px){body{font-size:1.45rem}.words,.scene:first-child .words,.right .words,.kiln .words{max-width:46rem}.speed{max-width:none}}
-@media (max-width:520px){.bench{grid-template-columns:1.1fr 1fr;gap:14px}.opts{gap:6px}.tools{gap:14px}.tools button{padding:.7em .7em}.switches button{padding:.7em .7em;font-size:.95rem}}
-@media (max-width:360px){body{font-size:1rem}.mark{font-size:1rem;white-space:nowrap;padding-inline:0;margin:0}.switches button{padding-inline:.5em;white-space:nowrap;font-size:.8rem}}
-@media (max-width:520px) and (max-height:720px) and (max-aspect-ratio:95/100){.words p{line-height:1.35;font-size:1rem}h2{font-size:1.75rem}.words{gap:8px}#rpmSays{min-height:2.7em}.speed{gap:2px}}
-@media (max-height:520px) and (min-aspect-ratio:1/1){body{font-size:1rem}.words{gap:10px}[data-pin]{padding:60px var(--edge) 12px}h1{font-size:15vh}h2,.kiln h2{font-size:9vh}.words p{line-height:1.35;font-size:.94rem}#rpmSays{min-height:2.7em}.speed{gap:0}.speed button{min-height:40px}.words{width:46vw}.kiln .words{width:32vw}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#stages li{transition:none}}
+@media (max-aspect-ratio:95/100) and (min-width:700px){body{font-size:1.7rem}.words[data-side]{inset-inline:12vw}}
+@media (max-width:360px){body{font-size:1.06rem}}
+@media (max-height:700px) and (max-aspect-ratio:95/100){body{font-size:1rem;line-height:1.24}.phone h2,.kiln h2{font-size:1.6rem}.dial{height:14svh;min-height:96px}.phone .words{gap:.2em}#rpmSays{min-height:2.5em}.words[data-side]{inset-block:66svh 58px}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){body{font-size:1.02rem;line-height:1.25}.phone h2,.kiln h2{font-size:1.7rem;padding:0}.phone .why{padding:0}.phone .words{padding-block:14px}.dial canvas,.dial input{bottom:64px;height:80px}output{font-size:2.4rem}.phone .how{min-height:0}.feet svg{height:26px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important}}
 /* scripts off or no WebGL: a plain page with the still */
-.plain .scene{height:auto}.plain [data-pin]{position:static;height:auto;padding-block:80px}.plain #stages{gap:.6em}.plain #stages li{grid-area:auto;opacity:1}.needs3d{display:none}.plain .needs3d{display:block}.plain :is(.speed,.make,#buy,.go),.plain .slot,.plain .room,.plain .switches{display:none}.plain .flow{min-height:0;grid-template-columns:1fr;max-width:70rem}.plain .scene:first-child{background:url(pot.jpg) right center/cover}.plain .scene:first-child [data-pin]{min-height:100svh}
-.make>*{transition:opacity .4s}.firing .make>:not(#fireSays){opacity:0}
+.needs3d{display:none}
+.plain .scene,.plain [data-pin]{height:auto;position:static}.plain .words{position:static;display:block!important;padding:70px var(--edge)!important;max-width:60rem;margin:auto;text-align:left!important}.plain .words::before{display:none}.plain #stages{gap:.6em}.plain #stages li{grid-area:auto;opacity:1;min-height:0}.plain .needs3d{display:block}.plain :is(.dial,.how,.make,.cones,#buy,.swipe,.slot,.room,.feet,form fieldset){display:none}.plain .flow{min-height:0;grid-template-columns:1fr}.plain .scene:first-child{background:url(pot.jpg) bottom/100% auto no-repeat;padding-bottom:62.5vw}
+.make>*{transition:opacity .4s}.firing .make>:not(.spy),.firing #fireIt{opacity:0}

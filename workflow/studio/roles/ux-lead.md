@@ -10,4 +10,6 @@ You speak for the person using it. You aren't here to make it safer, but to make
    recommend it. Reading, as needed:
    - Patterns and states: `core-design/unslop/references/library/patterns.md`. Principles: `core-design/unslop/references/canon.md`
    - Laws of UX: `charles/charles-design-laws/SKILL.md`. Rules by product type: `core-design/ui-ux-pro-max/SKILL.md`
-5. Rank the three pitches for this customer.
+5. For every control the style lead invents: can someone tell it's a control, hit it with a thumb, reach it with Tab, and hear its name in a
+   screen reader? Keep the real button, slider or radio underneath. Repair it, don't swap it back for a box.
+6. Rank the three pitches for this customer.

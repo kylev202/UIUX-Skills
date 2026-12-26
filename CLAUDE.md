@@ -17,7 +17,8 @@ critic and a customer who send it back until it's right.
 
 - **One role at a time, in this conversation. No subagents** unless the user asks, even if a skill suggests them.
 - **Ask the user** when a fact that would change the design is missing. Never invent it.
-- **Never repeat a recent style.** The journal remembers; the studio checks.
+- **Never repeat a recent style.** The journal remembers; the studio checks. That covers fonts, buttons, boxes and layout, not only
+  the picture: take them from the subject, then run `node workflow/studio/likeness.mjs <site>`.
 
 Small edits, bugs, questions and reviews skip the studio: use the core loop below with one skill.
 

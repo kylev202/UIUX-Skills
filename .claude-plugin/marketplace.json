@@ -167,7 +167,8 @@
         "./workflow/image-to-code",
         "./workflow/keep-inventing",
         "./workflow/research-decision-room",
-        "./workflow/studio"
+        "./workflow/studio",
+        "./workflow/user-testing"
       ]
     },
     {
@@ -211,6 +212,26 @@
         "./production/stack-currency",
         "./production/web-performance",
         "./production/web-platform"
+      ]
+    },
+    {
+      "name": "engineering",
+      "description": "Full-stack engineering with proof: system design, database, sign-in and permissions, app security, forms and states, testing, payments, email and jobs, hosting and operations, AI features, content and languages, component kit, and a tested reference backend",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./engineering/ai-features",
+        "./engineering/app-security",
+        "./engineering/auth",
+        "./engineering/component-kit",
+        "./engineering/content-and-languages",
+        "./engineering/database",
+        "./engineering/forms-and-states",
+        "./engineering/hosting-and-operations",
+        "./engineering/payments-email-jobs",
+        "./engineering/system-design",
+        "./engineering/tested-backend",
+        "./engineering/testing"
       ]
     }
   ]

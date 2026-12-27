@@ -111,4 +111,5 @@ tokens/                *.tokens.json (source of truth for design tokens)
 - `templates/website-library`, the starting designs.
 - `production/design-tokens`, `production/seo-metadata`, `production/web-performance`,
   `production/a11y-testing`, `production/launch-checklist`.
+- `engineering/system-design` and `engineering/tested-backend` when the project has accounts, data or payments.
 - `artifacts/artifacts-builder` when the deliverable is a claude.ai artifact, not a site.

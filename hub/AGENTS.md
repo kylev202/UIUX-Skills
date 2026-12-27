@@ -15,7 +15,7 @@ The rest is the library. **`library.html`** searches everything and shelves ever
 | Files | `./<path>` or `https://raw.githubusercontent.com/<repo>/<branch>/<path>` | Fetching any template's source |
 
 ## Choosing a skill
-1. Fetch `library.json`; shelves run in build order (verify, direction, design, system, project, platform, motion, images, accessibility, performance, search, review, launch).
+1. Fetch `library.json`; shelves run in build order (verify, direction, design, system, project, platform, motion, images, accessibility, performance, search, review, forms and testing, launch, backend and security).
 2. Before any code, read `production/stack-currency` and run its scripts: versions and browser support change faster than your training data.
 3. Read the chosen skill's whole `SKILL.md` from its `raw` URL, then the reference docs it points to.
 

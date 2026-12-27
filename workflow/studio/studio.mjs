@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), LIB = resolve(HERE, '../..'), DIR = join(process.cwd(), '.studio');
 const JOURNAL = join(LIB, 'workflow/keep-inventing/journal.mjs'), JFILE = process.env.INVENT_JOURNAL || join(LIB, 'workflow/keep-inventing/journal.jsonl');
-const GROUPS = ['core-design', 'motion', 'styles', 'templates', 'design-systems', 'image-direction', 'artifacts', 'workflow', 'charles', 'production'];
+const GROUPS = ['core-design', 'motion', 'styles', 'templates', 'design-systems', 'image-direction', 'artifacts', 'workflow', 'charles', 'production', 'engineering'];
 const [cmd = 'next', ...rest] = process.argv.slice(2);
 const page = (n) => join(DIR, n + '.md'), read = (n) => readFileSync(page(n), 'utf8');
 const field = (text, name) => (text.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'mi')) || [])[1]?.trim() || '';

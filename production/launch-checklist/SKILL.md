@@ -103,12 +103,12 @@ library page shows the same map.
 | Motion | `motion/*`, `unslop` motion library | covered |
 | Framework and project setup | `production/project-scaffold`, `production/stack-currency` | covered |
 | Native HTML and CSS | `production/web-platform` | covered |
-| Components | `artifacts/artifacts-builder`, shadcn notes in `project-scaffold` | partial: no component-kit skill with every state yet |
+| Components | `engineering/component-kit`, `artifacts/artifacts-builder` | partial: advice, no finished kit |
 | Accessibility | `production/a11y-testing` | covered |
 | Performance | `production/web-performance` | covered |
 | SEO and sharing | `production/seo-metadata` | covered |
-| Forms, validation, data states | `templates/login-flow`, `contact-widget` | gap: no forms skill yet |
-| Testing (visual regression, end to end) | aria snapshots in `a11y-testing`, frame tools in `charles/charles-polish` | gap: no testing skill yet |
-| Content management, i18n | RTL/CJK rules in `unslop` | gap |
-| Backend: auth, database, payments, email | none | gap: planned as its own group |
-| Hosting, analytics, privacy | this checklist, sections 7-8 | partial |
+| Forms, validation, data states | `engineering/forms-and-states`, `templates/login-flow`, `contact-widget` | covered |
+| Testing (visual regression, end to end) | `engineering/testing`, aria snapshots in `a11y-testing`, frame tools in `charles/charles-polish` | covered |
+| Content management, i18n | `engineering/content-and-languages`, RTL/CJK rules in `unslop` | partial: the CMS part is advice only |
+| Backend: auth, database, payments, email | `engineering/` (start with `system-design` and `tested-backend`) | covered; passkeys and two-step sign-in are advice only |
+| Hosting, analytics, privacy | `engineering/hosting-and-operations`, this checklist, sections 7-8 | partial: backups are tested, the rest is advice |

@@ -29,7 +29,7 @@ Small edits, bugs, questions and reviews skip the studio: use the core loop belo
 1. **Classify the task** — is it design judgment, a specific aesthetic, motion, a
    design system, image art-direction, a process, a deliverable template, artifact
    plumbing, production engineering (framework, tokens, accessibility, performance, SEO,
-   launch), or one specialist job (colour critique, store screenshots, hero effects,
+   launch), server-side engineering (database, sign-in, security, payments, tests, hosting), or one specialist job (colour critique, store screenshots, hero effects,
    posters, motion graphics)? That maps to one group directory; specialist jobs live in
    `charles/`.
 2. **Pick one primary skill** using the routing table below. Resist loading five
@@ -83,6 +83,19 @@ Small edits, bugs, questions and reviews skip the studio: use the core loop belo
 | Slow page, Lighthouse, Core Web Vitals, images and fonts | `production/web-performance` |
 | SEO, link previews, favicons, structured data, sitemap | `production/seo-metadata` |
 | Getting a site ready to launch or hand over | `production/launch-checklist` (runs the three audits; lists what the library doesn't cover yet) |
+| Anything with a server: where to start, how the parts fit, an API, "will it scale" | `engineering/system-design`, then the row below that fits |
+| A working backend to copy from (bookings, accounts, payments, jobs, AI helper) | `engineering/tested-backend` (copy the test with the code) |
+| Tables, migrations, two people buying the last item, slow queries | `engineering/database` (run its `migration-lint.mjs` on SQL migrations) |
+| Accounts, sign-in, roles, "who can see what" | `engineering/auth` |
+| "Is this secure?", reviewing server code, headers, npm safety | `engineering/app-security` (`headers-check.mjs`; its `references/security-map.md` maps the OWASP lists) |
+| Any form, checkout or data screen: errors, loading, empty, double press | `engineering/forms-and-states`, next to the design driver |
+| Writing tests, flaky tests, "is this tested well enough?" | `engineering/testing` |
+| Payments, webhooks, subscriptions, email, scheduled jobs | `engineering/payments-email-jobs` (`email-dns.mjs` when mail lands in spam) |
+| Hosting, releases, backups, monitoring, a site that is down, cookies and EU rules | `engineering/hosting-and-operations` (`restore-drill.sh`) |
+| An AI assistant, answers from documents, an MCP server | `engineering/ai-features` |
+| A CMS, a second language, broken translations | `engineering/content-and-languages` (`messages-check.mjs`) |
+| Choosing or building a component library | `engineering/component-kit` |
+| Planning a test with real people, or "users don't get it" | `workflow/user-testing` |
 | Build a complex claude.ai artifact | `artifacts/artifacts-builder` (+ `full-output-enforcement`) |
 | Colours clash, feel muddy, or a palette or accent needs checking with numbers | `charles/charles-color-analysis` |
 | Product-UI motion in detail (curves, timing, number rolls, text morphs, fluid morphs, async buttons) | `unslop/references/library/motion.md` §8 and §9 (springs as CSS with `unslop/scripts/spring.mjs`, throws and sheets), then `charles/charles-ux-animation` for recipes |
@@ -116,8 +129,11 @@ Small edits, bugs, questions and reviews skip the studio: use the core loop belo
 - **`production/` follows the build.** Use `stack-currency` before writing code, the
   driver (`unslop`) for the design, then `a11y-testing`, `web-performance`, `seo-metadata`
   and `launch-checklist` on the result. They don't overlap the taste skills.
-- **When notes and the installed package disagree, the package wins.** `production/` notes
-  are dated; re-check with their scripts.
+- **`engineering/` runs beside the design, not after it.** `system-design` before code, `forms-and-states` with the
+  screens, `app-security` and `testing` on the result. `engineering/README.md` gives each area a level from 0 to 3:
+  never call an area covered beyond its level, and raise a level only with a test that can fail.
+- **When notes and the installed package disagree, the package wins.** `production/` and `engineering/`
+  notes are dated; re-check with their scripts.
 - **`brand-systems/` and `ui-ux-pro-max` are references**, consulted mid-task — they
   don't drive a workflow. Pull tokens/rules from them into whatever skill is driving.
 
@@ -142,7 +158,8 @@ Run `node scripts/check.mjs` before committing. It fails on a `SKILL.md` whose f
 won't parse or whose `name` doesn't match its folder (for skills that set one), a broken
 relative link in a SKILL.md, README or reference doc, a skill missing from `README.md`,
 and a file listed in `scripts/copies.json` that differs from its source (the
-`.claude/skills/unslop` copy). GitHub runs it on every push.
+`.claude/skills/unslop` copy). It also refuses a level 3 in `engineering/README.md` that links to no test.
+GitHub runs it on every push, together with the tests in `engineering/`.
 
 ## Installed tools
 

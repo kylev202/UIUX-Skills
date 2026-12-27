@@ -96,6 +96,7 @@ or `critique`; for lookups → `ui-ux-pro-max`.
 | `keep-inventing` | The creative memory: past ideas, random starting points, a repeat check, and a journal of what was learned and what to try next. Used at the start and end of every creative build. |
 | `studio` | **Start here for any design job.** One agent plays a director, style lead, UX lead, worker, critic and customer in turn, with a script that shows whose turn it is, checks each page, asks the user when facts are missing, blocks repeated styles and loops until critic and customer agree. |
 | `research-decision-room` | Synthesize messy user research (notes, tickets, surveys) into decisions. |
+| `user-testing` | Watch real people use a design: whom to ask, tasks that don't give the answer away, the session, and turning notes into fixes. |
 
 ### `templates/` — deliverable blueprints (61)
 
@@ -127,6 +128,26 @@ that changed. Each ships scripts that check the live state instead of trusting t
 | `web-performance` | Core Web Vitals: a throttled lab script (LCP element, CLS, blocking time, bytes), an AVIF/WebP image-variant script, and field measurement with `web-vitals` 6. |
 | `seo-metadata` | Titles, canonicals, Open Graph, icons, JSON-LD, sitemap and robots, which rich results Google retired, and a head audit script. |
 | `launch-checklist` | The ordered pre-launch pass, the stack map of what the library covers and what is still a gap, and `prelaunch.mjs` that runs the SEO, accessibility and performance checks together. |
+
+### `engineering/` — the server side, with proof
+
+Backend, security, testing and operations. [`engineering/README.md`](engineering/README.md) lists every area of a full
+product with an honest level, from 0 (nothing) to 3 (an example here with a test that fails when it breaks).
+
+| Skill | Use when |
+|---|---|
+| `tested-backend` | **The working example.** Bookings, accounts, separate customers, payments, jobs, uploads and an AI helper in TypeScript and Postgres. 84 tests, and a script that breaks 67 rules on purpose to prove the tests notice. |
+| `system-design` | Before code: questions to answer, a default stack, API rules, caching, a short threat model. |
+| `database` | Tables, two people buying the last item, keeping customers apart, safe migrations, slow queries. Ships `migration-lint.mjs`. |
+| `auth` | Sign-in, passwords, passkeys, sessions, reset links, roles. |
+| `app-security` | Common attacks and their defences, safe versions, headers, npm settings, incidents. Ships `headers-check.mjs` and a map of the OWASP lists. |
+| `forms-and-states` | Forms that keep people's work, and every loading, empty and error screen. Ships a form with 14 browser tests. |
+| `testing` | What to test first, two-at-once tests, Playwright, flaky tests, breaking code on purpose. |
+| `payments-email-jobs` | Stripe webhooks, refunds, fair cancelling, email that reaches the inbox, job queues. Ships `email-dns.mjs`. |
+| `hosting-and-operations` | Hosts, releases, backups, monitoring, incidents, cookies and EU rules. Ships `restore-drill.sh`. |
+| `ai-features` | Assistants, answers from documents, MCP: what AI may do alone, quality checks, cost. |
+| `content-and-languages` | CMS, translations, plurals, right-to-left. Ships `messages-check.mjs`. |
+| `component-kit` | shadcn/ui with Base UI, Radix or React Aria: choosing, owning and finishing components. |
 
 ### `artifacts/` — building and shipping rich HTML output
 

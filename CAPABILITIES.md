@@ -4,7 +4,7 @@ A plain list of what an agent can do with this repo that it can't do well from m
 `README.md` routes a task to a skill and `CLAUDE.md` says how to work. This page answers a different
 question: *what does loading these skills add?*
 
-Counts are from December 2026: 123 skills in 10 groups.
+Counts are from December 2026: 138 skills in 11 groups.
 
 ## 1. Taste it wouldn't have by default
 
@@ -84,6 +84,21 @@ checks the live state, so stale notes get caught.
 | Which Google rich results were retired (FAQ, May 2026), current head tags | `seo-metadata` | `meta-audit.mjs` |
 | The order of a launch pass | `launch-checklist` | `prelaunch.mjs` (runs all three audits) |
 
+### The server side (`engineering/`)
+
+Models write backends that look right and fail when two people press at once. This group answers with code that runs.
+[`engineering/README.md`](engineering/README.md) gives every area a level from 0 to 3.
+
+| What usually goes wrong | Skill | What proves it |
+|---|---|---|
+| Two people get the last place; a webhook counts twice; a refund is paid twice | `tested-backend`, `database`, `payments-email-jobs` | 84 tests on a real Postgres, and `break-it.ts`, which breaks 67 rules and expects red |
+| Row-level security that is switched on but doesn't work | `database`, `auth` | A test that lists every table and every address |
+| A migration that locks a live site | `database` | `migration-lint.mjs` and its test |
+| Forms that lose what people typed, or send twice | `forms-and-states` | 14 browser tests |
+| Backups nobody has restored | `hosting-and-operations` | `restore-drill.sh` and its test |
+| Old, unsafe versions | `app-security` | A dated table; `npm audit` |
+| An AI helper that does what a stranger's text tells it | `ai-features` | Tests with a pretend model |
+
 ## 5. Specialist jobs (`charles/`)
 
 - **Colour critique with numbers**: OKLCH and hex fixes with before/after previews.
@@ -102,7 +117,7 @@ checks the live state, so stale notes get caught.
   (`brand-extract`), make a `DESIGN.md` system (`stitch-design-taste`), or apply ready themes
   (`theme-factory`).
 - **Process** (`workflow/`): image first, then code (`image-to-code`); turn messy user research
-  into decisions (`research-decision-room`).
+  into decisions (`research-decision-room`); prepare a test with real people (`user-testing`).
 - **Artifacts** (`artifacts/`): multi-component claude.ai artifacts, a live tweak panel, and
   enforced complete output (no placeholders).
 
@@ -121,13 +136,11 @@ checks the live state, so stale notes get caught.
 
 ## What it doesn't give yet
 
-These are listed as gaps in `library.json`:
+`engineering/README.md` lists every area with its level. The largest gaps:
 
-- a component kit (shadcn 4 / Base UI / React Aria);
-- forms and data states;
-- testing (unit, visual, end-to-end);
-- content and languages (CMS, i18n);
-- hosting, analytics and privacy;
-- backend work: auth, database, payments, email.
+- **Notes only, not tried here:** passkeys and two-step sign-in, a finished component kit, a CMS, monitoring of a live
+  app, answers from documents (RAG), tests with real people.
+- **Nothing yet:** load testing, native iPhone and Android design, offline and shared editing, tax and invoices.
+- **Never replaces:** a security tester, a lawyer, or five real users.
 
 Apple HIG, Three.js, Figma and D3 are better served by their upstream skills (see `README.md`).

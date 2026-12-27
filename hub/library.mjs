@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync } from 'node:fs';
 import { join, dirname, relative, extname, basename, posix } from 'node:path';
 
-const GROUPS = ['production', 'core-design', 'motion', 'styles', 'design-systems', 'image-direction', 'workflow', 'artifacts', 'charles', 'templates'];
+const GROUPS = ['production', 'engineering', 'core-design', 'motion', 'styles', 'design-systems', 'image-direction', 'workflow', 'artifacts', 'charles', 'templates'];
 const SKIP_DIRS = new Set(['node_modules', '_archive', 'evals', 'vendor', 'fonts', '.unslop', 'previews', 'thumbs', 'assets']);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = s => String(s).toLowerCase().replace(/<[^>]+>/g, '').replace(/[`*_~[\]()]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
@@ -190,7 +190,7 @@ export function buildLibrary({ ROOT, OUT, REPO, BRANCH, SITE }) {
   const warn = [];
   for (const s of shelves) for (const x of s.items) if (typeof x === 'string' && !byPath.has(x)) warn.push(`shelves.json lists ${x}, which has no SKILL.md or README.md`);
   // Unshelved skills go to the shelf of their group (templates → templates), or a catch-all.
-  const groupShelf = { templates: 'templates', production: 'launch', motion: 'motion', charles: 'review', 'core-design': 'design', 'design-systems': 'system', 'image-direction': 'images', workflow: 'direction', artifacts: 'project', styles: 'design' };
+  const groupShelf = { templates: 'templates', production: 'launch', engineering: 'backend', motion: 'motion', charles: 'review', 'core-design': 'design', 'design-systems': 'system', 'image-direction': 'images', workflow: 'direction', artifacts: 'project', styles: 'design' };
   for (const sk of skills) if (!placed.has(sk.path)) { const sh = shelves.find(s => s.id === groupShelf[sk.group]) || shelves.at(-1); sh.items.push(sk.path); placed.add(sk.path); }
 
   const GH = `https://github.com/${REPO}/blob/${BRANCH}/`, RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`;

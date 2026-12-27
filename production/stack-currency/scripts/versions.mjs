@@ -3,6 +3,7 @@
 // Run inside a project to compare with the ranges in its package.json.
 //
 //   node versions.mjs                 core frontend packages
+//   node versions.mjs --backend       core server packages
 //   node versions.mjs next astro zod  only these
 //   node versions.mjs --json          machine-readable
 //
@@ -14,11 +15,14 @@ const CORE = ['next', 'react', 'react-dom', 'astro', 'vite', '@sveltejs/kit', 'n
   'tailwindcss', 'typescript', 'shadcn', 'radix-ui', '@base-ui/react', 'motion', 'gsap', 'zod', 'react-hook-form',
   '@tanstack/react-query', 'style-dictionary', 'storybook', '@playwright/test', 'vitest', 'axe-core', '@axe-core/playwright',
   'lighthouse', '@lhci/cli', 'web-vitals', 'sharp', 'eslint', '@biomejs/biome'];
+// Server side: node versions.mjs --backend
+const BACKEND = ['pg', 'drizzle-orm', 'drizzle-kit', 'prisma', '@prisma/client', 'kysely', 'better-auth', 'next-auth', '@simplewebauthn/server',
+  'stripe', 'resend', 'react-email', 'pg-boss', 'bullmq', 'hono', 'fastify', 'pino', '@vercel/otel', '@sentry/nextjs', 'next-intl', 'ai', '@modelcontextprotocol/sdk'];
 
 const args = process.argv.slice(2);
 const json = args.includes('--json');
 const names = args.filter(a => !a.startsWith('--'));
-const list = names.length ? names : CORE;
+const list = names.length ? names : args.includes('--backend') ? BACKEND : CORE;
 
 let deps = {};
 const pj = join(process.cwd(), 'package.json');

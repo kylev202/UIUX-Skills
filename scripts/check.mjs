@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const GROUPS = ['core-design', 'motion', 'styles', 'templates', 'design-systems', 'image-direction', 'artifacts', 'workflow', 'charles', 'production'];
+const GROUPS = ['core-design', 'motion', 'styles', 'templates', 'design-systems', 'image-direction', 'artifacts', 'workflow', 'charles', 'production', 'engineering'];
 // Folders inside a group that are reference libraries, not skills.
 const NOT_SKILLS = new Set(['design-systems/brand-systems', 'templates/website-theme-gallery']);
 const DESC_WARN = 500;   // every installed skill shares one listing, so long descriptions cost all of them
@@ -123,6 +123,17 @@ for (const file of linkFiles) {
     if (!abs.startsWith(ROOT) || !fs.existsSync(abs)) errors.push(`${rel(file)}:${line} links to ${target}, which doesn't exist`);
   }
 }
+
+// --- levels ----------------------------------------------------------------------------------------------------
+// engineering/README.md says how well each area is covered. Level 3 means "a test fails when it breaks", so link that test.
+const mapFile = path.join(ROOT, 'engineering/README.md');
+for (const { target, line } of relativeTargets(read(mapFile))) {
+  if (!fs.existsSync(path.resolve(path.dirname(mapFile), target))) errors.push(`engineering/README.md:${line} links to ${target}, which doesn't exist`);
+}
+read(mapFile).split('\n').forEach((line, i) => {
+  const [, area, level] = line.split('|').map((c) => c.trim());
+  if (/^3\b/.test(level ?? '') && !relativeTargets(line).some((t) => /(^|\/)tests?\/|\.test\./.test(t.target))) errors.push(`engineering/README.md:${i + 1} "${area}" says level 3 but links no test`);
+});
 
 // --- copies ----------------------------------------------------------------------------------------------------
 // scripts/copies.json lists files and folders that must stay identical to one source. Change the source, then copy.

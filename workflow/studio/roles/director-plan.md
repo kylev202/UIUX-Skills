@@ -16,6 +16,7 @@ pitch, or one pitch plus a repair. Don't average them: mixed directions are how 
 | Deck, report, invoice, email, resume, card | the matching `templates/` skill | `design-systems/theme-factory` | `core-design/critique` |
 | How a product moves and responds | `charles/charles-ux-animation` | `motion/emil-design-eng`, `motion/gsap-core` | `motion/review-animations` |
 | App store pictures | `charles/charles-store-screenshots` | | `core-design/critique` |
+| The server side: accounts, data, payments, an API | `engineering/system-design` | `engineering/tested-backend`, `engineering/database`, `engineering/auth`, `engineering/forms-and-states` | `engineering/app-security`, `engineering/testing` |
 | Getting a site live | `production/launch-checklist` | `production/a11y-testing`, `production/web-performance`, `production/seo-metadata` | the audits those skills run |
 
 Nothing fits? Say so in the plan and work from first principles.

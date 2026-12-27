@@ -1,6 +1,7 @@
 name: Check
 
-# Runs scripts/check.mjs: frontmatter, links, README coverage, the plugin list and copies that must match.
+# library: frontmatter, links, README coverage, the plugin list and copies that must match.
+# backend, forms: the tests in engineering/, so its examples keep working.
 on:
   push:
   pull_request:
@@ -17,3 +18,37 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/check.mjs
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: engineering/tested-backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:local
+      - run: npm run break
+      - run: node --test "../*/scripts/*.test.mjs"
+      - run: node ../database/scripts/migration-lint.mjs --timeout-set db/migrations
+      - run: bash scripts/local-postgres.sh bash ../hosting-and-operations/scripts/restore-drill.test.sh
+
+  forms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: engineering/forms-and-states/example
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

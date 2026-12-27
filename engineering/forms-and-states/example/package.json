@@ -1,0 +1,8 @@
+{
+  "name": "form-example",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.mjs", "test": "node --test" },
+  "devDependencies": { "axe-core": "^4.10.0", "playwright": "^1.66.0" }
+}

@@ -160,7 +160,7 @@
     },
     {
       "name": "workflow",
-      "description": "Design process: the studio (start here), creative memory, image-to-code and research synthesis",
+      "description": "The process: the studio (start here), an expert team played by one agent for designs, products and servers; creative memory, image-to-code, research synthesis and user testing",
       "source": "./",
       "strict": false,
       "skills": [

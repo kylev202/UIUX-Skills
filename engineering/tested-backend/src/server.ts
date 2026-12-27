@@ -1,3 +1,4 @@
+import { realpathSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 import { pathToFileURL } from 'node:url';
@@ -30,7 +31,7 @@ export function serve(app: App, origin: string) {
   return server;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const { readConfig } = await import('./config.ts');
   const { createPool } = await import('./db.ts');
   const { createApp: create } = await import('./app.ts');

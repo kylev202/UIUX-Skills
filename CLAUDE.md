@@ -10,10 +10,10 @@ design task comes in is to **find the right skill, load its `SKILL.md`, and foll
 
 ## Start here: the studio
 
-For anything someone will look at and judge (a site, app, film, poster, brand, deck), run the studio:
+For anything someone will look at and judge (a site, app, film, poster, brand, deck), or that keeps people's data or money, run the studio:
 read `workflow/studio/SKILL.md`, then `node workflow/studio/studio.mjs next` from the project's folder. You play a
-director, a style lead and a UX lead who agree on a plan, a worker who builds it with the right skill, then a
-critic and a customer who send it back until it's right.
+director who picks the team (`design`, `product` or `server`), leads who argue out the plan, a worker who builds it with the right
+skill, then checkers who send it back until it's right. With a server that includes an architect, a security lead, a tester and an operator.
 
 - **One role at a time, in this conversation. No subagents** unless the user asks, even if a skill suggests them.
 - **Ask the user** when a fact that would change the design is missing. Never invent it.
@@ -47,7 +47,7 @@ Small edits, bugs, questions and reviews skip the studio: use the core loop belo
 
 | The task is… | Load |
 |---|---|
-| **Any design job from scratch, or no idea where to start** | `workflow/studio` (it picks the skills below) |
+| **Any design, product or server job from scratch, or no idea where to start** | `workflow/studio` (it picks the skills below) |
 | Any UI build, redesign or "this looks AI-made" fix (default driver) | `core-design/unslop`: a design studio (creative director + 9 specialist roles, brief, divergent directions, system, build, render-and-critique loop, design log) with libraries for color, type, layout, patterns, 60+ aesthetics, components (React Bits catalog, vanilla effects, shaders, 3D) and craft details |
 | UI work or a logo, icon, poster or graphic, with Kyle's house style and usability rules on top of `unslop` | `core-design/frontend-web-design` (installs and runs `unslop`) |
 | Build a new frontend/landing/app UI from scratch | `core-design/unslop` (default) or `core-design/frontend-design` (lighter, single pass) |
@@ -83,7 +83,7 @@ Small edits, bugs, questions and reviews skip the studio: use the core loop belo
 | Slow page, Lighthouse, Core Web Vitals, images and fonts | `production/web-performance` |
 | SEO, link previews, favicons, structured data, sitemap | `production/seo-metadata` |
 | Getting a site ready to launch or hand over | `production/launch-checklist` (runs the three audits; lists what the library doesn't cover yet) |
-| Anything with a server: where to start, how the parts fit, an API, "will it scale" | `engineering/system-design`, then the row below that fits |
+| One question about a server (a whole job goes through the studio): where to start, how the parts fit, an API, "will it scale" | `engineering/system-design`, then the row below that fits |
 | A working backend to copy from (bookings, accounts, payments, jobs, AI helper) | `engineering/tested-backend` (copy the test with the code) |
 | Tables, migrations, two people buying the last item, slow queries | `engineering/database` (run its `migration-lint.mjs` on SQL migrations) |
 | Accounts, sign-in, roles, "who can see what" | `engineering/auth` |

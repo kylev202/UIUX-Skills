@@ -5,6 +5,7 @@
 //
 // The selector is the name your email service gave you with the DKIM record (selector._domainkey.example.com).
 import { resolveMx, resolveNs, resolveTxt } from 'node:dns/promises';
+import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const tags = (record) => Object.fromEntries(record.split(';').map((p) => p.trim().split(/\s*=\s*(.*)/s)).filter(([k]) => k).map(([k, v]) => [k.toLowerCase(), v ?? '']));
@@ -66,7 +67,7 @@ export async function checkDomain(domain, selectors, dns = { resolveTxt, resolve
   return out;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const args = process.argv.slice(2);
   const selectors = [];
   for (let i; (i = args.indexOf('--selector')) >= 0; ) selectors.push(args.splice(i, 2)[1]);

@@ -8,7 +8,7 @@
 //
 // A line you have checked: put  -- lint-ok: <reason>  on the line above the statement.
 // It reads SQL with patterns, not a full parser, so it can miss things. It never connects to a database.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -84,7 +84,7 @@ export function lint(sql, { large = null, made = new Set(), timeoutSet = false }
   return found;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const args = process.argv.slice(2);
   const at = args.indexOf('--large');
   const large = at >= 0 ? new Set(args.splice(at, 2)[1].split(',').map(clean)) : null;

@@ -99,6 +99,10 @@ Models write backends that look right and fail when two people press at once. Th
 | Old, unsafe versions | `app-security` | A dated table; `npm audit` |
 | An AI helper that does what a stranger's text tells it | `ai-features` | Tests with a pretend model |
 
+**An expert team around it** (`workflow/studio`). One agent plays director, leads, worker, checkers and operator in turn. The leads
+write numbered rules, the tester has to name a real test for each, and the script runs them and refuses to ship over a "no" from the
+tester or the security lead. `studio.test.mjs` plays all three teams and tries to cheat at every gate.
+
 ## 5. Specialist jobs (`charles/`)
 
 - **Colour critique with numbers**: OKLCH and hex fixes with before/after previews.

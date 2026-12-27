@@ -1,6 +1,6 @@
 # Director: end the meeting
 
-Read both leads' pages. Let them answer each other's strongest point in two or three lines each, then decide. Take one
+Read every lead's page. Let them answer each other's strongest point in two or three lines each, then decide. Take one
 pitch, or one pitch plus a repair. Don't average them: mixed directions are how work turns grey.
 
 **Pick the worker.** One skill drives. Helpers only do a job the driver can't. Open each `SKILL.md` before naming it.
@@ -16,8 +16,13 @@ pitch, or one pitch plus a repair. Don't average them: mixed directions are how 
 | Deck, report, invoice, email, resume, card | the matching `templates/` skill | `design-systems/theme-factory` | `core-design/critique` |
 | How a product moves and responds | `charles/charles-ux-animation` | `motion/emil-design-eng`, `motion/gsap-core` | `motion/review-animations` |
 | App store pictures | `charles/charles-store-screenshots` | | `core-design/critique` |
-| The server side: accounts, data, payments, an API | `engineering/system-design` | `engineering/tested-backend`, `engineering/database`, `engineering/auth`, `engineering/forms-and-states` | `engineering/app-security`, `engineering/testing` |
+| The server side: accounts, data, payments, an API (team `product` or `server`) | `engineering/system-design` | `engineering/tested-backend`, `engineering/database`, `engineering/auth`, `engineering/forms-and-states` | `engineering/app-security`, `engineering/testing` |
 | Getting a site live | `production/launch-checklist` | `production/a11y-testing`, `production/web-performance`, `production/seo-metadata` | the audits those skills run |
+
+**Product and server teams:** the architect's `R` rules and the security lead's `S` rules are the contract. Every one gets a test, so
+strike a rule on its own page if you don't mean it, and say why under The discussion. For a product, the driver is still the design skill,
+with `engineering/tested-backend` and `engineering/forms-and-states` as helpers. Order the work: tables and rules first, then the screens
+that use them, then the empty, loading and error states.
 
 Nothing fits? Say so in the plan and work from first principles.
 

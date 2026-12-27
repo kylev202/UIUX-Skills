@@ -9,8 +9,9 @@ project's `.claude/skills/`), or point Claude at this library and let it read th
 relevant `SKILL.md` by path. Folder groups below are for organization; each skill
 works independently.
 
-**Where to start:** `workflow/studio`. One agent plays a director, a style lead and a UX lead, a worker, a critic and a
-customer in turn, picks the right skills from this library, asks when facts are missing, and loops until the work is right.
+**Where to start:** `workflow/studio`. One agent plays an expert team in turn: a director, leads for style, UX, architecture and
+security, a worker, then a tester, critic and customer, and an operator. The director picks who plays, for a design, a whole product or only a
+server. It uses the right skills from this library, asks when facts are missing, and loops until the work is right.
 In Claude Code, type `/studio`. Other agents start from `AGENTS.md`.
 
 **What it adds:** `CAPABILITIES.md` lists what an agent can do with this library that it can't do well from memory, and what is still missing.
@@ -94,7 +95,7 @@ or `critique`; for lookups → `ui-ux-pro-max`.
 |---|---|
 | `image-to-code` | Generate design images first, analyze them, then implement the site to match. |
 | `keep-inventing` | The creative memory: past ideas, random starting points, a repeat check, and a journal of what was learned and what to try next. Used at the start and end of every creative build. |
-| `studio` | **Start here for any design job.** One agent plays a director, style lead, UX lead, worker, critic and customer in turn, with a script that shows whose turn it is, checks each page, asks the user when facts are missing, blocks repeated styles and loops until critic and customer agree. |
+| `studio` | **Start here for any job from scratch.** One agent plays an expert team in turn: director, style, UX, architecture and security leads, worker, tester, critic, customer and operator. A script shows whose turn it is, checks each page, runs the tests itself, asks the user when facts are missing, blocks repeated styles, and won't ship until every checker agrees. |
 | `research-decision-room` | Synthesize messy user research (notes, tickets, surveys) into decisions. |
 | `user-testing` | Watch real people use a design: whom to ask, tasks that don't give the answer away, the session, and turning notes into fixes. |
 

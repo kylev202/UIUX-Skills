@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { lint, statements } from './migration-lint.mjs';
 
@@ -58,4 +62,15 @@ test('a checked statement can be waved through, that one only', () => {
 
 test('line numbers point at the statement', () => {
   assert.deepEqual(statements("select ';';\n\n-- note\nselect 2;").map((s) => s.line), [1, 4]);
+});
+
+test('the check scripts also work through a linked folder, instead of doing nothing and looking fine', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'linked-'));
+  t.after(() => rmSync(dir, { recursive: true }));
+  symlinkSync(join(import.meta.dirname, '../..'), join(dir, 'skills'));
+  for (const script of ['database/scripts/migration-lint', 'app-security/scripts/headers-check', 'payments-email-jobs/scripts/email-dns', 'content-and-languages/scripts/messages-check']) {
+    const run = spawnSync(process.execPath, [join(dir, 'skills', `${script}.mjs`)], { encoding: 'utf8' });
+    assert.match(run.stderr, /^Usage/, script);
+    assert.equal(run.status, 2, script);
+  }
 });

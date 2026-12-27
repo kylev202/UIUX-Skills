@@ -1,3 +1,4 @@
+import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import type pg from 'pg';
 import { issueToken, type Purpose } from './auth/accounts.ts';
@@ -46,7 +47,7 @@ export function createHandlers(d: { pool: pg.Pool; mail: Mailer; refund: Refund;
   };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const { readConfig } = await import('./config.ts');
   const { createPool } = await import('./db.ts');
   const { createLog } = await import('./log.ts');

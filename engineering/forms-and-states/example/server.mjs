@@ -2,6 +2,7 @@
 // Try the states: /?slots=none and /?slots=error. To see a lost connection, stop the server and press the button.
 // It keeps bookings in memory. For the real thing (database, locks, email) see ../../tested-backend.
 import { randomUUID } from 'node:crypto';
+import { realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
@@ -65,6 +66,6 @@ export function createExample() {
   return { server, state, slots, bookings };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   createExample().server.listen(4180, () => console.log('http://localhost:4180'));
 }

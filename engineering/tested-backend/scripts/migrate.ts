@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { realpathSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import pg from 'pg';
@@ -47,7 +48,7 @@ export async function migrate(connectionString: string, dir = DIR): Promise<stri
   return ran;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const url = process.env.MIGRATION_DATABASE_URL;
   if (!url) throw new Error('Set MIGRATION_DATABASE_URL');
   console.log((await migrate(url)).join('\n') || 'Nothing new');

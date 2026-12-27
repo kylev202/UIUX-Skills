@@ -5,6 +5,7 @@
 //
 // Only run it on a site you own or were asked to check. It sends two normal requests per address.
 // Good headers are one layer. A clean result does not mean the site is secure.
+import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const directives = (csp) => Object.fromEntries(csp.split(';').map((d) => d.trim().split(/\s+/)).filter(([n]) => n).map(([n, ...v]) => [n.toLowerCase(), v]));
@@ -62,7 +63,7 @@ export function checkHeaders(headers, { https = true, html = true } = {}) {
   return out;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const urls = process.argv.slice(2);
   if (!urls.length) { console.error('Usage: node headers-check.mjs <address> …'); process.exit(2); }
   let bad = 0;

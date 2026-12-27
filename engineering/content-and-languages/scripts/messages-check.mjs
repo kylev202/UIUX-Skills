@@ -6,7 +6,7 @@
 // The first file is the main one. Files are JSON, nested or flat, with ICU messages ("{count, plural, …}"),
 // as next-intl and most libraries use. Finds: missing and leftover keys, lost {placeholders}, plural forms the
 // language needs, text nobody translated, and broken braces.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -85,7 +85,7 @@ export const checkMain = (main, locale) => flatten(main).flatMap(([key, text]) =
   try { return plurals(key, parse(text), locale); } catch (e) { return [['broken', key, e.message]]; }
 });
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const files = process.argv.slice(2);
   if (!files.length) { console.error('Usage: node messages-check.mjs <main.json> <other.json> …'); process.exit(2); }
   const load = (f) => ({ locale: basename(f, '.json'), data: JSON.parse(readFileSync(f, 'utf8')) });

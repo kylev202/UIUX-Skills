@@ -1,7 +1,7 @@
 name: Check
 
 # library: frontmatter, links, README coverage, the plugin list and copies that must match.
-# backend, forms: the tests in engineering/, so its examples keep working.
+# backend, forms: the tests in engineering/, so its examples keep working, and the studio's own.
 on:
   push:
   pull_request:
@@ -34,7 +34,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run test:local
       - run: npm run break
-      - run: node --test "../*/scripts/*.test.mjs"
+      - run: node --test "../*/scripts/*.test.mjs" ../../workflow/studio/studio.test.mjs
       - run: node ../database/scripts/migration-lint.mjs --timeout-set db/migrations
       - run: bash scripts/local-postgres.sh bash ../hosting-and-operations/scripts/restore-drill.test.sh
 

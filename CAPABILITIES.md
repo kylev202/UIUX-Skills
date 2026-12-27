@@ -91,7 +91,7 @@ Models write backends that look right and fail when two people press at once. Th
 
 | What usually goes wrong | Skill | What proves it |
 |---|---|---|
-| Two people get the last place; a webhook counts twice; a refund is paid twice | `tested-backend`, `database`, `payments-email-jobs` | 84 tests on a real Postgres, and `break-it.ts`, which breaks 67 rules and expects red |
+| Two people get the last place; a webhook counts twice; a refund is paid twice | `tested-backend`, `database`, `payments-email-jobs` | 85 tests on a real Postgres, and `break-it.ts`, which breaks 67 rules and expects red |
 | Row-level security that is switched on but doesn't work | `database`, `auth` | A test that lists every table and every address |
 | A migration that locks a live site | `database` | `migration-lint.mjs` and its test |
 | Forms that lose what people typed, or send twice | `forms-and-states` | 14 browser tests |

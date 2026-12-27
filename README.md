@@ -136,7 +136,7 @@ product with an honest level, from 0 (nothing) to 3 (an example here with a test
 
 | Skill | Use when |
 |---|---|
-| `tested-backend` | **The working example.** Bookings, accounts, separate customers, payments, jobs, uploads and an AI helper in TypeScript and Postgres. 84 tests, and a script that breaks 67 rules on purpose to prove the tests notice. |
+| `tested-backend` | **The working example.** Bookings, accounts, separate customers, payments, jobs, uploads and an AI helper in TypeScript and Postgres. 85 tests, and a script that breaks 67 rules on purpose to prove the tests notice. |
 | `system-design` | Before code: questions to answer, a default stack, API rules, caching, a short threat model. |
 | `database` | Tables, two people buying the last item, keeping customers apart, safe migrations, slow queries. Ships `migration-lint.mjs`. |
 | `auth` | Sign-in, passwords, passkeys, sessions, reset links, roles. |

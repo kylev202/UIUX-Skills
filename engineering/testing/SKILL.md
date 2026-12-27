@@ -44,6 +44,10 @@ assert.equal(answers.filter((a) => a.status === 201).length, 5);
 It must use real connections to a real database. Then remove the lock and see it fail. If it still passes, the test is
 too gentle: more people, fewer places.
 
+Better still, **make the collision happen instead of hoping for it**: open a second connection, lock the row there, then run your
+code and check that it does the right thing. Here a "ten workers" test noticed a missing lock on one GitHub run and missed it on
+the next. The version that holds the lock itself notices every time (`tested-backend/test/jobs.test.ts`).
+
 ## 4. The permission table
 
 Make the test read the app's own list of addresses, and try each as signed out, outsider, member and staff. A new address

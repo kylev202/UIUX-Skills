@@ -13,7 +13,7 @@ production build of Next.js 16.5.3 that day.
 
 ```bash
 cd engineering/tested-backend && npm ci      # npm 11.10 or newer reads the safety settings in .npmrc
-npm run test:local      # starts a throwaway Postgres, runs 84 tests (about 4 seconds)
+npm run test:local      # starts a throwaway Postgres, runs 85 tests (about 4 seconds)
 npm run break           # breaks 67 rules one by one in copies; every one must turn a test red (about 20 seconds)
 ```
 

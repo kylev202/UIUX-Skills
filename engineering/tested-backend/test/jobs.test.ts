@@ -21,6 +21,26 @@ test('ten workers share twenty jobs without doing any twice', async () => {
   assert.equal(new Set(seen).size, 20);
 });
 
+// The test above can pass by luck when nobody collides. This one makes the collision happen every time.
+test('a worker passes over a job that another one is taking at that moment', async () => {
+  await add('first');
+  await add('second');
+  const did: string[] = [];
+  const handlers = { first: async () => { did.push('first'); }, second: async () => { did.push('second'); } };
+  const other = await t.admin.connect();
+  try {
+    await other.query('begin');
+    await other.query(`select 1 from jobs where kind = 'first' for update`);
+    await run(handlers); // would hang here, then take the same job, without "skip locked"
+    assert.deepEqual(did, ['second']);
+  } finally {
+    await other.query('rollback');
+    other.release();
+  }
+  await run(handlers);
+  assert.deepEqual(did, ['second', 'first']);
+});
+
 test('a change that is undone leaves no job behind', async () => {
   await assert.rejects(withTx(t.db, {}, async (tx) => { await addJob(tx, 'ghost', {}); throw new Error('undo'); }));
   assert.equal(await row('ghost'), undefined);
